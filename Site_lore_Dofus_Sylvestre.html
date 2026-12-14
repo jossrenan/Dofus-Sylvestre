@@ -37,7 +37,7 @@ a{color:var(--ocre)}a:focus-visible,button:focus-visible{outline:3px solid var(-
 </style>
 <a class="skip" href="#app">Aller au contenu</a>
 <header class="top"><div class="wrap"><b>Le chemin du Dofus Sylvestre</b>
-<nav><a href="#accueil" data-v="accueil">Accueil</a><a href="#carte" data-v="carte">Carte</a><a href="#frise" data-v="frise">Frise</a><a href="#personnages" data-v="personnages">Personnages</a><a href="#ch-1" data-v="ch">Chapitres</a><a href="prototype-ocr/">Voix des PNJ</a></nav></div><div id="bar"></div></header>
+<nav><a href="#accueil" data-v="accueil">Accueil</a><a href="#carte" data-v="carte">Carte</a><a href="#frise" data-v="frise">Frise</a><a href="#personnages" data-v="personnages">Personnages</a><a href="#ch-1" data-v="ch">Chapitres</a><a href="prototype-ocr/" data-voix>Voix des PNJ</a></nav></div><div id="bar"></div></header>
 
 <main id="app">
 <style>
@@ -86,6 +86,7 @@ a{color:var(--ocre)}a:focus-visible,button:focus-visible{outline:3px solid var(-
 <a class="path" href="#frise"><b>Je veux une vue d'ensemble</b><span>La frise : 22 événements, de l'aube du Krosmoz à l'ère de Waven, en quelques minutes.</span></a>
 <a class="path" href="#carte"><b>Je cherche un lieu</b><span>La carte du Monde des Douze : 17 lieux du récit, avec leurs chapitres.</span></a>
 <a class="path" href="#personnages"><b>Je cherche un personnage</b><span>La carte des personnages : une cinquantaine de noms rangés par famille.</span></a>
+<a class="path" href="prototype-ocr/" data-voix><b>Je joue et j'écoute</b><span>Voix des PNJ : les dialogues du jeu lus à voix haute, une voix par personnage.</span></a>
 </div>
 </div>
 </div></div>
@@ -99,6 +100,7 @@ a{color:var(--ocre)}a:focus-visible,button:focus-visible{outline:3px solid var(-
 <a class="feat" href="#frise"><b>La frise</b><span>Les grands événements sur une bande horizontale, ère par ère. Touchez un événement pour son résumé et ses chapitres.</span></a>
 <a class="feat" href="#carte"><b>La carte</b><span>Le Monde des Douze et ses 17 lieux du récit. Parcourez-les un par un ou touchez la carte ; zoom et déplacement au doigt.</span></a>
 <a class="feat" href="#personnages"><b>Les personnages</b><span>Une carte mentale des cinquante personnages, rangés par famille, avec un lien vers leurs chapitres.</span></a>
+<a class="feat" href="prototype-ocr/" data-voix><b>Les voix des PNJ</b><span>Pendant que vous jouez, la page lit les bulles de dialogue et les fait parler, avec le texte exact du jeu. Demande le serveur local (démarré avec Windows ou par Lancer_le_site.bat).</span></a>
 </div>
 <h2 class="sec" style="margin-top:1.4em">Chercher dans le livret</h2>
 
@@ -563,5 +565,7 @@ Promise.resolve(window.__CONTENT__).then(d=>{
 }).catch(()=>{document.getElementById("load").textContent="Le contenu n'a pas pu être chargé. Rechargez la page."});
 }
 </script>
+<style>.feat[data-voix]{grid-column:1/-1;border-color:var(--gold)}</style>
+<script>if(location.protocol==="file:")document.querySelectorAll("a[data-voix]").forEach(a=>a.href="http://localhost:8000/prototype-ocr/")</script>
 </body>
 </html>

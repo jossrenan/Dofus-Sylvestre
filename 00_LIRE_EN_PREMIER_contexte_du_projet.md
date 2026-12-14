@@ -32,6 +32,13 @@ Ce fichier résume tout le travail déjà fait, pour qu'une nouvelle conversatio
 - Carte mentale des personnages (#personnages).
 - Accessibilité vérifiée avec axe : 0 violation.
 
+## Voix des PNJ (état en décembre 2026)
+
+- Page « Voix des PNJ » intégrée au site (`prototype-ocr/index.html`), servie sur http://localhost:8000 ; serveurs démarrés avec Windows (`Demarrer_les_serveurs.vbs`).
+- Chaîne : capture de la fenêtre → bulle détectée → OCR (Tesseract.js) → nom du PNJ lu dans le bandeau → texte exact retrouvé dans les données du jeu (DofusDB, cache local) → voix choisie (sexe, âge, taille, qualité) → lecture par le serveur local (Pocket TTS + Piper, 156 voix).
+- Notes des voix : automatiques (`notes_auto.py`) et à l'écoute (atelier de la page). Plan et limites : `docs/plan_choix_des_voix.md`.
+- Reste à faire : tester sur une vraie partie, exporter des bulles et mesurer (`tts-server/mesure.py`) ; humeur du message → ton de la voix.
+
 ## Idées et suites possibles
 
 1. **Mise à jour de décembre 2026** : nouvelles quêtes de la Source et nouvelle île sur la carte. À intégrer au livret et au site **une fois le contenu confirmé**, sans spéculation.

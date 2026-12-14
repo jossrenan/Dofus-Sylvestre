@@ -14,3 +14,4 @@ __pycache__/
 tts-server/echantillons/
 tts-server/piper-voices/
 tts-server/cache/
+tts-server/serveur.log

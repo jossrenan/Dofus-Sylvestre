@@ -98,7 +98,7 @@ footer a{color:var(--gold)}
       <button id="watch" type="button" class="solid">Surveiller la fenêtre Dofus</button>
       <label class="opt"><input type="checkbox" id="tts" checked> Lire à voix haute</label>
     </div>
-    <p id="status" class="stats" aria-live="polite">Chargez une image.</p>
+    <p id="status" class="stats" aria-live="polite">Prêt. Ouvrez Dofus, puis cliquez sur « Surveiller la fenêtre Dofus » et choisissez la fenêtre du jeu.</p>
     <div class="row">
       <button id="skip" type="button">Passer la phrase</button>
       <button id="stopVoice" type="button">Vider la file</button>
@@ -1097,7 +1097,7 @@ async function checkPocket() {
     pocketVoices = null;
     if (keysSent) { keysSent = false; keysGlobal = {}; renderKeys(); }
     $("engineInfo").textContent = $("engine").value === "pocket"
-      ? "Serveur de voix non lancé : voix du navigateur utilisées (voir le README)." : "";
+      ? "Serveur de voix non lancé : voix du navigateur utilisées. Lancez Lancer_le_site.bat (ou redémarrez la session Windows) ; la page le détecte seule." : "";
   }
 }
 

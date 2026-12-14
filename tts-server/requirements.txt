@@ -1,3 +1,6 @@
+# Serveur de voix (indispensable)
 pocket-tts
+piper-tts
 scipy
 numpy
+# Notes automatiques des voix (facultatif, ~750 Mo de modèles) : voir requirements-notes.txt

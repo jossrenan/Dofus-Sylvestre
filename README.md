@@ -2,6 +2,14 @@
 
 Livret, récit court, site hors ligne, carte mentale des personnages et plan d'un futur overlay de lecture vocale, autour du lore fan-made « Dofus Sylvestre ».
 
+## Démarrage rapide
+
+1. Les serveurs (site et voix) démarrent seuls à l'ouverture de la session Windows. Sinon, double-clique sur `Lancer_le_site.bat`.
+2. Ouvre http://localhost:8000/Site_lore_Dofus_Sylvestre.html : le lore, et l'onglet **Voix des PNJ**.
+3. Dans « Voix des PNJ », clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu. Les dialogues sont lus à voix haute.
+
+En cas de souci avec les voix, le journal du serveur est dans `tts-server/serveur.log`.
+
 ## Contenu
 
 - `Dofus_Sylvestre_le_lore.pdf` : livret complet
@@ -14,18 +22,13 @@ Livret, récit court, site hors ligne, carte mentale des personnages et plan d'u
 - `Personnages_Dofus_Sylvestre_mindmap.md` : carte mentale (Markmap)
 - `Plan_overlay_Dofus_lecture_vocale.md` : plan du futur overlay
 - `00_LIRE_EN_PREMIER_contexte_du_projet.md` : contexte pour reprendre le travail
-- `prototype-ocr/index.html` : prototype OCR (étape 2) : lecture d'une capture avec Tesseract.js, mesure du taux d'erreur. Ouvrir dans Edge ou Chrome.
+- `prototype-ocr/index.html` : la page « Voix des PNJ » du site : lecture des bulles (Tesseract.js), voix par personnage, atelier d'écoute.
+- `tts-server/` : serveur local des voix (Pocket TTS, Piper), données du jeu (DofusDB), raccourcis globaux.
 - `sources/` : scripts Python qui génèrent le livret, la carte, le site
 
-## Lancer le prototype OCR
+## Lecture des dialogues
 
-Le partage de fenêtre ne fonctionne que sur une page « sécurisée » : `http://localhost` ou HTTPS. Depuis le dossier du projet, lance :
-
-```powershell
-python -m http.server 8000
-```
-
-puis ouvre dans Edge : `http://localhost:8000/prototype-ocr/`
+Le partage de fenêtre ne fonctionne que sur une page « sécurisée » (`http://localhost` ou HTTPS) : c'est pourquoi le site est servi sur http://localhost:8000 (voir « Démarrage rapide »). La lecture de l'écran charge Tesseract.js depuis Internet.
 
 Clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu. La page repère la bulle du personnage, lit son texte, puis le dit à voix haute (voix Denise d'Edge par défaut). Les dialogues s'enchaînent dans une file : la lecture continue même si la bulle est fermée. Un dialogue déjà lu n'est jamais relu ; le bouton « Oublier les dialogues lus » efface cet historique.
 
@@ -83,7 +86,9 @@ py -3.12 -m venv tts-server\.venv
 tts-server\.venv\Scripts\python.exe -m pip install -r tts-server\requirements.txt
 ```
 
-Lancement (à laisser ouvert pendant que tu joues) :
+Pour les notes automatiques des voix (facultatif) : `-r tts-server\requirements-notes.txt`.
+
+Lancement manuel (inutile si le démarrage automatique est installé) :
 
 ```powershell
 tts-server\.venv\Scripts\python.exe tts-server\server.py
@@ -94,7 +99,7 @@ Dans la page, choisis le moteur « Pocket TTS ». Si le serveur n'est pas lancé
 - **27 voix sans compte** : `estelle` (la voix française) et les autres voix du catalogue de Pocket TTS. Elles sont anglaises, italiennes, espagnoles, etc. à l'origine, mais elles parlent français avec le modèle français. Choisis la voix des personnages et celle du narrateur dans la page. Par défaut, le narrateur garde la voix du navigateur.
 - **Pour choisir à l'oreille** : `tts-server\.venv\Scripts\python.exe tts-server\echantillons.py` génère la même phrase avec chaque voix dans `tts-server/echantillons/`.
 - **35 voix françaises libres en plus** (lecteurs du jeu de données CML-TTS, licence CC BY 4.0, via le dépôt de voix de Kyutai) : ce sont des enregistrements, il faut donc le modèle « avec clonage de voix ». Crée un compte sur Hugging Face, accepte les conditions sur https://huggingface.co/kyutai/pocket-tts, puis lance `tts-server\.venv\Scripts\hf.exe auth login`. Au démarrage suivant, le serveur les détecte et les ajoute (`fr-01` à `fr-35`).
-- **129 voix Piper françaises** (moteur Piper, licence GPL-3.0 ; modèles de `rhasspy/piper-voices`) : 125 lecteurs Multilingual LibriSpeech (CC BY 4.0), Jessica et Pierre (UPMC, CC BY-SA 4.0), SIWIS (CC BY 4.0) et Gilles (CC0). Installation : `tts-server\.venv\Scripts\python.exe -m pip install piper-tts`, puis place les fichiers `.onnx` et `.onnx.json` de `fr_FR-mls-medium`, `fr_FR-upmc-medium`, `fr_FR-siwis-medium` et `fr_FR-gilles-low` (téléchargés depuis https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR) dans `tts-server/piper-voices/`.
+- **129 voix Piper françaises** (moteur Piper, licence GPL-3.0 ; modèles de `rhasspy/piper-voices`) : 125 lecteurs Multilingual LibriSpeech (CC BY 4.0), Jessica et Pierre (UPMC, CC BY-SA 4.0), SIWIS (CC BY 4.0) et Gilles (CC0). Installation : `piper-tts` est dans `requirements.txt` ; place les fichiers `.onnx` et `.onnx.json` de `fr_FR-mls-medium`, `fr_FR-upmc-medium`, `fr_FR-siwis-medium` et `fr_FR-gilles-low` (téléchargés depuis https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR) dans `tts-server/piper-voices/`.
 - **Fiches des voix** (`tts-server/voix_catalogue.json`, refaites par `catalogue.py`) : sexe, registre (grave, moyen ou aigu), langue d'origine et licence. Elles serviront à attribuer automatiquement une voix cohérente à chaque personnage. Le sexe vient des métadonnées du jeu de données quand elles existent, sinon de la hauteur mesurée ; les voix douteuses sont marquées « sexe à confirmer ».
 - **Corriger une fiche après écoute** : crée `tts-server/voix_corrections.json`, par exemple `{"marius": {"sexe": "M"}, "piper-mls-27": {"exclue": true}}`. Tes corrections passent avant les fiches.
 - **Ta propre voix** (avec le clonage activé) : dépose un fichier `.wav` dans `tts-server/voices/`. Uniquement ta voix, ou une voix sous licence libre : pas d'imitation d'une vraie personne sans son accord (règle de Pocket TTS).

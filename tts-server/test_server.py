@@ -142,6 +142,12 @@ check("voix inconnue refusée (400)", s == 400)
 s, h, b = call("/pnj", {"nom": "x"}, origin="https://exemple.com")
 check("fiche PNJ refusée à un autre site (403)", s == 403)
 
+# Cache DofusDB : deux requêtes longues qui ne diffèrent qu'à la fin ont des fichiers distincts
+import dofusdb  # noqa: E402
+u1 = dofusdb.API + "/npc-messages?" + "x" * 300 + "a"
+u2 = dofusdb.API + "/npc-messages?" + "x" * 300 + "b"
+check("cache DofusDB : pas de collision entre requêtes longues", dofusdb.cache_file(u1) != dofusdb.cache_file(u2))
+
 # DNS rebinding : un Host qui n'est pas local est refusé
 req = urllib.request.Request(base + "/voices", headers={"Host": "attaquant.example:8765"})
 try:

@@ -11,7 +11,9 @@ gardées en cache sur disque (tts-server/cache/, hors git), quelques requêtes p
 Les textes appartiennent à Ankama et restent en local.
 """
 
+import hashlib
 import json
+import threading
 import re
 import time
 import unicodedata
@@ -28,14 +30,25 @@ TIMEOUT = 4
 def _get(path: str, params: list):
     """GET avec cache disque (clé = requête)."""
     url = f"{API}/{path}?" + urllib.parse.urlencode(params)
-    key = re.sub(r"[^\w]", "_", url[len(API):])[:180]
-    f = CACHE / f"{key}.json"
+    f = cache_file(url)
     if f.exists():
-        return json.loads(f.read_text(encoding="utf-8"))
+        try:
+            return json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            f.unlink(missing_ok=True)       # fichier abîmé (arrêt brutal) : on redemande
     data = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=TIMEOUT))
     CACHE.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    tmp = f.with_suffix(f".{threading.get_ident()}.tmp")   # écriture atomique (requêtes en parallèle)
+    tmp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(f)
     return data
+
+
+def cache_file(url: str) -> Path:
+    """Nom lisible + empreinte de la requête complète : deux requêtes longues ne partagent
+    jamais le même fichier (avant, le nom était coupé à 180 caractères)."""
+    readable = re.sub(r"[^\w]", "_", url[len(API):])[:100]
+    return CACHE / f"{readable}_{hashlib.sha1(url.encode()).hexdigest()[:12]}.json"
 
 
 def norm(s: str) -> str:

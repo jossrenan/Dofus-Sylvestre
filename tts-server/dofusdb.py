@@ -77,6 +77,25 @@ def parse_look(look: str) -> dict:
     return out
 
 
+# Âge seulement quand le nom le dit en toutes lettres (pas de supposition).
+AGE_WORDS = {
+    "âgé": ["vieux", "vieil", "vieille", "aieul", "aieule", "grandpere", "grandmere", "papi", "papy",
+            "mamie", "meme", "pepe", "doyen", "doyenne", "vieillard", "ancetre"],
+    "jeune": ["jeune", "enfant", "gamin", "gamine", "fillette", "garconnet", "bebe", "mioche", "petiot", "petiote"],
+}
+
+
+def age_from_name(name: str):
+    """« Vieux Marin » -> ("âgé", "vieux") ; None si le nom ne dit rien de l'âge."""
+    words = [norm(w) for w in re.split(r"[\s'’]+", name)]
+    joined = norm(name)
+    for age, keys in AGE_WORDS.items():
+        for k in keys:
+            if k in words or (k in ("grandpere", "grandmere") and k in joined):
+                return age, k
+    return None
+
+
 def npc_profile(name: str):
     """Fiche du PNJ d'après son nom ; None si inconnu ou injoignable."""
     data = _get("npcs", [("name.fr", name), ("$limit", 20), ("$select[]", "id"), ("$select[]", "name"),
@@ -119,6 +138,7 @@ def npc_profile(name: str):
         "desaccord": len(votes) > 1,
         "nature": " / ".join(sorted(natures)),
         "taille": max(sizes),
+        "age": (age_from_name(entries[0]["name"]["fr"]) or (None,))[0],
         "_messages": messages,
     }
 

@@ -68,6 +68,7 @@
 </div>
 <div class="row">
   <label class="opt"><input type="checkbox" id="perNpc" checked> Une voix par personnage (nom lu dans le bandeau de la bulle)</label>
+  <label class="opt"><input type="checkbox" id="accents"> Accepter les voix à accent étranger (souvent mieux notées)</label>
   <span id="npcInfo" class="stats" aria-live="polite"></span>
 </div>
 <table id="npcTable" hidden>
@@ -820,7 +821,11 @@ function meetNpc(raw) {
 // Fiche tirée des données du jeu (serveur local -> DofusDB). Priorité du sexe : toi > lore > jeu.
 function applyGameProfile(name, p) {
   const e = npcs[name]; if (!e || !p) return;
-  e.jeu = { sexe: p.sexe, detail: p.sexe_detail, sur: p.sexe_sur, desaccord: p.desaccord, nature: p.nature, taille: p.taille };
+  e.jeu = { sexe: p.sexe, detail: p.sexe_detail, sur: p.sexe_sur, desaccord: p.desaccord, nature: p.nature, taille: p.taille, age: p.age };
+  if (p.age && e.age_source !== "toi" && e.age !== p.age) {      // âge dit par le nom (« Vieux … »)
+    e.age = p.age; e.age_source = "nom";
+    if (!e.choisie) e.voix = e.voixNav = "";
+  }
   if (!["toi", "lore"].includes(e.sexe_source) && p.sexe && e.sexe !== p.sexe) {
     e.sexe = p.sexe; e.sexe_source = "jeu";
     if (!e.choisie) e.voix = e.voixNav = "";
@@ -856,8 +861,10 @@ function voicePool(kind, sexe) {
     if (!pocketVoices) return [];
     return pocketVoices.filter(v => {
       const f = voiceInfo[v] || {};
-      return !f.exclue && !(f.qualite && f.qualite <= 2) && f.sexe === sexe && f.sexe_sur &&
-             f.langue === "français" && v !== $("pocketNarr").value;
+      // qualité : ta note d'abord ; sinon la note du modèle (sous 2, la voix est écartée)
+      const bad = f.qualite ? f.qualite <= 2 : (f.qualite_auto != null && f.qualite_auto < 2);
+      return !f.exclue && !bad && f.sexe === sexe && f.sexe_sur &&
+             (f.langue === "français" || $("accents").checked) && v !== $("pocketNarr").value;
     });
   }
   return frenchVoices().map(v => v.name).filter(n => browserSex(n) === sexe && n !== $("narrVoice").value);
@@ -883,8 +890,11 @@ function npcVoice(speaker, kind) {
   }
   // 2) distinction : une voix que n'a pas déjà un autre PNJ
   list = narrow(list, v => !used.has(v));
-  // 3) qualité : les voix notées 4 ou 5 à l'écoute d'abord
-  if (kind === "local") list = narrow(list, v => (info(v).qualite || 0) >= 4);
+  // 3) qualité : notées 4 ou 5 à l'écoute, ou bien notées par le modèle (≥ 2,5), d'abord
+  if (kind === "local") {
+    list = narrow(list, v => info(v).qualite ? info(v).qualite >= 4 : (info(v).qualite_auto || 0) >= 2.5);
+    list = narrow(list, v => (info(v).qualite || 0) >= 4);
+  }
   e[key] = list[hashName(speaker) % list.length];
   saveNpcs(); renderNpcs();
   return e[key];
@@ -904,7 +914,8 @@ function renderNpcs() {
     const SRC = { toi: "ton choix", lore: `lore : ${loreSexes[n]?.source || ""}`, jeu: "données du jeu" };
     const facts = [e.sexe_source && `sexe : ${SRC[e.sexe_source]}`,
                    e.jeu && `jeu : ${e.jeu.detail}${e.jeu.desaccord ? " (fiches en désaccord)" : ""}`,
-                   e.jeu && e.jeu.nature, e.jeu && e.jeu.taille !== 100 && `taille ${e.jeu.taille} %`].filter(Boolean);
+                   e.jeu && e.jeu.nature, e.jeu && e.jeu.taille !== 100 && `taille ${e.jeu.taille} %`,
+                   e.age_source === "nom" && `âge : d'après le nom`].filter(Boolean);
     if (facts.length) {
       const small = document.createElement("div");
       small.className = "stats"; small.textContent = facts.join(" · ");
@@ -924,7 +935,7 @@ function renderNpcs() {
     for (const [v, l] of [["", "âge ?"], ["jeune", "jeune"], ["adulte", "adulte"], ["âgé", "âgé"]]) ag.add(new Option(l, v));
     ag.value = e.age || "";
     ag.addEventListener("change", () => {
-      e.age = ag.value; if (!e.choisie) e.voix = e.voixNav = "";
+      e.age = ag.value; e.age_source = ag.value ? "toi" : ""; if (!e.choisie) e.voix = e.voixNav = "";
       saveNpcs(); renderNpcs();
     });
     tr.insertCell().append(sx, " ", ag);
@@ -945,6 +956,12 @@ function renderNpcs() {
     td.append(play, " ", del);
   }
 }
+$("accents").checked = localStorage.getItem("voixAccent") === "oui";
+$("accents").addEventListener("change", () => {
+  localStorage.setItem("voixAccent", $("accents").checked ? "oui" : "non");
+  for (const e of Object.values(npcs)) if (!e.choisie) e.voix = "";   // nouvelles voix possibles
+  saveNpcs(); renderNpcs();
+});
 $("perNpc").checked = localStorage.getItem("voixParPersonnage") !== "non";
 $("perNpc").addEventListener("change", () => localStorage.setItem("voixParPersonnage", $("perNpc").checked ? "oui" : "non"));
 
@@ -1226,6 +1243,13 @@ function atRefresh(keepName) {
   atRender();
 }
 
+// La valeur affichée vient-elle de tes notes (et pas d'une estimation) ?
+function mine(i, k) {
+  if (k === "sexe") return i.sexe_source === "corrigé à l'écoute";
+  if (k === "age") return i.age_source === "noté à l'écoute";
+  return true;
+}
+
 function atRender() {
   const v = atList[atIndex];
   if (!v) {
@@ -1239,10 +1263,12 @@ function atRender() {
   $("atName").textContent = `${atIndex + 1}/${atList.length} · ${v}`;
   $("atFacts").textContent = [i.moteur, i.sexe && `${i.sexe === "F" ? "femme" : "homme"}${i.sexe_sur ? "" : " (à confirmer)"}`,
     i.registre, i.hauteur && `${i.hauteur} Hz`, i.langue && i.langue !== "français" && `accent ${i.langue}`,
-    i.age, i.qualite && `qualité ${i.qualite}/5`, i.exclue && "EXCLUE", i.licence].filter(Boolean).join(" · ");
+    i.age && `${i.age}${i.age_source && i.age_source !== "noté à l'écoute" ? ` (${i.age_source})` : ""}`,
+    i.qualite && `ta note ${i.qualite}/5`, i.qualite_auto != null && `note du modèle ${i.qualite_auto}/5`,
+    i.exclue && "EXCLUE", i.licence].filter(Boolean).join(" · ");
   for (const b of document.querySelectorAll("#atButtons [data-note]")) {
     const k = b.dataset.note, val = b.dataset.val;
-    const on = k === "exclue" ? !!i.exclue : String(i[k]) === val && (k !== "sexe" || i.sexe_source === "corrigé à l'écoute");
+    const on = k === "exclue" ? !!i.exclue : String(i[k]) === val && mine(i, k);
     b.setAttribute("aria-pressed", on ? "true" : "false");
   }
 }
@@ -1279,7 +1305,7 @@ async function atNote(k, val) {
   let value = val;
   if (k === "qualite") value = Number(val);
   if (k === "exclue") value = i.exclue ? null : true;
-  else if (String(i[k]) === String(value) && (k !== "sexe" || i.sexe_source === "corrigé à l'écoute")) value = null; // 2e appui : efface
+  else if (String(i[k]) === String(value) && mine(i, k)) value = null; // 2e appui sur ta note : efface
   try {
     const r = await fetch(POCKET + "/voix-notes", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ voix: v, notes: { [k]: value } })

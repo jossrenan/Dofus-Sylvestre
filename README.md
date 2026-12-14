@@ -55,6 +55,14 @@ Plan complet : [docs/plan_choix_des_voix.md](docs/plan_choix_des_voix.md).
 - Filtres : voix « à noter », « sexe à confirmer », toutes, ou exclues.
 - Les notes sont enregistrées dans `tts-server/voix_corrections.json` et servent tout de suite au choix des voix : une voix exclue ou notée 1 ou 2 n'est plus attribuée, les voix notées 4 ou 5 passent d'abord, et un PNJ dont tu as indiqué l'âge (dans le tableau des personnages) reçoit une voix du même âge.
 
+## Notes automatiques des voix
+
+- `tts-server\.venv\Scripts\python.exe tts-server\notes_auto.py` note les 156 voix sans écoute (environ 7 min, ~750 Mo de modèles au premier lancement) et écrit `tts-server/voix_auto.json`.
+- Qualité : UTMOS (utmos-pytorch, MIT) prédit une note d'écoute de 1 à 5. Les voix sous 2 ne sont plus attribuées, celles à 2,5 ou plus passent d'abord.
+- Âge et sexe : modèle d'audEERING (wav2vec2, licence CC BY-NC-SA 4.0, usage non commercial). Le sexe est voté entre le corpus, le modèle et la hauteur ; il ne reste que 4 voix « à confirmer ».
+- Côté PNJ, l'âge est repris du nom quand il le dit (« Vieux… », « Jeune… », « Grand-mère… »). Tes notes de l'atelier et du tableau restent prioritaires.
+- Case « Accepter les voix à accent étranger » : les voix Pocket à accent sont nettement mieux notées que les voix françaises de Piper.
+
 ## Raccourcis clavier
 
 - Dans la page, sous les boutons de lecture : **Passer la phrase** et **Vider la file**. Clique sur « Choisir… », puis appuie sur la touche voulue, avec Ctrl, Alt ou Maj si tu veux.

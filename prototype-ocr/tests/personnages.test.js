@@ -9,7 +9,7 @@ const pickConst = n => html.match(new RegExp(`const ${n} = [\\s\\S]*?;\\n`))[0];
 // Faux environnement de page : localStorage, sélecteurs et voix du serveur.
 const env = `
   const store = {}; const localStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => store[k] = String(v) };
-  const els = { perNpc: { checked: true }, pocketNarr: { value: "browser" }, narrVoice: { value: "" } };
+  const els = { perNpc: { checked: true }, accents: { checked: false }, pocketNarr: { value: "browser" }, narrVoice: { value: "" } };
   const $ = id => els[id];
   let npcs = {}, loreSexes = { "Rathrosk": { sexe: "M" } };
   let pocketVoices = ["estelle", "piper-jessica", "piper-siwis", "piper-pierre", "piper-gilles", "piper-mls-1", "javert"];  // estelle sans fiche : jamais choisie
@@ -83,6 +83,24 @@ api.info()["piper-pierre"].age = "âgé";
 api.npcs()["Vieux Sage"] = { sexe: "M", age: "âgé", voix: "", voixNav: "", vu: 0 };
 const va = api.npcVoice("Vieux Sage", "local");
 check("PNJ âgé -> voix notée âgée", va === "piper-pierre", va);
+
+// Notes automatiques (modèles) et âge d'après le nom
+const I = api.info();
+I["piper-mls-1"].qualite_auto = 1.4; I["piper-gilles"].qualite_auto = 3.0; I["piper-pierre"].qualite_auto = 2.1;
+delete I["piper-pierre"].age;
+api.npcs()["Garde"] = { sexe: "M", voix: "", voixNav: "", vu: 0 };
+const vg = api.npcVoice("Garde", "local");
+check("note du modèle sous 2 : voix écartée", vg !== "piper-mls-1", vg);
+api.npcs()["Garde2"] = { sexe: "M", voix: "", voixNav: "", vu: 0 };
+for (const k of ["Rathrosk", "Sigrid", "Vieux Sage", "Garde", "Draconiros"]) delete api.npcs()[k];   // libère leurs voix
+const vg2 = api.npcVoice("Garde2", "local");
+check("note du modèle ≥ 2,5 préférée", vg2 === "piper-gilles", vg2);
+api.meetNpc("Vieux Marin");
+api.applyGameProfile("Vieux Marin", { sexe: "M", sexe_detail: "homme", sexe_sur: true, nature: "humanoïde", taille: 100, age: "âgé" });
+check("âge tiré du nom (« Vieux … »)", api.npcs()["Vieux Marin"].age === "âgé" && api.npcs()["Vieux Marin"].age_source === "nom", api.npcs()["Vieux Marin"]);
+api.npcs()["Vieux Marin"].age = "adulte"; api.npcs()["Vieux Marin"].age_source = "toi";
+api.applyGameProfile("Vieux Marin", { sexe: "M", sexe_detail: "homme", sexe_sur: true, nature: "humanoïde", taille: 100, age: "âgé" });
+check("ton âge l'emporte sur celui du nom", api.npcs()["Vieux Marin"].age === "adulte", api.npcs()["Vieux Marin"]);
 
 console.log(`${ok}/${total} cas corrects`);
 process.exit(ok === total ? 0 : 1);

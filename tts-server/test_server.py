@@ -115,6 +115,14 @@ else:
     s, h, b = call("/pnj", {"nom": "", "texte": "Rêve le monde, mortel. Ignare ce pâle reflet que l'on nomrne réalité : rêve le monde tel qu'il est vraiment."})
     m = json.loads(b)["message"] or {}
     check("texte exact retrouvé malgré les fautes d'OCR", m.get("texte", "").startswith("Rêve le monde, mortel. Ignore"))
+# Notes automatiques : vote du sexe et note du modèle dans la fiche
+f = {"sexe": "F", "sexe_source": "hauteur mesurée", "hauteur": 150}
+server.merge_auto(f, {"qualite_auto": 3.1, "age_auto": 62, "age_estime": "âgé", "sexe_auto": "M", "sexe_auto_p": 0.97})
+check("vote du sexe (modèle sûr + hauteur) et âge estimé", f["sexe"] == "M" and f["sexe_sur"] and f["age"] == "âgé" and f["qualite_auto"] == 3.1)
+f = {"sexe": "F", "sexe_source": "jeu de données", "hauteur": 150}
+server.merge_auto(f, {"sexe_auto": "M", "sexe_auto_p": 0.75})
+check("indices en désaccord sans modèle très sûr : sexe à confirmer", f["sexe"] == "M" and not f["sexe_sur"])
+
 # Notes d'écoute : écrites dans un fichier temporaire, jamais dans tes vraies notes.
 import tempfile
 server.CORRECTIONS = Path(tempfile.mkdtemp()) / "voix_corrections.json"

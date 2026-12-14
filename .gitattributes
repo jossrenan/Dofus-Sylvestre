@@ -1,0 +1,5 @@
+# Fins de ligne Unix dans le dépôt (les scripts Python sous Windows écrivent \r\n)
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.wav binary

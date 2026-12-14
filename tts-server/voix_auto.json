@@ -1,0 +1,1094 @@
+{
+ "alba": {
+  "age_auto": 36,
+  "age_estime": "adulte",
+  "qualite_auto": 3.14,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.999
+ },
+ "anna": {
+  "age_auto": 21,
+  "age_estime": "jeune",
+  "qualite_auto": 3.73,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.997
+ },
+ "azelma": {
+  "age_auto": 26,
+  "age_estime": "jeune",
+  "qualite_auto": 3.85,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.962
+ },
+ "bill_boerst": {
+  "age_auto": 47,
+  "age_estime": "adulte",
+  "qualite_auto": 3.68,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.999
+ },
+ "caro_davy": {
+  "age_auto": 50,
+  "age_estime": "adulte",
+  "qualite_auto": 3.92,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.906
+ },
+ "charles": {
+  "age_auto": 44,
+  "age_estime": "adulte",
+  "qualite_auto": 3.39,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.997
+ },
+ "cosette": {
+  "age_auto": 23,
+  "age_estime": "jeune",
+  "qualite_auto": 3.48,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.948
+ },
+ "daan": {
+  "age_auto": 58,
+  "age_estime": "âgé",
+  "qualite_auto": 3.62,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "eponine": {
+  "age_auto": 27,
+  "age_estime": "jeune",
+  "qualite_auto": 3.64,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.967
+ },
+ "estelle": {
+  "age_auto": 24,
+  "age_estime": "jeune",
+  "qualite_auto": 2.79,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.938
+ },
+ "eve": {
+  "age_auto": 22,
+  "age_estime": "jeune",
+  "qualite_auto": 3.5,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.947
+ },
+ "fantine": {
+  "age_auto": 30,
+  "age_estime": "adulte",
+  "qualite_auto": 3.72,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.993
+ },
+ "george": {
+  "age_auto": 34,
+  "age_estime": "adulte",
+  "qualite_auto": 3.48,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "giovanni": {
+  "age_auto": 55,
+  "age_estime": "adulte",
+  "qualite_auto": 3.66,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.999
+ },
+ "jane": {
+  "age_auto": 28,
+  "age_estime": "jeune",
+  "qualite_auto": 3.52,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.992
+ },
+ "javert": {
+  "age_auto": 56,
+  "age_estime": "âgé",
+  "qualite_auto": 2.12,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.999
+ },
+ "jean": {
+  "age_auto": 35,
+  "age_estime": "adulte",
+  "qualite_auto": 3.4,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.969
+ },
+ "juergen": {
+  "age_auto": 49,
+  "age_estime": "adulte",
+  "qualite_auto": 2.91,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "lola": {
+  "age_auto": 20,
+  "age_estime": "jeune",
+  "qualite_auto": 3.6,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.864
+ },
+ "marius": {
+  "age_auto": 34,
+  "age_estime": "adulte",
+  "qualite_auto": 2.34,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "mary": {
+  "age_auto": 29,
+  "age_estime": "adulte",
+  "qualite_auto": 3.75,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.981
+ },
+ "michael": {
+  "age_auto": 34,
+  "age_estime": "adulte",
+  "qualite_auto": 3.79,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.998
+ },
+ "paul": {
+  "age_auto": 26,
+  "age_estime": "jeune",
+  "qualite_auto": 3.68,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "peter_yearsley": {
+  "age_auto": 54,
+  "age_estime": "adulte",
+  "qualite_auto": 3.54,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.994
+ },
+ "piper-gilles": {
+  "age_auto": 62,
+  "age_estime": "âgé",
+  "qualite_auto": 3.04,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.999
+ },
+ "piper-jessica": {
+  "age_auto": 29,
+  "age_estime": "adulte",
+  "qualite_auto": 2.58,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.995
+ },
+ "piper-mls-10058": {
+  "age_auto": 57,
+  "age_estime": "âgé",
+  "qualite_auto": 1.4,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-10065": {
+  "age_auto": 44,
+  "age_estime": "adulte",
+  "qualite_auto": 2.09,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-10082": {
+  "age_auto": 68,
+  "age_estime": "âgé",
+  "qualite_auto": 1.61,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.985
+ },
+ "piper-mls-103": {
+  "age_auto": 28,
+  "age_estime": "adulte",
+  "qualite_auto": 1.42,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.991
+ },
+ "piper-mls-10620": {
+  "age_auto": 28,
+  "age_estime": "jeune",
+  "qualite_auto": 1.44,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.833
+ },
+ "piper-mls-10827": {
+  "age_auto": 35,
+  "age_estime": "adulte",
+  "qualite_auto": 1.91,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.996
+ },
+ "piper-mls-10957": {
+  "age_auto": 41,
+  "age_estime": "adulte",
+  "qualite_auto": 1.63,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.995
+ },
+ "piper-mls-112": {
+  "age_auto": 30,
+  "age_estime": "adulte",
+  "qualite_auto": 1.94,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.996
+ },
+ "piper-mls-11247": {
+  "age_auto": 59,
+  "age_estime": "âgé",
+  "qualite_auto": 2.38,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.996
+ },
+ "piper-mls-1127": {
+  "age_auto": 27,
+  "age_estime": "jeune",
+  "qualite_auto": 1.36,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.778
+ },
+ "piper-mls-115": {
+  "age_auto": 25,
+  "age_estime": "jeune",
+  "qualite_auto": 1.74,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.997
+ },
+ "piper-mls-11772": {
+  "age_auto": 39,
+  "age_estime": "adulte",
+  "qualite_auto": 1.46,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.999
+ },
+ "piper-mls-11822": {
+  "age_auto": 38,
+  "age_estime": "adulte",
+  "qualite_auto": 1.71,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.994
+ },
+ "piper-mls-11875": {
+  "age_auto": 52,
+  "age_estime": "adulte",
+  "qualite_auto": 1.48,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.996
+ },
+ "piper-mls-11954": {
+  "age_auto": 24,
+  "age_estime": "jeune",
+  "qualite_auto": 1.78,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.961
+ },
+ "piper-mls-123": {
+  "age_auto": 52,
+  "age_estime": "adulte",
+  "qualite_auto": 2.01,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.995
+ },
+ "piper-mls-1243": {
+  "age_auto": 60,
+  "age_estime": "âgé",
+  "qualite_auto": 1.51,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.97
+ },
+ "piper-mls-125": {
+  "age_auto": 31,
+  "age_estime": "adulte",
+  "qualite_auto": 1.64,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.995
+ },
+ "piper-mls-12501": {
+  "age_auto": 33,
+  "age_estime": "adulte",
+  "qualite_auto": 1.59,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-12512": {
+  "age_auto": 42,
+  "age_estime": "adulte",
+  "qualite_auto": 1.36,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-12541": {
+  "age_auto": 53,
+  "age_estime": "adulte",
+  "qualite_auto": 1.57,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.987
+ },
+ "piper-mls-12709": {
+  "age_auto": 64,
+  "age_estime": "âgé",
+  "qualite_auto": 2.0,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.988
+ },
+ "piper-mls-12713": {
+  "age_auto": 57,
+  "age_estime": "âgé",
+  "qualite_auto": 1.45,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.983
+ },
+ "piper-mls-12823": {
+  "age_auto": 40,
+  "age_estime": "adulte",
+  "qualite_auto": 1.92,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.996
+ },
+ "piper-mls-12899": {
+  "age_auto": 26,
+  "age_estime": "jeune",
+  "qualite_auto": 1.45,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.968
+ },
+ "piper-mls-12968": {
+  "age_auto": 33,
+  "age_estime": "adulte",
+  "qualite_auto": 1.55,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.996
+ },
+ "piper-mls-12981": {
+  "age_auto": 38,
+  "age_estime": "adulte",
+  "qualite_auto": 1.77,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.875
+ },
+ "piper-mls-13142": {
+  "age_auto": 58,
+  "age_estime": "âgé",
+  "qualite_auto": 1.4,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.999
+ },
+ "piper-mls-13177": {
+  "age_auto": 44,
+  "age_estime": "adulte",
+  "qualite_auto": 1.53,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-1329": {
+  "age_auto": 27,
+  "age_estime": "jeune",
+  "qualite_auto": 1.57,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.913
+ },
+ "piper-mls-13611": {
+  "age_auto": 27,
+  "age_estime": "jeune",
+  "qualite_auto": 1.67,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.996
+ },
+ "piper-mls-13634": {
+  "age_auto": 49,
+  "age_estime": "adulte",
+  "qualite_auto": 1.73,
+  "sexe_auto": "F",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-13658": {
+  "age_auto": 50,
+  "age_estime": "adulte",
+  "qualite_auto": 1.68,
+  "sexe_auto": "F",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-14": {
+  "age_auto": 24,
+  "age_estime": "jeune",
+  "qualite_auto": 1.48,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.994
+ },
+ "piper-mls-1474": {
+  "age_auto": 30,
+  "age_estime": "adulte",
+  "qualite_auto": 1.63,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.994
+ },
+ "piper-mls-1590": {
+  "age_auto": 59,
+  "age_estime": "âgé",
+  "qualite_auto": 2.13,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-1624": {
+  "age_auto": 46,
+  "age_estime": "adulte",
+  "qualite_auto": 1.6,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-1649": {
+  "age_auto": 24,
+  "age_estime": "jeune",
+  "qualite_auto": 1.57,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.873
+ },
+ "piper-mls-1664": {
+  "age_auto": 52,
+  "age_estime": "adulte",
+  "qualite_auto": 1.35,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.998
+ },
+ "piper-mls-1745": {
+  "age_auto": 32,
+  "age_estime": "adulte",
+  "qualite_auto": 1.47,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-177": {
+  "age_auto": 41,
+  "age_estime": "adulte",
+  "qualite_auto": 2.03,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.994
+ },
+ "piper-mls-1798": {
+  "age_auto": 40,
+  "age_estime": "adulte",
+  "qualite_auto": 1.38,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-1817": {
+  "age_auto": 60,
+  "age_estime": "âgé",
+  "qualite_auto": 1.72,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.999
+ },
+ "piper-mls-1840": {
+  "age_auto": 51,
+  "age_estime": "adulte",
+  "qualite_auto": 1.87,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.999
+ },
+ "piper-mls-1844": {
+  "age_auto": 19,
+  "age_estime": "jeune",
+  "qualite_auto": 1.54,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-1887": {
+  "age_auto": 38,
+  "age_estime": "adulte",
+  "qualite_auto": 1.3,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.996
+ },
+ "piper-mls-1977": {
+  "age_auto": 25,
+  "age_estime": "jeune",
+  "qualite_auto": 1.55,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.996
+ },
+ "piper-mls-1989": {
+  "age_auto": 65,
+  "age_estime": "âgé",
+  "qualite_auto": 1.36,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.997
+ },
+ "piper-mls-2033": {
+  "age_auto": 35,
+  "age_estime": "adulte",
+  "qualite_auto": 1.44,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.921
+ },
+ "piper-mls-204": {
+  "age_auto": 34,
+  "age_estime": "adulte",
+  "qualite_auto": 2.16,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-2155": {
+  "age_auto": 33,
+  "age_estime": "adulte",
+  "qualite_auto": 1.98,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.961
+ },
+ "piper-mls-2284": {
+  "age_auto": 44,
+  "age_estime": "adulte",
+  "qualite_auto": 1.87,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-2506": {
+  "age_auto": 29,
+  "age_estime": "adulte",
+  "qualite_auto": 1.94,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.979
+ },
+ "piper-mls-2544": {
+  "age_auto": 37,
+  "age_estime": "adulte",
+  "qualite_auto": 1.61,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.999
+ },
+ "piper-mls-2587": {
+  "age_auto": 45,
+  "age_estime": "adulte",
+  "qualite_auto": 2.01,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.999
+ },
+ "piper-mls-2596": {
+  "age_auto": 29,
+  "age_estime": "adulte",
+  "qualite_auto": 2.03,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.998
+ },
+ "piper-mls-2607": {
+  "age_auto": 48,
+  "age_estime": "adulte",
+  "qualite_auto": 1.9,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.998
+ },
+ "piper-mls-27": {
+  "age_auto": 29,
+  "age_estime": "adulte",
+  "qualite_auto": 1.46,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.526
+ },
+ "piper-mls-2771": {
+  "age_auto": 52,
+  "age_estime": "adulte",
+  "qualite_auto": 1.51,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-2776": {
+  "age_auto": 33,
+  "age_estime": "adulte",
+  "qualite_auto": 2.11,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.997
+ },
+ "piper-mls-28": {
+  "age_auto": 46,
+  "age_estime": "adulte",
+  "qualite_auto": 1.56,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.999
+ },
+ "piper-mls-2825": {
+  "age_auto": 57,
+  "age_estime": "âgé",
+  "qualite_auto": 2.34,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-2904": {
+  "age_auto": 35,
+  "age_estime": "adulte",
+  "qualite_auto": 2.07,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-2926": {
+  "age_auto": 21,
+  "age_estime": "jeune",
+  "qualite_auto": 1.59,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.998
+ },
+ "piper-mls-2946": {
+  "age_auto": 35,
+  "age_estime": "adulte",
+  "qualite_auto": 1.88,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-30": {
+  "age_auto": 34,
+  "age_estime": "adulte",
+  "qualite_auto": 1.77,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.998
+ },
+ "piper-mls-3060": {
+  "age_auto": 50,
+  "age_estime": "adulte",
+  "qualite_auto": 1.83,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.995
+ },
+ "piper-mls-3182": {
+  "age_auto": 32,
+  "age_estime": "adulte",
+  "qualite_auto": 1.42,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-3190": {
+  "age_auto": 26,
+  "age_estime": "jeune",
+  "qualite_auto": 1.54,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-3204": {
+  "age_auto": 46,
+  "age_estime": "adulte",
+  "qualite_auto": 1.89,
+  "sexe_auto": "F",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-3270": {
+  "age_auto": 25,
+  "age_estime": "jeune",
+  "qualite_auto": 1.95,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.94
+ },
+ "piper-mls-3344": {
+  "age_auto": 35,
+  "age_estime": "adulte",
+  "qualite_auto": 1.46,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-3503": {
+  "age_auto": 36,
+  "age_estime": "adulte",
+  "qualite_auto": 1.83,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-3595": {
+  "age_auto": 35,
+  "age_estime": "adulte",
+  "qualite_auto": 2.05,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.946
+ },
+ "piper-mls-3698": {
+  "age_auto": 40,
+  "age_estime": "adulte",
+  "qualite_auto": 1.68,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.999
+ },
+ "piper-mls-4018": {
+  "age_auto": 58,
+  "age_estime": "âgé",
+  "qualite_auto": 1.99,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.997
+ },
+ "piper-mls-4174": {
+  "age_auto": 33,
+  "age_estime": "adulte",
+  "qualite_auto": 1.98,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.998
+ },
+ "piper-mls-4336": {
+  "age_auto": 34,
+  "age_estime": "adulte",
+  "qualite_auto": 2.08,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.987
+ },
+ "piper-mls-4396": {
+  "age_auto": 31,
+  "age_estime": "adulte",
+  "qualite_auto": 1.63,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.999
+ },
+ "piper-mls-4512": {
+  "age_auto": 40,
+  "age_estime": "adulte",
+  "qualite_auto": 1.57,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.999
+ },
+ "piper-mls-4609": {
+  "age_auto": 26,
+  "age_estime": "jeune",
+  "qualite_auto": 1.6,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.998
+ },
+ "piper-mls-4650": {
+  "age_auto": 31,
+  "age_estime": "adulte",
+  "qualite_auto": 1.64,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.998
+ },
+ "piper-mls-4699": {
+  "age_auto": 50,
+  "age_estime": "adulte",
+  "qualite_auto": 1.82,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-4744": {
+  "age_auto": 42,
+  "age_estime": "adulte",
+  "qualite_auto": 1.8,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.997
+ },
+ "piper-mls-5077": {
+  "age_auto": 26,
+  "age_estime": "jeune",
+  "qualite_auto": 1.92,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.984
+ },
+ "piper-mls-52": {
+  "age_auto": 21,
+  "age_estime": "jeune",
+  "qualite_auto": 1.6,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.997
+ },
+ "piper-mls-5232": {
+  "age_auto": 56,
+  "age_estime": "âgé",
+  "qualite_auto": 1.58,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.999
+ },
+ "piper-mls-5295": {
+  "age_auto": 23,
+  "age_estime": "jeune",
+  "qualite_auto": 1.78,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.998
+ },
+ "piper-mls-5525": {
+  "age_auto": 29,
+  "age_estime": "adulte",
+  "qualite_auto": 1.61,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-5553": {
+  "age_auto": 38,
+  "age_estime": "adulte",
+  "qualite_auto": 1.97,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.994
+ },
+ "piper-mls-5595": {
+  "age_auto": 30,
+  "age_estime": "adulte",
+  "qualite_auto": 1.54,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-5612": {
+  "age_auto": 51,
+  "age_estime": "adulte",
+  "qualite_auto": 1.69,
+  "sexe_auto": "F",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-5764": {
+  "age_auto": 47,
+  "age_estime": "adulte",
+  "qualite_auto": 1.38,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-5840": {
+  "age_auto": 60,
+  "age_estime": "âgé",
+  "qualite_auto": 2.39,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-5968": {
+  "age_auto": 46,
+  "age_estime": "adulte",
+  "qualite_auto": 1.68,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.991
+ },
+ "piper-mls-6070": {
+  "age_auto": 54,
+  "age_estime": "adulte",
+  "qualite_auto": 1.6,
+  "sexe_auto": "F",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-6128": {
+  "age_auto": 30,
+  "age_estime": "adulte",
+  "qualite_auto": 1.53,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.964
+ },
+ "piper-mls-62": {
+  "age_auto": 24,
+  "age_estime": "jeune",
+  "qualite_auto": 1.57,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-6249": {
+  "age_auto": 50,
+  "age_estime": "adulte",
+  "qualite_auto": 1.8,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.999
+ },
+ "piper-mls-6348": {
+  "age_auto": 58,
+  "age_estime": "âgé",
+  "qualite_auto": 1.98,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.996
+ },
+ "piper-mls-6362": {
+  "age_auto": 35,
+  "age_estime": "adulte",
+  "qualite_auto": 2.01,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.961
+ },
+ "piper-mls-6381": {
+  "age_auto": 49,
+  "age_estime": "adulte",
+  "qualite_auto": 1.48,
+  "sexe_auto": "F",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-66": {
+  "age_auto": 29,
+  "age_estime": "adulte",
+  "qualite_auto": 1.87,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-6856": {
+  "age_auto": 25,
+  "age_estime": "jeune",
+  "qualite_auto": 1.77,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-694": {
+  "age_auto": 34,
+  "age_estime": "adulte",
+  "qualite_auto": 1.31,
+  "sexe_auto": "F",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-7032": {
+  "age_auto": 29,
+  "age_estime": "adulte",
+  "qualite_auto": 1.78,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.993
+ },
+ "piper-mls-707": {
+  "age_auto": 58,
+  "age_estime": "âgé",
+  "qualite_auto": 2.17,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-7150": {
+  "age_auto": 52,
+  "age_estime": "adulte",
+  "qualite_auto": 1.97,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-7193": {
+  "age_auto": 32,
+  "age_estime": "adulte",
+  "qualite_auto": 1.29,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.991
+ },
+ "piper-mls-7239": {
+  "age_auto": 36,
+  "age_estime": "adulte",
+  "qualite_auto": 1.35,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-7377": {
+  "age_auto": 44,
+  "age_estime": "adulte",
+  "qualite_auto": 1.54,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-7423": {
+  "age_auto": 57,
+  "age_estime": "âgé",
+  "qualite_auto": 2.45,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-7439": {
+  "age_auto": 26,
+  "age_estime": "jeune",
+  "qualite_auto": 2.13,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.888
+ },
+ "piper-mls-753": {
+  "age_auto": 57,
+  "age_estime": "âgé",
+  "qualite_auto": 2.05,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-7614": {
+  "age_auto": 29,
+  "age_estime": "adulte",
+  "qualite_auto": 1.3,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.908
+ },
+ "piper-mls-7679": {
+  "age_auto": 27,
+  "age_estime": "jeune",
+  "qualite_auto": 1.4,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.797
+ },
+ "piper-mls-7848": {
+  "age_auto": 51,
+  "age_estime": "adulte",
+  "qualite_auto": 2.08,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.97
+ },
+ "piper-mls-8102": {
+  "age_auto": 36,
+  "age_estime": "adulte",
+  "qualite_auto": 1.78,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-8582": {
+  "age_auto": 41,
+  "age_estime": "adulte",
+  "qualite_auto": 1.59,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-8778": {
+  "age_auto": 61,
+  "age_estime": "âgé",
+  "qualite_auto": 1.52,
+  "sexe_auto": "F",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-9121": {
+  "age_auto": 30,
+  "age_estime": "adulte",
+  "qualite_auto": 1.67,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.998
+ },
+ "piper-mls-9242": {
+  "age_auto": 72,
+  "age_estime": "âgé",
+  "qualite_auto": 1.63,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.999
+ },
+ "piper-mls-94": {
+  "age_auto": 40,
+  "age_estime": "adulte",
+  "qualite_auto": 2.45,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-mls-9804": {
+  "age_auto": 27,
+  "age_estime": "jeune",
+  "qualite_auto": 1.83,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.988
+ },
+ "piper-mls-9854": {
+  "age_auto": 26,
+  "age_estime": "jeune",
+  "qualite_auto": 1.44,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.983
+ },
+ "piper-pierre": {
+  "age_auto": 31,
+  "age_estime": "adulte",
+  "qualite_auto": 2.57,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "piper-siwis": {
+  "age_auto": 35,
+  "age_estime": "adulte",
+  "qualite_auto": 3.49,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.981
+ },
+ "rafael": {
+  "age_auto": 47,
+  "age_estime": "adulte",
+  "qualite_auto": 3.42,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "stuart_bell": {
+  "age_auto": 55,
+  "age_estime": "adulte",
+  "qualite_auto": 3.45,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.999
+ },
+ "vera": {
+  "age_auto": 17,
+  "age_estime": "jeune",
+  "qualite_auto": 3.83,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.912
+ }
+}

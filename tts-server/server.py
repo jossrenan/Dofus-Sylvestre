@@ -50,6 +50,36 @@ CML_VOICES = {f"fr-{i + 1:02d}": f"hf://kyutai/tts-voices/cml-tts/fr/{vid}_enhan
               for i, vid in enumerate(_cml["ids"])}
 CATALOGUE = Path(__file__).parent / "voix_catalogue.json"
 CORRECTIONS = Path(__file__).parent / "voix_corrections.json"  # tes corrections après écoute
+AUTO = Path(__file__).parent / "voix_auto.json"
+
+
+def merge_auto(fiche: dict, a: dict):
+    """Ajoute les estimations des modèles à une fiche de voix.
+    Sexe : vote entre le corpus (s'il le donne), le modèle (s'il est assez sûr) et la hauteur ;
+    « sûr » seulement si les indices concordent (le modèle seul : 88 % d'accord avec les corpus)."""
+    fiche["qualite_auto"] = a.get("qualite_auto")
+    if a.get("age_estime"):
+        fiche["age"], fiche["age_source"] = a["age_estime"], f"estimé ({a.get('age_auto')} ans)"
+    votes = []
+    if fiche.get("sexe_source") == "jeu de données":
+        votes.append(fiche["sexe"])
+    if a.get("sexe_auto") in ("F", "M") and a.get("sexe_auto_p", 0) >= 0.7:
+        votes.append(a["sexe_auto"])
+    if fiche.get("hauteur"):
+        votes.append("M" if fiche["hauteur"] < 165 else "F")
+    if len(votes) >= 2:
+        best = max(set(votes), key=votes.count)
+        unanime = votes.count(best) == len(votes)
+        changed = best != fiche.get("sexe")
+        fiche["sexe"] = best
+        fiche["sexe_sur"] = unanime or (votes.count(best) >= 2 and a.get("sexe_auto_p", 0) >= 0.9)
+        fiche["sexe_source"] = "corpus + modèle + hauteur" if len(votes) == 3 else "modèle + hauteur"
+        if changed and fiche.get("hauteur"):
+            f0 = fiche["hauteur"]
+            lo, hi = (105, 135) if best == "M" else (175, 220)
+            fiche["registre"] = "grave" if f0 < lo else "aigu" if f0 > hi else "moyen"
+
+
 MAX_TEXT = 600                       # la page envoie une phrase à la fois
 NAME_RE = re.compile(r"^[\w\-]{1,64}$")
 
@@ -129,11 +159,20 @@ class Engine:
             fixes = json.loads(CORRECTIONS.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             fixes = {}
+        try:  # notes automatiques (notes_auto.py) : qualité, âge, sexe estimés par des modèles
+            auto = json.loads(AUTO.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            auto = {}
         info = {}
         for n in self.voice_names():
             fiche = dict(cat.get(n, {}))
+            a = auto.get(n)
+            if fiche and isinstance(a, dict):
+                merge_auto(fiche, a)
             if isinstance(fixes.get(n), dict):
                 fiche.update(fixes[n])
+                if "age" in fixes[n]:
+                    fiche["age_source"] = "noté à l'écoute"
                 if "sexe" in fixes[n]:
                     fiche.update(sexe_source="corrigé à l'écoute", sexe_sur=True)
                     f0 = fiche.get("hauteur") or 0

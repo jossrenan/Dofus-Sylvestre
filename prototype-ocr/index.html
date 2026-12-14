@@ -141,7 +141,7 @@ footer a{color:var(--gold2)}
       <h3>Sans installation</h3>
       <p>Les voix sont fabriquées dans cette page : rien n'est installé sur l'ordinateur.</p>
       <ul class="facts">
-        <li>17 voix françaises, choisies parmi les plus claires</li>
+        <li>9 voix françaises claires (3 femmes, 6 hommes)</li>
         <li>Un seul téléchargement, d'environ 280 Mo, gardé ensuite par le navigateur</li>
         <li>« Passer la phrase » au clavier seulement quand cette page a le focus</li>
       </ul>
@@ -152,11 +152,11 @@ footer a{color:var(--gold2)}
     </div>
     <div class="opt-card">
       <h3>Installation complète</h3>
-      <p>Toutes les voix, dont les plus naturelles, et des touches qui marchent pendant le jeu. Windows 10 ou 11.</p>
+      <p>33 voix claires (10 françaises, 23 à léger accent étranger, dont les plus naturelles) et des touches qui marchent pendant le jeu. Windows 10 ou 11.</p>
       <ol class="steps small">
         <li><a href="https://github.com/jossrenan/Dofus-Sylvestre/archive/refs/heads/main.zip">Téléchargez le projet</a> (zip, environ 1 Mo), puis décompressez-le : clic droit, « Extraire tout ».</li>
         <li>Double-cliquez sur <strong>Installer.bat</strong> : 10 à 20 minutes, environ 1,5 Go, sans droits administrateur.</li>
-        <li>Ensuite, ouvrez cette page avec <strong>Lancer_le_site.bat</strong> : les 156 voix sont détectées toutes seules.</li>
+        <li>Ensuite, ouvrez cette page avec <strong>Lancer_le_site.bat</strong> : les voix sont détectées toutes seules.</li>
       </ol>
       <div class="row"><a class="btn" href="https://github.com/jossrenan/Dofus-Sylvestre/blob/main/INSTALLATION.md" target="_blank" rel="noopener">Guide d'installation pas à pas (GitHub)</a></div>
       <p class="stats" id="fullHosted" hidden>Vous êtes sur la version en ligne : après l'installation, utilisez la page ouverte par Lancer_le_site.bat (adresse localhost), c'est elle qui parle aux voix installées.</p>
@@ -1119,19 +1119,19 @@ function wantedRegister(e) {
 function hashName(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
 
 // Part minimale de mots bien compris par la transcription (voir tts-server/clarte_auto.py).
-const CLARTE_MIN = 0.8;
+const CLARTE_MIN = 0.72;   // sous ce taux de mots bien retranscrits, la voix avale ou déforme trop
+// Voix utilisable pour un personnage : claire, bien notée, sexe sûr, en français (ou accent accepté).
+function usableVoice(v) {
+  const f = voiceInfo[v] || {};
+  const bad = f.qualite ? f.qualite <= 2
+    : (f.qualite_auto != null && f.qualite_auto < 2) || (f.clarte != null && f.clarte < CLARTE_MIN);
+  return !f.exclue && !bad && !!f.sexe && f.sexe_sur && (f.langue === "français" || $("accents").checked);
+}
 function voicePool(kind, sexe) {
   if (kind === "local") {
     if (!pocketVoices) return [];
-    return pocketVoices.filter(v => {
-      const f = voiceInfo[v] || {};
-      // qualité : ta note d'abord ; sinon la note du modèle (sous 2, la voix est écartée)
-      // clarté : une voix qui avale ou déforme les mots (mesuré par transcription) est écartée
-      const bad = f.qualite ? f.qualite <= 2
-        : (f.qualite_auto != null && f.qualite_auto < 2) || (f.clarte != null && f.clarte < ($("engine").value === "web" ? 0.72 : CLARTE_MIN));
-      return !f.exclue && !bad && f.sexe === sexe && f.sexe_sur &&
-             (f.langue === "français" || $("accents").checked) && v !== $("pocketNarr").value;
-    });
+    // qualité : ta note d'abord, sinon celle du modèle ; clarté mesurée par transcription (voir usableVoice)
+    return pocketVoices.filter(v => usableVoice(v) && voiceInfo[v].sexe === sexe && v !== $("pocketNarr").value);
   }
   return frenchVoices().map(v => v.name).filter(n => browserSex(n) === sexe && n !== $("narrVoice").value);
 }
@@ -1195,6 +1195,7 @@ $("accents").addEventListener("change", () => {
   localStorage.setItem("voixAccent", $("accents").checked ? "oui" : "non");
   for (const e of Object.values(npcs)) if (!e.choisie) e.voix = "";   // nouvelles voix possibles
   saveNpcs(); renderNpcs();
+  if (pocketVoices) fillPocketVoices();
 });
 $("perNpc").checked = localStorage.getItem("voixParPersonnage") !== "non";
 $("perNpc").addEventListener("change", () => localStorage.setItem("voixParPersonnage", $("perNpc").checked ? "oui" : "non"));
@@ -1207,8 +1208,8 @@ function updateQueueInfo() {
 // ---------- Voix dans le navigateur (Piper en WebAssembly, sans installation) ----------
 // Activées seulement à la demande (bouton en haut de la page) : 4 modèles (~280 Mo), téléchargés une fois
 // puis gardés par le navigateur. Découpage en sons : piper-phonemize (espeak-ng) ; calcul : onnxruntime-web.
-// Voix retenues : les plus claires (transcription ≥ 72 % des mots), fiches tirées du serveur local.
-const WEB_VOICES = {"piper-siwis":{"sexe":"F","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.948,"qualite_auto":3.49,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (SIWIS)"},"piper-jessica":{"sexe":"F","sexe_sur":true,"registre":"aigu","age":"adulte","clarte":0.957,"qualite_auto":2.58,"langue":"français","moteur":"piper","licence":"CC BY-SA 4.0 (UPMC)"},"piper-pierre":{"sexe":"M","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.914,"qualite_auto":2.57,"langue":"français","moteur":"piper","licence":"CC BY-SA 4.0 (UPMC)"},"piper-gilles":{"sexe":"M","sexe_sur":true,"registre":"grave","age":"âgé","clarte":0.819,"qualite_auto":3.04,"langue":"français","moteur":"piper","licence":"CC0"},"piper-mls-2825":{"sexe":"M","sexe_sur":true,"registre":"grave","age":"âgé","clarte":0.773,"qualite_auto":2.34,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-5840":{"sexe":"M","sexe_sur":true,"registre":"grave","age":"âgé","clarte":0.773,"qualite_auto":2.39,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-13611":{"sexe":"F","sexe_sur":true,"registre":"moyen","age":"jeune","clarte":0.77,"qualite_auto":1.67,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-115":{"sexe":"F","sexe_sur":true,"registre":"moyen","age":"jeune","clarte":0.763,"qualite_auto":1.74,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-6070":{"sexe":"F","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.762,"qualite_auto":1.6,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-5232":{"sexe":"F","sexe_sur":true,"registre":"grave","age":"âgé","clarte":0.753,"qualite_auto":1.58,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-5764":{"sexe":"M","sexe_sur":true,"registre":"grave","age":"adulte","clarte":0.753,"qualite_auto":1.38,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-2596":{"sexe":"M","sexe_sur":true,"registre":"aigu","age":"adulte","clarte":0.743,"qualite_auto":2.03,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-6362":{"sexe":"F","sexe_sur":true,"registre":"grave","age":"adulte","clarte":0.734,"qualite_auto":2.01,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-7150":{"sexe":"M","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.732,"qualite_auto":1.97,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-7377":{"sexe":"M","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.723,"qualite_auto":1.54,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-2946":{"sexe":"M","sexe_sur":true,"registre":"grave","age":"adulte","clarte":0.721,"qualite_auto":1.88,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-2904":{"sexe":"M","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.72,"qualite_auto":2.07,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"}};
+// Voix retenues : celles que la page utilise vraiment (claires, bien notées), fiches tirées du serveur local.
+const WEB_VOICES = {"piper-siwis":{"sexe":"F","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.948,"qualite_auto":3.49,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (SIWIS)"},"piper-jessica":{"sexe":"F","sexe_sur":true,"registre":"aigu","age":"adulte","clarte":0.957,"qualite_auto":2.58,"langue":"français","moteur":"piper","licence":"CC BY-SA 4.0 (UPMC)"},"piper-pierre":{"sexe":"M","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.914,"qualite_auto":2.57,"langue":"français","moteur":"piper","licence":"CC BY-SA 4.0 (UPMC)"},"piper-gilles":{"sexe":"M","sexe_sur":true,"registre":"grave","age":"âgé","clarte":0.819,"qualite_auto":3.04,"langue":"français","moteur":"piper","licence":"CC0"},"piper-mls-2825":{"sexe":"M","sexe_sur":true,"registre":"grave","age":"âgé","clarte":0.773,"qualite_auto":2.34,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-5840":{"sexe":"M","sexe_sur":true,"registre":"grave","age":"âgé","clarte":0.773,"qualite_auto":2.39,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-2596":{"sexe":"M","sexe_sur":true,"registre":"aigu","age":"adulte","clarte":0.743,"qualite_auto":2.03,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-6362":{"sexe":"F","sexe_sur":true,"registre":"grave","age":"adulte","clarte":0.734,"qualite_auto":2.01,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-2904":{"sexe":"M","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.72,"qualite_auto":2.07,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"}};
 const WEB_HF = "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/";
 const WEB_MODELS = { siwis: "siwis/medium/fr_FR-siwis-medium", upmc: "upmc/medium/fr_FR-upmc-medium",
                      gilles: "gilles/low/fr_FR-gilles-low", mls: "mls/medium/fr_FR-mls-medium" };
@@ -1459,9 +1460,10 @@ function fillPocketVoices() {
   // Groupes par moteur et par sexe ; chaque voix affiche son registre et sa langue d'origine.
   const SEXE = { F: "femmes", M: "hommes" };
   const groups = new Map();
+  const saved = [localStorage.getItem("voixPocket"), localStorage.getItem("voixPocketNarrateur")];
   for (const v of pocketVoices) {
     const f = voiceInfo[v] || {};
-    if (f.exclue) continue;
+    if (!usableVoice(v) && !saved.includes(v)) continue;   // voix peu claires cachées (l'atelier les montre toutes)
     const g = `${f.moteur === "piper" ? "Piper" : "Pocket"} · ${SEXE[f.sexe] || "non classées"}`;
     if (!groups.has(g)) groups.set(g, []);
     const bits = [f.registre, f.langue && f.langue !== "français" ? `accent ${f.langue}` : "",

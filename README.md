@@ -48,7 +48,7 @@ Clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu. La 
 - Chaque PNJ rencontré entre dans un **registre** gardé dans le navigateur (rien à remplir). Les noms abîmés par l'OCR (« Draconiras ») sont rattachés au bon personnage.
 - **Qui parle** : le PNJ est reconnu d'après son nom lu dans le bandeau, ou, si le nom est mal lu ou absent, d'après son message : le serveur garde un index local des 6 539 PNJ du jeu et de leurs 48 000 messages (`tts-server/cache/index_pnj.json`, construit une fois en quelques secondes).
 - **Sexe** : il vient du lore quand celui-ci le dit explicitement (`prototype-ocr/personnages.json`, avec la citation), sinon des données du jeu.
-- **Voix** : un PNJ dont le sexe est connu reçoit une voix de ce sexe ; s'il reste inconnu (créature, esprit), une voix prise parmi toutes. Chaque PNJ garde sa voix, différente de celle des autres si possible.
+- **Voix** : un PNJ dont le sexe est connu reçoit une voix de ce sexe ; s'il reste inconnu (créature, esprit), une voix prise parmi toutes. Chaque PNJ garde sa voix, différente de celle des autres si possible. Si le PNJ n'est pas reconnu du tout, une voix est tirée au hasard : elle reste la même pendant la conversation (bulles à moins de 45 s d'écart), puis une autre est tirée pour le suivant.
 - Tests : `node prototype-ocr/tests/personnages.test.js`.
 
 ## Données du jeu pour choisir les voix

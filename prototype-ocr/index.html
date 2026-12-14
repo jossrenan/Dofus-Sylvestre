@@ -655,7 +655,7 @@ async function tick() {
         const name = info?.pnj?.nom || raw;
         speaker = name ? meetNpc(name) : null;
         if (speaker && info?.pnj) applyGameProfile(speaker, info.pnj);
-        $("npcInfo").textContent = (speaker ? `Personnage : ${speaker}` : "Personnage non reconnu : voix par défaut.") +
+        $("npcInfo").textContent = (speaker ? `Personnage : ${speaker}` : "Personnage non reconnu : voix tirée au hasard.") +
           (info?.message ? " · texte exact du jeu." : "");
       }
       if (speakDialogue(text, false, speaker)) {
@@ -1058,7 +1058,24 @@ function voicePool(kind, sexe) {
 
 // Voix du PNJ pour le moteur donné ; "" = voix par défaut des personnages.
 function npcVoice(speaker, kind) {
-  if (!speaker || !$("perNpc").checked || !npcs[speaker]) return "";
+  if (!$("perNpc").checked) return "";
+  if (!speaker || !npcs[speaker]) {
+    // PNJ non reconnu : une voix tirée au hasard, gardée tant que les bulles s'enchaînent
+    // (même conversation), puis une autre pour le prochain inconnu.
+    const pool = [...voicePool(kind, "F"), ...voicePool(kind, "M")];
+    if (!pool.length) return "";
+    const a = npcVoice.anon || (npcVoice.anon = {}), now = Date.now();
+    if (a.kind !== kind || !pool.includes(a.voice) || now - a.t > 45000) {
+      const key = kind === "local" ? "voix" : "voixNav";
+      const used = new Set(Object.values(npcs).map(o => o[key]));
+      const fresh = pool.filter(v => v !== a.voice && !used.has(v));
+      const list = fresh.length ? fresh : pool.filter(v => v !== a.voice);
+      a.voice = (list.length ? list : pool)[Math.floor(Math.random() * (list.length || pool.length))];
+      a.kind = kind;
+    }
+    a.t = now;
+    return a.voice;
+  }
   const e = npcs[speaker], key = kind === "local" ? "voix" : "voixNav";
   // Sexe inconnu (créature, esprit, données absentes) : une voix parmi toutes, propre à ce PNJ,
   // plutôt que la voix par défaut pour tout le monde.

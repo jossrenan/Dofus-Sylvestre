@@ -15,6 +15,7 @@ de voix rangés dans tts-server/voices/.
 import argparse
 import io
 import json
+import queue
 import re
 import sys
 import threading
@@ -26,6 +27,7 @@ import numpy as np
 import scipy.io.wavfile
 from pocket_tts import TTSModel
 
+from hotkeys import Hotkeys
 from piper_voices import PiperBank
 
 ALLOWED_ORIGINS = {"http://localhost:8000", "http://127.0.0.1:8000"}
@@ -137,7 +139,7 @@ class Engine:
         return buf.getvalue()
 
 
-def make_handler(engine: Engine):
+def make_handler(engine: Engine, hotkeys: "Hotkeys | None" = None):
     class Handler(BaseHTTPRequestHandler):
         def _cors(self) -> bool:
             origin = self.headers.get("Origin")
@@ -163,7 +165,34 @@ def make_handler(engine: Engine):
             self._cors()
             self.end_headers()
 
+        def _events(self):
+            """Flux d'événements : un message par appui sur un raccourci global."""
+            if self.headers.get("Origin") not in ALLOWED_ORIGINS | {None}:
+                return self._json(403, {"error": "origine refusée"})
+            if hotkeys is None:
+                return self._json(404, {"error": "raccourcis désactivés"})
+            self.send_response(200)
+            self._cors()
+            self.send_header("Content-Type", "text/event-stream")
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            q = hotkeys.subscribe()
+            try:
+                self.wfile.write(b": ok\n\n"); self.wfile.flush()
+                while True:
+                    try:
+                        msg = f"data: {q.get(timeout=3)}\n\n"
+                    except queue.Empty:
+                        msg = ": ping\n\n"            # garde la connexion ouverte et repère vite une page fermée
+                    self.wfile.write(msg.encode()); self.wfile.flush()
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, OSError):
+                pass
+            finally:
+                hotkeys.unsubscribe(q)
+
         def do_GET(self):
+            if self.path == "/events":
+                return self._events()
             if self.path == "/voices":
                 self._json(200, {"engine": "pocket-tts", "language": engine.language,
                                  "voices": engine.voice_names(), "default": PRESET_VOICES[0],
@@ -172,11 +201,13 @@ def make_handler(engine: Engine):
                 self._json(404, {"error": "introuvable"})
 
         def do_POST(self):
-            if self.path != "/tts":
+            if self.path not in ("/tts", "/hotkeys"):
                 return self._json(404, {"error": "introuvable"})
             origin = self.headers.get("Origin")
             if origin is not None and origin not in ALLOWED_ORIGINS:
                 return self._json(403, {"error": "origine refusée"})
+            if self.path == "/hotkeys":
+                return self._set_hotkeys()
             try:
                 length = int(self.headers.get("Content-Length", "0"))
                 if length > 8000:
@@ -203,6 +234,23 @@ def make_handler(engine: Engine):
             self.end_headers()
             self.wfile.write(wav)
 
+        def _set_hotkeys(self):
+            if hotkeys is None:
+                return self._json(404, {"error": "raccourcis désactivés"})
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length > 1000:
+                    return self._json(413, {"error": "requête trop longue"})
+                data = json.loads(self.rfile.read(length) or b"{}")
+                if not isinstance(data, dict):
+                    raise ValueError
+            except (ValueError, json.JSONDecodeError):
+                return self._json(400, {"error": "requête invalide"})
+            actifs, erreurs = hotkeys.set_bindings(data)
+            if actifs:
+                print("Raccourcis globaux : " + ", ".join(f"{a} = {c}" for a, c in actifs.items()))
+            return self._json(200, {"supporte": hotkeys.supported, "actifs": actifs, "erreurs": erreurs})
+
         def log_message(self, *args):  # pas de journal à chaque requête
             pass
 
@@ -220,7 +268,8 @@ def main():
     VOICES_DIR.mkdir(exist_ok=True)
     engine = Engine(args.language, quantize=not args.no_quantize)
     engine.voice_state(PRESET_VOICES[0])  # préchargement de la voix par défaut
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(engine))
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(engine, Hotkeys()))
+    server.daemon_threads = True  # les flux d'événements ouverts n'empêchent pas l'arrêt
     print(f"Pocket TTS prêt sur http://127.0.0.1:{args.port} (Ctrl+C pour arrêter).")
     try:
         server.serve_forever()

@@ -37,6 +37,13 @@ Clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu. La 
 - **Voix** : un PNJ dont le sexe est connu reçoit une voix française de ce sexe, différente de celle des autres PNJ si possible, et la garde ensuite. Tu peux la changer dans le tableau ; ton choix est conservé.
 - Tests : `node prototype-ocr/tests/personnages.test.js`.
 
+## Raccourcis clavier
+
+- Dans la page, sous les boutons de lecture : **Passer la phrase** et **Vider la file**. Clique sur « Choisir… », puis appuie sur la touche voulue, avec Ctrl, Alt ou Maj si tu veux.
+- **Ils marchent aussi en jeu** quand le serveur local tourne. Le serveur les enregistre auprès de Windows (raccourcis globaux) et prévient la page à chaque appui. Sans serveur, ils ne marchent que lorsque la page est au premier plan.
+- Une touche prise ainsi **n'arrive plus à Dofus** : choisis des touches que le jeu n'utilise pas (par exemple Pause, ou Ctrl + Alt + une lettre). Si un autre programme utilise déjà la touche, la page le signale.
+- Quand la page est fermée, le serveur rend les touches au jeu en une dizaine de secondes. « Retirer les raccourcis » les rend tout de suite.
+
 ## Voix naturelle : serveur Pocket TTS (facultatif)
 
 La page peut lire les dialogues avec **Pocket TTS** de Kyutai, plus naturel que les voix du navigateur. Il tourne sur ton PC, sur le processeur, sans connexion après le premier téléchargement du modèle.

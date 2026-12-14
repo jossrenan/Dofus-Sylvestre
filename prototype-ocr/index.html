@@ -80,6 +80,13 @@
   <button id="export" type="button">Exporter les bulles lues (0)</button>
   <span id="queueInfo" class="stats" aria-live="polite"></span>
 </div>
+<div class="row">
+  <span>Raccourcis (marchent aussi en jeu, via le serveur local) :</span>
+  <label class="opt">Passer la phrase <button type="button" id="keySkip" data-action="skip">Choisir…</button></label>
+  <label class="opt">Vider la file <button type="button" id="keyClear" data-action="clear">Choisir…</button></label>
+  <button type="button" id="keysReset">Retirer les raccourcis</button>
+  <span id="keysInfo" class="stats" aria-live="polite"></span>
+</div>
 
 <canvas id="view" aria-label="Image : glissez la souris pour délimiter la bulle de dialogue" hidden></canvas>
 <p class="hint">Glissez la souris sur l'image pour délimiter la bulle de dialogue. La zone est mémorisée dans ce navigateur ; elle est réutilisée pour les captures suivantes.</p>
@@ -851,9 +858,11 @@ async function checkPocket() {
     pocketVoices = d.voices;
     voiceInfo = d.info || {};
     if (changed) { fillPocketVoices(); renderNpcs(); }
+    if (!keysSent) sendKeys();   // à chaque (re)démarrage du serveur, on lui redonne les raccourcis
     $("engineInfo").textContent = `Serveur de voix connecté (${d.voices.length} voix).`;
   } catch (e) {
     pocketVoices = null;
+    if (keysSent) { keysSent = false; keysGlobal = {}; renderKeys(); }
     $("engineInfo").textContent = $("engine").value === "pocket"
       ? "Serveur de voix non lancé : voix du navigateur utilisées (voir le README)." : "";
   }
@@ -994,8 +1003,87 @@ $("testVoice").addEventListener("click", () => {
 $("narrVoice").addEventListener("change", () => localStorage.setItem("voixNarrateur", $("narrVoice").value));
 $("narr").value = localStorage.getItem("didascalies") || "skip";
 $("narr").addEventListener("change", () => localStorage.setItem("didascalies", $("narr").value));
+function clearQueue() { queue.length = 0; stopCurrent(); updateQueueInfo(); }
 $("skip").addEventListener("click", stopCurrent);                 // passe à la phrase suivante
-$("stopVoice").addEventListener("click", () => { queue.length = 0; stopCurrent(); updateQueueInfo(); });
+$("stopVoice").addEventListener("click", clearQueue);
+
+// ---------- Raccourcis clavier ----------
+// Une page ne reçoit les touches que si elle est au premier plan : pendant le jeu, c'est Dofus qui les a.
+// Le serveur local enregistre donc les touches auprès de Windows (raccourcis globaux) et prévient
+// la page par un flux d'événements. Sans serveur, les touches marchent seulement quand la page a le focus.
+const KEYS_KEY = "raccourcis";
+let keys = JSON.parse(localStorage.getItem(KEYS_KEY) || "{}");   // { skip: "ctrl+F8", clear: "F9" }
+let keysGlobal = {};          // raccourcis acceptés par le serveur
+let keysSent = false, events = null, capturing = null;
+const KEY_ACTIONS = { skip: stopCurrent, clear: clearQueue };
+const KEY_BUTTONS = { skip: "keySkip", clear: "keyClear" };
+
+function comboOf(e) {
+  const mods = [e.ctrlKey && "ctrl", e.altKey && "alt", e.shiftKey && "shift", e.metaKey && "win"].filter(Boolean);
+  return [...mods, e.code].join("+");
+}
+function prettyCombo(c) {
+  return c.split("+").map(p => ({ ctrl: "Ctrl", alt: "Alt", shift: "Maj", win: "Win" })[p] ||
+    p.replace(/^Key/, "").replace(/^Digit/, "").replace(/^Numpad/, "Pavé num. ")).join(" + ");
+}
+
+function renderKeys(msg) {
+  for (const [a, id] of Object.entries(KEY_BUTTONS)) {
+    $(id).textContent = capturing === a ? "Appuyez sur une touche… (Échap : annuler)" : (keys[a] ? prettyCombo(keys[a]) : "Choisir…");
+  }
+  if (msg !== undefined) { $("keysInfo").textContent = msg; return; }
+  const set = Object.keys(keys).filter(a => keys[a]);
+  if (!set.length) { $("keysInfo").textContent = ""; return; }
+  const global = set.every(a => keysGlobal[a] === keys[a]);
+  $("keysInfo").textContent = global ? "Actifs partout, même en jeu."
+    : pocketVoices === null ? "Serveur local non lancé : touches actives seulement quand cette page a le focus."
+    : "Certaines touches ne marchent que quand cette page a le focus.";
+}
+
+async function sendKeys() {
+  if (pocketVoices === null) { keysSent = false; keysGlobal = {}; renderKeys(); return; }
+  try {
+    const r = await fetch(POCKET + "/hotkeys", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(keys)
+    });
+    const d = await r.json();
+    keysGlobal = d.actifs || {}; keysSent = true;
+    const err = Object.entries(d.erreurs || {}).map(([a, m]) => `${a === "skip" ? "Passer" : "Vider"} : ${m}`);
+    renderKeys(err.length ? err.join(" ; ") + "." : undefined);
+  } catch (e) { keysSent = false; keysGlobal = {}; renderKeys(); }
+  if (!events) {
+    events = new EventSource(POCKET + "/events");
+    events.onmessage = ev => { const f = KEY_ACTIONS[ev.data]; if (f) f(); };
+    events.onerror = () => { if (pocketVoices === null) { events.close(); events = null; } };
+  }
+}
+
+for (const [a, id] of Object.entries(KEY_BUTTONS)) {
+  $(id).addEventListener("click", () => { capturing = capturing === a ? null : a; renderKeys(); });
+}
+$("keysReset").addEventListener("click", () => {
+  keys = {}; localStorage.removeItem(KEYS_KEY); capturing = null; sendKeys(); renderKeys();
+});
+document.addEventListener("keydown", e => {
+  if (capturing) {
+    if (["Control", "Alt", "Shift", "Meta"].includes(e.key)) return;   // attendre la vraie touche
+    e.preventDefault();
+    if (e.code !== "Escape") {
+      const combo = comboOf(e), other = Object.keys(keys).find(a => a !== capturing && keys[a] === combo);
+      if (other) delete keys[other];                                     // une touche = une action
+      keys[capturing] = combo;
+      localStorage.setItem(KEYS_KEY, JSON.stringify(keys));
+    }
+    capturing = null; renderKeys(); sendKeys();
+    return;
+  }
+  // Page au premier plan et touche non captée par Windows : on agit ici.
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+  const combo = comboOf(e);
+  const a = Object.keys(keys).find(k => keys[k] === combo && keysGlobal[k] !== combo);
+  if (a) { e.preventDefault(); KEY_ACTIONS[a](); }
+});
+renderKeys();
 $("forget").addEventListener("click", () => {
   readHistory = []; localStorage.removeItem(READ_KEY); lastText = "";
   setStatus("Historique effacé : les dialogues pourront être relus.");

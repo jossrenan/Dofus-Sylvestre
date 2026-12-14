@@ -19,7 +19,9 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 engine = server.Engine("french", quantize=True)
-httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.make_handler(engine))
+hk = server.Hotkeys()
+httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.make_handler(engine, hk))
+httpd.daemon_threads = True
 port = httpd.server_address[1]
 threading.Thread(target=httpd.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{port}"
@@ -80,6 +82,28 @@ check("texte trop long refusé (400)", s == 400)
 
 s, h, b = call("/tts", None, method="OPTIONS")
 check("pré-vol CORS (204)", s == 204 and h.get("Access-Control-Allow-Methods"))
+
+# Raccourcis globaux : enregistrement d'une combinaison improbable, puis flux d'événements.
+s, h, b = call("/hotkeys", {"skip": "ctrl+alt+shift+F24", "clear": "ctrl+alt+shift+Pouet"})
+d = json.loads(b)
+if hk.supported:
+    check("raccourci global enregistré", s == 200 and d["actifs"].get("skip") == "ctrl+alt+shift+F24")
+    check("touche inconnue signalée", "clear" in d["erreurs"])
+got = []
+def listen():
+    req = urllib.request.Request(base + "/events", headers={"Origin": "http://localhost:8000"})
+    with urllib.request.urlopen(req, timeout=10) as r:
+        for line in r:
+            if line.startswith(b"data: "):
+                got.append(line[6:].strip().decode()); return
+t = threading.Thread(target=listen, daemon=True); t.start()
+import time; time.sleep(0.5)
+hk.emit("skip")   # comme un appui sur la touche
+t.join(5)
+check("appui transmis à la page par /events", got == ["skip"])
+s, h, b = call("/events", origin="https://exemple.com")
+check("flux d'événements refusé à un autre site (403)", s == 403)
+call("/hotkeys", {})  # libère les raccourcis
 
 httpd.shutdown()
 print("Tous les tests passent." if not failures else f"{failures} échec(s).")

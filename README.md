@@ -16,8 +16,8 @@ Livret, récit court, site hors ligne, carte mentale des personnages et plan d'u
 
 ## Carte
 
-La carte du site est une carte originale, construite à partir des coordonnées du jeu. Elle n'utilise pas les images de carte d'Ankama ni celles de DofusDB (voir « Droits » ci-dessous).
+Le site a deux cartes : une carte originale construite à partir des coordonnées du jeu (section « Carte »), et une section « La carte du jeu » qui intègre en iframe la carte de dofus-maps.com. Aucune image de carte n'est copiée dans le projet ; l'iframe affiche le site tiers.
 
 ## Droits
 
-Le site DofusDB (dofusdb.fr) affiche dans son pied de page : « Certaines illustrations sont la propriété d'Ankama Studio et de Dofus - Tous droits réservés ». Aucune licence n'est indiquée pour ses images de carte. En attendant une autorisation, on ne réutilise ni ses images ni ses fichiers.
+Les images de carte appartiennent à Ankama. Le pied de page de dofusdb.fr le rappelle : « Certaines illustrations sont la propriété d'Ankama Studio et de Dofus - Tous droits réservés ». Aucune licence n'est indiquée. L'intégration de dofus-maps.com a été décidée par le responsable du site en connaissance de ce risque, sans autorisation écrite d'Ankama ni de l'éditeur de la carte.

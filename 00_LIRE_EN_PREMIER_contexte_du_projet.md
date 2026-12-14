@@ -55,7 +55,7 @@ Ce fichier résume tout le travail déjà fait, pour qu'une nouvelle conversatio
 L'archive `Dofus_Sylvestre_sources.zip` contient les scripts Python qui génèrent tout :
 
 - `make_lore.py` (livret, ReportLab) et `mkindex.py` (index) ;
-- `geo.py` et `geo_render.py` (carte) ;
+- `geo.py` et `geo_render.py` (carte dessinée du livret PDF ; le site affiche la vraie carte en tuiles DofusDB) ;
 - `make_site.py` (génère content.json pour le site) et `make_court.py` (récit court) ;
 - `site/index.html` et `site/content.json` (version du site en deux fichiers).
 - `build_site.py` : assemble `site/index.html` + `site/content.json` en `Site_lore_Dofus_Sylvestre.html` (fichier unique). Modifier la page dans `sources/site/index.html`, puis lancer `python sources/build_site.py`.

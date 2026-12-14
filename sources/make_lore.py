@@ -404,6 +404,10 @@ S.append(P("Dans la quête, Mériana confie au héros l'épée Crocobur, scellé
            "Crocoburio, le fils de Grougalorasalar, liée à une petite fille, Léane. Mériana sépare leurs âmes. L'âme de "
            "Crocoburio entre dans l'œuf de Crocabulia, renaît à Incarnam, et le héros l'escorte jusqu'à son père. "
            "Grougalorasalar tient parole : le héros devient le gardien du Dofus Ébène."))
+S.append(P("La Source : le Lac originel et les Bellaphones", H2))
+S.append(P("Au sud-est du Monde des Douze s'étend la Source, un lac sacré nommé le Lac originel. Les quêtes de la mise à jour 3.8 en font le berceau des Dragons primordiaux. Six barrages magiques et le Temple Bellaphone le protègent, et une fresque du lac représente les six Dofus primordiaux."))
+S.append(P("Ses gardiennes sont les Bellaphones, chacune liée à l'une des six couleurs primordiales : Turquoise, Pourpre, Émeraude, Ocre, Ébène et Ivoire. La première, Tiama, a reçu d'Aguabrial, le dragon des eaux, la garde du lac ; une fresque montre une Bellaphone sortant de l'eau pour tendre un objet bleu au dragon. Tiama a créé Zuhul, le gardien de la Source. Mais ses cinq sœurs, Guira, Elil, Ninma, Eresh et Utu, ont corrompu Zuhul et vaincu Tiama : les eaux se sont taries, et Zuhul a été scellé au fond du lac."))
+S.append(P("Le héros y entre par un portail du village d'Amakna, guidé par Joris, lié à la confrérie des Maîtres des Zaap, qui doute que les sœurs se soient retournées sans une influence extérieure. Tiama, endormie dans le lac, leur parle par l'esprit. Avec Joris, le héros purifie Zuhul au Temple Bellaphone ; l'histoire se conclut auprès des dragons, avec la création du Dofus de la Source (quête « Le nouveau gardien »)."))
 S.append(PageBreak())
 
 # ---------------- IX (ancien XXVI) Hell Mina ----------------
@@ -1407,7 +1411,7 @@ _src = [
      "Le serment de l'ambre, Taures et détours) ; JOL (Dofus Turquoise, Dofus élémentaires, Grobe, Dofus Tacheté, Rykke Errel, "
      "Hyrkul, Goultard le Barbare) ; Dofuserie (Dans la gueule du dragon, Tertre du long sommeil) ; Dofus Wiki (The Cania Bandits, "
      "Draconthropy) ; wikis Wakfu et Krosmoz (Goultard, Rubilax) ; Otakia et Animeka (Goultard, Dofus tome 6) ; wiki Dofus Touch "
-     "(Maître Corbac)."],
+     "(Maître Corbac) ; hodéon (guide de La Source : Open Source, La Bellaphone endormie, La fureur de la protectrice, Le nouveau gardien)."],
     ["L'Éliocalypse", "Dofus pour les Noobs (Les quatre volontés, Au-delà de la gloire, Voyage au bout de l'Externam, Avis de "
      "tempête, Briser ses chaînes, Une boîte pour les asservir tous, Mort et renouveau, Un pouvoir mérydique, Le début de la fin, "
      "Descendre aux cendres, Crise d'identité) ; Dofuserie, Dofus-portals et Guide Dofus (L'avis de la Mort, Les racines du mal, "

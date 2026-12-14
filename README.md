@@ -123,4 +123,4 @@ Crédits : Pocket TTS par [Kyutai](https://github.com/kyutai-labs/pocket-tts), c
 
 Les icônes des Dofus (accueil, sommaire, bannières, schémas) sont les icônes officielles du jeu, affichées depuis DofusDB au chargement de la page : aucune image n'est copiée dans le projet, et hors ligne des œufs dessinés les remplacent.
 
-Le site a une carte originale du Monde des Douze, construite à partir des coordonnées du jeu (section « Carte »). Aucune image de carte d'Ankama n'est copiée dans le projet. L'ancienne section qui intégrait dofus-maps.com a été retirée : la carte ne s'y affichait pas.
+La section « Carte » affiche la vraie carte du Monde des Douze, chargée en tuiles depuis DofusDB (`api.dofusdb.fr/img/worlds/1/…`) : rien n'est copié dans le projet. Les 18 lieux du récit, dont la Source, sont placés d'après leurs coordonnées en jeu. Les tuiles détaillées se chargent en zoomant. Hors ligne, un message le signale et les lieux restent cliquables. La carte dessinée (`geo.py`, `geo_render.py`) ne sert plus qu'au livret PDF.

@@ -40,6 +40,7 @@ MARKERS = [
     ("Grobe", 39, -51, "XV, XXV", "Dorigami ; baleine Bakujikera", "end", 4),
     ("Atoll des possédés", 46, -58, "XXII", "Kabahal et les Ravageurs", "end", -6),
     ("Valonia", 41, -80, "XXVIII", "Albuera, Ereboria, Ephedrya", "middle", 12),
+    ("La Source", 21, 64, "VIII", "Lac originel et Temple Bellaphone, berceau des Dragons primordiaux", "middle", 14),
 ]
 SKY = ("Incarnam", "II", "Dans le ciel, sur le dos de Prysmaradoth")
 

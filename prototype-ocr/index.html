@@ -498,14 +498,20 @@ async function tick() {
       w: (z.w * 0.94) / frame.width, h: (z.h * 0.75) / frame.height
     };
     const { data } = await w.recognize(prepare(frame, rect));
-    const text = cleanText(data.text);
+    let text = cleanText(data.text);
     if (text && text !== lastText) {
       lastText = text;
       let speaker = null;
+      const raw = $("perNpc").checked ? await readNpcName(frame, z).catch(() => "") : "";
+      // Données du jeu : nom exact, sexe, carrure, et texte exact du message (remplace l'OCR).
+      const info = await lookupNpc(raw, text);
+      if (info?.message) text = info.message.texte;
       if ($("perNpc").checked) {
-        const raw = await readNpcName(frame, z).catch(() => "");
-        speaker = raw ? meetNpc(raw) : null;
-        $("npcInfo").textContent = speaker ? `Personnage : ${speaker}` : "Nom du personnage non lu : voix par défaut.";
+        const name = info?.pnj?.nom || raw;
+        speaker = name ? meetNpc(name) : null;
+        if (speaker && info?.pnj) applyGameProfile(speaker, info.pnj);
+        $("npcInfo").textContent = (speaker ? `Personnage : ${speaker}` : "Nom du personnage non lu : voix par défaut.") +
+          (info?.message ? " · texte exact du jeu." : "");
       }
       if (speakDialogue(text, false, speaker)) {
         keepCapture(frame, z, data.text, speaker);
@@ -755,7 +761,8 @@ function meetNpc(raw) {
   let name = canonName(raw);
   if (!name) return null;
   if (!npcs[name]) {
-    npcs[name] = { sexe: loreSexes[name]?.sexe || "", voix: "", voixNav: "", vu: Date.now(), lu: {} };
+    const lore = loreSexes[name]?.sexe || "";
+    npcs[name] = { sexe: lore, sexe_source: lore ? "lore" : "", voix: "", voixNav: "", vu: Date.now(), lu: {} };
   }
   const e = npcs[name];
   e.vu = Date.now();
@@ -769,6 +776,37 @@ function meetNpc(raw) {
   }
   saveNpcs(); renderNpcs();
   return name;
+}
+
+// Fiche tirée des données du jeu (serveur local -> DofusDB). Priorité du sexe : toi > lore > jeu.
+function applyGameProfile(name, p) {
+  const e = npcs[name]; if (!e || !p) return;
+  e.jeu = { sexe: p.sexe, detail: p.sexe_detail, sur: p.sexe_sur, desaccord: p.desaccord, nature: p.nature, taille: p.taille };
+  if (!["toi", "lore"].includes(e.sexe_source) && p.sexe && e.sexe !== p.sexe) {
+    e.sexe = p.sexe; e.sexe_source = "jeu";
+    if (!e.choisie) e.voix = e.voixNav = "";
+  }
+  saveNpcs(); renderNpcs();
+}
+
+// Interroge le serveur local : fiche du PNJ et texte exact du message (null si indisponible).
+async function lookupNpc(rawName, text) {
+  if (pocketVoices === null) return null;
+  try {
+    const r = await fetch(POCKET + "/pnj", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nom: rawName ? canonName(rawName) || rawName : "", texte: text }),
+      signal: AbortSignal.timeout(6000)
+    });
+    return r.ok ? await r.json() : null;
+  } catch (e) { return null; }
+}
+
+// Registre voulu : grand personnage ou créature -> voix grave.
+function wantedRegister(e) {
+  const j = e.jeu || {};
+  if ((j.taille || 100) >= 150) return "grave";
+  return "";
 }
 
 // Petit hachage stable : le même PNJ retombe toujours sur la même voix.
@@ -793,8 +831,13 @@ function npcVoice(speaker, kind) {
   if (e[key] && (!pool.length || pool.includes(e[key]) || e.choisie)) return e[key];
   if (!pool.length) return "";
   const used = new Set(Object.entries(npcs).filter(([n]) => n !== speaker).map(([, o]) => o[key]));
-  const free = pool.filter(v => !used.has(v));
-  const list = free.length ? free : pool;
+  // 1) cohérence : registre conforme à la carrure (fiches des voix locales seulement)
+  const reg = kind === "local" ? wantedRegister(e) : "";
+  const fit = reg ? pool.filter(v => (voiceInfo[v] || {}).registre === reg) : [];
+  const base = fit.length ? fit : pool;
+  // 2) distinction : une voix que n'a pas déjà un autre PNJ, si possible
+  const free = base.filter(v => !used.has(v));
+  const list = free.length ? free : base;
   e[key] = list[hashName(speaker) % list.length];
   saveNpcs(); renderNpcs();
   return e[key];
@@ -809,13 +852,26 @@ function renderNpcs() {
   tb.innerHTML = "";
   for (const n of names) {
     const e = npcs[n], tr = tb.insertRow();
-    tr.insertCell().textContent = n;
+    const nameCell = tr.insertCell();
+    nameCell.textContent = n;
+    const SRC = { toi: "ton choix", lore: `lore : ${loreSexes[n]?.source || ""}`, jeu: "données du jeu" };
+    const facts = [e.sexe_source && `sexe : ${SRC[e.sexe_source]}`,
+                   e.jeu && `jeu : ${e.jeu.detail}${e.jeu.desaccord ? " (fiches en désaccord)" : ""}`,
+                   e.jeu && e.jeu.nature, e.jeu && e.jeu.taille !== 100 && `taille ${e.jeu.taille} %`].filter(Boolean);
+    if (facts.length) {
+      const small = document.createElement("div");
+      small.className = "stats"; small.textContent = facts.join(" · ");
+      nameCell.append(small);
+    }
     const sx = document.createElement("select");
     sx.setAttribute("aria-label", `Sexe de ${n}`);
     for (const [v, l] of [["", "inconnu"], ["F", "femme"], ["M", "homme"]]) sx.add(new Option(l, v));
     sx.value = e.sexe;
     sx.title = loreSexes[n] ? `Lore : ${loreSexes[n].source}` : "";
-    sx.addEventListener("change", () => { e.sexe = sx.value; e.voix = e.voixNav = ""; e.choisie = false; saveNpcs(); renderNpcs(); });
+    sx.addEventListener("change", () => {
+      e.sexe = sx.value; e.sexe_source = sx.value ? "toi" : ""; e.voix = e.voixNav = ""; e.choisie = false;
+      saveNpcs(); renderNpcs();
+    });
     tr.insertCell().append(sx);
     const vs = document.createElement("select");
     vs.setAttribute("aria-label", `Voix de ${n}`);

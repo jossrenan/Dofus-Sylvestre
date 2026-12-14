@@ -37,6 +37,17 @@ Clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu. La 
 - **Voix** : un PNJ dont le sexe est connu reçoit une voix française de ce sexe, différente de celle des autres PNJ si possible, et la garde ensuite. Tu peux la changer dans le tableau ; ton choix est conservé.
 - Tests : `node prototype-ocr/tests/personnages.test.js`.
 
+## Données du jeu pour choisir les voix
+
+Plan complet : [docs/plan_choix_des_voix.md](docs/plan_choix_des_voix.md).
+
+- Pour chaque bulle, le serveur local interroge les données du jeu publiées par DofusDB, puis garde les réponses en cache dans `tts-server/cache/` (hors git).
+- **Fiche du PNJ** : sexe (champ `gender` du jeu, 275 accords sur 275 avec l'apparence des PNJ humanoïdes), nature (humanoïde, créature, esprit ou objet) et taille. Un nom mal lu (« Draconiras », « Tiarna ») retrouve quand même sa fiche.
+- **Texte exact** : le message du PNJ est retrouvé à partir de l'OCR, même avec des fautes, et lu tel quel. Si rien ne correspond assez, la page garde le texte de l'OCR.
+- **Choix de la voix** : même sexe, voix grave pour un grand personnage (taille ≥ 150 %), voix différente de celle des autres PNJ si possible. Priorité pour le sexe : ton choix, puis le lore, puis le jeu.
+- **Mesure** sur une vraie partie : exporte les bulles lues, range le fichier dans `prototype-ocr/test/captures/`, puis lance `tts-server\.venv\Scripts\python.exe tts-server\mesure.py`.
+- DofusDB ne publie pas de conditions d'utilisation pour son API. Usage retenu : à la demande, avec cache et faible volume. Les textes appartiennent à Ankama.
+
 ## Raccourcis clavier
 
 - Dans la page, sous les boutons de lecture : **Passer la phrase** et **Vider la file**. Clique sur « Choisir… », puis appuie sur la touche voulue, avec Ctrl, Alt ou Maj si tu veux.

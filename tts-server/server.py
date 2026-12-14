@@ -27,6 +27,7 @@ import numpy as np
 import scipy.io.wavfile
 from pocket_tts import TTSModel
 
+import dofusdb
 from hotkeys import Hotkeys
 from piper_voices import PiperBank
 
@@ -201,13 +202,15 @@ def make_handler(engine: Engine, hotkeys: "Hotkeys | None" = None):
                 self._json(404, {"error": "introuvable"})
 
         def do_POST(self):
-            if self.path not in ("/tts", "/hotkeys"):
+            if self.path not in ("/tts", "/hotkeys", "/pnj"):
                 return self._json(404, {"error": "introuvable"})
             origin = self.headers.get("Origin")
             if origin is not None and origin not in ALLOWED_ORIGINS:
                 return self._json(403, {"error": "origine refusée"})
             if self.path == "/hotkeys":
                 return self._set_hotkeys()
+            if self.path == "/pnj":
+                return self._pnj()
             try:
                 length = int(self.headers.get("Content-Length", "0"))
                 if length > 8000:
@@ -233,6 +236,24 @@ def make_handler(engine: Engine, hotkeys: "Hotkeys | None" = None):
             self.send_header("Content-Length", str(len(wav)))
             self.end_headers()
             self.wfile.write(wav)
+
+        def _pnj(self):
+            """Fiche du PNJ (données du jeu) et texte exact du message lu par l'OCR."""
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length > 8000:
+                    return self._json(413, {"error": "requête trop longue"})
+                data = json.loads(self.rfile.read(length) or b"{}")
+                nom = str(data.get("nom") or "")[:80]
+                texte = str(data.get("texte") or "")[:2000]
+            except (ValueError, json.JSONDecodeError, AttributeError):
+                return self._json(400, {"error": "requête invalide"})
+            r = dofusdb.identify(nom, texte)
+            if r.get("pnj") or r.get("message"):
+                m = r.get("message")
+                print(f"PNJ « {nom} » : {(r.get('pnj') or {}).get('sexe_detail', 'inconnu')}"
+                      f"{', message exact trouvé' if m else ''} ({r['duree']} s)")
+            return self._json(200, r)
 
         def _set_hotkeys(self):
             if hotkeys is None:

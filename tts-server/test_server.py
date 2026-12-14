@@ -105,6 +105,19 @@ s, h, b = call("/events", origin="https://exemple.com")
 check("flux d'événements refusé à un autre site (403)", s == 403)
 call("/hotkeys", {})  # libère les raccourcis
 
+# Fiche PNJ et texte exact (données du jeu, réseau requis : ignoré hors ligne)
+s, h, b = call("/pnj", {"nom": "Mériana", "texte": "Rêve le monde, mortel. Ignare ce pâle reflet que l'on nomrne réalité : rêve le monde tel qu'il est vraiment."})
+d = json.loads(b)
+if "erreur" in d:
+    print("—      fiche PNJ non testée (hors ligne) : " + d["erreur"])
+else:
+    check("fiche PNJ : Mériana femme d'après le jeu", (d["pnj"] or {}).get("sexe") == "F")
+    s, h, b = call("/pnj", {"nom": "", "texte": "Rêve le monde, mortel. Ignare ce pâle reflet que l'on nomrne réalité : rêve le monde tel qu'il est vraiment."})
+    m = json.loads(b)["message"] or {}
+    check("texte exact retrouvé malgré les fautes d'OCR", m.get("texte", "").startswith("Rêve le monde, mortel. Ignore"))
+s, h, b = call("/pnj", {"nom": "x"}, origin="https://exemple.com")
+check("fiche PNJ refusée à un autre site (403)", s == 403)
+
 httpd.shutdown()
 print("Tous les tests passent." if not failures else f"{failures} échec(s).")
 sys.exit(1 if failures else 0)

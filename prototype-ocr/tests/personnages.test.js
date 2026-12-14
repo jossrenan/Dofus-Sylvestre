@@ -12,21 +12,23 @@ const env = `
   const els = { perNpc: { checked: true }, pocketNarr: { value: "browser" }, narrVoice: { value: "" } };
   const $ = id => els[id];
   let npcs = {}, loreSexes = { "Rathrosk": { sexe: "M" } };
-  let pocketVoices = ["estelle", "piper-jessica", "piper-siwis", "piper-pierre", "piper-gilles", "javert"];
+  let pocketVoices = ["estelle", "piper-jessica", "piper-siwis", "piper-pierre", "piper-gilles", "piper-mls-1", "javert"];
   const voiceInfo = {
     "piper-jessica": { sexe: "F", sexe_sur: true, langue: "français" },
     "piper-siwis": { sexe: "F", sexe_sur: true, langue: "français" },
     "piper-pierre": { sexe: "M", sexe_sur: true, langue: "français" },
-    "piper-gilles": { sexe: "M", sexe_sur: true, langue: "français" },
+    "piper-gilles": { sexe: "M", sexe_sur: true, langue: "français", registre: "grave" },
+    "piper-mls-1": { sexe: "M", sexe_sur: true, langue: "français", registre: "moyen" },
     "javert": { sexe: "M", sexe_sur: true, langue: "anglais" },
   };
   const frenchVoices = () => [];
   function saveNpcs() {} function renderNpcs() {}
 `;
 const api = new Function(env + [pickConst("normName"), pick("lev"), pick("canonName"), pick("meetNpc"),
-  pick("hashName"), pick("voicePool"), pick("npcVoice"), pick("browserSex")].join("\n") +
+  pick("hashName"), pick("voicePool"), pick("npcVoice"), pick("browserSex"), pick("wantedRegister"),
+  pick("applyGameProfile")].join("\n") +
   "\nconst BROWSER_SEX = { F: /Denise/i, M: /Henri/i };" +
-  "\nreturn { meetNpc, npcVoice, npcs: () => npcs };")();
+  "\nreturn { meetNpc, npcVoice, applyGameProfile, npcs: () => npcs };")();
 
 let ok = 0, total = 0;
 function check(label, cond, got) {
@@ -46,14 +48,26 @@ check("sexe inconnu -> voix par défaut", api.npcVoice("Draconiros", "local") ==
 const r = api.meetNpc("Rathrosk");
 check("sexe tiré du lore (Rathrosk : M)", api.npcs()[r].sexe === "M", api.npcs()[r]);
 const vr = api.npcVoice("Rathrosk", "local");
-check("voix d'homme, française", ["piper-pierre", "piper-gilles"].includes(vr), vr);
+check("voix d'homme, française", ["piper-pierre", "piper-gilles", "piper-mls-1"].includes(vr), vr);
 check("voix stable d'une phrase à l'autre", api.npcVoice("Rathrosk", "local") === vr, api.npcVoice("Rathrosk", "local"));
 api.npcs()["Sigrid"] = { sexe: "M", voix: "", voixNav: "", vu: 0 };
 const vs = api.npcVoice("Sigrid", "local");
-check("deux PNJ masculins -> deux voix différentes", vs !== vr && ["piper-pierre", "piper-gilles"].includes(vs), vs);
+check("deux PNJ masculins -> deux voix différentes", vs !== vr && ["piper-pierre", "piper-gilles", "piper-mls-1"].includes(vs), vs);
 api.npcs()["Tiama"].sexe = "F";
 const vt = api.npcVoice("Tiama", "local");
 check("voix de femme pour un PNJ féminin", ["piper-jessica", "piper-siwis"].includes(vt), vt);
+
+// Données du jeu
+api.meetNpc("Draconiros");
+api.applyGameProfile("Draconiros", { sexe: "M", sexe_detail: "homme (probable)", sexe_sur: false, nature: "créature", taille: 300 });
+check("sexe tiré des données du jeu", api.npcs()["Draconiros"].sexe === "M" && api.npcs()["Draconiros"].sexe_source === "jeu", api.npcs()["Draconiros"]);
+const vd = api.npcVoice("Draconiros", "local");
+check("grand personnage (300 %) -> voix grave", vd === "piper-gilles", vd);
+api.applyGameProfile("Rathrosk", { sexe: "F", sexe_detail: "femme", sexe_sur: true, nature: "humanoïde", taille: 100 });
+check("le lore l'emporte sur les données du jeu", api.npcs()["Rathrosk"].sexe === "M", api.npcs()["Rathrosk"]);
+api.npcs()["Tiama"].sexe_source = "toi"; api.npcs()["Tiama"].sexe = "M";
+api.applyGameProfile("Tiama", { sexe: "F", sexe_detail: "femme", sexe_sur: true, nature: "créature", taille: 100 });
+check("ton choix l'emporte sur les données du jeu", api.npcs()["Tiama"].sexe === "M", api.npcs()["Tiama"]);
 
 console.log(`${ok}/${total} cas corrects`);
 process.exit(ok === total ? 0 : 1);

@@ -115,6 +115,22 @@ else:
     s, h, b = call("/pnj", {"nom": "", "texte": "Rêve le monde, mortel. Ignare ce pâle reflet que l'on nomrne réalité : rêve le monde tel qu'il est vraiment."})
     m = json.loads(b)["message"] or {}
     check("texte exact retrouvé malgré les fautes d'OCR", m.get("texte", "").startswith("Rêve le monde, mortel. Ignore"))
+# Notes d'écoute : écrites dans un fichier temporaire, jamais dans tes vraies notes.
+import tempfile
+server.CORRECTIONS = Path(tempfile.mkdtemp()) / "voix_corrections.json"
+s, h, b = call("/voix-notes", {"voix": "marius", "notes": {"sexe": "M", "qualite": 4, "age": "adulte"}})
+d = json.loads(b)
+check("note d'écoute enregistrée", s == 200 and d["notes"] == {"sexe": "M", "qualite": 4, "age": "adulte"})
+check("la fiche reprend la note (sexe corrigé, sûr)", d["fiche"].get("sexe_source") == "corrigé à l'écoute" and d["fiche"].get("qualite") == 4)
+f0 = d["fiche"].get("hauteur") or 0
+check("registre recalculé avec le sexe corrigé", not f0 or d["fiche"]["registre"] == ("grave" if f0 < 105 else "aigu" if f0 > 135 else "moyen"))
+s, h, b = call("/voix-notes", {"voix": "marius", "notes": {"qualite": None}})
+check("note effacée", "qualite" not in json.loads(b)["notes"])
+s, h, b = call("/voix-notes", {"voix": "marius", "notes": {"qualite": 9}})
+check("note invalide refusée (400)", s == 400)
+s, h, b = call("/voix-notes", {"voix": "../x", "notes": {"qualite": 3}})
+check("voix inconnue refusée (400)", s == 400)
+
 s, h, b = call("/pnj", {"nom": "x"}, origin="https://exemple.com")
 check("fiche PNJ refusée à un autre site (403)", s == 403)
 

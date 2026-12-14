@@ -61,6 +61,7 @@ class Engine:
         self.language = language
         self.voices = {}
         self.lock = threading.Lock()  # une génération à la fois
+        self.notes_lock = threading.Lock()
         print(f"Modèle « {language} » chargé en {time.time() - t:.1f} s (quantifié : {quantize}).")
         self.cloning = self._check_cloning()
         self.piper = PiperBank()
@@ -86,6 +87,38 @@ class Engine:
             names += [n for n in own if n not in PRESET_VOICES and n not in CML_VOICES] + list(CML_VOICES)
         return names + self.piper.names()
 
+    def save_notes(self, name: str, notes: dict) -> dict:
+        """Notes d'écoute d'une voix (atelier de la page), fusionnées dans voix_corrections.json.
+        Champs : sexe F/M, age jeune/adulte/âgé, qualite 1..5, exclue true/false ; null efface."""
+        if name not in self.voice_names():
+            raise KeyError(name)
+        allowed = {"sexe": {"F", "M"}, "age": {"jeune", "adulte", "âgé"},
+                   "qualite": {1, 2, 3, 4, 5}, "exclue": {True, False}}
+        clean = {}
+        for k, v in notes.items():
+            if k not in allowed or (v is not None and v not in allowed[k]):
+                raise ValueError(k)
+            clean[k] = v
+        with self.notes_lock:
+            try:
+                fixes = json.loads(CORRECTIONS.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                fixes = {}
+            entry = fixes.get(name, {})
+            for k, v in clean.items():
+                if v is None:
+                    entry.pop(k, None)
+                else:
+                    entry[k] = v
+            if entry:
+                fixes[name] = entry
+            else:
+                fixes.pop(name, None)
+            tmp = CORRECTIONS.with_suffix(".tmp")
+            tmp.write_text(json.dumps(fixes, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+            tmp.replace(CORRECTIONS)
+        return entry
+
     def voice_info(self):
         """Fiches des voix disponibles : sexe, hauteur médiane (Hz), moteur, licence."""
         try:
@@ -103,6 +136,10 @@ class Engine:
                 fiche.update(fixes[n])
                 if "sexe" in fixes[n]:
                     fiche.update(sexe_source="corrigé à l'écoute", sexe_sur=True)
+                    f0 = fiche.get("hauteur") or 0
+                    if f0:  # registre recalculé avec les seuils du sexe corrigé (comme catalogue.py)
+                        lo, hi = (105, 135) if fiche["sexe"] == "M" else (175, 220)
+                        fiche["registre"] = "grave" if f0 < lo else "aigu" if f0 > hi else "moyen"
             if fiche:
                 info[n] = fiche
         return info
@@ -202,7 +239,7 @@ def make_handler(engine: Engine, hotkeys: "Hotkeys | None" = None):
                 self._json(404, {"error": "introuvable"})
 
         def do_POST(self):
-            if self.path not in ("/tts", "/hotkeys", "/pnj"):
+            if self.path not in ("/tts", "/hotkeys", "/pnj", "/voix-notes"):
                 return self._json(404, {"error": "introuvable"})
             origin = self.headers.get("Origin")
             if origin is not None and origin not in ALLOWED_ORIGINS:
@@ -211,6 +248,8 @@ def make_handler(engine: Engine, hotkeys: "Hotkeys | None" = None):
                 return self._set_hotkeys()
             if self.path == "/pnj":
                 return self._pnj()
+            if self.path == "/voix-notes":
+                return self._voice_notes()
             try:
                 length = int(self.headers.get("Content-Length", "0"))
                 if length > 8000:
@@ -236,6 +275,20 @@ def make_handler(engine: Engine, hotkeys: "Hotkeys | None" = None):
             self.send_header("Content-Length", str(len(wav)))
             self.end_headers()
             self.wfile.write(wav)
+
+        def _voice_notes(self):
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length > 2000:
+                    return self._json(413, {"error": "requête trop longue"})
+                data = json.loads(self.rfile.read(length) or b"{}")
+                entry = engine.save_notes(str(data.get("voix", "")), dict(data.get("notes") or {}))
+            except KeyError:
+                return self._json(400, {"error": "voix inconnue"})
+            except (ValueError, TypeError, json.JSONDecodeError):
+                return self._json(400, {"error": "note invalide"})
+            return self._json(200, {"voix": data["voix"], "notes": entry,
+                                    "fiche": engine.voice_info().get(data["voix"], {})})
 
         def _pnj(self):
             """Fiche du PNJ (données du jeu) et texte exact du message lu par l'OCR."""

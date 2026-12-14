@@ -17,6 +17,9 @@
   #npcTable { border-collapse: collapse; margin: .5rem 0 1rem; font-size: .95rem; }
   #npcTable caption { text-align: left; color: #555; font-size: .9rem; padding-bottom: .3rem; }
   #npcTable th, #npcTable td { border-bottom: 1px solid #ddd; padding: .3rem .6rem; text-align: left; }
+  #atelier { border: 1px solid #ccc; border-radius: 6px; padding: .5rem .8rem; margin: .75rem 0; }
+  #atelier summary { cursor: pointer; font-weight: bold; }
+  #atButtons button[aria-pressed="true"] { background: #1f4e79; color: #fff; }
   .label { font-weight: 600; margin-top: 1rem; display: block; }
   label.opt { font-size: .9rem; }
 </style>
@@ -69,7 +72,7 @@
 </div>
 <table id="npcTable" hidden>
   <caption>Personnages rencontrés : le sexe choisit la voix ; changez-le ou changez la voix si besoin.</caption>
-  <thead><tr><th scope="col">Personnage</th><th scope="col">Sexe</th><th scope="col">Voix</th><th scope="col">Actions</th></tr></thead>
+  <thead><tr><th scope="col">Personnage</th><th scope="col">Sexe et âge</th><th scope="col">Voix</th><th scope="col">Actions</th></tr></thead>
   <tbody></tbody>
 </table>
 <div class="row">
@@ -87,6 +90,42 @@
   <button type="button" id="keysReset">Retirer les raccourcis</button>
   <span id="keysInfo" class="stats" aria-live="polite"></span>
 </div>
+
+<details id="atelier">
+  <summary>Atelier d'écoute des voix <span id="atProgress" class="stats"></span></summary>
+  <p class="stats">Écoutez chaque voix et notez-la : la page s'en sert pour choisir la voix des personnages
+    (une voix exclue ou notée 1 ou 2 n'est plus attribuée ; les mieux notées passent d'abord).
+    Clavier : <kbd>Espace</kbd> écouter · <kbd>1</kbd> à <kbd>5</kbd> qualité · <kbd>F</kbd> femme · <kbd>H</kbd> homme ·
+    <kbd>J</kbd> jeune · <kbd>A</kbd> adulte · <kbd>V</kbd> âgé · <kbd>X</kbd> exclure · <kbd>←</kbd> <kbd>→</kbd> voix précédente ou suivante.</p>
+  <div class="row">
+    <label class="opt">Voix à afficher
+      <select id="atFilter">
+        <option value="todo">à noter</option>
+        <option value="unsure">sexe à confirmer</option>
+        <option value="all">toutes</option>
+        <option value="excluded">exclues</option>
+      </select>
+    </label>
+    <label class="opt">Phrase <input id="atText" size="60" value="Rêve le monde, mortel. Ignore ce pâle reflet que l'on nomme réalité !"></label>
+    <label class="opt"><input type="checkbox" id="atAuto" checked> Lire en arrivant sur une voix</label>
+    <label class="opt"><input type="checkbox" id="atNext" checked> Voix suivante après la note de qualité</label>
+  </div>
+  <div id="atCard" class="row" aria-live="polite">
+    <strong id="atName"></strong> <span id="atFacts" class="stats"></span>
+  </div>
+  <div class="row" id="atButtons">
+    <button type="button" id="atPrev">← Précédente</button>
+    <button type="button" id="atPlay">Écouter</button>
+    <button type="button" id="atNextBtn">Suivante →</button>
+    <span>Qualité :</span>
+    <button type="button" data-note="qualite" data-val="1">1</button><button type="button" data-note="qualite" data-val="2">2</button><button type="button" data-note="qualite" data-val="3">3</button><button type="button" data-note="qualite" data-val="4">4</button><button type="button" data-note="qualite" data-val="5">5</button>
+    <span>Sexe :</span>
+    <button type="button" data-note="sexe" data-val="F">Femme</button><button type="button" data-note="sexe" data-val="M">Homme</button>
+    <span>Âge :</span>
+    <button type="button" data-note="age" data-val="jeune">Jeune</button><button type="button" data-note="age" data-val="adulte">Adulte</button><button type="button" data-note="age" data-val="âgé">Âgé</button>
+    <button type="button" data-note="exclue" data-val="toggle">Exclure</button>
+  </div>
+</details>
 
 <canvas id="view" aria-label="Image : glissez la souris pour délimiter la bulle de dialogue" hidden></canvas>
 <p class="hint">Glissez la souris sur l'image pour délimiter la bulle de dialogue. La zone est mémorisée dans ce navigateur ; elle est réutilisée pour les captures suivantes.</p>
@@ -817,7 +856,8 @@ function voicePool(kind, sexe) {
     if (!pocketVoices) return [];
     return pocketVoices.filter(v => {
       const f = voiceInfo[v] || {};
-      return !f.exclue && f.sexe === sexe && f.sexe_sur && f.langue === "français" && v !== $("pocketNarr").value;
+      return !f.exclue && !(f.qualite && f.qualite <= 2) && f.sexe === sexe && f.sexe_sur &&
+             f.langue === "français" && v !== $("pocketNarr").value;
     });
   }
   return frenchVoices().map(v => v.name).filter(n => browserSex(n) === sexe && n !== $("narrVoice").value);
@@ -831,13 +871,20 @@ function npcVoice(speaker, kind) {
   if (e[key] && (!pool.length || pool.includes(e[key]) || e.choisie)) return e[key];
   if (!pool.length) return "";
   const used = new Set(Object.entries(npcs).filter(([n]) => n !== speaker).map(([, o]) => o[key]));
-  // 1) cohérence : registre conforme à la carrure (fiches des voix locales seulement)
-  const reg = kind === "local" ? wantedRegister(e) : "";
-  const fit = reg ? pool.filter(v => (voiceInfo[v] || {}).registre === reg) : [];
-  const base = fit.length ? fit : pool;
-  // 2) distinction : une voix que n'a pas déjà un autre PNJ, si possible
-  const free = base.filter(v => !used.has(v));
-  const list = free.length ? free : base;
+  // Chaque critère resserre la liste seulement s'il reste au moins une voix.
+  const narrow = (list, test) => { const l = list.filter(test); return l.length ? l : list; };
+  const info = v => voiceInfo[v] || {};
+  let list = pool;
+  if (kind === "local") {
+    // 1) cohérence : âge du PNJ (si tu l'as indiqué), puis registre conforme à la carrure
+    if (e.age) list = narrow(list, v => info(v).age === e.age);
+    const reg = wantedRegister(e);
+    if (reg) list = narrow(list, v => info(v).registre === reg);
+  }
+  // 2) distinction : une voix que n'a pas déjà un autre PNJ
+  list = narrow(list, v => !used.has(v));
+  // 3) qualité : les voix notées 4 ou 5 à l'écoute d'abord
+  if (kind === "local") list = narrow(list, v => (info(v).qualite || 0) >= 4);
   e[key] = list[hashName(speaker) % list.length];
   saveNpcs(); renderNpcs();
   return e[key];
@@ -872,7 +919,15 @@ function renderNpcs() {
       e.sexe = sx.value; e.sexe_source = sx.value ? "toi" : ""; e.voix = e.voixNav = ""; e.choisie = false;
       saveNpcs(); renderNpcs();
     });
-    tr.insertCell().append(sx);
+    const ag = document.createElement("select");
+    ag.setAttribute("aria-label", `Âge de ${n}`);
+    for (const [v, l] of [["", "âge ?"], ["jeune", "jeune"], ["adulte", "adulte"], ["âgé", "âgé"]]) ag.add(new Option(l, v));
+    ag.value = e.age || "";
+    ag.addEventListener("change", () => {
+      e.age = ag.value; if (!e.choisie) e.voix = e.voixNav = "";
+      saveNpcs(); renderNpcs();
+    });
+    tr.insertCell().append(sx, " ", ag);
     const vs = document.createElement("select");
     vs.setAttribute("aria-label", `Voix de ${n}`);
     vs.add(new Option(e.sexe ? "automatique" : "par défaut (sexe inconnu)", ""));
@@ -913,7 +968,7 @@ async function checkPocket() {
     const changed = JSON.stringify(d.voices) !== JSON.stringify(pocketVoices);
     pocketVoices = d.voices;
     voiceInfo = d.info || {};
-    if (changed) { fillPocketVoices(); renderNpcs(); }
+    if (changed) { fillPocketVoices(); renderNpcs(); if ($("atelier").open) atRefresh(); }
     if (!keysSent) sendKeys();   // à chaque (re)démarrage du serveur, on lui redonne les raccourcis
     $("engineInfo").textContent = `Serveur de voix connecté (${d.voices.length} voix).`;
   } catch (e) {
@@ -1140,6 +1195,125 @@ document.addEventListener("keydown", e => {
   if (a) { e.preventDefault(); KEY_ACTIONS[a](); }
 });
 renderKeys();
+
+// ---------- Atelier d'écoute des voix ----------
+// Une voix à la fois : on l'écoute, on la note (qualité, sexe, âge, exclusion). Les notes sont
+// enregistrées par le serveur dans tts-server/voix_corrections.json et reviennent dans les fiches.
+let atList = [], atIndex = 0, atAudio = null;
+const atCache = new Map();
+
+function atVisible() {
+  if (!pocketVoices) return [];
+  const f = $("atFilter").value;
+  return pocketVoices.filter(v => {
+    const i = voiceInfo[v] || {};
+    if (f === "excluded") return !!i.exclue;
+    if (i.exclue && f !== "all") return false;
+    if (f === "todo") return !i.qualite;
+    if (f === "unsure") return !i.sexe_sur;
+    return true;
+  });
+}
+
+function atRefresh(keepName) {
+  const cur = keepName || atList[atIndex];
+  atList = atVisible();
+  const i = atList.indexOf(cur);
+  atIndex = i >= 0 ? i : Math.min(atIndex, Math.max(0, atList.length - 1));
+  const all = pocketVoices || [];
+  const done = all.filter(v => (voiceInfo[v] || {}).qualite || (voiceInfo[v] || {}).exclue).length;
+  $("atProgress").textContent = pocketVoices ? `(${done}/${all.length} notées)` : "(serveur local non lancé)";
+  atRender();
+}
+
+function atRender() {
+  const v = atList[atIndex];
+  if (!v) {
+    $("atName").textContent = pocketVoices ? "Aucune voix dans cette liste." : "Lancez le serveur local pour écouter les voix.";
+    $("atFacts").textContent = "";
+    for (const b of document.querySelectorAll("#atButtons button")) b.disabled = true;
+    return;
+  }
+  for (const b of document.querySelectorAll("#atButtons button")) b.disabled = false;
+  const i = voiceInfo[v] || {};
+  $("atName").textContent = `${atIndex + 1}/${atList.length} · ${v}`;
+  $("atFacts").textContent = [i.moteur, i.sexe && `${i.sexe === "F" ? "femme" : "homme"}${i.sexe_sur ? "" : " (à confirmer)"}`,
+    i.registre, i.hauteur && `${i.hauteur} Hz`, i.langue && i.langue !== "français" && `accent ${i.langue}`,
+    i.age, i.qualite && `qualité ${i.qualite}/5`, i.exclue && "EXCLUE", i.licence].filter(Boolean).join(" · ");
+  for (const b of document.querySelectorAll("#atButtons [data-note]")) {
+    const k = b.dataset.note, val = b.dataset.val;
+    const on = k === "exclue" ? !!i.exclue : String(i[k]) === val && (k !== "sexe" || i.sexe_source === "corrigé à l'écoute");
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+}
+
+async function atPlay() {
+  const v = atList[atIndex]; if (!v) return;
+  if (atAudio) { atAudio.pause(); atAudio = null; }
+  const text = $("atText").value.trim() || "Bonjour.";
+  const key = v + "\n" + text;
+  try {
+    if (!atCache.has(key)) {
+      atCache.set(key, fetch(POCKET + "/tts", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, voice: v })
+      }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.blob(); }));
+    }
+    const blob = await atCache.get(key);
+    if (atList[atIndex] !== v) return;                 // on a changé de voix entre-temps
+    atAudio = new Audio(URL.createObjectURL(blob));
+    atAudio.playbackRate = parseFloat($("rate").value);
+    atAudio.play();
+  } catch (e) { atCache.delete(key); $("atFacts").textContent = "Lecture impossible : " + e.message; }
+}
+
+function atGo(step) {
+  if (!atList.length) return;
+  atIndex = (atIndex + step + atList.length) % atList.length;
+  atRender();
+  if ($("atAuto").checked) atPlay();
+}
+
+async function atNote(k, val) {
+  const v = atList[atIndex]; if (!v) return;
+  const i = voiceInfo[v] || {};
+  let value = val;
+  if (k === "qualite") value = Number(val);
+  if (k === "exclue") value = i.exclue ? null : true;
+  else if (String(i[k]) === String(value) && (k !== "sexe" || i.sexe_source === "corrigé à l'écoute")) value = null; // 2e appui : efface
+  try {
+    const r = await fetch(POCKET + "/voix-notes", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ voix: v, notes: { [k]: value } })
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const d = await r.json();
+    voiceInfo[v] = d.fiche;
+    fillPocketVoices(); renderNpcs();
+    const filterDrops = !atVisible().includes(v);
+    if (k === "qualite" && value && $("atNext").checked || filterDrops) {
+      atRefresh(); if (!filterDrops) atGo(1); else { atRender(); if ($("atAuto").checked) atPlay(); }
+    } else atRefresh(v);
+  } catch (e) { $("atFacts").textContent = "Note non enregistrée : " + e.message; }
+}
+
+$("atPlay").addEventListener("click", atPlay);
+$("atPrev").addEventListener("click", () => atGo(-1));
+$("atNextBtn").addEventListener("click", () => atGo(1));
+$("atFilter").addEventListener("change", () => { atIndex = 0; atRefresh(); });
+$("atelier").addEventListener("toggle", () => { if ($("atelier").open) atRefresh(); });
+for (const b of document.querySelectorAll("#atButtons [data-note]")) {
+  b.addEventListener("click", () => atNote(b.dataset.note, b.dataset.val));
+}
+document.addEventListener("keydown", e => {
+  if (!$("atelier").open || capturing || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+  const k = e.key.toLowerCase();
+  const map = { f: ["sexe", "F"], h: ["sexe", "M"], j: ["age", "jeune"], a: ["age", "adulte"], v: ["age", "âgé"], x: ["exclue", "toggle"] };
+  if (/^[1-5]$/.test(k)) { e.preventDefault(); atNote("qualite", k); }
+  else if (map[k]) { e.preventDefault(); atNote(...map[k]); }
+  else if (e.key === " ") { e.preventDefault(); atPlay(); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); atGo(1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); atGo(-1); }
+});
 $("forget").addEventListener("click", () => {
   readHistory = []; localStorage.removeItem(READ_KEY); lastText = "";
   setStatus("Historique effacé : les dialogues pourront être relus.");

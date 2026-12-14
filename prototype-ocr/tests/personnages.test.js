@@ -12,7 +12,7 @@ const env = `
   const els = { perNpc: { checked: true }, pocketNarr: { value: "browser" }, narrVoice: { value: "" } };
   const $ = id => els[id];
   let npcs = {}, loreSexes = { "Rathrosk": { sexe: "M" } };
-  let pocketVoices = ["estelle", "piper-jessica", "piper-siwis", "piper-pierre", "piper-gilles", "piper-mls-1", "javert"];
+  let pocketVoices = ["estelle", "piper-jessica", "piper-siwis", "piper-pierre", "piper-gilles", "piper-mls-1", "javert"];  // estelle sans fiche : jamais choisie
   const voiceInfo = {
     "piper-jessica": { sexe: "F", sexe_sur: true, langue: "français" },
     "piper-siwis": { sexe: "F", sexe_sur: true, langue: "français" },
@@ -28,7 +28,7 @@ const api = new Function(env + [pickConst("normName"), pick("lev"), pick("canonN
   pick("hashName"), pick("voicePool"), pick("npcVoice"), pick("browserSex"), pick("wantedRegister"),
   pick("applyGameProfile")].join("\n") +
   "\nconst BROWSER_SEX = { F: /Denise/i, M: /Henri/i };" +
-  "\nreturn { meetNpc, npcVoice, applyGameProfile, npcs: () => npcs };")();
+  "\nreturn { meetNpc, npcVoice, applyGameProfile, npcs: () => npcs, info: () => voiceInfo };")();
 
 let ok = 0, total = 0;
 function check(label, cond, got) {
@@ -68,6 +68,21 @@ check("le lore l'emporte sur les données du jeu", api.npcs()["Rathrosk"].sexe =
 api.npcs()["Tiama"].sexe_source = "toi"; api.npcs()["Tiama"].sexe = "M";
 api.applyGameProfile("Tiama", { sexe: "F", sexe_detail: "femme", sexe_sur: true, nature: "créature", taille: 100 });
 check("ton choix l'emporte sur les données du jeu", api.npcs()["Tiama"].sexe === "M", api.npcs()["Tiama"]);
+
+// Notes de l'atelier d'écoute
+api.info()["piper-jessica"].qualite = 2;          // mal notée : plus attribuée
+api.info()["piper-siwis"].qualite = 5;
+api.npcs()["Una"] = { sexe: "F", voix: "", voixNav: "", vu: 0 };
+const vu = api.npcVoice("Una", "local");
+check("voix notée 1 ou 2 jamais attribuée, la mieux notée d'abord", vu === "piper-siwis", vu);
+api.info()["piper-siwis"].exclue = true;
+api.npcs()["Pépita"] = { sexe: "F", voix: "", voixNav: "", vu: 0 };
+const vp = api.npcVoice("Pépita", "local");
+check("voix exclue jamais attribuée", vp !== "piper-siwis" && vp !== "piper-jessica", vp);
+api.info()["piper-pierre"].age = "âgé";
+api.npcs()["Vieux Sage"] = { sexe: "M", age: "âgé", voix: "", voixNav: "", vu: 0 };
+const va = api.npcVoice("Vieux Sage", "local");
+check("PNJ âgé -> voix notée âgée", va === "piper-pierre", va);
 
 console.log(`${ok}/${total} cas corrects`);
 process.exit(ok === total ? 0 : 1);

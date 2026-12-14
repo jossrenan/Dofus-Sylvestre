@@ -48,6 +48,13 @@ Plan complet : [docs/plan_choix_des_voix.md](docs/plan_choix_des_voix.md).
 - **Mesure** sur une vraie partie : exporte les bulles lues, range le fichier dans `prototype-ocr/test/captures/`, puis lance `tts-server\.venv\Scripts\python.exe tts-server\mesure.py`.
 - DofusDB ne publie pas de conditions d'utilisation pour son API. Usage retenu : à la demande, avec cache et faible volume. Les textes appartiennent à Ankama.
 
+## Atelier d'écoute des voix
+
+- Dans la page, ouvre « Atelier d'écoute des voix » (le serveur local doit tourner). Il présente une voix à la fois, avec la phrase de ton choix.
+- Clavier : `Espace` écouter, `1` à `5` qualité (passe ensuite à la voix suivante), `F` femme, `H` homme, `J` jeune, `A` adulte, `V` âgé, `X` exclure, `←` `→` voix précédente ou suivante. Appuyer une seconde fois sur la même note l'efface.
+- Filtres : voix « à noter », « sexe à confirmer », toutes, ou exclues.
+- Les notes sont enregistrées dans `tts-server/voix_corrections.json` et servent tout de suite au choix des voix : une voix exclue ou notée 1 ou 2 n'est plus attribuée, les voix notées 4 ou 5 passent d'abord, et un PNJ dont tu as indiqué l'âge (dans le tableau des personnages) reçoit une voix du même âge.
+
 ## Raccourcis clavier
 
 - Dans la page, sous les boutons de lecture : **Passer la phrase** et **Vider la file**. Clique sur « Choisir… », puis appuie sur la touche voulue, avec Ctrl, Alt ou Maj si tu veux.

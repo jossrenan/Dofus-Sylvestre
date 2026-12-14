@@ -110,8 +110,4 @@ Crédits : Pocket TTS par [Kyutai](https://github.com/kyutai-labs/pocket-tts), c
 
 ## Carte
 
-Le site a deux cartes : une carte originale construite à partir des coordonnées du jeu (section « Carte »), et une section « La carte du jeu » qui intègre en iframe la carte de dofus-maps.com. Aucune image de carte n'est copiée dans le projet ; l'iframe affiche le site tiers.
-
-## Droits
-
-Les images de carte appartiennent à Ankama. Le pied de page de dofusdb.fr le rappelle : « Certaines illustrations sont la propriété d'Ankama Studio et de Dofus - Tous droits réservés ». Aucune licence n'est indiquée. L'intégration de dofus-maps.com a été décidée par le responsable du site en connaissance de ce risque, sans autorisation écrite d'Ankama ni de l'éditeur de la carte.
+Le site a une carte originale du Monde des Douze, construite à partir des coordonnées du jeu (section « Carte »). Aucune image de carte d'Ankama n'est copiée dans le projet. L'ancienne section qui intégrait dofus-maps.com a été retirée : la carte ne s'y affichait pas.

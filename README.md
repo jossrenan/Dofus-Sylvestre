@@ -10,6 +10,7 @@ Livret, récit court, site hors ligne, carte mentale des personnages et plan d'u
 - `Dofus_Sylvestre_arbre_des_prerequis.pdf` : arbre des quêtes prérequises
 - `Site_lore_Dofus_Sylvestre.html` : le site, un seul fichier hors ligne
 - `Lancer_le_site.bat` : double-clic pour ouvrir le site complet (lore + page « Voix des PNJ ») avec le serveur de voix, à l'adresse http://localhost:8000
+- Démarrage automatique : les serveurs (voix et site) démarrent sans fenêtre à l'ouverture de la session Windows, via `Demarrer_les_serveurs.vbs`. Pour l'installer ou le retirer : `powershell -NoProfile -ExecutionPolicy Bypass -File .\Demarrage_Windows.ps1` (ajouter `-Retirer` pour l'enlever). `Arreter_les_serveurs.bat` les arrête.
 - `Personnages_Dofus_Sylvestre_mindmap.md` : carte mentale (Markmap)
 - `Plan_overlay_Dofus_lecture_vocale.md` : plan du futur overlay
 - `00_LIRE_EN_PREMIER_contexte_du_projet.md` : contexte pour reprendre le travail

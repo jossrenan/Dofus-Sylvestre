@@ -1,7 +1,6 @@
 @echo off
-rem Lance le site (lore + voix des PNJ) et le serveur de voix, puis ouvre le navigateur.
+rem Ouvre le site (lore + voix des PNJ) ; demarre d'abord les serveurs s'ils ne tournent pas.
 cd /d "%~dp0"
-start "Serveur de voix" /min tts-server\.venv\Scripts\python.exe tts-server\server.py
-start "Site" /min python -m http.server 8000 --bind 127.0.0.1
+wscript "%~dp0Demarrer_les_serveurs.vbs"
 timeout /t 2 /nobreak >nul
 start "" http://localhost:8000/Site_lore_Dofus_Sylvestre.html

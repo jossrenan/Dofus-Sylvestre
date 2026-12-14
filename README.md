@@ -27,6 +27,8 @@ puis ouvre dans Edge : `http://localhost:8000/prototype-ocr/`
 
 Clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu. La page repère la bulle du personnage, lit son texte, puis le dit à voix haute (voix Denise d'Edge par défaut). Les dialogues s'enchaînent dans une file : la lecture continue même si la bulle est fermée. Un dialogue déjà lu n'est jamais relu ; le bouton « Oublier les dialogues lus » efface cet historique.
 
+**Jeu de test** : chaque nouvelle bulle lue est gardée en mémoire (image + texte de l'OCR). Le bouton « Exporter les bulles lues » télécharge un fichier JSON ; range-le dans `prototype-ocr/test/captures/`. Ce dossier est exclu de git : les captures restent sur ton PC.
+
 ## Carte
 
 Le site a deux cartes : une carte originale construite à partir des coordonnées du jeu (section « Carte »), et une section « La carte du jeu » qui intègre en iframe la carte de dofus-maps.com. Aucune image de carte n'est copiée dans le projet ; l'iframe affiche le site tiers.

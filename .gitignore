@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Captures de jeu exportées depuis le prototype (tests locaux, jamais publiées)
+prototype-ocr/test/captures/

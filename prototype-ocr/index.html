@@ -52,6 +52,7 @@
   <button id="skip" type="button">Passer la phrase</button>
   <button id="stopVoice" type="button">Vider la file</button>
   <button id="forget" type="button">Oublier les dialogues lus</button>
+  <button id="export" type="button">Exporter les bulles lues (0)</button>
   <span id="queueInfo" class="stats" aria-live="polite"></span>
 </div>
 
@@ -368,6 +369,7 @@ async function tick() {
     if (text && text !== lastText) {
       lastText = text;
       if (speakDialogue(text, false)) {
+        keepCapture(frame, z, data.text);
         $("out").value += ($("out").value ? "\n\n" : "") + text;
         scoreIt();
         setStatus("Nouveau dialogue ajouté à la file. Surveillance active.");
@@ -379,6 +381,30 @@ async function tick() {
     setStatus("Erreur de lecture : " + err.message);
   } finally { busy = false; }
 }
+
+// ---------- Jeu de test : bulles lues pendant la partie ----------
+// Chaque nouvelle bulle est gardée (image de la bulle entière + texte brut de l'OCR), en mémoire seulement.
+// « Exporter » télécharge un fichier JSON à ranger dans prototype-ocr/test/captures/ (exclu de git).
+const captures = [];
+
+function keepCapture(frame, z, rawText) {
+  const c = document.createElement("canvas");
+  c.width = Math.round(z.w); c.height = Math.round(z.h);
+  c.getContext("2d").drawImage(frame, z.x, z.y, z.w, z.h, 0, 0, c.width, c.height);
+  captures.push({ date: new Date().toISOString(), ocr: rawText, image: c.toDataURL("image/png") });
+  if (captures.length > 300) captures.shift();
+  $("export").textContent = `Exporter les bulles lues (${captures.length})`;
+}
+
+$("export").addEventListener("click", () => {
+  if (!captures.length) { setStatus("Aucune bulle enregistrée pour l'instant."); return; }
+  const blob = new Blob([JSON.stringify(captures, null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `bulles-dofus-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}.json`;
+  a.click();
+  setStatus(`${captures.length} bulle(s) exportée(s). Rangez le fichier dans prototype-ocr/test/captures/.`);
+});
 
 // ---------- Lecture à voix haute (Web Speech API) ----------
 // La file est indépendante de la bulle : fermer la fenêtre de dialogue n'arrête pas la lecture.

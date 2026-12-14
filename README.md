@@ -7,7 +7,7 @@ Livret, récit court, site hors ligne, carte mentale des personnages et plan d'u
 1. Les serveurs (site et voix) démarrent seuls à l'ouverture de la session Windows. Sinon, double-clique sur `Lancer_le_site.bat`.
 2. Ouvre http://localhost:8000/Site_lore_Dofus_Sylvestre.html : le lore, et l'onglet **Voix des PNJ**.
 
-Le site du lore est aussi en ligne comme artifact Claude (privé, à partager depuis claude.ai) : https://claude.ai/artifact/EFKNExNjiWyJ7gcGwEJgpt. Les images externes y sont bloquées : la carte dessinée et les œufs dessinés remplacent la carte et les icônes de DofusDB, et l'onglet Voix n'y fonctionne pas.
+Le site du lore est aussi en ligne comme artifact Claude (privé, à partager depuis claude.ai) : https://claude.ai/artifact/EFKNExNjiWyJ7gcGwEJgpt. Un artifact bloque les images d'autres sites : `python sources/build_artifact.py` prépare donc une version qui embarque les images du jeu (icônes, illustrations, carte basse résolution) dans `sources/_artifact/` (hors git), à publier telle quelle. L'onglet Voix n'y fonctionne pas.
 3. Dans « Voix des PNJ », clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu. Les dialogues sont lus à voix haute.
 
 En cas de souci avec les voix, le journal du serveur est dans `tts-server/serveur.log`.

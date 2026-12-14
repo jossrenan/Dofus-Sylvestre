@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le chemin du Dofus Sylvestre</title>
+<meta name="claude:search" content="Encyclopédie illustrée du lore de Dofus, centrée sur le Dofus Sylvestre : 40 chapitres, frise, personnages et carte du Monde des Douze avec les lieux du récit. On lit les chapitres, on explore la carte et la roue des Dofus. Style grimoire nocturne, titres dorés sur fond étoilé. Aussi : wiki, guide de lore, MMORPG.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230e1218%27/%3E%3Cpath d=%27M16 4c6 0 9 9 9 14 0 6-4 10-9 10s-9-4-9-10c0-5 3-14 9-14z%27 fill=%27%237fd14f%27 stroke=%27%23e9b949%27 stroke-width=%271.5%27/%3E%3Cellipse cx=%2713%27 cy=%2712%27 rx=%272%27 ry=%273.5%27 fill=%27%23fff%27 opacity=%27.6%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap">
@@ -304,7 +305,7 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 <p>Touchez un lieu sur la carte, ou parcourez-les avec les flèches. La description et les chapitres s'affichent dessous.</p></div>
 <div id="carte-zone" class="card mapcard">
 <div class="mapwrap"><div class="map" id="map" aria-label="Carte du Monde des Douze"></div><div class="zoom" role="group" aria-label="Zoom de la carte"><button id="zin" aria-label="Zoomer">+</button><button id="zout" aria-label="Dézoomer">−</button><button id="zre" aria-label="Vue entière">⤢</button></div></div>
-<p id="mapoff" class="note" hidden>La carte du jeu n'a pas pu se charger (hors ligne ?) : les lieux restent cliquables.</p>
+<p id="mapoff" class="note" hidden>La carte du jeu n'a pas pu se charger (hors ligne ?) : la carte dessinée la remplace, aux côtes approximatives.</p>
 <div class="pnav"><button id="pprev" aria-label="Lieu précédent">←</button><button id="pnext" aria-label="Lieu suivant">→</button><span id="ppos">Parcourez les lieux un par un, ou touchez-en un sur la carte.</span></div>
 <div class="pstrip" id="pstrip" tabindex="0" aria-label="Lieux de l'histoire"></div>
 <div class="panel" id="panel" aria-live="polite" tabindex="-1"><h2>Touchez un lieu</h2><p>Chaque région de la carte renvoie aux chapitres qui s'y déroulent.</p></div>
@@ -452,7 +453,14 @@ function buildHome(){
     im.setAttribute("width",z+.5);im.setAttribute("height",z+.5);layer.append(im);return im};
   let fails=0;
   for(let i=1;i<=64;i++){const k=i-1,im=tile(tl0,0.2,i,k%8,Math.floor(k/8));
-    im.addEventListener("error",()=>{if(++fails===64)document.getElementById("mapoff").hidden=false})}
+    im.addEventListener("error",()=>{if(++fails===64)offline()})}
+  // Hors ligne (ou images distantes bloquées) : on retombe sur la carte dessinée, recalée sur le même repère.
+  function offline(){document.getElementById("mapoff").hidden=false;if(!D.mapsvg)return;
+    const doc=new DOMParser().parseFromString(D.mapsvg,"image/svg+xml"),k=880/146;
+    doc.querySelectorAll(".z,svg>text,title").forEach(n=>n.remove());
+    const g=document.createElementNS(NS,"g");g.setAttribute("transform",`matrix(${WM.mw/k},0,0,${WM.mh/k},${WM.ox+(-92+.5)*WM.mw},${WM.oy+(-94+.5)*WM.mh})`);
+    g.innerHTML=doc.documentElement.innerHTML;tl0.replaceChildren(g);tl1.remove();
+    const [sx,sy]=toPx([22,63]);tl0.insertAdjacentHTML("beforeend",`<ellipse cx="${sx}" cy="${sy}" rx="${7*WM.mw}" ry="${5*WM.mh}" fill="#d8c9a0" stroke="#fff6" stroke-width="6"/><ellipse cx="${sx-WM.mw}" cy="${sy}" rx="${2.6*WM.mw}" ry="${1.8*WM.mh}" fill="#4fa3b8"/>`)}
   const detail=new Set(),DS=0.6,DC=Math.ceil(WM.W*DS/250),DR=Math.ceil(WM.H*DS/250),DZ=250/DS;
   D.markers.forEach(m=>{const c=COORDS[m.name];if(!c)return;const [X,Y]=toPx(c),w=m.name.length*7.4+18;
     mk.insertAdjacentHTML("beforeend",`<g class="z" data-n="${esc(m.name)}" data-x="${X}" data-y="${Y}" data-w="${w+11}" tabindex="0" role="button" aria-label="${esc(m.name)}"><g class="zs"><circle r="7" fill="#e9b949" stroke="#1b1206" stroke-width="2"/><rect class="pill" x="11" y="-12" width="${w}" height="24" rx="12" fill="#121821" fill-opacity=".88" stroke="#e9b949" stroke-opacity=".7"/><text x="${11+w/2}" y="5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#f7dc8f">${esc(m.name)}</text></g></g>`)});

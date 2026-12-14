@@ -12,3 +12,4 @@ tts-server/.venv/
 tts-server/voices/
 __pycache__/
 tts-server/echantillons/
+tts-server/piper-voices/

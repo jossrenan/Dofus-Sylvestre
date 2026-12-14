@@ -1,0 +1,1562 @@
+{
+ "estelle": {
+  "hauteur": 229,
+  "moteur": "pocket",
+  "langue": "français",
+  "licence": "voir kyutai/tts-voices",
+  "sexe": "F",
+  "sexe_source": "hauteur mesurée",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "alba": {
+  "hauteur": 113,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "voir kyutai/tts-voices",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "anna": {
+  "hauteur": 192,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "CC BY 4.0",
+  "sexe": "F",
+  "sexe_source": "hauteur mesurée",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "azelma": {
+  "hauteur": 207,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "CC BY 4.0",
+  "sexe": "F",
+  "sexe_source": "hauteur mesurée",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "bill_boerst": {
+  "hauteur": 115,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "voir kyutai/tts-voices",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "caro_davy": {
+  "hauteur": 154,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "voir kyutai/tts-voices",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "aigu",
+  "sexe_sur": false
+ },
+ "charles": {
+  "hauteur": 79,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "CC BY 4.0",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "cosette": {
+  "hauteur": 180,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "CC BY-NC 4.0 (non commercial)",
+  "sexe": "F",
+  "sexe_source": "hauteur mesurée",
+  "registre": "moyen",
+  "sexe_sur": false
+ },
+ "daan": {
+  "hauteur": 90,
+  "moteur": "pocket",
+  "langue": "néerlandais",
+  "licence": "voir kyutai/tts-voices",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "eponine": {
+  "hauteur": 154,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "CC BY 4.0",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "aigu",
+  "sexe_sur": false
+ },
+ "eve": {
+  "hauteur": 195,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "CC BY 4.0",
+  "sexe": "F",
+  "sexe_source": "hauteur mesurée",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "fantine": {
+  "hauteur": 197,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "CC BY 4.0",
+  "sexe": "F",
+  "sexe_source": "hauteur mesurée",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "george": {
+  "hauteur": 107,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "CC BY 4.0",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "giovanni": {
+  "hauteur": 102,
+  "moteur": "pocket",
+  "langue": "italien",
+  "licence": "voir kyutai/tts-voices",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "jane": {
+  "hauteur": 202,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "CC BY 4.0",
+  "sexe": "F",
+  "sexe_source": "hauteur mesurée",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "javert": {
+  "hauteur": 78,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "CC0",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "jean": {
+  "hauteur": 95,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "CC BY-NC 4.0 (non commercial)",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "juergen": {
+  "hauteur": 94,
+  "moteur": "pocket",
+  "langue": "allemand",
+  "licence": "voir kyutai/tts-voices",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "lola": {
+  "hauteur": 211,
+  "moteur": "pocket",
+  "langue": "espagnol",
+  "licence": "voir kyutai/tts-voices",
+  "sexe": "F",
+  "sexe_source": "hauteur mesurée",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "marius": {
+  "hauteur": 197,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "CC0",
+  "sexe": "F",
+  "sexe_source": "hauteur mesurée",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "mary": {
+  "hauteur": 186,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "CC BY 4.0",
+  "sexe": "F",
+  "sexe_source": "hauteur mesurée",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "michael": {
+  "hauteur": 89,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "CC BY 4.0",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "paul": {
+  "hauteur": 110,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "CC BY 4.0",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "peter_yearsley": {
+  "hauteur": 88,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "voir kyutai/tts-voices",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "rafael": {
+  "hauteur": 136,
+  "moteur": "pocket",
+  "langue": "portugais",
+  "licence": "voir kyutai/tts-voices",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "aigu",
+  "sexe_sur": false
+ },
+ "stuart_bell": {
+  "hauteur": 111,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "voir kyutai/tts-voices",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "vera": {
+  "hauteur": 174,
+  "moteur": "pocket",
+  "langue": "anglais",
+  "licence": "CC BY 4.0",
+  "sexe": "F",
+  "sexe_source": "hauteur mesurée",
+  "registre": "grave",
+  "sexe_sur": false
+ },
+ "piper-mls-1840": {
+  "hauteur": 105,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-3698": {
+  "hauteur": 168,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-123": {
+  "hauteur": 162,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-1474": {
+  "hauteur": 200,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-12709": {
+  "hauteur": 179,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-7423": {
+  "hauteur": 91,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-9242": {
+  "hauteur": 82,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-8778": {
+  "hauteur": 145,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-mls-3060": {
+  "hauteur": 160,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-mls-4512": {
+  "hauteur": 172,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-6249": {
+  "hauteur": 109,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-12541": {
+  "hauteur": 182,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-13634": {
+  "hauteur": 165,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-10065": {
+  "hauteur": 104,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-6128": {
+  "hauteur": 210,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-5232": {
+  "hauteur": 166,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-5764": {
+  "hauteur": 98,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-12713": {
+  "hauteur": 150,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-mls-12823": {
+  "hauteur": 195,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-6070": {
+  "hauteur": 179,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-12501": {
+  "hauteur": 125,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-9121": {
+  "hauteur": 120,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-1649": {
+  "hauteur": 208,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-2776": {
+  "hauteur": 195,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-11772": {
+  "hauteur": 190,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-5612": {
+  "hauteur": 216,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-11822": {
+  "hauteur": 167,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-1590": {
+  "hauteur": 84,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-5525": {
+  "hauteur": 114,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-10827": {
+  "hauteur": 204,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-1243": {
+  "hauteur": 160,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-13142": {
+  "hauteur": 184,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-62": {
+  "hauteur": 123,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-13177": {
+  "hauteur": 110,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-10620": {
+  "hauteur": 214,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-8102": {
+  "hauteur": 107,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-8582": {
+  "hauteur": 99,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-11875": {
+  "hauteur": 175,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-mls-7239": {
+  "hauteur": 101,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-9854": {
+  "hauteur": 204,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-7377": {
+  "hauteur": 113,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-10082": {
+  "hauteur": 178,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-12512": {
+  "hauteur": 118,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-1329": {
+  "hauteur": 204,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-2506": {
+  "hauteur": 197,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-6856": {
+  "hauteur": 95,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-10058": {
+  "hauteur": 99,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-103": {
+  "hauteur": 204,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-14": {
+  "hauteur": 195,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-6381": {
+  "hauteur": 162,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-1664": {
+  "hauteur": 174,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-11954": {
+  "hauteur": 182,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-66": {
+  "hauteur": 94,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-1127": {
+  "hauteur": 240,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-mls-3270": {
+  "hauteur": 188,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-13611": {
+  "hauteur": 200,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-13658": {
+  "hauteur": 160,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-mls-12968": {
+  "hauteur": 197,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-1989": {
+  "hauteur": 134,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-12981": {
+  "hauteur": 166,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-7193": {
+  "hauteur": 178,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-mls-6348": {
+  "hauteur": 153,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-mls-7679": {
+  "hauteur": 208,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-2284": {
+  "hauteur": 98,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-3182": {
+  "hauteur": 116,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": false
+ },
+ "piper-mls-3503": {
+  "hauteur": 90,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-2033": {
+  "hauteur": 149,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": false
+ },
+ "piper-mls-2771": {
+  "hauteur": 103,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": false
+ },
+ "piper-mls-7614": {
+  "hauteur": 227,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-mls-125": {
+  "hauteur": 185,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-3204": {
+  "hauteur": 162,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-5595": {
+  "hauteur": 125,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-5553": {
+  "hauteur": 190,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-694": {
+  "hauteur": 193,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-1624": {
+  "hauteur": 99,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-1887": {
+  "hauteur": 204,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": false
+ },
+ "piper-mls-2926": {
+  "hauteur": 208,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-7150": {
+  "hauteur": 105,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-3190": {
+  "hauteur": 111,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-3344": {
+  "hauteur": 132,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": false
+ },
+ "piper-mls-4699": {
+  "hauteur": 93,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-1798": {
+  "hauteur": 110,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-1745": {
+  "hauteur": 118,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-5077": {
+  "hauteur": 199,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-753": {
+  "hauteur": 85,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-52": {
+  "hauteur": 195,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-4174": {
+  "hauteur": 193,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-4018": {
+  "hauteur": 104,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-12899": {
+  "hauteur": 195,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-1844": {
+  "hauteur": 140,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-mls-4396": {
+  "hauteur": 132,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-1817": {
+  "hauteur": 104,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-2155": {
+  "hauteur": 184,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-2946": {
+  "hauteur": 104,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": false
+ },
+ "piper-mls-4336": {
+  "hauteur": 192,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-4609": {
+  "hauteur": 195,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-1977": {
+  "hauteur": 192,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-10957": {
+  "hauteur": 142,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-mls-204": {
+  "hauteur": 96,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-4650": {
+  "hauteur": 192,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-5295": {
+  "hauteur": 128,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": false
+ },
+ "piper-mls-5968": {
+  "hauteur": 144,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": false
+ },
+ "piper-mls-4744": {
+  "hauteur": 163,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-2825": {
+  "hauteur": 100,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-9804": {
+  "hauteur": 145,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-mls-707": {
+  "hauteur": 95,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-30": {
+  "hauteur": 187,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-115": {
+  "hauteur": 184,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-5840": {
+  "hauteur": 98,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-2587": {
+  "hauteur": 172,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-2607": {
+  "hauteur": 153,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-2544": {
+  "hauteur": 178,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-28": {
+  "hauteur": 170,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-mls-27": {
+  "hauteur": 190,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": false
+ },
+ "piper-mls-177": {
+  "hauteur": 165,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-112": {
+  "hauteur": 178,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-94": {
+  "hauteur": 100,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-2596": {
+  "hauteur": 139,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-mls-3595": {
+  "hauteur": 143,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-mls-7032": {
+  "hauteur": 185,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-7848": {
+  "hauteur": 162,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-mls-11247": {
+  "hauteur": 172,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-mls-7439": {
+  "hauteur": 153,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-mls-2904": {
+  "hauteur": 105,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "M",
+  "sexe_source": "jeu de données",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-mls-6362": {
+  "hauteur": 172,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (Multilingual LibriSpeech)",
+  "sexe": "F",
+  "sexe_source": "jeu de données",
+  "registre": "grave",
+  "sexe_sur": true
+ },
+ "piper-jessica": {
+  "hauteur": 230,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY-SA 4.0 (UPMC)",
+  "sexe": "F",
+  "sexe_source": "hauteur mesurée",
+  "registre": "aigu",
+  "sexe_sur": true
+ },
+ "piper-pierre": {
+  "hauteur": 131,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY-SA 4.0 (UPMC)",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-siwis": {
+  "hauteur": 197,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC BY 4.0 (SIWIS)",
+  "sexe": "F",
+  "sexe_source": "hauteur mesurée",
+  "registre": "moyen",
+  "sexe_sur": true
+ },
+ "piper-gilles": {
+  "hauteur": 95,
+  "moteur": "piper",
+  "langue": "français",
+  "licence": "CC0",
+  "sexe": "M",
+  "sexe_source": "hauteur mesurée",
+  "registre": "grave",
+  "sexe_sur": true
+ }
+}

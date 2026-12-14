@@ -40,15 +40,15 @@
   <label class="opt"><input type="checkbox" id="tts" checked> Lire à voix haute</label>
   <label class="opt">Moteur
     <select id="engine">
-      <option value="pocket">Pocket TTS (local, plus naturel)</option>
+      <option value="pocket">Serveur local (Pocket TTS + Piper, plus naturel)</option>
       <option value="browser">Voix du navigateur (Edge)</option>
     </select>
   </label>
   <span id="engineInfo" class="stats" aria-live="polite"></span>
 </div>
 <div class="row" id="pocketRow">
-  <label class="opt">Voix Pocket des personnages <select id="pocketVoice"></select></label>
-  <label class="opt">Voix Pocket du narrateur
+  <label class="opt">Voix locale des personnages <select id="pocketVoice"></select></label>
+  <label class="opt">Voix locale du narrateur
     <select id="pocketNarr"><option value="browser">Voix du navigateur</option></select>
   </label>
   <label class="opt">Voix <select id="voice"></select></label>
@@ -596,6 +596,7 @@ function updateQueueInfo() {
 // Si le serveur ne répond pas, la page repasse sur les voix du navigateur.
 const POCKET = "http://127.0.0.1:8765";
 let pocketVoices = null;     // liste renvoyée par le serveur, ou null s'il est absent
+let voiceInfo = {};          // fiches des voix : sexe, registre, moteur, langue, licence
 let currentAudio = null;
 
 async function checkPocket() {
@@ -604,12 +605,13 @@ async function checkPocket() {
     const d = await r.json();
     const changed = JSON.stringify(d.voices) !== JSON.stringify(pocketVoices);
     pocketVoices = d.voices;
+    voiceInfo = d.info || {};
     if (changed) fillPocketVoices();
-    $("engineInfo").textContent = `Pocket TTS connecté (${d.voices.length} voix).`;
+    $("engineInfo").textContent = `Serveur de voix connecté (${d.voices.length} voix).`;
   } catch (e) {
     pocketVoices = null;
     $("engineInfo").textContent = $("engine").value === "pocket"
-      ? "Pocket TTS non lancé : voix du navigateur utilisées (voir le README)." : "";
+      ? "Serveur de voix non lancé : voix du navigateur utilisées (voir le README)." : "";
   }
 }
 
@@ -629,9 +631,24 @@ function fillPocketVoices() {
   };
   const main = $("pocketVoice"), narr = $("pocketNarr");
   main.innerHTML = ""; narr.innerHTML = '<option value="browser">Voix du navigateur</option>';
+  // Groupes par moteur et par sexe ; chaque voix affiche son registre et sa langue d'origine.
+  const SEXE = { F: "femmes", M: "hommes" };
+  const groups = new Map();
   for (const v of pocketVoices) {
-    const label = v === "estelle" ? "estelle (française)" : v;
-    main.add(new Option(label, v)); narr.add(new Option(label, v));
+    const f = voiceInfo[v] || {};
+    if (f.exclue) continue;
+    const g = `${f.moteur === "piper" ? "Piper" : "Pocket"} · ${SEXE[f.sexe] || "non classées"}`;
+    if (!groups.has(g)) groups.set(g, []);
+    const bits = [f.registre, f.langue && f.langue !== "français" ? `accent ${f.langue}` : "",
+                  f.sexe && !f.sexe_sur ? "sexe à confirmer" : ""].filter(Boolean);
+    groups.get(g).push([bits.length ? `${v} (${bits.join(", ")})` : v, v]);
+  }
+  for (const sel of [main, narr]) {
+    for (const [g, items] of [...groups].sort()) {
+      const og = document.createElement("optgroup"); og.label = g;
+      for (const [label, v] of items) og.append(new Option(label, v));
+      sel.append(og);
+    }
   }
   keep(main, localStorage.getItem("voixPocket"), "estelle");
   keep(narr, localStorage.getItem("voixPocketNarrateur"), "browser");
@@ -670,7 +687,7 @@ function playPocket(item) {
     if (item.cancelled) { speaking = false; speakNext(); return; }
     // Serveur coupé en cours de route : cette phrase et les suivantes passent par le navigateur.
     pocketVoices = null;
-    $("engineInfo").textContent = "Pocket TTS ne répond plus : voix du navigateur utilisées.";
+    $("engineInfo").textContent = "Serveur de voix ne répond plus : voix du navigateur utilisées.";
     speakBrowser(item);
   });
 }

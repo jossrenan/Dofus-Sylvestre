@@ -61,6 +61,13 @@ check("autre site refusé (403)", s == 403)
 s, h, b = call("/tts", {"text": "Rêve le monde.", "voice": "marius"})
 check("voix du catalogue (marius) en français", s == 200 and b[:4] == b"RIFF")
 
+if engine.piper.voices:
+    s, h, b = call("/tts", {"text": "Rêve le monde.", "voice": "piper-pierre"})
+    check("voix Piper (piper-pierre)", s == 200 and b[:4] == b"RIFF")
+    s, h, b = call("/voices")
+    info = json.loads(b).get("info", {})
+    check("fiches des voix (sexe) renvoyées", info.get("piper-pierre", {}).get("sexe") in ("F", "M"))
+
 if not engine.cloning:
     s, h, b = call("/tts", {"text": "Bonjour.", "voice": "fr-01"})
     check("voix clonée refusée sans accès au clonage (400)", s == 400)

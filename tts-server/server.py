@@ -1,7 +1,8 @@
 """Serveur local de synthèse vocale pour le prototype de lecture des dialogues.
 
-Moteur : Pocket TTS de Kyutai (https://github.com/kyutai-labs/pocket-tts).
-Code sous licence MIT, poids du modèle sous CC BY 4.0 (crédit : Kyutai).
+Moteurs : Pocket TTS de Kyutai (https://github.com/kyutai-labs/pocket-tts ; code MIT,
+modèle CC BY 4.0) et, si installé, Piper (voix françaises, voir piper_voices.py).
+Les fiches des voix (sexe, hauteur, licence) viennent de voix_catalogue.json (catalogue.py).
 
 Lancement (depuis le dossier du projet) :
     tts-server\\.venv\\Scripts\\python.exe tts-server\\server.py
@@ -25,6 +26,8 @@ import numpy as np
 import scipy.io.wavfile
 from pocket_tts import TTSModel
 
+from piper_voices import PiperBank
+
 ALLOWED_ORIGINS = {"http://localhost:8000", "http://127.0.0.1:8000"}
 # Voix du catalogue intégré : utilisables sans compte. « estelle » est la voix française ;
 # les autres (anglaises, italiennes…) parlent aussi français avec le modèle français (testé).
@@ -42,6 +45,8 @@ VOICES_DIR = Path(__file__).parent / "voices"
 _cml = json.loads((Path(__file__).parent / "voix_cml_fr.json").read_text(encoding="utf-8"))
 CML_VOICES = {f"fr-{i + 1:02d}": f"hf://kyutai/tts-voices/cml-tts/fr/{vid}_enhanced.wav"
               for i, vid in enumerate(_cml["ids"])}
+CATALOGUE = Path(__file__).parent / "voix_catalogue.json"
+CORRECTIONS = Path(__file__).parent / "voix_corrections.json"  # tes corrections après écoute
 MAX_TEXT = 600                       # la page envoie une phrase à la fois
 NAME_RE = re.compile(r"^[\w\-]{1,64}$")
 
@@ -55,6 +60,9 @@ class Engine:
         self.lock = threading.Lock()  # une génération à la fois
         print(f"Modèle « {language} » chargé en {time.time() - t:.1f} s (quantifié : {quantize}).")
         self.cloning = self._check_cloning()
+        self.piper = PiperBank()
+        if self.piper.voices:
+            print(f"Piper : {len(self.piper.voices)} voix françaises.")
 
     def _check_cloning(self) -> bool:
         """Les voix enregistrées (CML-TTS, fichiers perso) exigent le modèle avec clonage."""
@@ -69,11 +77,32 @@ class Engine:
             return False
 
     def voice_names(self):
-        if not self.cloning:
-            return list(PRESET_VOICES)
-        own = sorted({p.stem for p in VOICES_DIR.glob("*") if p.suffix in (".wav", ".safetensors")})
-        own = [n for n in own if n not in PRESET_VOICES and n not in CML_VOICES]
-        return PRESET_VOICES + own + list(CML_VOICES)
+        names = list(PRESET_VOICES)
+        if self.cloning:
+            own = sorted({p.stem for p in VOICES_DIR.glob("*") if p.suffix in (".wav", ".safetensors")})
+            names += [n for n in own if n not in PRESET_VOICES and n not in CML_VOICES] + list(CML_VOICES)
+        return names + self.piper.names()
+
+    def voice_info(self):
+        """Fiches des voix disponibles : sexe, hauteur médiane (Hz), moteur, licence."""
+        try:
+            cat = json.loads(CATALOGUE.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            cat = {}
+        try:  # ex. {"marius": {"sexe": "M"}, "piper-mls-123": {"exclue": true}}
+            fixes = json.loads(CORRECTIONS.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            fixes = {}
+        info = {}
+        for n in self.voice_names():
+            fiche = dict(cat.get(n, {}))
+            if isinstance(fixes.get(n), dict):
+                fiche.update(fixes[n])
+                if "sexe" in fixes[n]:
+                    fiche.update(sexe_source="corrigé à l'écoute", sexe_sur=True)
+            if fiche:
+                info[n] = fiche
+        return info
 
     def voice_state(self, name: str):
         if name in self.voices:
@@ -96,6 +125,9 @@ class Engine:
         return state
 
     def synthesize(self, text: str, voice: str) -> bytes:
+        if voice in self.piper.voices:
+            with self.lock:
+                return self.piper.synthesize(text, voice)
         with self.lock:
             state = self.voice_state(voice)
             audio = self.model.generate_audio(state, text)
@@ -134,7 +166,8 @@ def make_handler(engine: Engine):
         def do_GET(self):
             if self.path == "/voices":
                 self._json(200, {"engine": "pocket-tts", "language": engine.language,
-                                 "voices": engine.voice_names(), "default": PRESET_VOICES[0]})
+                                 "voices": engine.voice_names(), "default": PRESET_VOICES[0],
+                                 "info": engine.voice_info()})
             else:
                 self._json(404, {"error": "introuvable"})
 

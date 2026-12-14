@@ -4,6 +4,8 @@ Livret, récit court, site hors ligne, carte mentale des personnages et plan d'u
 
 ## Partager avec des amis
 
+Le plus simple : envoie le lien de [INSTALLATION.md](INSTALLATION.md) (guide pas à pas, avec le lien de téléchargement du zip GitHub). La page « Voix des PNJ » y renvoie aussi. Il faut que le dépôt soit public pour que tes amis y aient accès. Sinon, le zip à la main :
+
 1. Double-clique sur `Preparer_le_paquet.bat` : il crée `Dofus-Sylvestre.zip` à côté du dossier du projet (dernière version commitée, environ 700 Ko, sans voix ni caches).
 2. Envoie ce zip. Tes amis suivent `LISEZ-MOI.txt` : décompresser, double-cliquer sur `Installer.bat`, attendre (10 à 20 minutes, environ 1,5 Go), puis l'onglet « Voix des PNJ ».
 

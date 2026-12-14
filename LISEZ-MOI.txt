@@ -27,4 +27,6 @@ installation.log (ou tts-server\serveur.log si les voix ne parlent pas).
 Désinstaller : double-cliquez sur Desinstaller.bat, puis supprimez le dossier.
 Python reste installé : retirez-le depuis Paramètres, Applications, si vous le souhaitez.
 
+Guide illustré : https://github.com/jossrenan/Dofus-Sylvestre/blob/main/INSTALLATION.md
+
 Projet de fan, non officiel. Dofus et ses personnages appartiennent à Ankama.

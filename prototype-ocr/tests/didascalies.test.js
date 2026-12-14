@@ -25,6 +25,9 @@ const cases = [
   ["réplique finissant par un guillemet", "Il m'a dit : \"fuyez\"\n\nEt je suis parti.", false],
   ["retour à la ligne en minuscule", "Notre gardien, souillé par la corruption, est scellé dans les eaux\ndu lac.", false],
   ["Draconiros, sans didascalie", "Rêve le monde, mortel. Ignore ce pâle reflet que l'on nomme réalité : rêve\nle monde tel qu'il est vraiment.", false],
+  // Cas réel signalé en jeu : l'OCR a mis une ligne vide au milieu de la phrase.
+  ["Draconiros, ligne vide au milieu de la phrase", "Rêve le monde, mortel. Ignore ce pâle reflet que l'on nomme réalité : rêve\n\nle monde tel qu'il est vraiment.", false],
+  ["didascalie (astérisques perdus) après une phrase finie", "Voilà, c'est fini.\n\nla voix de Tiama se fait de plus en plus faible", true],
 ];
 
 let failed = 0;
@@ -32,7 +35,10 @@ for (const [name, raw, wantNarr] of cases) {
   const items = toSentences(cleanText(raw));
   const narr = items.filter(i => i.narr).map(i => i.text);
   // Aucune réplique ne doit partir au narrateur (elles commencent par une majuscule).
-  const ok = (narr.length > 0) === wantNarr && !narr.some(t => /^[A-ZÀ-Ý]/.test(t));
+  // Aucun texte ne doit se perdre : tout ce qui n'est pas didascalie doit rester dans les répliques.
+  const spoken = items.filter(i => !i.narr).map(i => i.text).join(" ");
+  const lost = !wantNarr && /vraiment/.test(raw) && !/vraiment/.test(spoken);
+  const ok = (narr.length > 0) === wantNarr && !narr.some(t => /^[A-ZÀ-Ý]/.test(t)) && !lost;
   if (!ok) failed++;
   console.log(`${ok ? "OK    " : "ÉCHEC "} ${name} -> narrateur : ${JSON.stringify(narr)}`);
 }

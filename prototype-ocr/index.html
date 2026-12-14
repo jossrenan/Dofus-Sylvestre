@@ -726,6 +726,12 @@ async function tick() {
   if (sig !== lastSig) { lastSig = sig; stableCount = 0; return; }
   stableCount++;
   if (stableCount !== 1) return;          // une seule lecture par bulle stable
+  // Une bulle de PNJ porte toujours son nom dans un bandeau parchemin. Les fenêtres sombres
+  // sans bandeau (infobulle d'objet, de sort, de monstre…) ne sont pas des dialogues.
+  const fpix = frame.getContext("2d").getImageData(0, 0, frame.width, frame.height).data;
+  if (!locateNameBanner(fpix, frame.width, frame.height, z)) {
+    setStatus("Surveillance active : fenêtre sans nom de personnage (objet, sort…), ignorée."); return;
+  }
   busy = true;
   try {
     const w = await getWorker();
@@ -738,6 +744,8 @@ async function tick() {
     const namePromise = $("perNpc").checked ? readNpcName(frame, z).catch(() => "") : Promise.resolve("");
     const { data } = await w.recognize(prepare(frame, rect));
     let text = cleanText(data.text);
+    // sécurité : texte d'infobulle d'objet (poids, prix moyen) jamais lu
+    if (/\bPOIDS\b|PRIX\s+MOYEN/.test(text)) text = "";
     if (text && text !== lastText) {
       lastText = text;
       let speaker = null;

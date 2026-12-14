@@ -33,6 +33,7 @@
 <div class="row">
   <button id="run" type="button" disabled>Lire le texte</button>
   <button id="reset" type="button">Zone : toute l'image</button>
+  <button id="watch" type="button">Surveiller la fenêtre Dofus</button>
   <span id="status" class="stats" aria-live="polite">Chargez une image.</span>
 </div>
 
@@ -113,10 +114,12 @@ $("reset").addEventListener("click", () => {
 });
 
 // Préparation : recadrer la zone, agrandir x2, niveaux de gris, contraste
-function prepare(img) {
+// rect : fractions de l'image (par défaut la zone manuelle, ou toute l'image)
+function prepare(img, rect = sel) {
   const scale = $("prep").checked ? 2 : 1;
-  const sx = sel ? sel.x * img.naturalWidth : 0, sy = sel ? sel.y * img.naturalHeight : 0;
-  const sw = sel ? sel.w * img.naturalWidth : img.naturalWidth, sh = sel ? sel.h * img.naturalHeight : img.naturalHeight;
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  const sx = rect ? rect.x * iw : 0, sy = rect ? rect.y * ih : 0;
+  const sw = rect ? rect.w * iw : iw, sh = rect ? rect.h * ih : ih;
   const c = document.createElement("canvas");
   c.width = Math.round(sw * scale); c.height = Math.round(sh * scale);
   const g = c.getContext("2d");
@@ -209,6 +212,125 @@ function scoreIt() {
   $("score").textContent = `Erreur caractères : ${(e * 100).toFixed(1)} % (plus bas = mieux).`;
 }
 $("truth").addEventListener("input", scoreIt);
+
+// ---------- Surveillance automatique de la fenêtre Dofus ----------
+// 1) La fenêtre partagée reste ouverte ; une image est lue toutes les 600 ms.
+// 2) La bulle de dialogue est repérée à sa couleur (bleu nuit), sans recadrage manuel.
+// 3) Le texte n'est lu qu'une fois la bulle stable (deux images identiques), puis ajouté à la liste.
+
+let stream = null, timer = null, lastSig = null, stableCount = 0, busy = false, lastText = "";
+const video = document.createElement("video");
+video.muted = true; video.playsInline = true;
+
+function navy(r, g, b) {
+  return Math.max(r, g, b) >= 14 && Math.max(r, g, b) <= 110 && b >= r + 12 && b >= g + 8;
+}
+
+// Repère la zone de dialogue : plus grand ensemble de pixels bleu nuit, hors du bas de l'écran (chat).
+function findDialogue(frame) {
+  const step = 4, W = frame.width, H = frame.height;
+  const gw = Math.floor(W / step), gh = Math.floor(H / step);
+  const small = document.createElement("canvas");
+  small.width = gw; small.height = gh;
+  const sctx = small.getContext("2d");
+  sctx.drawImage(frame, 0, 0, gw, gh);
+  const p = sctx.getImageData(0, 0, gw, gh).data;
+  const mask = new Uint8Array(gw * gh);
+  for (let i = 0; i < gw * gh; i++) mask[i] = navy(p[i * 4], p[i * 4 + 1], p[i * 4 + 2]) ? 1 : 0;
+  const seen = new Uint8Array(gw * gh);
+  const parts = [];
+  for (let s = 0; s < gw * gh; s++) {
+    if (!mask[s] || seen[s]) continue;
+    const q = [s]; seen[s] = 1; let n = 0, x1 = gw, y1 = gh, x2 = 0, y2 = 0;
+    while (q.length) {
+      const k = q.pop(); n++;
+      const x = k % gw, y = (k - x) / gw;
+      if (x < x1) x1 = x; if (x > x2) x2 = x; if (y < y1) y1 = y; if (y > y2) y2 = y;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue;
+        const m = ny * gw + nx;
+        if (mask[m] && !seen[m]) { seen[m] = 1; q.push(m); }
+      }
+    }
+    if (n >= 150 && y1 < gh * 0.8) parts.push({ n, x1, y1, x2, y2 });
+  }
+  if (!parts.length) return null;
+  const x1 = Math.min(...parts.map(r => r.x1)), y1 = Math.min(...parts.map(r => r.y1));
+  const x2 = Math.max(...parts.map(r => r.x2)), y2 = Math.max(...parts.map(r => r.y2));
+  const pad = 8;
+  return {
+    x: Math.max(0, x1 * step - pad), y: Math.max(0, y1 * step - pad),
+    w: Math.min(W, (x2 + 1) * step + pad) - Math.max(0, x1 * step - pad),
+    h: Math.min(H, (y2 + 1) * step + pad) - Math.max(0, y1 * step - pad)
+  };
+}
+
+// Empreinte grossière de la zone : sert à savoir si la bulle a changé.
+function signature(frame, z) {
+  const c = document.createElement("canvas"); c.width = 48; c.height = 12;
+  c.getContext("2d").drawImage(frame, z.x, z.y, z.w, z.h, 0, 0, 48, 12);
+  const d = c.getContext("2d").getImageData(0, 0, 48, 12).data;
+  let s = "";
+  for (let i = 0; i < d.length; i += 4) s += Math.round((d[i] + d[i + 1] + d[i + 2]) / 3 / 32);
+  return s;
+}
+
+async function startWatch() {
+  stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 5 }, audio: false });
+  video.srcObject = stream; await video.play();
+  stream.getVideoTracks()[0].addEventListener("ended", stopWatch);
+  $("watch").textContent = "Arrêter la surveillance";
+  timer = setInterval(tick, 600);
+  setStatus("Surveillance active : je cherche la bulle de dialogue.");
+}
+
+function stopWatch() {
+  clearInterval(timer); timer = null;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null; lastSig = null; stableCount = 0;
+  $("watch").textContent = "Surveiller la fenêtre Dofus";
+  setStatus("Surveillance arrêtée.");
+}
+
+function grabFrame() {
+  const W = video.videoWidth, H = video.videoHeight;
+  if (!W || !H) return null;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  c.getContext("2d").drawImage(video, 0, 0, W, H);
+  return c;
+}
+
+async function tick() {
+  if (busy || video.readyState < 2) return;
+  const frame = grabFrame(); if (!frame) return;
+  const z = findDialogue(frame);
+  if (!z) { lastSig = null; stableCount = 0; setStatus("Surveillance active : aucune bulle de dialogue détectée."); return; }
+  const sig = signature(frame, z);
+  if (sig !== lastSig) { lastSig = sig; stableCount = 0; return; }
+  stableCount++;
+  if (stableCount !== 1) return;          // une seule lecture par bulle stable
+  busy = true;
+  try {
+    const w = await getWorker();
+    const rect = { x: z.x / frame.width, y: z.y / frame.height, w: z.w / frame.width, h: z.h / frame.height };
+    const { data } = await w.recognize(prepare(frame, rect));
+    const text = data.text.trim();
+    if (text && text !== lastText) {
+      lastText = text;
+      $("out").value += ($("out").value ? "\n\n" : "") + text;
+      scoreIt();
+    }
+    setStatus("Dialogue lu. Surveillance active.");
+  } catch (err) {
+    setStatus("Erreur de lecture : " + err.message);
+  } finally { busy = false; }
+}
+
+$("watch").addEventListener("click", () => {
+  if (stream) return stopWatch();
+  startWatch().catch(() => setStatus("Partage de fenêtre refusé ou annulé."));
+});
 </script>
 </body>
 </html>

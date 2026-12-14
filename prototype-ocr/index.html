@@ -153,7 +153,6 @@ footer a{color:var(--gold)}
   </div>
   <h2 style="margin-top:1.2em">Dialogues lus</h2>
   <div class="row">
-    <button id="forget" type="button">Oublier les dialogues lus</button>
     <button id="export" type="button">Exporter les bulles lues (0)</button>
   </div>
 </section>
@@ -398,7 +397,7 @@ $("truth").addEventListener("input", scoreIt);
 // 2) La bulle de dialogue est repérée à sa couleur (bleu nuit), sans recadrage manuel.
 // 3) Le texte n'est lu qu'une fois la bulle stable (deux images identiques), puis ajouté à la liste.
 
-let stream = null, timer = null, lastSig = null, stableCount = 0, busy = false, lastText = "";
+let stream = null, timer = null, lastSig = null, stableCount = 0, busy = false, lastText = "", lastBubbleAt = 0;
 const video = document.createElement("video");
 video.muted = true; video.playsInline = true;
 
@@ -627,7 +626,13 @@ async function tick() {
   if (busy || video.readyState < 2) return;
   const frame = grabFrame(); if (!frame) return;
   const z = findDialogue(frame);
-  if (!z) { lastSig = null; stableCount = 0; setStatus("Surveillance active : aucune bulle de dialogue détectée."); return; }
+  if (!z) {
+    lastSig = null; stableCount = 0;
+    // bulle fermée depuis plus d'une seconde (pas un simple raté de détection) : mémoire vidée
+    if (Date.now() - lastBubbleAt > 1000 && readHistory.length) forgetRead();
+    setStatus("Surveillance active : aucune bulle de dialogue détectée."); return;
+  }
+  lastBubbleAt = Date.now();
   const sig = signature(frame, z);
   if (sig !== lastSig) { lastSig = sig; stableCount = 0; return; }
   stableCount++;
@@ -703,14 +708,16 @@ $("export").addEventListener("click", () => {
 
 // ---------- Lecture à voix haute (Web Speech API) ----------
 // La file est indépendante de la bulle : fermer la fenêtre de dialogue n'arrête pas la lecture.
-// Chaque dialogue n'est lu qu'une fois (comparaison tolérante aux petites erreurs d'OCR).
+// Mémoire courte : une bulle restée ouverte n'est lue qu'une fois (comparaison tolérante aux
+// petites erreurs d'OCR). Elle est vidée dès que la bulle se ferme : reparler au même PNJ relit tout.
 
 const speech = window.speechSynthesis;
 const queue = [];            // phrases en attente
 let speaking = false;
 const READ_KEY = "dialoguesLus";
 let readHistory = [];
-try { readHistory = JSON.parse(localStorage.getItem(READ_KEY)) || []; } catch (e) { readHistory = []; }
+localStorage.removeItem(READ_KEY);   // ancienne mémoire permanente, plus utilisée
+function forgetRead() { readHistory = []; lastText = ""; }
 
 function normalize(t) {
   return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -729,8 +736,7 @@ function alreadyRead(text) {
 
 function remember(text) {
   readHistory.push(normalize(text));
-  if (readHistory.length > 300) readHistory = readHistory.slice(-300);
-  localStorage.setItem(READ_KEY, JSON.stringify(readHistory));
+  if (readHistory.length > 20) readHistory = readHistory.slice(-20);
 }
 
 // Remet le texte OCR en phrases lisibles : lignes recollées, didascalies sans astérisques.
@@ -1494,10 +1500,6 @@ document.addEventListener("keydown", e => {
   else if (e.key === " ") { e.preventDefault(); atPlay(); }
   else if (e.key === "ArrowRight") { e.preventDefault(); atGo(1); }
   else if (e.key === "ArrowLeft") { e.preventDefault(); atGo(-1); }
-});
-$("forget").addEventListener("click", () => {
-  readHistory = []; localStorage.removeItem(READ_KEY); lastText = "";
-  setStatus("Historique effacé : les dialogues pourront être relus.");
 });
 
 $("watch").addEventListener("click", () => {

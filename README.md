@@ -32,7 +32,7 @@ Les deux serveurs n'écoutent que ton ordinateur (127.0.0.1). Le serveur du site
 
 Le partage de fenêtre ne fonctionne que sur une page « sécurisée » (`http://localhost` ou HTTPS) : c'est pourquoi le site est servi sur http://localhost:8000 (voir « Démarrage rapide »). La lecture de l'écran charge Tesseract.js depuis Internet.
 
-Clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu. La page repère la bulle du personnage, lit son texte, puis le dit à voix haute (voix Denise d'Edge par défaut). Les dialogues s'enchaînent dans une file : la lecture continue même si la bulle est fermée. Un dialogue déjà lu n'est jamais relu ; le bouton « Oublier les dialogues lus » efface cet historique.
+Clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu. La page repère la bulle du personnage, lit son texte, puis le dit à voix haute (voix Denise d'Edge par défaut). Les dialogues s'enchaînent dans une file : la lecture continue même si la bulle est fermée. Une bulle restée ouverte n'est lue qu'une fois ; dès que la bulle se ferme (plus d'une seconde sans bulle), cette mémoire est vidée : reparler au même PNJ relit tout. Rien n'est gardé d'une séance à l'autre.
 
 **Bulle et réponses** : la page repère la bulle du PNJ (panneau sombre) et écarte la liste de tes réponses, reconnaissable à ses rangées plus claires. Les seuils s'adaptent à la taille de la fenêtre du jeu, ce qui permet de lire aussi une bulle d'une seule ligne dans une petite fenêtre.
 

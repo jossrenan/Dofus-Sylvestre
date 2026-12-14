@@ -45,9 +45,10 @@ Clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu. La 
 ## Une voix par personnage
 
 - Pendant la surveillance, la page lit aussi le **nom du PNJ** dans le bandeau parchemin au-dessus de la bulle. Testé sur une capture de Draconiros à 100, 75, 60 et 50 % de la taille d'origine.
-- Chaque PNJ rencontré entre dans un **registre** gardé dans le navigateur et affiché dans un tableau sous les réglages. Les noms abîmés par l'OCR (« Draconiras ») sont rattachés au bon personnage, et l'orthographe lue le plus souvent l'emporte.
-- **Sexe** : il vient du lore quand celui-ci le dit explicitement (`prototype-ocr/personnages.json`, avec la citation). Sinon, choisis-le dans le tableau. Tant qu'il est inconnu, le PNJ garde la voix par défaut des personnages.
-- **Voix** : un PNJ dont le sexe est connu reçoit une voix française de ce sexe, différente de celle des autres PNJ si possible, et la garde ensuite. Tu peux la changer dans le tableau ; ton choix est conservé.
+- Chaque PNJ rencontré entre dans un **registre** gardé dans le navigateur (rien à remplir). Les noms abîmés par l'OCR (« Draconiras ») sont rattachés au bon personnage.
+- **Qui parle** : le PNJ est reconnu d'après son nom lu dans le bandeau, ou, si le nom est mal lu ou absent, d'après son message : le serveur garde un index local des 6 539 PNJ du jeu et de leurs 48 000 messages (`tts-server/cache/index_pnj.json`, construit une fois en quelques secondes).
+- **Sexe** : il vient du lore quand celui-ci le dit explicitement (`prototype-ocr/personnages.json`, avec la citation), sinon des données du jeu.
+- **Voix** : un PNJ dont le sexe est connu reçoit une voix de ce sexe ; s'il reste inconnu (créature, esprit), une voix prise parmi toutes. Chaque PNJ garde sa voix, différente de celle des autres si possible.
 - Tests : `node prototype-ocr/tests/personnages.test.js`.
 
 ## Données du jeu pour choisir les voix
@@ -66,14 +67,14 @@ Plan complet : [docs/plan_choix_des_voix.md](docs/plan_choix_des_voix.md).
 - Dans la page, ouvre « Atelier d'écoute des voix » (le serveur local doit tourner). Il présente une voix à la fois, avec la phrase de ton choix.
 - Clavier : `Espace` écouter, `1` à `5` qualité (passe ensuite à la voix suivante), `F` femme, `H` homme, `J` jeune, `A` adulte, `V` âgé, `X` exclure, `←` `→` voix précédente ou suivante. Appuyer une seconde fois sur la même note l'efface.
 - Filtres : voix « à noter », « sexe à confirmer », toutes, ou exclues.
-- Les notes sont enregistrées dans `tts-server/voix_corrections.json` et servent tout de suite au choix des voix : une voix exclue ou notée 1 ou 2 n'est plus attribuée, les voix notées 4 ou 5 passent d'abord, et un PNJ dont tu as indiqué l'âge (dans le tableau des personnages) reçoit une voix du même âge.
+- Les notes sont enregistrées dans `tts-server/voix_corrections.json` et servent tout de suite au choix des voix : une voix exclue ou notée 1 ou 2 n'est plus attribuée, les voix notées 4 ou 5 passent d'abord.
 
 ## Notes automatiques des voix
 
 - `tts-server\.venv\Scripts\python.exe tts-server\notes_auto.py` note les 156 voix sans écoute (environ 7 min, ~750 Mo de modèles au premier lancement) et écrit `tts-server/voix_auto.json`.
 - Qualité : UTMOS (utmos-pytorch, MIT) prédit une note d'écoute de 1 à 5. Les voix sous 2 ne sont plus attribuées, celles à 2,5 ou plus passent d'abord.
 - Âge et sexe : modèle d'audEERING (wav2vec2, licence CC BY-NC-SA 4.0, usage non commercial). Le sexe est voté entre le corpus, le modèle et la hauteur ; il ne reste que 4 voix « à confirmer ».
-- Côté PNJ, l'âge est repris du nom quand il le dit (« Vieux… », « Jeune… », « Grand-mère… »). Tes notes de l'atelier et du tableau restent prioritaires.
+- Côté PNJ, l'âge est repris du nom quand il le dit (« Vieux… », « Jeune… », « Grand-mère… »). Tes notes de l'atelier restent prioritaires.
 - Case « Accepter les voix à accent étranger » : les voix Pocket à accent sont nettement mieux notées que les voix françaises de Piper.
 
 ## Raccourcis clavier

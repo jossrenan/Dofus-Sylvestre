@@ -50,7 +50,7 @@ Ordre de priorité pour le sexe : **ton choix > lore explicite > données du jeu
 3. **Score de choix** avec la carrure (registre) et la distinction. *Fait dans cette étape* (registre et distinction).
 4. **Atelier d'écoute des voix** : écouter chaque voix et noter sexe, âge, qualité ou exclusion,
    enregistré dans `voix_corrections.json`. *Fait* : les notes servent au choix (qualité ≥ 4 d'abord,
-   1 et 2 écartées, âge du PNJ réglable dans le tableau).
+   1 et 2 écartées). Le tableau des PNJ à remplir a été retiré : rien n'est demandé au joueur.
 5. **Humeur → ton** : établir la signification des humeurs, puis varier vitesse et intonation.
 6. **Mesure** : sur les bulles exportées pendant une vraie partie, taux de PNJ identifiés, de
    textes exacts retrouvés et de corrections faites à la main. On améliore ce qui coûte le plus.

@@ -397,6 +397,7 @@ def main():
     VOICES_DIR.mkdir(exist_ok=True)
     engine = Engine(args.language, quantize=not args.no_quantize)
     engine.voice_state(PRESET_VOICES[0])  # préchargement de la voix par défaut
+    dofusdb.start_index()   # PNJ reconnus aussi d'après leurs messages
     server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(engine, Hotkeys()))
     server.daemon_threads = True  # les flux d'événements ouverts n'empêchent pas l'arrêt
     print(f"Pocket TTS prêt sur http://127.0.0.1:{args.port} (Ctrl+C pour arrêter).")

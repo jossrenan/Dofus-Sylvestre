@@ -56,12 +56,6 @@ label.opt{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;font-siz
 .label{font-family:Marcellus,serif;font-size:18px;margin-top:1rem;display:block}
 kbd{font:14px/1 ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:var(--bg)}
 #view{max-width:100%;border:1px solid var(--line);border-radius:10px;margin-top:.5rem;cursor:crosshair;touch-action:none}
-.tablewrap{overflow-x:auto}
-#npcTable{border-collapse:collapse;margin:.5rem 0 0;width:100%;font-size:16px}
-#npcTable caption{text-align:left;color:var(--mute);font-size:15px;padding-bottom:.4rem}
-#npcTable th{font-family:Marcellus,serif;font-weight:400;text-align:left;border-bottom:2px solid var(--line);padding:.4rem .6rem}
-#npcTable td{border-bottom:1px solid var(--line);padding:.45rem .6rem;vertical-align:middle}
-#npcTable button{min-height:38px;padding:0 12px}
 #atelier > summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 #atelier > summary::-webkit-details-marker{display:none}
 #atelier > summary h2{margin:0}
@@ -99,6 +93,7 @@ footer a{color:var(--gold)}
       <button id="watch" type="button" class="solid">Surveiller la fenêtre Dofus</button>
       <label class="opt"><input type="checkbox" id="tts" checked> Lire à voix haute</label>
     </div>
+    <p id="npcInfo" class="stats" aria-live="polite"></p>
     <p id="status" class="stats" aria-live="polite">Prêt. Ouvrez Dofus, puis cliquez sur « Surveiller la fenêtre Dofus » et choisissez la fenêtre du jeu.</p>
     <div class="row">
       <button id="skip" type="button">Passer la phrase</button>
@@ -138,6 +133,10 @@ footer a{color:var(--gold)}
     </label>
     <label class="opt">Narrateur (navigateur) <select id="narrVoice"></select></label>
   </div>
+  <div class="row">
+    <label class="opt"><input type="checkbox" id="perNpc" checked> Une voix par personnage (choisie d'après le lore et les données du jeu)</label>
+    <label class="opt"><input type="checkbox" id="accents"> Accepter les voix à accent étranger (souvent mieux notées)</label>
+  </div>
   <div class="row"><button id="testVoice" type="button">Tester la voix</button></div>
 </section>
 
@@ -159,28 +158,11 @@ footer a{color:var(--gold)}
   </div>
 </section>
 
-<section class="card full" aria-labelledby="h-pnj">
-  <h2 id="h-pnj">Personnages rencontrés</h2>
-  <p>Chaque PNJ reçoit sa voix d'après le lore, les données du jeu et vos choix. Changez son sexe, son âge ou sa voix si besoin.</p>
-  <div class="row">
-    <label class="opt"><input type="checkbox" id="perNpc" checked> Une voix par personnage (nom lu dans le bandeau de la bulle)</label>
-    <label class="opt"><input type="checkbox" id="accents"> Accepter les voix à accent étranger (souvent mieux notées)</label>
-  </div>
-  <p id="npcInfo" class="stats" aria-live="polite"></p>
-  <div class="tablewrap">
-  <table id="npcTable" hidden>
-    <caption>Le sexe et l'âge choisissent la voix ; une voix choisie à la main est gardée.</caption>
-    <thead><tr><th scope="col">Personnage</th><th scope="col">Sexe et âge</th><th scope="col">Voix</th><th scope="col">Actions</th></tr></thead>
-    <tbody></tbody>
-  </table>
-  </div>
-</section>
-
 <section class="card full" aria-labelledby="h-atelier">
 <details id="atelier">
   <summary><h2 id="h-atelier">Atelier d'écoute des voix</h2> <span id="atProgress" class="stats"></span></summary>
   <p class="stats">Écoutez chaque voix et notez-la : la page s'en sert pour choisir la voix des personnages
-    (une voix exclue ou notée 1 ou 2 n'est plus attribuée ; les mieux notées passent d'abord). Vos notes passent avant celles des modèles.
+    (une voix exclue ou notée 1 ou 2 n'est plus attribuée ; les mieux notées passent d'abord). Facultatif : les voix sont déjà notées automatiquement, vos notes passent avant.
     Clavier : <kbd>Espace</kbd> écouter · <kbd>1</kbd> à <kbd>5</kbd> qualité · <kbd>F</kbd> femme · <kbd>H</kbd> homme ·
     <kbd>J</kbd> jeune · <kbd>A</kbd> adulte · <kbd>V</kbd> âgé · <kbd>X</kbd> exclure · <kbd>←</kbd> <kbd>→</kbd> voix précédente ou suivante.</p>
   <div class="row">
@@ -673,7 +655,7 @@ async function tick() {
         const name = info?.pnj?.nom || raw;
         speaker = name ? meetNpc(name) : null;
         if (speaker && info?.pnj) applyGameProfile(speaker, info.pnj);
-        $("npcInfo").textContent = (speaker ? `Personnage : ${speaker}` : "Nom du personnage non lu : voix par défaut.") +
+        $("npcInfo").textContent = (speaker ? `Personnage : ${speaker}` : "Personnage non reconnu : voix par défaut.") +
           (info?.message ? " · texte exact du jeu." : "");
       }
       if (speakDialogue(text, false, speaker)) {
@@ -1078,7 +1060,9 @@ function voicePool(kind, sexe) {
 function npcVoice(speaker, kind) {
   if (!speaker || !$("perNpc").checked || !npcs[speaker]) return "";
   const e = npcs[speaker], key = kind === "local" ? "voix" : "voixNav";
-  const pool = e.sexe ? voicePool(kind, e.sexe) : [];
+  // Sexe inconnu (créature, esprit, données absentes) : une voix parmi toutes, propre à ce PNJ,
+  // plutôt que la voix par défaut pour tout le monde.
+  const pool = e.sexe ? voicePool(kind, e.sexe) : [...voicePool(kind, "F"), ...voicePool(kind, "M")];
   if (e[key] && (!pool.length || pool.includes(e[key]) || e.choisie)) return e[key];
   if (!pool.length) return "";
   const used = new Set(Object.entries(npcs).filter(([n]) => n !== speaker).map(([, o]) => o[key]));
@@ -1104,62 +1088,8 @@ function npcVoice(speaker, kind) {
   return e[key];
 }
 
-function renderNpcs() {
-  const names = Object.keys(npcs).sort((a, b) => npcs[b].vu - npcs[a].vu);
-  $("npcTable").hidden = !names.length;
-  const kind = usePocket() ? "local" : "browser", key = kind === "local" ? "voix" : "voixNav";
-  const all = kind === "local" ? (pocketVoices || []) : frenchVoices().map(v => v.name);
-  const tb = $("npcTable").tBodies[0];
-  tb.innerHTML = "";
-  for (const n of names) {
-    const e = npcs[n], tr = tb.insertRow();
-    const nameCell = tr.insertCell();
-    nameCell.textContent = n;
-    const SRC = { toi: "ton choix", lore: `lore : ${loreSexes[n]?.source || ""}`, jeu: "données du jeu" };
-    const facts = [e.sexe_source && `sexe : ${SRC[e.sexe_source]}`,
-                   e.jeu && `jeu : ${e.jeu.detail}${e.jeu.desaccord ? " (fiches en désaccord)" : ""}`,
-                   e.jeu && e.jeu.nature, e.jeu && e.jeu.taille !== 100 && `taille ${e.jeu.taille} %`,
-                   e.age_source === "nom" && `âge : d'après le nom`].filter(Boolean);
-    if (facts.length) {
-      const small = document.createElement("div");
-      small.className = "stats"; small.textContent = facts.join(" · ");
-      nameCell.append(small);
-    }
-    const sx = document.createElement("select");
-    sx.setAttribute("aria-label", `Sexe de ${n}`);
-    for (const [v, l] of [["", "inconnu"], ["F", "femme"], ["M", "homme"]]) sx.add(new Option(l, v));
-    sx.value = e.sexe;
-    sx.title = loreSexes[n] ? `Lore : ${loreSexes[n].source}` : "";
-    sx.addEventListener("change", () => {
-      e.sexe = sx.value; e.sexe_source = sx.value ? "toi" : ""; e.voix = e.voixNav = ""; e.choisie = false;
-      saveNpcs(); renderNpcs();
-    });
-    const ag = document.createElement("select");
-    ag.setAttribute("aria-label", `Âge de ${n}`);
-    for (const [v, l] of [["", "âge ?"], ["jeune", "jeune"], ["adulte", "adulte"], ["âgé", "âgé"]]) ag.add(new Option(l, v));
-    ag.value = e.age || "";
-    ag.addEventListener("change", () => {
-      e.age = ag.value; e.age_source = ag.value ? "toi" : ""; if (!e.choisie) e.voix = e.voixNav = "";
-      saveNpcs(); renderNpcs();
-    });
-    tr.insertCell().append(sx, " ", ag);
-    const vs = document.createElement("select");
-    vs.setAttribute("aria-label", `Voix de ${n}`);
-    vs.add(new Option(e.sexe ? "automatique" : "par défaut (sexe inconnu)", ""));
-    for (const v of all) vs.add(new Option(v, v));
-    vs.value = all.includes(e[key]) ? e[key] : "";
-    vs.addEventListener("change", () => { e[key] = vs.value; e.choisie = !!vs.value; saveNpcs(); });
-    tr.insertCell().append(vs);
-    const td = tr.insertCell();
-    const play = document.createElement("button");
-    play.type = "button"; play.textContent = "Écouter";
-    play.addEventListener("click", () => { queue.push({ text: `Je suis ${n}.`, narr: false, speaker: n }); speakNext(); });
-    const del = document.createElement("button");
-    del.type = "button"; del.textContent = "Oublier";
-    del.addEventListener("click", () => { delete npcs[n]; saveNpcs(); renderNpcs(); });
-    td.append(play, " ", del);
-  }
-}
+// Le registre des PNJ reste interne : plus de tableau à remplir.
+function renderNpcs() {}
 $("accents").checked = localStorage.getItem("voixAccent") === "oui";
 $("accents").addEventListener("change", () => {
   localStorage.setItem("voixAccent", $("accents").checked ? "oui" : "non");

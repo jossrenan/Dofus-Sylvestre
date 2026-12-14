@@ -156,6 +156,16 @@ dofusdb._last_name["nom"] = ""
 check("#1 retiré si le nom n'est pas lu", dofusdb.fill_placeholders("Tu as été suivi, #1. Que les Douze",
       "Tu as ete suivi Que les Douze") == "Tu as été suivi. Que les Douze")
 
+# PNJ reconnu d'après son message, même sans nom lu (index local des PNJ)
+try:
+    dofusdb.build_index()
+    r = dofusdb.identify("", "Rêve le monde, mortel. Ignore ce pâle reflet que l'on nomme réalité")
+    check("PNJ retrouvé par son message sans nom lu (Draconiros)", (r["pnj"] or {}).get("nom") == "Draconiros")
+    r = dofusdb.identify("ire Hyl", "")
+    check("nom abîmé retrouvé dans l'index (Sire Hyl)", (r["pnj"] or {}).get("nom") == "Sire Hyl")
+except OSError:
+    print("(index des PNJ : hors ligne, test sauté)")
+
 # DNS rebinding : un Host qui n'est pas local est refusé
 req = urllib.request.Request(base + "/voices", headers={"Host": "attaquant.example:8765"})
 try:

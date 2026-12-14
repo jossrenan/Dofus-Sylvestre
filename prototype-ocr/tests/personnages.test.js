@@ -44,7 +44,9 @@ api.meetNpc("Tiarna");                       // première lecture abîmée (rn a
 api.meetNpc("Tiama"); const c = api.meetNpc("Tiama");
 check("vote : l'orthographe la plus lue remplace une première lecture abîmée", c === "Tiama" && !api.npcs()["Tiarna"], Object.keys(api.npcs()));
 check("nom différent = autre personnage", c !== "Draconiros", c);
-check("sexe inconnu -> voix par défaut", api.npcVoice("Draconiros", "local") === "", api.npcVoice("Draconiros", "local"));
+const vInconnu = api.npcVoice("Draconiros", "local");
+check("sexe inconnu -> une voix propre au PNJ, pas la voix par défaut", vInconnu !== "" && api.npcVoice("Draconiros", "local") === vInconnu, vInconnu);
+delete api.npcs()["Draconiros"].voix; api.npcs()["Draconiros"].voix = "";   // la suite des tests repart de zéro
 const r = api.meetNpc("Rathrosk");
 check("sexe tiré du lore (Rathrosk : M)", api.npcs()[r].sexe === "M", api.npcs()[r]);
 const vr = api.npcVoice("Rathrosk", "local");

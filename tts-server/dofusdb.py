@@ -110,8 +110,97 @@ def age_from_name(name: str):
     return None
 
 
+# ---------- Index local de tous les PNJ ----------
+# DofusDB ne sait pas chercher un PNJ d'après un de ses messages : on télécharge une fois la liste
+# des 6 500 PNJ (nom, sexe, apparence, messages ; ~130 requêtes, gardées en cache), ce qui permet
+# de reconnaître le PNJ à partir du texte de la bulle quand son nom est mal lu ou pas lu.
+INDEX_FILE = Path(__file__).parent / "cache" / "index_pnj.json"
+_index = {"ready": False, "npcs": [], "by_msg": {}, "by_name": {}}
+_index_lock = threading.Lock()
+FIELDS = ["id", "name", "gender", "look", "dialogMessages"]
+
+
+def _set_index(npcs):
+    by_msg, by_name = {}, {}
+    for i, n in enumerate(npcs):
+        for m in n.get("dialogMessages") or []:
+            if m:
+                by_msg.setdefault(m[0], []).append(i)
+        by_name.setdefault(norm(n.get("name", {}).get("fr", "")), []).append(i)
+    _index.update(npcs=npcs, by_msg=by_msg, by_name=by_name, ready=True)
+
+
+def build_index():
+    """Charge l'index depuis le disque, ou le construit (une fois, ~10 s) puis l'enregistre."""
+    with _index_lock:
+        if _index["ready"]:
+            return
+        try:
+            _set_index(json.loads(INDEX_FILE.read_text(encoding="utf-8")))
+            return
+        except (OSError, ValueError):
+            pass
+        total = _get("npcs", [("$limit", 0)]).get("total", 0)
+        sel = [("$select[]", f) for f in FIELDS]
+        page = lambda skip: _get("npcs", [("$skip", skip), ("$limit", 50)] + sel).get("data", [])
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            npcs = [n for chunk in pool.map(page, range(0, total, 50)) for n in chunk]
+        npcs = [{k: n.get(k) for k in FIELDS} for n in npcs]
+        INDEX_FILE.parent.mkdir(parents=True, exist_ok=True)
+        tmp = INDEX_FILE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(npcs, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(INDEX_FILE)
+        _set_index(npcs)
+
+
+def start_index():
+    """Au démarrage du serveur : index chargé ou construit en arrière-plan."""
+    def run():
+        try:
+            build_index()
+            print(f"Index des PNJ prêt : {len(_index['npcs'])} PNJ.", flush=True)
+        except Exception as e:
+            print(f"Index des PNJ indisponible ({e}) : recherche par le nom seulement.", flush=True)
+    threading.Thread(target=run, daemon=True).start()
+
+
+def _entries_by_name(name: str):
+    """PNJ de l'index portant ce nom, ou le nom le plus proche (OCR abîmé)."""
+    exact = _index["by_name"].get(norm(name))
+    if exact:
+        return [_index["npcs"][i] for i in exact]
+    key = name_key(name)
+    if len(key) < 4:
+        return []
+    best, best_d = None, 1.0
+    for nm in _index["by_name"]:
+        if abs(len(nm) - len(key)) <= 4:
+            d = lev_ratio(key, name_key(nm))
+            if d < best_d:
+                best, best_d = nm, d
+    return [_index["npcs"][i] for i in _index["by_name"][best]] if best and best_d <= 0.25 else []
+
+
+def npc_from_message(msg_id: int, ocr_name: str = ""):
+    """PNJ qui prononce ce message (le plus proche du nom lu s'il y en a plusieurs)."""
+    owners = [_index["npcs"][i] for i in _index["by_msg"].get(msg_id, [])]
+    if not owners:
+        return None
+    names = {}
+    for n in owners:
+        names.setdefault(n["name"].get("fr", ""), []).append(n)
+    if ocr_name:
+        pick = min(names, key=lambda nm: lev_ratio(name_key(ocr_name), name_key(nm)))
+    else:
+        pick = max(names, key=lambda nm: len(names[nm]))
+    return _profile(names[pick])
+
+
 def npc_profile(name: str):
     """Fiche du PNJ d'après son nom ; None si inconnu ou injoignable."""
+    if _index["ready"]:
+        entries = _entries_by_name(name)
+        return _profile(entries) if entries else None
     data = _get("npcs", [("name.fr", name), ("$limit", 20), ("$select[]", "id"), ("$select[]", "name"),
                          ("$select[]", "gender"), ("$select[]", "look"), ("$select[]", "dialogMessages")])
     entries = [n for n in data.get("data", []) if norm(n.get("name", {}).get("fr", "")) == norm(name)]
@@ -128,6 +217,10 @@ def npc_profile(name: str):
                 entries = [n for n in data["data"] if n["name"].get("fr", "") == scored[0][1]]
     if not entries:
         return None
+    return _profile(entries)
+
+
+def _profile(entries):
     votes, sizes, natures, messages = {}, [], set(), set()
     for n in entries:
         lk = parse_look(n.get("look", ""))
@@ -289,6 +382,14 @@ def identify(name: str, text: str):
             out["pnj"] = {k: v for k, v in prof.items() if not k.startswith("_")}
         if text:
             out["message"] = find_message(text, prof)
+            m = out["message"]
+            # Le message dit qui parle : utile quand le nom est mal lu, pas lu, ou rattaché au mauvais PNJ.
+            if m and _index["ready"] and (not prof or m["id"] not in prof["_messages"]):
+                by_msg = npc_from_message(m["id"], name)
+                if by_msg:
+                    prof = by_msg
+                    out["pnj"] = {k: v for k, v in prof.items() if not k.startswith("_")}
+                    out["pnj"]["source"] = "message"
     except Exception as e:  # réseau coupé, API changée : la page continue avec l'OCR seul
         out["erreur"] = str(e)[:120]
     out["duree"] = round(time.time() - t, 2)

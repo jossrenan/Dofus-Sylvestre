@@ -142,6 +142,45 @@ check("voix inconnue refusée (400)", s == 400)
 s, h, b = call("/pnj", {"nom": "x"}, origin="https://exemple.com")
 check("fiche PNJ refusée à un autre site (403)", s == 403)
 
+# DNS rebinding : un Host qui n'est pas local est refusé
+req = urllib.request.Request(base + "/voices", headers={"Host": "attaquant.example:8765"})
+try:
+    urllib.request.urlopen(req, timeout=10); code = 200
+except urllib.error.HTTPError as e:
+    code = e.code
+check("hôte non local refusé (403)", code == 403)
+
+s, h, b = call("/voix-notes", ["pas", "un", "objet"])
+check("notes : corps JSON qui n'est pas un objet (400)", s == 400)
+s, h, b = call("/tts", ["pas", "un", "objet"])
+check("tts : corps JSON qui n'est pas un objet (400)", s == 400)
+
+# Serveur du site : seules les pages du site, et seulement pour un hôte local
+sys.path.insert(0, str(Path(__file__).parent.parent))
+import serveur_site  # noqa: E402
+site = ThreadingHTTPServer(("127.0.0.1", 0), serveur_site.Handler)
+threading.Thread(target=site.serve_forever, daemon=True).start()
+sbase = f"http://127.0.0.1:{site.server_address[1]}"
+serveur_site.HOSTS.add(f"127.0.0.1:{site.server_address[1]}")
+
+
+def site_get(path, host=None):
+    r = urllib.request.Request(sbase + path, headers={"Host": host} if host else {})
+    try:
+        with urllib.request.urlopen(r, timeout=10) as resp:
+            return resp.status, resp.read()
+    except urllib.error.HTTPError as e:
+        return e.code, b""
+
+
+check("site : page du lore servie", site_get("/Site_lore_Dofus_Sylvestre.html")[0] == 200)
+check("site : page des voix servie", b"Voix des PNJ" in site_get("/prototype-ocr/")[1])
+check("site : .git non servi (404)", site_get("/.git/config")[0] == 404)
+check("site : notes et cache non servis (404)", site_get("/tts-server/voix_auto.json")[0] == 404)
+check("site : remontée de dossier refusée (404)", site_get("/prototype-ocr/../README.md")[0] == 404)
+check("site : hôte non local refusé (403)", site_get("/Site_lore_Dofus_Sylvestre.html", "attaquant.example:8000")[0] == 403)
+site.shutdown()
+
 httpd.shutdown()
 print("Tous les tests passent." if not failures else f"{failures} échec(s).")
 sys.exit(1 if failures else 0)

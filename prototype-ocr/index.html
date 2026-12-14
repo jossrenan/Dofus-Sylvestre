@@ -661,7 +661,10 @@ async function tick() {
       }
       if (speakDialogue(text, false, speaker)) {
         keepCapture(frame, z, data.text, speaker);
-        $("out").value += ($("out").value ? "\n\n" : "") + text;
+        // on garde les 40 derniers dialogues à l'écran (la page peut tourner des heures)
+        const shown = $("out").value ? $("out").value.split("\n\n") : [];
+        shown.push(text);
+        $("out").value = shown.slice(-40).join("\n\n");
         scoreIt();
         setStatus("Nouveau dialogue ajouté à la file. Surveillance active.");
       } else {
@@ -685,7 +688,7 @@ function keepCapture(frame, z, rawText, speaker = null) {
   c.width = Math.round(z.w); c.height = Math.round(h);
   c.getContext("2d").drawImage(frame, z.x, y, z.w, h, 0, 0, c.width, c.height);
   captures.push({ date: new Date().toISOString(), ocr: rawText, personnage: speaker, image: c.toDataURL("image/png") });
-  if (captures.length > 300) captures.shift();
+  if (captures.length > 150) captures.shift();   // images en mémoire : ~150 suffisent pour un jeu de test
   $("export").textContent = `Exporter les bulles lues (${captures.length})`;
 }
 

@@ -13,4 +13,4 @@ End Function
 
 ' Sorties du serveur de voix dans tts-server\serveur.log (hors git), pour voir ses erreurs
 If Not EnMarche(8765) Then sh.Run "cmd /c """ & py & " -u """ & dir & "\tts-server\server.py"" > """ & dir & "\tts-server\serveur.log"" 2>&1""", 0, False
-If Not EnMarche(8000) Then sh.Run py & " -m http.server 8000 --bind 127.0.0.1", 0, False
+If Not EnMarche(8000) Then sh.Run py & " """ & dir & "\serveur_site.py""", 0, False

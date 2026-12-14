@@ -10,6 +10,8 @@ Livret, récit court, site hors ligne, carte mentale des personnages et plan d'u
 
 En cas de souci avec les voix, le journal du serveur est dans `tts-server/serveur.log`.
 
+Les deux serveurs n'écoutent que ton ordinateur (127.0.0.1). Le serveur du site (`serveur_site.py`) ne sert que les pages du site, pas le reste du dossier, et les deux refusent les requêtes adressées sous un autre nom d'hôte (protection contre le « DNS rebinding »).
+
 ## Contenu
 
 - `Dofus_Sylvestre_le_lore.pdf` : livret complet

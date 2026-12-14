@@ -248,13 +248,13 @@ def make_handler(engine: Engine, hotkeys: "Hotkeys | None" = None):
                 return self._json(403, {"error": "origine refusée"})
             if hotkeys is None:
                 return self._json(404, {"error": "raccourcis désactivés"})
-            self.send_response(200)
-            self._cors()
-            self.send_header("Content-Type", "text/event-stream")
-            self.send_header("Cache-Control", "no-cache")
-            self.end_headers()
             q = hotkeys.subscribe()
-            try:
+            try:   # une page fermée en pleine réponse ne doit pas laisser de trace d'erreur
+                self.send_response(200)
+                self._cors()
+                self.send_header("Content-Type", "text/event-stream")
+                self.send_header("Cache-Control", "no-cache")
+                self.end_headers()
                 self.wfile.write(b": ok\n\n"); self.wfile.flush()
                 while True:
                     try:
@@ -267,7 +267,17 @@ def make_handler(engine: Engine, hotkeys: "Hotkeys | None" = None):
             finally:
                 hotkeys.unsubscribe(q)
 
+        def _host_ok(self) -> bool:
+            """Bloque le « DNS rebinding » : un site tiers qui se ferait passer pour 127.0.0.1."""
+            host = (self.headers.get("Host") or "").lower()
+            if host.rsplit(":", 1)[0] in ("127.0.0.1", "localhost", "[::1]"):
+                return True
+            self._json(403, {"error": "hôte refusé"})
+            return False
+
         def do_GET(self):
+            if not self._host_ok():
+                return
             if self.path == "/events":
                 return self._events()
             if self.path == "/voices":
@@ -278,6 +288,8 @@ def make_handler(engine: Engine, hotkeys: "Hotkeys | None" = None):
                 self._json(404, {"error": "introuvable"})
 
         def do_POST(self):
+            if not self._host_ok():
+                return
             if self.path not in ("/tts", "/hotkeys", "/pnj", "/voix-notes"):
                 return self._json(404, {"error": "introuvable"})
             origin = self.headers.get("Origin")
@@ -294,6 +306,8 @@ def make_handler(engine: Engine, hotkeys: "Hotkeys | None" = None):
                 if length > 8000:
                     return self._json(413, {"error": "requête trop longue"})
                 data = json.loads(self.rfile.read(length) or b"{}")
+                if not isinstance(data, dict):
+                    raise ValueError
                 text = str(data.get("text", "")).strip()
                 voice = str(data.get("voice") or PRESET_VOICES[0])
                 if not text or len(text) > MAX_TEXT:
@@ -321,6 +335,8 @@ def make_handler(engine: Engine, hotkeys: "Hotkeys | None" = None):
                 if length > 2000:
                     return self._json(413, {"error": "requête trop longue"})
                 data = json.loads(self.rfile.read(length) or b"{}")
+                if not isinstance(data, dict):
+                    raise ValueError
                 entry = engine.save_notes(str(data.get("voix", "")), dict(data.get("notes") or {}))
             except KeyError:
                 return self._json(400, {"error": "voix inconnue"})

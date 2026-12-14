@@ -15,6 +15,16 @@ Livret, récit court, site hors ligne, carte mentale des personnages et plan d'u
 - `prototype-ocr/index.html` : prototype OCR (étape 2) : lecture d'une capture avec Tesseract.js, mesure du taux d'erreur. Ouvrir dans Edge ou Chrome.
 - `sources/` : scripts Python qui génèrent le livret, la carte, le site
 
+## Lancer le prototype OCR
+
+Le partage de fenêtre ne fonctionne que sur une page « sécurisée » : `http://localhost` ou HTTPS. Depuis le dossier du projet, lance :
+
+```powershell
+python -m http.server 8000
+```
+
+puis ouvre dans Edge : `http://localhost:8000/prototype-ocr/`
+
 ## Carte
 
 Le site a deux cartes : une carte originale construite à partir des coordonnées du jeu (section « Carte »), et une section « La carte du jeu » qui intègre en iframe la carte de dofus-maps.com. Aucune image de carte n'est copiée dans le projet ; l'iframe affiche le site tiers.

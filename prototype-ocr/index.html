@@ -329,7 +329,10 @@ async function tick() {
 
 $("watch").addEventListener("click", () => {
   if (stream) return stopWatch();
-  startWatch().catch(() => setStatus("Partage de fenêtre refusé ou annulé."));
+  startWatch().catch(err => setStatus(
+    `Partage non démarré (${err.name || "erreur"} : ${err.message || "sans détail"}). ` +
+    "Ouvrez la page depuis http://localhost (voir le README), et choisissez la fenêtre Dofus dans la boîte de partage."
+  ));
 });
 </script>
 </body>

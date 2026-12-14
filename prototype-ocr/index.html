@@ -222,8 +222,12 @@ let stream = null, timer = null, lastSig = null, stableCount = 0, busy = false, 
 const video = document.createElement("video");
 video.muted = true; video.playsInline = true;
 
-function navy(r, g, b) {
-  return Math.max(r, g, b) >= 14 && Math.max(r, g, b) <= 110 && b >= r + 12 && b >= g + 8;
+// Fond d'une bulle : bleu nuit (Draconiros) ou gris très sombre (autres PNJ).
+function dark(r, g, b) {
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+  const navy = mx >= 14 && mx <= 110 && b >= r + 12 && b >= g + 8;
+  const neutral = mx <= 60 && mx - mn <= 24;
+  return navy || neutral;
 }
 
 // Repère la zone de dialogue : plus grand ensemble de pixels bleu nuit, hors du bas de l'écran (chat).
@@ -236,7 +240,7 @@ function findDialogue(frame) {
   sctx.drawImage(frame, 0, 0, gw, gh);
   const p = sctx.getImageData(0, 0, gw, gh).data;
   const mask = new Uint8Array(gw * gh);
-  for (let i = 0; i < gw * gh; i++) mask[i] = navy(p[i * 4], p[i * 4 + 1], p[i * 4 + 2]) ? 1 : 0;
+  for (let i = 0; i < gw * gh; i++) mask[i] = dark(p[i * 4], p[i * 4 + 1], p[i * 4 + 2]) ? 1 : 0;
   const seen = new Uint8Array(gw * gh);
   const parts = [];
   for (let s = 0; s < gw * gh; s++) {
@@ -253,16 +257,17 @@ function findDialogue(frame) {
         if (mask[m] && !seen[m]) { seen[m] = 1; q.push(m); }
       }
     }
-    // Un panneau de dialogue est un rectangle plein de bleu nuit, large et assez haut,
+    // Un panneau de dialogue est un rectangle plein et sombre, large et assez haut,
     // situé au-dessus du bas de l'écran (où se trouve le chat).
     const bw = x2 - x1 + 1, bh = y2 - y1 + 1;
-    if (n / (bw * bh) >= 0.8 && bw * step >= 350 && bh * step >= 60 && y2 < gh * 0.8) {
+    if (n / (bw * bh) >= 0.8 && bw * step >= 250 && bh * step >= 60 && y2 < gh * 0.8) {
       parts.push({ n, x1, y1, x2, y2 });
     }
   }
   if (!parts.length) return null;
-  const x1 = Math.min(...parts.map(r => r.x1)), y1 = Math.min(...parts.map(r => r.y1));
-  const x2 = Math.max(...parts.map(r => r.x2)), y2 = Math.max(...parts.map(r => r.y2));
+  // Le texte du personnage est le panneau le plus haut : les réponses du joueur sont en dessous.
+  const top = parts.reduce((a, b) => (b.y1 < a.y1 ? b : a));
+  const x1 = top.x1, y1 = top.y1, x2 = top.x2, y2 = top.y2;
   const pad = 8;
   return {
     x: Math.max(0, x1 * step - pad), y: Math.max(0, y1 * step - pad),

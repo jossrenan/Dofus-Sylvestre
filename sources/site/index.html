@@ -135,9 +135,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.
 .mapwrap{position:relative}
 .map{border-radius:12px;overflow:hidden;touch-action:none;cursor:grab;border:1px solid #c9a24a40}.map.drag{cursor:grabbing}
 .read .art{float:right;clear:right;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:6px 0 16px 24px;max-width:340px}
-.read .art .pt{width:156px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px 10px;border-radius:16px;border:1px solid #e9b94966;background:radial-gradient(circle at 50% 40%,#2d3f52,#121821 70%);box-shadow:0 6px 18px #0008}
-.read .art img{width:130px;height:130px;object-fit:contain;filter:drop-shadow(0 4px 6px #000a)}
-.read .art span{font-size:13.5px;font-weight:600;color:#f7dc8f;text-align:center;line-height:1.25}
+.read .art .pt{position:relative;width:156px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 12px;border-radius:18px;border:1px solid #e9b94980;
+  background:radial-gradient(circle at 50% 38%,#e9b94933 0,#2d3f52 38%,#121821 72%);box-shadow:inset 0 0 0 4px #0c1016,inset 0 0 0 5px #e9b94930,0 8px 20px #0009;transition:transform .25s,box-shadow .25s}
+.read .art .pt:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 4px #0c1016,inset 0 0 0 5px #e9b94966,0 12px 26px #000b}
+.read .art img{width:128px;height:128px;object-fit:contain;filter:drop-shadow(0 6px 6px #000b);transition:transform .25s}
+.read .art .pt:hover img{transform:scale(1.06)}
+.read .art span{font:700 14px var(--serif);font-variant:small-caps;letter-spacing:.02em;color:#f7dc8f;text-align:center;line-height:1.2;padding-top:6px;border-top:1px solid #e9b94940;width:85%}
 .read h2,.read .tw{clear:both}.read .art.row{float:none;max-width:none;margin:8px 0 24px}.read .art.row .pt{width:132px}.read .art.row img{width:108px;height:108px}.read .pn{clear:both}.read .credit{clear:both;font-size:13px;color:#9fb0c0;margin-top:28px}
 @media(max-width:640px){.read .art{float:none;margin:8px auto 18px;max-width:none}}
 .map svg{width:100%;height:auto;max-height:78vh;display:block;background:#1b3a44}
@@ -478,15 +481,21 @@ function buildHome(){
     const [sx,sy]=toPx([22,63]);tl0.insertAdjacentHTML("beforeend",`<ellipse cx="${sx}" cy="${sy}" rx="${7*WM.mw}" ry="${5*WM.mh}" fill="#d8c9a0" stroke="#fff6" stroke-width="6"/><ellipse cx="${sx-WM.mw}" cy="${sy}" rx="${2.6*WM.mw}" ry="${1.8*WM.mh}" fill="#4fa3b8"/>`)}
   const detail=new Set(),DS=0.6,DC=Math.ceil(WM.W*DS/250),DR=Math.ceil(WM.H*DS/250),DZ=250/DS;
   D.markers.forEach(m=>{const c=COORDS[m.name];if(!c)return;const [X,Y]=toPx(c),w=m.name.length*7.4+18;
-    mk.insertAdjacentHTML("beforeend",`<g class="z" data-n="${esc(m.name)}" data-x="${X}" data-y="${Y}" data-w="${w+11}" tabindex="0" role="button" aria-label="${esc(m.name)}"><g class="zs"><circle r="7" fill="#e9b949" stroke="#1b1206" stroke-width="2"/><rect class="pill" x="11" y="-12" width="${w}" height="24" rx="12" fill="#121821" fill-opacity=".88" stroke="#e9b949" stroke-opacity=".7"/><text x="${11+w/2}" y="5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#f7dc8f">${esc(m.name)}</text></g></g>`)});
+    mk.insertAdjacentHTML("beforeend",`<g class="z" data-n="${esc(m.name)}" data-x="${X}" data-y="${Y}" data-w="${w+11}" tabindex="0" role="button" aria-label="${esc(m.name)}"><g class="zs"><circle r="7" fill="#e9b949" stroke="#1b1206" stroke-width="2"/><g class="lab"><rect class="pill" x="11" y="-12" width="${w}" height="24" rx="12" fill="#121821" fill-opacity=".92" stroke="#e9b949" stroke-opacity=".7"/><text x="${11+w/2}" y="5" text-anchor="middle" font-size="13.5" font-weight="600" fill="#f7dc8f">${esc(m.name)}</text></g></g></g>`)});
   { const [x0,y0,W0,H0]=[0,0,WM.W,WM.H];
     let vb={x:x0,y:y0,w:W0,h:H0};
     const place=()=>{const k=vb.w/(svg.clientWidth||1000);
       // Étiquettes : on n'affiche que celles qui ne se chevauchent pas (les autres au survol ou en zoomant).
-      const boxes=[];
-      mk.querySelectorAll(".z").forEach(g=>{g.setAttribute("transform",`translate(${g.dataset.x},${g.dataset.y}) scale(${k})`);
-        const x=(g.dataset.x-vb.x)/k,y=(g.dataset.y-vb.y)/k,b=[x-8,y-13,x+ +g.dataset.w,y+13];
-        const hit=boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);g.classList.toggle("hid",hit);if(!hit)boxes.push(b)});
+      // Chaque étiquette essaie quatre places (droite, gauche, dessus, dessous) avant d'être cachée.
+      const zs=[...mk.querySelectorAll(".z")],pt=g=>[(g.dataset.x-vb.x)/k,(g.dataset.y-vb.y)/k];
+      const boxes=zs.map(g=>{const [x,y]=pt(g);return [x-9,y-9,x+9,y+9]});
+      zs.forEach(g=>{g.setAttribute("transform",`translate(${g.dataset.x},${g.dataset.y}) scale(${k})`);
+        const [x,y]=pt(g),w=g.dataset.w-11,me=[x-9,y-9,x+9,y+9];
+        const spots=[[0,0,x+11,y-12],[-(w+22),0,x-w-11,y-12],[-(w/2+11),-24,x-w/2,y-36],[-(w/2+11),24,x-w/2,y+12]];
+        const free=b=>!boxes.some(o=>o!==me&&!(o[0]===me[0]&&o[1]===me[1])&&b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+        const s=spots.find(([,,bx,by])=>free([bx,by,bx+w,by+24]))||spots[0];
+        g.querySelector(".lab").setAttribute("transform",`translate(${s[0]},${s[1]})`);
+        const hit=!free([s[2],s[3],s[2]+w,s[3]+24]);g.classList.toggle("hid",hit);if(!hit)boxes.push([s[2],s[3],s[2]+w,s[3]+24])});
       if(vb.w<W0*.5){const c0=Math.max(0,Math.floor(vb.x/DZ)),c1=Math.min(DC-1,Math.floor((vb.x+vb.w)/DZ)),r0=Math.max(0,Math.floor(vb.y/DZ)),r1=Math.min(DR-1,Math.floor((vb.y+vb.h)/DZ));
         for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const i=r*DC+c+1;if(!detail.has(i)){detail.add(i);tile(tl1,DS,i,c,r).addEventListener("error",e=>e.target.remove())}}}};
     const set=()=>{vb.w=Math.min(W0,Math.max(W0/12,vb.w));vb.h=vb.w*H0/W0;vb.x=Math.min(W0-vb.w,Math.max(0,vb.x));vb.y=Math.min(H0-vb.h,Math.max(0,vb.y));svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);place()};
@@ -535,7 +544,7 @@ function buildHome(){
   const chapLinks=r=>{const chs=(r.match(/[IVXL]+/g)||[]);return chs.length?`<div class="go">${chs.map(x=>{const c=flat.find(y=>y.roman===x);return c?`<a href="#ch-${c.n}">Chapitre ${x} : ${esc(c.title)}</a>`:""}).join("")}</div>`:""};
   const reveal=()=>{panel.classList.remove("flash");void panel.offsetWidth;panel.classList.add("flash");
     const r=panel.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)panel.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});panel.focus({preventScroll:true})};
-  document.querySelectorAll(".map .z").forEach(g=>{g.addEventListener("click",()=>{const i=D.markers.findIndex(m=>m.name===g.dataset.n);if(i>=0)pick(i);else show(g.dataset.n)});g.addEventListener("pointerenter",()=>g.parentNode.append(g));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();g.dispatchEvent(new MouseEvent("click"))}})});
+  document.querySelectorAll(".map .z").forEach(g=>{g.addEventListener("click",()=>{const i=D.markers.findIndex(m=>m.name===g.dataset.n);if(i>=0)pick(i);else show(g.dataset.n)});g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();g.dispatchEvent(new MouseEvent("click"))}})});
   const dims=document.getElementById("dims");
   dims.innerHTML=D.dims.map((d,i)=>`<button data-d="${i}">${esc(d.name)}</button>`).join("");
   dims.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -574,8 +583,8 @@ function buildFrise(){
 
 // Illustrations : images du jeu (monstres et boss) affichées depuis DofusDB, rien n'est copié dans le projet.
 // chapitre -> [[gfxId, légende, début de titre de section (vide = après l'introduction)]]
-const ART={1:[[1286,"Esprit de Bolgrot","Le piège de Djaul"]],3:[[1789,"Grougalorasalar","Grougalorasalar"]],
-  8:[[650,"Dark Vlad","Le Dofus Émeraude"],[459,"Minotot","Le Dofus Pourpre"],[1298,"Furye","Le Dofus Turquoise"],[1795,"Crocoburio","Le Dofus Ébène"],[2678,"Tiama","La Source"],[2694,"Zuhul le Gardien","La Source"]],
+const ART={1:[[1286,"Esprit de Bolgrot","Le piège de Djaul"]],2:[[1080,"Reflet de Prysmaradoth","Le dragon qui porte un monde"]],3:[[1789,"Grougalorasalar","Grougalorasalar"]],
+  8:[[650,"Dark Vlad","Le Dofus Émeraude"],[459,"Minotot","Le Dofus Pourpre"],[1298,"Furye","Le Dofus Turquoise"],[1634,"Hyrkul","Le Dofus Ivoire"],[1795,"Crocoburio","Le Dofus Ébène"],[2678,"Tiama","La Source"],[2694,"Zuhul le Gardien","La Source"]],
   9:[[55,"Hell Mina","Hell Mina"]],10:[[650,"Dark Vlad","Le Dark Vlad"]],12:[[177,"Maître Corbac",""]],
   13:[[1002,"Ombre",""],[1497,"Kalisthe","Kalisthe"]],14:[[1808,"Avatar des Nordes","Le choix et le combat"]],
   15:[[2123,"Manifestation du Wukin","Le Wukin"],[2116,"Manifestation du Wukang","Le Wukin"]],
@@ -584,12 +593,24 @@ const ART={1:[[1286,"Esprit de Bolgrot","Le piège de Djaul"]],3:[[1789,"Grougal
   19:[[2243,"Cauchemar des Ravageurs","Le Cauchemar des Ravageurs"],[2229,"Entropix","Entropix"]],
   21:[[1786,"Rathrosk","Rathrosk dans le futur"]],22:[[2192,"Kabahal","Le chaman possédé"]],
   29:[[2408,"Silvosse","La trahison"]],30:[[1745,"Rathrosk",""]],38:[[1805,"Avatar de Septange","Septange"]]};
+// Recadre le personnage dans son médaillon : les images du jeu laissent parfois beaucoup de vide autour.
+function frameSprite(im){try{
+  const W=im.naturalWidth,H=im.naturalHeight,c=document.createElement("canvas");c.width=W;c.height=H;
+  const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,W,H).data;
+  // contour du personnage : pixels bien opaques, en ignorant les 1 % les plus excentrés (poussières, reflets)
+  const xs=[],ys=[];for(let y=0;y<H;y++)for(let i=0;i<W;i++)if(d[(y*W+i)*4+3]>128){xs.push(i);ys.push(y)}
+  if(xs.length<40)return;xs.sort((u,v)=>u-v);ys.sort((u,v)=>u-v);const q=(a,f)=>a[Math.floor(f*(a.length-1))];
+  const l=q(xs,.01),r=q(xs,.99),t=q(ys,.01),b=q(ys,.99);const side=Math.max(W/1.7,(Math.max(r-l,b-t)+1)*1.18);       // zoom au plus ×1,7 pour rester net
+  const cx=(l+r)/2,cy=(t+b)/2,L=Math.min(Math.max(0,cx-side/2),W-side),T=Math.min(Math.max(0,cy-side/2),H-side);
+  if(side>=W*.97)return;const p=v=>(100*v/W).toFixed(1)+"%";
+  im.style.objectViewBox=`inset(${p(T)} ${p(W-L-side)} ${p(H-T-side)} ${p(L)})`}catch(e){}}
 function addArt(n,read){const list=ART[n];if(!list)return;
   const fold=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(),groups=new Map();
   list.forEach(a=>{const k=a[2];if(!groups.has(k))groups.set(k,[]);groups.get(k).push(a)});
   groups.forEach((arr,sec)=>{const fig=document.createElement("figure");fig.className=arr.length>2?"art row":"art";
-    fig.innerHTML=arr.map(([g,cap])=>`<div class="pt"><img src="https://api.dofusdb.fr/img/monsters/${g}.png" alt="${esc(cap)}, tel qu'il apparaît en jeu" loading="lazy"><span>${esc(cap)}</span></div>`).join("");
-    fig.querySelectorAll("img").forEach(im=>im.addEventListener("error",()=>{im.parentNode.remove();if(!fig.querySelector(".pt"))fig.remove()}));
+    fig.innerHTML=arr.map(([g,cap])=>`<div class="pt"><img src="https://api.dofusdb.fr/img/monsters/${g}.png" crossorigin="anonymous" alt="${esc(cap)}, tel qu'il apparaît en jeu" loading="lazy"><span>${esc(cap)}</span></div>`).join("");
+    fig.querySelectorAll("img").forEach(im=>{im.addEventListener("error",()=>{im.parentNode.remove();if(!fig.querySelector(".pt"))fig.remove()});
+      im.addEventListener("load",()=>frameSprite(im),{once:true})});
     const h=sec&&[...read.querySelectorAll("h2")].find(x=>fold(x.textContent).startsWith(fold(sec)));
     const at=h||read.querySelector("p.lead");if(at)at.after(fig);else (read.querySelector(".places")||read.querySelector(".mtoc")||read.querySelector("header.banner"))?.after(fig)});
   read.querySelector(".pn")?.insertAdjacentHTML("beforebegin",`<p class="credit">Illustrations : images du jeu © Ankama, affichées depuis DofusDB.</p>`)}

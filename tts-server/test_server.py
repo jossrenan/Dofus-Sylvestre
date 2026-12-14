@@ -57,6 +57,22 @@ check("en-tête CORS pour la page", h.get("Access-Control-Allow-Origin") == "htt
 s, h, b = call("/tts", {"text": "Rêve le monde, mortel.", "voice": "estelle"})
 check("POST /tts renvoie un WAV", s == 200 and h.get("Content-Type") == "audio/wav" and b[:4] == b"RIFF" and len(b) > 10000)
 
+# Phrase longue sans ponctuation (Astrubien parano) : découpée avant Pocket TTS, aucun mot sauté.
+import logging  # noqa: E402
+LONG = ("… Tu savais que le zaap d'Astrub était connecté à une cité lointaine habitée par des "
+        "Crocodailles invisibles qui aiment la chair fraîche ? La milice ne fait rien, alors c'est moi qui monte la garde !")
+pieces = server.split_long(LONG)
+check("phrase longue découpée en morceaux courts", len(pieces) >= 3 and all(len(t) <= server.MAX_PIECE for t, _ in pieces))
+check("découpe devant « qui », pas au milieu d'un groupe", pieces[1][0].startswith("qui aiment"))
+warned = []
+class _Catch(logging.Handler):
+    def emit(self, record):
+        if "skip words" in record.getMessage():
+            warned.append(record.getMessage())
+logging.getLogger("pocket_tts").addHandler(_Catch())
+s, h, b = call("/tts", {"text": LONG, "voice": "alba"})
+check("phrase longue lue sans avertissement « mots sautés »", s == 200 and b[:4] == b"RIFF" and not warned)
+
 s, h, b = call("/tts", {"text": "Bonjour.", "voice": "estelle"}, origin="https://exemple.com")
 check("autre site refusé (403)", s == 403)
 

@@ -86,6 +86,43 @@ MAX_TEXT = 600                       # la page envoie une phrase à la fois
 NAME_RE = re.compile(r"^[\w\-]{1,64}$")
 
 
+# Pocket TTS ne coupe le texte qu'aux fins de phrase et saute des mots au-delà d'environ
+# 50 jetons (~130 caractères) : « Tu savais que le zaap d'Astrub était connecté à une cité
+# lointaine habitée par des Crocodailles invisibles qui aiment la chair fraîche ? » perdait
+# des mots. Les phrases trop longues sont donc coupées avant : aux virgules d'abord, sinon
+# devant un mot de liaison, sinon au blanc le plus proche du milieu.
+MAX_PIECE = 115
+_LIAISON = re.compile(r"\s(?=(?:qui|que|qu'|dont|où|et|mais|ou|car|donc|pour|parce|lorsque|quand|si|comme|avec|sans)\b)", re.I)
+
+
+def split_long(text: str, limit: int = MAX_PIECE) -> list[tuple[str, bool]]:
+    """Découpe en morceaux de `limit` caractères au plus. Chaque morceau dit s'il finit
+    une phrase ou une proposition (pause plus longue après)."""
+    out: list[tuple[str, bool]] = []
+    for sent in re.findall(r"[^.!?…]+(?:[.!?…]+[»\"')\]]*|$)", text):
+        sent = sent.strip()
+        if sent:
+            _cut(sent, limit, out)
+    return out
+
+
+def _cut(t: str, limit: int, out: list) -> None:
+    if len(t) <= limit:
+        out.append((t, True)); return
+    mid = len(t) / 2
+    cand = [m.end() for m in re.finditer(r"[,;:]\s", t)]               # virgules
+    if not cand:
+        cand = [m.start() for m in _LIAISON.finditer(t)]                # mots de liaison
+    cand = [c for c in cand if 15 <= c <= len(t) - 15]
+    if not cand:
+        cand = [m.start() for m in re.finditer(r"\s", t) if 15 <= m.start() <= len(t) - 15]
+    if not cand:
+        out.append((t, True)); return
+    c = min(cand, key=lambda c: abs(c - mid))
+    _cut(t[:c].strip(), limit, out)
+    _cut(t[c:].strip(), limit, out)
+
+
 class Engine:
     def __init__(self, language: str, quantize: bool):
         t = time.time()
@@ -209,12 +246,19 @@ class Engine:
         if voice in self.piper.voices:
             with self.lock:
                 return self.piper.synthesize(text, voice)
+        pieces = split_long(text)
+        sr = self.model.sample_rate
+        parts = []
         with self.lock:
             state = self.voice_state(voice)
-            audio = self.model.generate_audio(state, text)
-        pcm = (np.clip(audio.numpy(), -1.0, 1.0) * 32767).astype(np.int16)
+            for i, (piece, _) in enumerate(pieces or [(text, True)]):
+                if i:
+                    parts.append(np.zeros(int(sr * 0.12), dtype=np.float32))
+                parts.append(self.model.generate_audio(state, piece).numpy())
+        audio = np.concatenate(parts)
+        pcm = (np.clip(audio, -1.0, 1.0) * 32767).astype(np.int16)
         buf = io.BytesIO()
-        scipy.io.wavfile.write(buf, self.model.sample_rate, pcm)
+        scipy.io.wavfile.write(buf, sr, pcm)
         return buf.getvalue()
 
 

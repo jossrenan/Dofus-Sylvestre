@@ -501,6 +501,7 @@ function findDialogue(frame) {
   const mask = new Uint8Array(gw * gh);
   for (let i = 0; i < gw * gh; i++) mask[i] = dark(p[i * 4], p[i * 4 + 1], p[i * 4 + 2]) ? 1 : 0;
   const seen = new Uint8Array(gw * gh);
+  const near = (k, m) => Math.abs(p[k * 4] - p[m * 4]) <= 14 && Math.abs(p[k * 4 + 1] - p[m * 4 + 1]) <= 14 && Math.abs(p[k * 4 + 2] - p[m * 4 + 2]) <= 14;
   const parts = [];
   for (let s = 0; s < gw * gh; s++) {
     if (!mask[s] || seen[s]) continue;
@@ -513,7 +514,9 @@ function findDialogue(frame) {
         const nx = x + dx, ny = y + dy;
         if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue;
         const m = ny * gw + nx;
-        if (mask[m] && !seen[m]) { seen[m] = 1; q.push(m); }
+        // voisin de teinte proche seulement : un décor presque noir collé à la bulle
+        // (la Source, les grottes) ne se fond plus avec elle
+        if (mask[m] && !seen[m] && near(k, m)) { seen[m] = 1; q.push(m); }
       }
     }
     // Un panneau de dialogue est un rectangle sombre presque plein (le texte blanc et la pointe
@@ -553,9 +556,23 @@ function parchment(r, g, b) {
 function locateNameBanner(pix, W, H, z) {
   // bord haut réel du panneau, mesuré sur une colonne à gauche du bandeau
   const px = Math.round(z.x + z.w * 0.08);
+  // On part de l'intérieur du panneau (40 px sous le haut de la zone) et on remonte tant que la
+  // teinte reste celle du fond de bulle : un décor sombre au-dessus (eau de la Source, grottes)
+  // est séparé par le liseré clair et n'est plus pris pour le bord du panneau.
+  const at = y => { const i = (y * W + px) * 4; return [pix[i], pix[i + 1], pix[i + 2]]; };
+  const y0 = Math.min(H - 1, z.y + 40);
   let top = -1;
-  for (let y = Math.max(0, z.y); y < Math.min(H, z.y + 40); y++) {
-    const i = (y * W + px) * 4; if (dark(pix[i], pix[i + 1], pix[i + 2])) { top = y; break; }
+  if (dark(...at(y0))) {
+    top = y0;
+    for (let y = y0 - 1; y >= Math.max(0, z.y - 4); y--) {
+      const a = at(y), b = at(y + 1);
+      if (!dark(...a) || Math.abs(a[0] - b[0]) > 10 || Math.abs(a[1] - b[1]) > 10 || Math.abs(a[2] - b[2]) > 10) break;
+      top = y;
+    }
+  } else {
+    for (let y = Math.max(0, z.y); y < Math.min(H, z.y + 40); y++) {
+      const i = (y * W + px) * 4; if (dark(pix[i], pix[i + 1], pix[i + 2])) { top = y; break; }
+    }
   }
   if (top < 0) return null;
   const rows = [];

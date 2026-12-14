@@ -77,7 +77,7 @@ Plan complet : [docs/plan_choix_des_voix.md](docs/plan_choix_des_voix.md).
 - Qualité : UTMOS (utmos-pytorch, MIT) prédit une note d'écoute de 1 à 5. Les voix sous 2 ne sont plus attribuées, celles à 2,5 ou plus passent d'abord.
 - Âge et sexe : modèle d'audEERING (wav2vec2, licence CC BY-NC-SA 4.0, usage non commercial). Le sexe est voté entre le corpus, le modèle et la hauteur ; il ne reste que 4 voix « à confirmer ».
 - Côté PNJ, l'âge est repris du nom quand il le dit (« Vieux… », « Jeune… », « Grand-mère… »). Tes notes de l'atelier restent prioritaires.
-- Case « Accepter les voix à accent étranger » : les voix Pocket à accent sont nettement mieux notées que les voix françaises de Piper.
+- Case « Accepter les voix à léger accent étranger » (cochée par défaut) : les voix Pocket à accent sont mieux notées et bien plus claires que les voix Piper MLS ; sans elles, il ne reste que 5 voix assez claires.
 
 ## Raccourcis clavier
 
@@ -120,5 +120,7 @@ Dans la page, choisis le moteur « Pocket TTS ». Si le serveur n'est pas lancé
 Crédits : Pocket TTS par [Kyutai](https://github.com/kyutai-labs/pocket-tts), code sous licence MIT, modèle sous licence CC BY 4.0. Voix : [kyutai/tts-voices](https://huggingface.co/kyutai/tts-voices) (licences par voix : CC0, CC BY 4.0 ; certaines, comme cosette ou jean, sont CC BY-NC 4.0, donc pour un usage non commercial seulement). Voix françaises CML-TTS : CC BY 4.0.
 
 ## Carte
+
+Les icônes des Dofus (accueil, sommaire, bannières, schémas) sont les icônes officielles du jeu, affichées depuis DofusDB au chargement de la page : aucune image n'est copiée dans le projet, et hors ligne des œufs dessinés les remplacent.
 
 Le site a une carte originale du Monde des Douze, construite à partir des coordonnées du jeu (section « Carte »). Aucune image de carte d'Ankama n'est copiée dans le projet. L'ancienne section qui intégrait dofus-maps.com a été retirée : la carte ne s'y affichait pas.

@@ -386,7 +386,11 @@ def identify(name: str, text: str):
             # Le message dit qui parle : utile quand le nom est mal lu, pas lu, ou rattaché au mauvais PNJ.
             if m and _index["ready"] and (not prof or m["id"] not in prof["_messages"]):
                 by_msg = npc_from_message(m["id"], name)
-                if by_msg:
+                # Une réplique banale (« Bonjour ») peut appartenir à plusieurs PNJ : le message ne
+                # remplace un nom reconnu que si son PNJ est plus proche du nom lu.
+                closer = by_msg and (not prof or lev_ratio(name_key(name), name_key(by_msg["nom"]))
+                                     < lev_ratio(name_key(name), name_key(prof["nom"])))
+                if closer:
                     prof = by_msg
                     out["pnj"] = {k: v for k, v in prof.items() if not k.startswith("_")}
                     out["pnj"]["source"] = "message"

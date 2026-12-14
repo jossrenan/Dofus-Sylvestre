@@ -161,6 +161,8 @@ try:
     dofusdb.build_index()
     r = dofusdb.identify("", "Rêve le monde, mortel. Ignore ce pâle reflet que l'on nomme réalité")
     check("PNJ retrouvé par son message sans nom lu (Draconiros)", (r["pnj"] or {}).get("nom") == "Draconiros")
+    r = dofusdb.identify("Draconiros", "Bonjour.")
+    check("réplique banale : le nom bien lu est gardé", (r["pnj"] or {}).get("nom") == "Draconiros")
     r = dofusdb.identify("ire Hyl", "")
     check("nom abîmé retrouvé dans l'index (Sire Hyl)", (r["pnj"] or {}).get("nom") == "Sire Hyl")
 except OSError:

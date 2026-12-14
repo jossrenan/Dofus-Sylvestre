@@ -23,7 +23,7 @@ Gardez ensuite le dossier à cet endroit : les voix en dépendent.
 Dans le dossier, double-cliquez sur **Installer.bat**.
 
 - Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur **Informations complémentaires**, puis **Exécuter quand même**.
-- L'installation télécharge Python (si besoin), les bibliothèques et les voix. Comptez **10 à 20 minutes** et **environ 1,5 Go**.
+- L'installation télécharge Python (si besoin), les bibliothèques et les voix. Comptez **10 à 20 minutes** : environ **950 Mo à télécharger** (1,5 Go sur le disque).
 - À la fin, répondez **O** pour que les voix démarrent avec Windows (conseillé).
 
 ## 4. Jouer

@@ -15,7 +15,7 @@ function Ok($texte) { Write-Host "      $texte" -ForegroundColor Green }
 
 try {
     Write-Host 'Installation des voix des PNJ (Dofus Sylvestre)' -ForegroundColor Cyan
-    Write-Host 'Comptez 10 à 20 minutes et environ 1,5 Go de téléchargement la première fois.'
+    Write-Host 'Comptez 10 à 20 minutes : environ 950 Mo à télécharger, 1,5 Go sur le disque.'
 
     # 1. Python 3.12 -------------------------------------------------------------------------
     Etape 1 'Python 3.12'
@@ -47,9 +47,8 @@ try {
 
     # 3. Bibliothèques -------------------------------------------------------------------------
     Etape 3 'Bibliothèques des voix (la plus longue étape)'
-    & $vpy -m pip install --disable-pip-version-check -q --upgrade pip
     Write-Host '      Téléchargement et installation (5 à 15 minutes) : la fenêtre peut sembler figée, patientez.'
-    & $vpy -m pip install --disable-pip-version-check -q -r (Join-Path $PSScriptRoot 'tts-server\requirements.txt')
+    & $vpy -m pip install --disable-pip-version-check --no-cache-dir -q -r (Join-Path $PSScriptRoot 'tts-server\requirements.txt')
     if ($LASTEXITCODE) { throw 'Installation des bibliothèques impossible (connexion internet ?).' }
     Ok 'Installées.'
 

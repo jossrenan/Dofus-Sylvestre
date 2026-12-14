@@ -253,7 +253,12 @@ function findDialogue(frame) {
         if (mask[m] && !seen[m]) { seen[m] = 1; q.push(m); }
       }
     }
-    if (n >= 150 && y1 < gh * 0.8) parts.push({ n, x1, y1, x2, y2 });
+    // Un panneau de dialogue est un rectangle plein de bleu nuit, large et assez haut,
+    // situé au-dessus du bas de l'écran (où se trouve le chat).
+    const bw = x2 - x1 + 1, bh = y2 - y1 + 1;
+    if (n / (bw * bh) >= 0.8 && bw * step >= 350 && bh * step >= 60 && y2 < gh * 0.8) {
+      parts.push({ n, x1, y1, x2, y2 });
+    }
   }
   if (!parts.length) return null;
   const x1 = Math.min(...parts.map(r => r.x1)), y1 = Math.min(...parts.map(r => r.y1));

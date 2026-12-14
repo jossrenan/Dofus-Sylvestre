@@ -18,10 +18,11 @@ HOSTS = {f"localhost:{PORT}", f"127.0.0.1:{PORT}"}
 FILES = {
     "/Site_lore_Dofus_Sylvestre.html": "Site_lore_Dofus_Sylvestre.html",
     "/prototype-ocr/": "prototype-ocr/index.html",
+    "/prototype-web/": "prototype-web/index.html",
     "/prototype-ocr/index.html": "prototype-ocr/index.html",
     "/prototype-ocr/personnages.json": "prototype-ocr/personnages.json",
 }
-REDIRECTS = {"/": "/Site_lore_Dofus_Sylvestre.html", "/prototype-ocr": "/prototype-ocr/"}
+REDIRECTS = {"/": "/Site_lore_Dofus_Sylvestre.html", "/prototype-ocr": "/prototype-ocr/", "/prototype-web": "/prototype-web/"}
 
 
 class Handler(BaseHTTPRequestHandler):

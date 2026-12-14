@@ -11,6 +11,12 @@ Livret, récit court, site hors ligne, carte mentale des personnages et plan d'u
 
 Sans compte Hugging Face, tes amis ont 156 voix (27 Pocket TTS + 129 Piper) : les 35 voix enregistrées `fr-01` à `fr-35` demandent une connexion Hugging Face (voir plus bas).
 
+## Prototype sans installation (voix dans le navigateur)
+
+`prototype-web/` (http://localhost:8000/prototype-web/) fabrique les voix Piper dans la page elle-même : piper-phonemize (espeak-ng) en WebAssembly et onnxruntime-web, modèles téléchargés depuis Hugging Face puis gardés par le navigateur. DofusDB est interrogé directement depuis la page (l'API autorise les autres sites). Aucun serveur de voix : une fois hébergée sur un site statique, la page marcherait avec un simple lien.
+
+Mesures sur ce PC, un seul cœur : premier chargement d'un modèle 4 à 11 s (60 à 76 Mo, une fois) ; ensuite une phrase de 100 caractères est calculée en 1,2 à 1,6 s pour environ 6 s d'audio (3 à 4,5 fois le temps réel). Voix testées : Siwis, Jessica, Pierre, Gilles et des lecteurs MLS (choix du lecteur par numéro). Limites : pas de voix Pocket TTS ni de raccourcis qui marchent pendant le jeu.
+
 ## Démarrage rapide
 
 1. Les serveurs (site et voix) démarrent seuls à l'ouverture de la session Windows. Sinon, double-clique sur `Lancer_le_site.bat`.

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype : voix Piper dans le navigateur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#e9b949;--teal:#4fd6c8;--ink:#ece6d8;--mute:#a9b4c2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at top,#1d2a3a,#0d121a 70%);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;min-height:100vh}
+main{max-width:860px;margin:0 auto;padding:32px 18px 60px}
+h1,h2{font-family:Cinzel,serif;color:#f3d27a;font-variant:small-caps;line-height:1.1}
+h1{font-size:clamp(30px,5vw,44px);margin:0 0 .3em}h2{font-size:24px;margin:0 0 .4em}
+.card{background:linear-gradient(180deg,#1e2734,#171e29);border:1px solid #c9a24a70;border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 14px 40px #0007}
+p.mute{color:var(--mute);margin:.2em 0 .8em}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:10px 0}
+label{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,input,textarea,button{font:inherit;font-size:16px;color:var(--ink);background:#0f151e;border:1px solid #c9a24a80;border-radius:10px;padding:9px 12px;min-height:44px}
+textarea{width:100%;min-height:90px;resize:vertical}
+button{cursor:pointer;background:#232d3b}button.solid{background:linear-gradient(180deg,#f1c96a,#d9a43c);color:#1b1206;font-weight:600;border-color:#f1c96a}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.bar{height:10px;border-radius:6px;background:#0f151e;border:1px solid #c9a24a50;overflow:hidden;flex:1 1 200px}.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:6px 8px;border-bottom:1px solid #ffffff14;text-align:left}th{color:var(--gold);font-weight:600}
+#log{font-size:14px;color:var(--mute);white-space:pre-wrap}
+.ok{color:#7be0a5}.ko{color:#ff9d8a}
+</style>
+</head>
+<body>
+<main>
+<h1>Voix Piper dans le navigateur</h1>
+<p class="mute">Prototype : les voix sont fabriquées dans cette page, sans serveur de voix ni installation. Le premier essai d'une voix télécharge son modèle (60 à 75 Mo), gardé ensuite par le navigateur.</p>
+
+<section class="card" aria-labelledby="h1v">
+  <h2 id="h1v">Essayer une voix</h2>
+  <div class="row">
+    <label>Voix <select id="voice"></select></label>
+    <label>Vitesse <input type="range" id="rate" min="0.7" max="1.5" step="0.05" value="1"></label>
+  </div>
+  <textarea id="text" aria-label="Texte à lire">Bienvenue à Astrub, aventurier ! Les Bouftous rôdent près des champs, et Ganymède t'attend à Incarnam.</textarea>
+  <div class="row">
+    <button id="speak" class="solid" type="button">Parler</button>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div><span id="progtxt" class="mute"></span>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="h2v">
+  <h2 id="h2v">Réplique d'un PNJ (DofusDB, depuis le navigateur)</h2>
+  <div class="row">
+    <label>PNJ <input id="npc" value="Ganymède" size="22"></label>
+    <button id="fetchNpc" type="button">Chercher et lire</button>
+  </div>
+  <p id="npcOut" class="mute" aria-live="polite"></p>
+</section>
+
+<section class="card" aria-labelledby="h3v">
+  <h2 id="h3v">Mesures</h2>
+  <table><thead><tr><th>Voix</th><th>Caractères</th><th>Sons</th><th>Calcul</th><th>Durée audio</th><th>Vitesse</th></tr></thead><tbody id="meas"></tbody></table>
+  <p id="log" aria-live="polite"></p>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize.js"></script>
+<script>
+{
+const HF = "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/";
+const PHON = "https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize";
+// Voix retenues : les quatre « claires » du projet, puis quelques lecteurs MLS.
+const VOICES = [
+  ["siwis", "Siwis (femme)", "siwis/medium/fr_FR-siwis-medium", null],
+  ["jessica", "Jessica (femme)", "upmc/medium/fr_FR-upmc-medium", "jessica"],
+  ["pierre", "Pierre (homme)", "upmc/medium/fr_FR-upmc-medium", "pierre"],
+  ["gilles", "Gilles (homme)", "gilles/low/fr_FR-gilles-low", null],
+  ["mls-1840", "MLS 1840", "mls/medium/fr_FR-mls-medium", "1840"],
+  ["mls-3698", "MLS 3698", "mls/medium/fr_FR-mls-medium", "3698"],
+  ["mls-12899", "MLS 12899", "mls/medium/fr_FR-mls-medium", "12899"],
+];
+const $ = id => document.getElementById(id);
+$("voice").innerHTML = VOICES.map(v => `<option value="${v[0]}">${v[1]}</option>`).join("");
+const log = t => { $("log").textContent = t + "\n" + $("log").textContent };
+ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
+ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
+
+// Téléchargement avec progression, gardé dans le cache du navigateur (Cache API).
+async function getBytes(url, label) {
+  let cache = null;
+  try { cache = await caches.open("piper-voix-v1") } catch (e) {}
+  const hit = cache && await cache.match(url);
+  if (hit) return new Uint8Array(await hit.arrayBuffer());
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${label} : HTTP ${r.status}`);
+  const total = +r.headers.get("Content-Length") || 0, reader = r.body.getReader(), parts = [];
+  let got = 0;
+  for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length;
+    $("prog").style.width = total ? (got / total * 100) + "%" : "50%";
+    $("progtxt").textContent = `${label} : ${(got / 1e6).toFixed(1)}${total ? " / " + (total / 1e6).toFixed(1) : ""} Mo` }
+  const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length }
+  if (cache) try { await cache.put(url, new Response(buf)) } catch (e) { log("Cache indisponible : " + e.message) }
+  return buf;
+}
+
+const models = new Map();   // chemin -> {session, config}
+async function loadModel(path) {
+  if (models.has(path)) return models.get(path);
+  const t = performance.now();
+  const config = JSON.parse(new TextDecoder().decode(await getBytes(HF + path + ".onnx.json", "configuration")));
+  const bytes = await getBytes(HF + path + ".onnx", "modèle " + path.split("/").pop());
+  $("progtxt").textContent = "Préparation du modèle…";
+  const session = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
+  const m = { session, config }; models.set(path, m);
+  log(`Modèle ${path.split("/").pop()} prêt en ${((performance.now() - t) / 1000).toFixed(1)} s`);
+  return m;
+}
+
+// Texte -> sons, avec piper-phonemize (espeak-ng) compilé en WebAssembly.
+// Le module est créé une fois (18 Mo de données) puis réutilisé : ~15 ms par phrase au lieu d'~1 s.
+let phonMod = null, phonOut = null;
+async function phonemize(text, espeakVoice, idMap) {
+  if (!phonMod) phonMod = await createPiperPhonemize({
+    print: d => phonOut && phonOut(d), printErr: () => {},
+    locateFile: u => u.endsWith(".wasm") ? PHON + ".wasm" : u.endsWith(".data") ? PHON + ".data" : u,
+  });
+  let raw = null; phonOut = d => { raw = d };
+  phonMod.callMain(["-l", espeakVoice, "--input", JSON.stringify([{ text }]), "--espeak_data", "/espeak-ng-data"]);
+  phonOut = null;
+  if (!raw) throw new Error("découpage en sons impossible");
+  // Numéros recalculés avec la table du modèle (elle varie d'un modèle à l'autre), comme Piper :
+  // ^ au début, chaque son suivi du blanc _, $ à la fin.
+  const j = JSON.parse(raw), ph = j.phonemes && [].concat(...j.phonemes);
+  if (!ph || !idMap) return j.phoneme_ids;
+  const id = c => idMap[c] || [], ids = [...id("^"), ...id("_")];
+  for (const c of ph) { const x = idMap[c]; if (x) ids.push(...x, ...id("_")) }
+  ids.push(...id("$"));
+  return ids;
+}
+
+let ctx = null, busy = false;
+async function speak(text, voiceKey) {
+  if (busy) return; busy = true; $("speak").disabled = $("fetchNpc").disabled = true;
+  try {
+    const v = VOICES.find(x => x[0] === voiceKey), m = await loadModel(v[2]);
+    const c = m.config, rate = +$("rate").value;
+    const t0 = performance.now();
+    const ids = await phonemize(text, c.espeak.voice, c.phoneme_id_map);
+    const t1 = performance.now();
+    const feeds = {
+      input: new ort.Tensor("int64", BigInt64Array.from(ids.map(BigInt)), [1, ids.length]),
+      input_lengths: new ort.Tensor("int64", BigInt64Array.from([BigInt(ids.length)])),
+      scales: new ort.Tensor("float32", Float32Array.from([c.inference.noise_scale, c.inference.length_scale / rate, c.inference.noise_w])),
+    };
+    if (c.num_speakers > 1) feeds.sid = new ort.Tensor("int64", BigInt64Array.from([BigInt(c.speaker_id_map[v[3]] ?? 0)]));
+    const out = await m.session.run(feeds);
+    const pcm = out.output.data, t2 = performance.now();
+    const sr = c.audio.sample_rate, secs = pcm.length / sr;
+    ctx = ctx || new AudioContext();
+    const buf = ctx.createBuffer(1, pcm.length, sr); buf.copyToChannel(pcm, 0);
+    const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); src.start();
+    const calc = (t2 - t0) / 1000;
+    $("meas").insertAdjacentHTML("afterbegin", `<tr><td>${v[1]}</td><td>${text.length}</td><td>${ids.length}</td><td>${calc.toFixed(2)} s <span class="mute">(sons ${((t1 - t0) / 1000).toFixed(2)})</span></td><td>${secs.toFixed(1)} s</td><td class="${secs / calc > 1 ? "ok" : "ko"}">×${(secs / calc).toFixed(1)}</td></tr>`);
+    $("progtxt").textContent = "Lecture…"; $("prog").style.width = "100%";
+  } catch (e) { log("Erreur : " + e.message); $("progtxt").textContent = "Erreur"; console.error(e) }
+  finally { busy = false; $("speak").disabled = $("fetchNpc").disabled = false }
+}
+$("speak").onclick = () => speak($("text").value.trim(), $("voice").value);
+
+// DofusDB appelé directement depuis la page (l'API autorise les autres sites).
+$("fetchNpc").onclick = async () => {
+  const name = $("npc").value.trim(); if (!name) return;
+  $("npcOut").textContent = "Recherche…";
+  try {
+    const q = new URLSearchParams({ "name.fr": name, "$limit": "1" });
+    const npc = (await (await fetch("https://api.dofusdb.fr/npcs?" + q)).json()).data[0];
+    if (!npc) { $("npcOut").textContent = "PNJ introuvable."; return }
+    const ids = (npc.dialogMessages || []).map(m => Array.isArray(m) ? m[0] : m).filter(Number.isFinite).slice(0, 5);
+    let line = "";
+    for (const id of ids) {
+      const r = await (await fetch(`https://api.dofusdb.fr/npc-messages?id=${id}`)).json();
+      line = r.data?.[0]?.message?.fr || ""; if (line) break;
+    }
+    line = line.replace(/<[^>]+>/g, "").replace(/#1/g, "aventurier").trim();
+    $("npcOut").textContent = line ? `${npc.name.fr} : « ${line} »` : `${npc.name.fr} trouvé, mais sans réplique lisible.`;
+    if (line) speak(line.slice(0, 400), $("voice").value);
+  } catch (e) { $("npcOut").textContent = "DofusDB injoignable : " + e.message }
+};
+log(`Prêt. Calcul sur ${ort.env.wasm.numThreads} cœur(s)${self.crossOriginIsolated ? "" : " (un seul sans isolation de la page)"}.`);
+}
+</script>
+</body>
+</html>

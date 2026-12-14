@@ -42,6 +42,12 @@
   <label class="opt">Vitesse <input type="range" id="rate" min="0.7" max="1.5" step="0.05" value="1"></label>
 </div>
 <div class="row">
+  <label class="opt">Didascalies (*…*)
+    <select id="narr"><option value="skip">Ne pas lire</option><option value="voice">Voix du narrateur</option></select>
+  </label>
+  <label class="opt">Voix du narrateur <select id="narrVoice"></select></label>
+</div>
+<div class="row">
   <button id="testVoice" type="button">Tester la voix</button>
   <button id="skip" type="button">Passer la phrase</button>
   <button id="stopVoice" type="button">Vider la file</button>
@@ -405,10 +411,19 @@ function remember(text) {
 }
 
 // Remet le texte OCR en phrases lisibles : lignes recollées, didascalies sans astérisques.
+// Renvoie des morceaux { text, narr } : narr = true pour une didascalie *…* (contexte, pas une réplique).
 function toSentences(text) {
-  const flat = text.replace(/-\n(?=\p{Ll})/gu, "").replace(/\s*\n\s*/g, " ")
-    .replace(/\*([^*]+)\*/g, (m, d) => d.trim().replace(/[.!?…]*$/, ".") + " ")   // *didascalie* → phrase à part
-    .replace(/\*/g, "").replace(/\s+/g, " ").trim();
+  const flat = text.replace(/-\n(?=\p{Ll})/gu, "").replace(/\s*\n\s*/g, " ").replace(/\s+/g, " ").trim();
+  const out = [];
+  for (const seg of flat.split(/(\*[^*]+\*)/)) {
+    const narr = /^\*[^*]+\*$/.test(seg);
+    const clean = seg.replace(/\*/g, "").trim();
+    if (clean) for (const s of splitSentences(clean)) out.push({ text: s, narr });
+  }
+  return out;
+}
+
+function splitSentences(flat) {
   const parts = flat.match(/[^.!?…]+[.!?…]+["»)]*|[^.!?…]+$/g) || [flat];
   const out = [];
   for (let p of parts.map(s => s.trim()).filter(Boolean)) {
@@ -427,7 +442,11 @@ function speakDialogue(text, force) {
   if (!text) return false;
   if (!force && alreadyRead(text)) return false;
   remember(text);
-  if ($("tts").checked) { queue.push(...toSentences(text)); speakNext(); }
+  if ($("tts").checked) {
+    const withNarr = $("narr").value === "voice";
+    queue.push(...toSentences(text).filter(it => !it.narr || withNarr));
+    speakNext();
+  }
   return true;
 }
 
@@ -435,9 +454,7 @@ function frenchVoices() {
   return speech.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith("fr"));
 }
 
-function fillVoices() {
-  const voices = frenchVoices(), sel = $("voice");
-  const saved = localStorage.getItem("voix");
+function fillSelect(sel, voices, pick) {
   sel.innerHTML = "";
   for (const v of voices) {
     const o = document.createElement("option");
@@ -447,14 +464,25 @@ function fillVoices() {
     const o = document.createElement("option"); o.textContent = "Aucune voix française trouvée"; sel.appendChild(o);
     return;
   }
-  // Par défaut : Denise (voix naturelle d'Edge), sinon une voix « Natural », sinon la première.
-  const pick = voices.find(v => v.name === saved) || voices.find(v => /Denise/i.test(v.name)) ||
-               voices.find(v => /Natural/i.test(v.name)) || voices[0];
   sel.value = pick.name;
 }
 
-function currentVoice() {
-  return frenchVoices().find(v => v.name === $("voice").value) || null;
+function fillVoices() {
+  const voices = frenchVoices();
+  if (!voices.length) { fillSelect($("voice"), voices); fillSelect($("narrVoice"), voices); return; }
+  // Personnages : Denise (voix naturelle d'Edge), sinon une voix « Natural », sinon la première.
+  const main = voices.find(v => v.name === localStorage.getItem("voix")) || voices.find(v => /Denise/i.test(v.name)) ||
+               voices.find(v => /Natural/i.test(v.name)) || voices[0];
+  // Narrateur : Henri si possible, sinon une autre voix que celle des personnages.
+  const narr = voices.find(v => v.name === localStorage.getItem("voixNarrateur")) || voices.find(v => /Henri/i.test(v.name)) ||
+               voices.find(v => v.name !== main.name && /Natural/i.test(v.name)) || voices.find(v => v.name !== main.name) || main;
+  fillSelect($("voice"), voices, main);
+  fillSelect($("narrVoice"), voices, narr);
+}
+
+function currentVoice(narr) {
+  const name = narr ? $("narrVoice").value : $("voice").value;
+  return frenchVoices().find(v => v.name === name) || null;
 }
 
 function updateQueueInfo() {
@@ -465,8 +493,9 @@ function updateQueueInfo() {
 function speakNext() {
   updateQueueInfo();
   if (speaking || !queue.length) return;
-  const u = new SpeechSynthesisUtterance(queue.shift());
-  const v = currentVoice();
+  const item = queue.shift();
+  const u = new SpeechSynthesisUtterance(item.text);
+  const v = currentVoice(item.narr);
   if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "fr-FR"; }
   u.rate = parseFloat($("rate").value);
   speaking = true;
@@ -482,8 +511,13 @@ $("voice").addEventListener("change", () => localStorage.setItem("voix", $("voic
 $("rate").value = localStorage.getItem("vitesse") || "1";
 $("rate").addEventListener("change", () => localStorage.setItem("vitesse", $("rate").value));
 $("testVoice").addEventListener("click", () => {
-  queue.push("Rêve le monde, mortel. Ignore ce pâle reflet que l'on nomme réalité."); speakNext();
+  queue.push({ text: "Rêve le monde, mortel. Ignore ce pâle reflet que l'on nomme réalité.", narr: false });
+  if ($("narr").value === "voice") queue.push({ text: "La voix de Draconiros résonne dans le rêve.", narr: true });
+  speakNext();
 });
+$("narrVoice").addEventListener("change", () => localStorage.setItem("voixNarrateur", $("narrVoice").value));
+$("narr").value = localStorage.getItem("didascalies") || "skip";
+$("narr").addEventListener("change", () => localStorage.setItem("didascalies", $("narr").value));
 $("skip").addEventListener("click", () => speech.cancel());       // passe à la phrase suivante
 $("stopVoice").addEventListener("click", () => { queue.length = 0; speech.cancel(); updateQueueInfo(); });
 $("forget").addEventListener("click", () => {

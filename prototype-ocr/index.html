@@ -501,7 +501,9 @@ function findDialogue(frame) {
   const mask = new Uint8Array(gw * gh);
   for (let i = 0; i < gw * gh; i++) mask[i] = dark(p[i * 4], p[i * 4 + 1], p[i * 4 + 2]) ? 1 : 0;
   const seen = new Uint8Array(gw * gh);
-  const near = (k, m) => Math.abs(p[k * 4] - p[m * 4]) <= 14 && Math.abs(p[k * 4 + 1] - p[m * 4 + 1]) <= 14 && Math.abs(p[k * 4 + 2] - p[m * 4 + 2]) <= 14;
+  // Teinte comparée à celle du premier pixel de la zone (pas au voisin) : le liseré clair de la
+  // bulle, mêlé au décor dans l'image réduite, ferait sinon un dégradé par lequel la zone déborde.
+  const near = (k, m) => Math.abs(p[k * 4] - p[m * 4]) <= 18 && Math.abs(p[k * 4 + 1] - p[m * 4 + 1]) <= 18 && Math.abs(p[k * 4 + 2] - p[m * 4 + 2]) <= 18;
   const parts = [];
   for (let s = 0; s < gw * gh; s++) {
     if (!mask[s] || seen[s]) continue;
@@ -514,9 +516,9 @@ function findDialogue(frame) {
         const nx = x + dx, ny = y + dy;
         if (nx < 0 || ny < 0 || nx >= gw || ny >= gh) continue;
         const m = ny * gw + nx;
-        // voisin de teinte proche seulement : un décor presque noir collé à la bulle
+        // teinte proche de la zone seulement : un décor presque noir collé à la bulle
         // (la Source, les grottes) ne se fond plus avec elle
-        if (mask[m] && !seen[m] && near(k, m)) { seen[m] = 1; q.push(m); }
+        if (mask[m] && !seen[m] && near(s, m)) { seen[m] = 1; q.push(m); }
       }
     }
     // Un panneau de dialogue est un rectangle sombre presque plein (le texte blanc et la pointe

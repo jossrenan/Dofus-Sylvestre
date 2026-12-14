@@ -311,6 +311,15 @@ function grabFrame() {
   return c;
 }
 
+// Ne garde que les lignes qui contiennent de vrais mots (au moins 3 lettres à la suite).
+function cleanText(raw) {
+  return raw.split("\n")
+    .map(l => l.trim())
+    .filter(l => /[A-Za-zÀ-ÿ]{3,}/.test(l))
+    .join("\n")
+    .trim();
+}
+
 async function tick() {
   if (busy || video.readyState < 2) return;
   const frame = grabFrame(); if (!frame) return;
@@ -323,9 +332,13 @@ async function tick() {
   busy = true;
   try {
     const w = await getWorker();
-    const rect = { x: z.x / frame.width, y: z.y / frame.height, w: z.w / frame.width, h: z.h / frame.height };
+    // On ignore le bandeau du haut (boutons ⋮ et ×) et la marge droite : seul le texte est lu.
+    const rect = {
+      x: z.x / frame.width, y: (z.y + z.h * 0.25) / frame.height,
+      w: (z.w * 0.94) / frame.width, h: (z.h * 0.75) / frame.height
+    };
     const { data } = await w.recognize(prepare(frame, rect));
-    const text = data.text.trim();
+    const text = cleanText(data.text);
     if (text && text !== lastText) {
       lastText = text;
       $("out").value += ($("out").value ? "\n\n" : "") + text;

@@ -9,6 +9,7 @@ Livret, récit court, site hors ligne, carte mentale des personnages et plan d'u
 - `Les_six_Dofus_primordiaux.pdf` : lore des six Dofus primordiaux
 - `Dofus_Sylvestre_arbre_des_prerequis.pdf` : arbre des quêtes prérequises
 - `Site_lore_Dofus_Sylvestre.html` : le site, un seul fichier hors ligne
+- `Lancer_le_site.bat` : double-clic pour ouvrir le site complet (lore + page « Voix des PNJ ») avec le serveur de voix, à l'adresse http://localhost:8000
 - `Personnages_Dofus_Sylvestre_mindmap.md` : carte mentale (Markmap)
 - `Plan_overlay_Dofus_lecture_vocale.md` : plan du futur overlay
 - `00_LIRE_EN_PREMIER_contexte_du_projet.md` : contexte pour reprendre le travail

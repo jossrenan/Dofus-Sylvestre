@@ -3,99 +3,183 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prototype OCR : dialogues Dofus</title>
+<title>Voix des PNJ : le chemin du Dofus Sylvestre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #1d1d1d; }
-  h1 { font-size: 1.4rem; }
-  .row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .75rem 0; }
-  button { padding: .5rem .9rem; border-radius: 6px; border: 1px solid #888; background: #f4f4f4; cursor: pointer; }
-  button:disabled { opacity: .5; cursor: default; }
-  textarea { width: 100%; box-sizing: border-box; min-height: 110px; font: 15px/1.5 Georgia, serif; padding: .6rem; }
-  #view { max-width: 100%; border: 1px solid #ccc; margin-top: .5rem; cursor: crosshair; touch-action: none; }
-  .hint { font-size: .9rem; color: #555; margin: .25rem 0 0; }
-  .stats { font-size: .9rem; color: #555; }
-  #npcTable { border-collapse: collapse; margin: .5rem 0 1rem; font-size: .95rem; }
-  #npcTable caption { text-align: left; color: #555; font-size: .9rem; padding-bottom: .3rem; }
-  #npcTable th, #npcTable td { border-bottom: 1px solid #ddd; padding: .3rem .6rem; text-align: left; }
-  #atelier { border: 1px solid #ccc; border-radius: 6px; padding: .5rem .8rem; margin: .75rem 0; }
-  #atelier summary { cursor: pointer; font-weight: bold; }
-  #atButtons button[aria-pressed="true"] { background: #1f4e79; color: #fff; }
-  .label { font-weight: 600; margin-top: 1rem; display: block; }
-  label.opt { font-size: .9rem; }
+/* Même charte que le site du lore : vert forêt, mousse, accent ocre ; Marcellus + Spectral. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#1b241d,#e6ece5);--mute:light-dark(#4f5c52,#a9baad);--forest:light-dark(#17331f,#12281a);--moss:light-dark(#e7efe2,#1a2a1f);--line:light-dark(#d3dccf,#2b3d30);--ocre:light-dark(#8f5a0c,#e8a845);--card:light-dark(#f6f9f3,#16221a);--gold:#e8a845}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Spectral,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15;margin:0 0 .5em}
+a{color:var(--ocre)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.skip{position:absolute;left:-999px;top:8px;z-index:9;background:var(--ocre);color:#fff;padding:10px 14px;border-radius:8px}.skip:focus{left:12px}
+.top{position:sticky;top:0;z-index:5;background:var(--forest);color:#eef3ea;border-bottom:1px solid #ffffff22}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px max(5vw,16px)}
+.top b{font-family:Marcellus,serif;font-weight:400;font-size:19px;margin-right:auto}
+.top b a{color:inherit;text-decoration:none}
+.top nav a{color:#eef3ea;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
+.top nav a[aria-current]{color:var(--gold);border-bottom:2px solid var(--gold)}
+.hero{background:var(--forest);color:#eef3ea;padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{max-width:36em;color:#d6e2d3;margin:.3em 0}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.live{background:#ffffff10;border:1px solid #ffffff22;border-radius:14px;padding:16px 18px}
+.live h2{font-size:20px;color:#fff;margin-bottom:.3em}
+.live .stats{color:#c9d8c5}
+.live .acts{margin-top:10px}
+.hero .btn{color:#eef3ea}
+.notice{background:var(--gold);color:#1b1206;border-radius:10px;padding:10px 14px;margin-top:14px}
+main{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2vw,24px)}
+.card.full{grid-column:1/-1}
+.card h2{font-size:clamp(22px,2.4vw,28px)}
+.card > p:first-of-type{color:var(--mute);margin-top:-.2em}
+.row{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin:.75rem 0}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;cursor:pointer;text-decoration:none}
+button:hover{border-color:var(--ocre)}
+button:disabled{opacity:.5;cursor:default}
+.btn.solid,button.solid{background:var(--gold);border-color:var(--gold);color:#1b1206}
+.hero button:not(.solid){background:#ffffff12;border-color:#ffffff55;color:#eef3ea}
+select,input:not([type]),input[type=text],textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:40px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--ocre);vertical-align:-3px}
+input[type=range]{accent-color:var(--ocre);vertical-align:middle}
+textarea{width:100%;min-height:110px;line-height:1.5;padding:.6rem}
+label.opt{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:16px}
+.stats,.hint{font-size:15px;color:var(--mute)}
+.hero .stats{color:#c9d8c5}
+.label{font-family:Marcellus,serif;font-size:18px;margin-top:1rem;display:block}
+kbd{font:14px/1 ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:var(--bg)}
+#view{max-width:100%;border:1px solid var(--line);border-radius:10px;margin-top:.5rem;cursor:crosshair;touch-action:none}
+.tablewrap{overflow-x:auto}
+#npcTable{border-collapse:collapse;margin:.5rem 0 0;width:100%;font-size:16px}
+#npcTable caption{text-align:left;color:var(--mute);font-size:15px;padding-bottom:.4rem}
+#npcTable th{font-family:Marcellus,serif;font-weight:400;text-align:left;border-bottom:2px solid var(--line);padding:.4rem .6rem}
+#npcTable td{border-bottom:1px solid var(--line);padding:.45rem .6rem;vertical-align:middle}
+#npcTable button{min-height:38px;padding:0 12px}
+#atelier > summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+#atelier > summary::-webkit-details-marker{display:none}
+#atelier > summary h2{margin:0}
+#atelier > summary::after{content:"Ouvrir";margin-left:auto;font-size:15px;color:var(--ocre)}
+#atelier[open] > summary::after{content:"Fermer"}
+#atCard{background:var(--moss);border-radius:12px;padding:12px 16px}
+#atName{font-family:Marcellus,serif;font-size:22px;font-weight:400}
+#atButtons{gap:8px}
+#atButtons span{color:var(--mute);margin-left:8px}
+#atButtons button{min-width:44px;padding:0 12px}
+#atButtons button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+details.tools{margin-top:1rem}
+details.tools > summary{cursor:pointer;color:var(--ocre);min-height:44px;display:flex;align-items:center}
+footer{background:var(--forest);color:#b9c9b6;font-size:15px;padding:22px max(5vw,16px)}
+footer a{color:var(--gold)}
+@media (max-width:800px){.hero .wrap{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<h1>Prototype OCR : lire un dialogue de Dofus</h1>
-<p>Étape 2 du plan. Chargez une capture de la bulle de dialogue (ou collez-la avec Ctrl+V), ou partagez votre fenêtre de jeu. La page prépare l'image puis lit le texte avec Tesseract.js, en français, dans votre navigateur. Rien n'est envoyé en ligne.</p>
+<a class="skip" href="#app">Aller au contenu</a>
+<header class="top"><div class="wrap"><b><a href="../Site_lore_Dofus_Sylvestre.html#accueil">Le chemin du Dofus Sylvestre</a></b>
+<nav aria-label="Site"><a href="../Site_lore_Dofus_Sylvestre.html#accueil">Accueil</a><a href="../Site_lore_Dofus_Sylvestre.html#carte">Carte</a><a href="../Site_lore_Dofus_Sylvestre.html#frise">Frise</a><a href="../Site_lore_Dofus_Sylvestre.html#personnages">Personnages</a><a href="../Site_lore_Dofus_Sylvestre.html#ch-1">Chapitres</a><a href="./" aria-current="page">Voix des PNJ</a></nav></div></header>
 
-<div class="row">
-  <input type="file" id="file" accept="image/*">
-  <button id="screen" type="button">Capturer une fenêtre</button>
-</div>
-<div class="row">
-  <label class="opt"><input type="checkbox" id="prep" checked> Préparer l'image (×2, niveaux de gris, contraste)</label>
-  <label class="opt"><input type="checkbox" id="invert"> Inverser (texte clair sur fond sombre)</label>
-</div>
-<div class="row">
-  <button id="run" type="button" disabled>Lire le texte</button>
-  <button id="reset" type="button">Zone : toute l'image</button>
-  <button id="watch" type="button">Surveiller la fenêtre Dofus</button>
-  <span id="status" class="stats" aria-live="polite">Chargez une image.</span>
-</div>
-<div class="row">
-  <label class="opt"><input type="checkbox" id="tts" checked> Lire à voix haute</label>
-  <label class="opt">Moteur
-    <select id="engine">
-      <option value="pocket">Serveur local (Pocket TTS + Piper, plus naturel)</option>
-      <option value="browser">Voix du navigateur (Edge)</option>
-    </select>
-  </label>
-  <span id="engineInfo" class="stats" aria-live="polite"></span>
-</div>
-<div class="row" id="pocketRow">
-  <label class="opt">Voix locale des personnages <select id="pocketVoice"></select></label>
-  <label class="opt">Voix locale du narrateur
-    <select id="pocketNarr"><option value="browser">Voix du navigateur</option></select>
-  </label>
-  <label class="opt">Voix <select id="voice"></select></label>
-  <label class="opt">Vitesse <input type="range" id="rate" min="0.7" max="1.5" step="0.05" value="1"></label>
-</div>
-<div class="row">
-  <label class="opt">Didascalies (*…*)
-    <select id="narr"><option value="skip">Ne pas lire</option><option value="voice">Voix du narrateur</option></select>
-  </label>
-  <label class="opt">Voix du narrateur <select id="narrVoice"></select></label>
-</div>
-<div class="row">
-  <label class="opt"><input type="checkbox" id="perNpc" checked> Une voix par personnage (nom lu dans le bandeau de la bulle)</label>
-  <label class="opt"><input type="checkbox" id="accents"> Accepter les voix à accent étranger (souvent mieux notées)</label>
-  <span id="npcInfo" class="stats" aria-live="polite"></span>
-</div>
-<table id="npcTable" hidden>
-  <caption>Personnages rencontrés : le sexe choisit la voix ; changez-le ou changez la voix si besoin.</caption>
-  <thead><tr><th scope="col">Personnage</th><th scope="col">Sexe et âge</th><th scope="col">Voix</th><th scope="col">Actions</th></tr></thead>
-  <tbody></tbody>
-</table>
-<div class="row">
-  <button id="testVoice" type="button">Tester la voix</button>
-  <button id="skip" type="button">Passer la phrase</button>
-  <button id="stopVoice" type="button">Vider la file</button>
-  <button id="forget" type="button">Oublier les dialogues lus</button>
-  <button id="export" type="button">Exporter les bulles lues (0)</button>
-  <span id="queueInfo" class="stats" aria-live="polite"></span>
-</div>
-<div class="row">
-  <span>Raccourcis (marchent aussi en jeu, via le serveur local) :</span>
-  <label class="opt">Passer la phrase <button type="button" id="keySkip" data-action="skip">Choisir…</button></label>
-  <label class="opt">Vider la file <button type="button" id="keyClear" data-action="clear">Choisir…</button></label>
-  <button type="button" id="keysReset">Retirer les raccourcis</button>
-  <span id="keysInfo" class="stats" aria-live="polite"></span>
-</div>
+<section class="hero" aria-labelledby="titre"><div class="wrap">
+  <div>
+    <h1 id="titre">Voix des PNJ</h1>
+    <p>Pendant que vous jouez, cette page lit les bulles de dialogue de Dofus et les fait parler : une voix par personnage, choisie d'après son sexe, son âge et sa stature, avec le texte exact du jeu quand il est connu.</p>
+    <p>Tout se passe sur votre ordinateur : la lecture de l'écran dans le navigateur, les voix dans le serveur local.</p>
+    <p id="fileNotice" class="notice" hidden>Ouverte comme fichier, la page ne peut pas joindre le serveur de voix. Lancez <strong>Lancer_le_site.bat</strong> à la racine du projet : il ouvre le site à la bonne adresse.</p>
+  </div>
+  <div class="live" aria-labelledby="enjeu">
+    <h2 id="enjeu">En jeu</h2>
+    <div class="acts row">
+      <button id="watch" type="button" class="solid">Surveiller la fenêtre Dofus</button>
+      <label class="opt"><input type="checkbox" id="tts" checked> Lire à voix haute</label>
+    </div>
+    <p id="status" class="stats" aria-live="polite">Chargez une image.</p>
+    <div class="row">
+      <button id="skip" type="button">Passer la phrase</button>
+      <button id="stopVoice" type="button">Vider la file</button>
+      <span id="queueInfo" class="stats" aria-live="polite"></span>
+    </div>
+  </div>
+</div></section>
 
+<main id="app"><div class="wrap grid">
+
+<section class="card" aria-labelledby="h-voix">
+  <h2 id="h-voix">Voix</h2>
+  <p>Le serveur local donne les voix les plus naturelles ; la voix du navigateur sert de secours.</p>
+  <div class="row">
+    <label class="opt">Moteur
+      <select id="engine">
+        <option value="pocket">Serveur local (Pocket TTS + Piper)</option>
+        <option value="browser">Voix du navigateur (Edge)</option>
+      </select>
+    </label>
+    <span id="engineInfo" class="stats" aria-live="polite"></span>
+  </div>
+  <div class="row" id="pocketRow">
+    <label class="opt">Voix par défaut des personnages <select id="pocketVoice"></select></label>
+    <label class="opt">Voix du narrateur
+      <select id="pocketNarr"><option value="browser">Voix du navigateur</option></select>
+    </label>
+  </div>
+  <div class="row">
+    <label class="opt">Voix du navigateur <select id="voice"></select></label>
+    <label class="opt">Vitesse <input type="range" id="rate" min="0.7" max="1.5" step="0.05" value="1"></label>
+  </div>
+  <div class="row">
+    <label class="opt">Didascalies (*…*)
+      <select id="narr"><option value="skip">Ne pas lire</option><option value="voice">Voix du narrateur</option></select>
+    </label>
+    <label class="opt">Narrateur (navigateur) <select id="narrVoice"></select></label>
+  </div>
+  <div class="row"><button id="testVoice" type="button">Tester la voix</button></div>
+</section>
+
+<section class="card" aria-labelledby="h-keys">
+  <h2 id="h-keys">Raccourcis clavier</h2>
+  <p>Ils marchent aussi quand le jeu a le focus, grâce au serveur local.</p>
+  <div class="row">
+    <label class="opt">Passer la phrase <button type="button" id="keySkip" data-action="skip">Choisir…</button></label>
+    <label class="opt">Vider la file <button type="button" id="keyClear" data-action="clear">Choisir…</button></label>
+  </div>
+  <div class="row">
+    <button type="button" id="keysReset">Retirer les raccourcis</button>
+    <span id="keysInfo" class="stats" aria-live="polite"></span>
+  </div>
+  <h2 style="margin-top:1.2em">Dialogues lus</h2>
+  <div class="row">
+    <button id="forget" type="button">Oublier les dialogues lus</button>
+    <button id="export" type="button">Exporter les bulles lues (0)</button>
+  </div>
+</section>
+
+<section class="card full" aria-labelledby="h-pnj">
+  <h2 id="h-pnj">Personnages rencontrés</h2>
+  <p>Chaque PNJ reçoit sa voix d'après le lore, les données du jeu et vos choix. Changez son sexe, son âge ou sa voix si besoin.</p>
+  <div class="row">
+    <label class="opt"><input type="checkbox" id="perNpc" checked> Une voix par personnage (nom lu dans le bandeau de la bulle)</label>
+    <label class="opt"><input type="checkbox" id="accents"> Accepter les voix à accent étranger (souvent mieux notées)</label>
+  </div>
+  <p id="npcInfo" class="stats" aria-live="polite"></p>
+  <div class="tablewrap">
+  <table id="npcTable" hidden>
+    <caption>Le sexe et l'âge choisissent la voix ; une voix choisie à la main est gardée.</caption>
+    <thead><tr><th scope="col">Personnage</th><th scope="col">Sexe et âge</th><th scope="col">Voix</th><th scope="col">Actions</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+</section>
+
+<section class="card full" aria-labelledby="h-atelier">
 <details id="atelier">
-  <summary>Atelier d'écoute des voix <span id="atProgress" class="stats"></span></summary>
+  <summary><h2 id="h-atelier">Atelier d'écoute des voix</h2> <span id="atProgress" class="stats"></span></summary>
   <p class="stats">Écoutez chaque voix et notez-la : la page s'en sert pour choisir la voix des personnages
-    (une voix exclue ou notée 1 ou 2 n'est plus attribuée ; les mieux notées passent d'abord).
+    (une voix exclue ou notée 1 ou 2 n'est plus attribuée ; les mieux notées passent d'abord). Vos notes passent avant celles des modèles.
     Clavier : <kbd>Espace</kbd> écouter · <kbd>1</kbd> à <kbd>5</kbd> qualité · <kbd>F</kbd> femme · <kbd>H</kbd> homme ·
     <kbd>J</kbd> jeune · <kbd>A</kbd> adulte · <kbd>V</kbd> âgé · <kbd>X</kbd> exclure · <kbd>←</kbd> <kbd>→</kbd> voix précédente ou suivante.</p>
   <div class="row">
@@ -107,38 +191,59 @@
         <option value="excluded">exclues</option>
       </select>
     </label>
-    <label class="opt">Phrase <input id="atText" size="60" value="Rêve le monde, mortel. Ignore ce pâle reflet que l'on nomme réalité !"></label>
+    <label class="opt">Phrase <input id="atText" size="50" value="Rêve le monde, mortel. Ignore ce pâle reflet que l'on nomme réalité !"></label>
+  </div>
+  <div class="row">
     <label class="opt"><input type="checkbox" id="atAuto" checked> Lire en arrivant sur une voix</label>
     <label class="opt"><input type="checkbox" id="atNext" checked> Voix suivante après la note de qualité</label>
   </div>
-  <div id="atCard" class="row" aria-live="polite">
-    <strong id="atName"></strong> <span id="atFacts" class="stats"></span>
+  <div id="atCard" aria-live="polite">
+    <strong id="atName"></strong><br><span id="atFacts" class="stats"></span>
   </div>
   <div class="row" id="atButtons">
     <button type="button" id="atPrev">← Précédente</button>
-    <button type="button" id="atPlay">Écouter</button>
+    <button type="button" id="atPlay" class="solid">Écouter</button>
     <button type="button" id="atNextBtn">Suivante →</button>
-    <span>Qualité :</span>
+    <span>Qualité</span>
     <button type="button" data-note="qualite" data-val="1">1</button><button type="button" data-note="qualite" data-val="2">2</button><button type="button" data-note="qualite" data-val="3">3</button><button type="button" data-note="qualite" data-val="4">4</button><button type="button" data-note="qualite" data-val="5">5</button>
-    <span>Sexe :</span>
+    <span>Sexe</span>
     <button type="button" data-note="sexe" data-val="F">Femme</button><button type="button" data-note="sexe" data-val="M">Homme</button>
-    <span>Âge :</span>
+    <span>Âge</span>
     <button type="button" data-note="age" data-val="jeune">Jeune</button><button type="button" data-note="age" data-val="adulte">Adulte</button><button type="button" data-note="age" data-val="âgé">Âgé</button>
     <button type="button" data-note="exclue" data-val="toggle">Exclure</button>
   </div>
 </details>
+</section>
 
-<canvas id="view" aria-label="Image : glissez la souris pour délimiter la bulle de dialogue" hidden></canvas>
-<p class="hint">Glissez la souris sur l'image pour délimiter la bulle de dialogue. La zone est mémorisée dans ce navigateur ; elle est réutilisée pour les captures suivantes.</p>
+<section class="card full" aria-labelledby="h-lecture">
+  <h2 id="h-lecture">Lecture de l'écran</h2>
+  <p>La page repère la bulle de dialogue dans la fenêtre du jeu et lit son texte avec Tesseract.js, en français, dans le navigateur.</p>
+  <canvas id="view" aria-label="Image : glissez la souris pour délimiter la bulle de dialogue" hidden></canvas>
+  <p class="hint">Glissez la souris sur l'image pour délimiter la bulle de dialogue. La zone est mémorisée dans ce navigateur et réutilisée pour les captures suivantes.</p>
+  <span class="label">Texte lu</span>
+  <textarea id="out" spellcheck="false" placeholder="Le texte lu apparaîtra ici."></textarea>
+  <details class="tools">
+    <summary>Outils de test : image fixe, réglages de lecture, mesure d'erreur</summary>
+    <div class="row">
+      <input type="file" id="file" accept="image/*" aria-label="Charger une capture de bulle">
+      <button id="screen" type="button">Capturer une fenêtre</button>
+      <button id="run" type="button" disabled>Lire le texte</button>
+      <button id="reset" type="button">Zone : toute l'image</button>
+    </div>
+    <div class="row">
+      <label class="opt"><input type="checkbox" id="prep" checked> Préparer l'image (×2, niveaux de gris, contraste)</label>
+      <label class="opt"><input type="checkbox" id="invert"> Inverser (texte clair sur fond sombre)</label>
+    </div>
+    <span class="label">Texte attendu (pour mesurer l'erreur)</span>
+    <textarea id="truth" spellcheck="false" placeholder="Collez ici le texte exact du dialogue."></textarea>
+    <p class="stats" id="score"></p>
+  </details>
+</section>
 
-<span class="label">Texte lu (OCR brut)</span>
-<textarea id="out" spellcheck="false" placeholder="Le texte lu apparaîtra ici."></textarea>
+</div></main>
+<footer><div class="wrap">Projet de fan, non officiel. Dofus et ses personnages appartiennent à Ankama ; les textes exacts des dialogues viennent des données du jeu (DofusDB). <a href="../Site_lore_Dofus_Sylvestre.html#accueil">Retour au lore</a></div></footer>
 
-<span class="label">Texte attendu (pour mesurer l'erreur, facultatif)</span>
-<textarea id="truth" spellcheck="false" placeholder="Collez ici le texte exact du dialogue."></textarea>
-
-<p class="stats" id="score"></p>
-
+<script>if (location.protocol === "file:") document.getElementById("fileNotice").hidden = false;</script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
 const $ = id => document.getElementById(id);

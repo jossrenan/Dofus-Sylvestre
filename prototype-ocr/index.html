@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype OCR : dialogues Dofus</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #1d1d1d; }
+  h1 { font-size: 1.4rem; }
+  .row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .75rem 0; }
+  button { padding: .5rem .9rem; border-radius: 6px; border: 1px solid #888; background: #f4f4f4; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 110px; font: 15px/1.5 Georgia, serif; padding: .6rem; }
+  #preview { max-width: 100%; border: 1px solid #ccc; margin-top: .5rem; image-rendering: pixelated; }
+  .stats { font-size: .9rem; color: #555; }
+  .label { font-weight: 600; margin-top: 1rem; display: block; }
+  label.opt { font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Prototype OCR : lire un dialogue de Dofus</h1>
+<p>Étape 2 du plan. Chargez une capture de la bulle de dialogue (ou collez-la avec Ctrl+V), ou partagez votre fenêtre de jeu. La page prépare l'image puis lit le texte avec Tesseract.js, en français, dans votre navigateur. Rien n'est envoyé en ligne.</p>
+
+<div class="row">
+  <input type="file" id="file" accept="image/*">
+  <button id="screen" type="button">Capturer une fenêtre</button>
+</div>
+<div class="row">
+  <label class="opt"><input type="checkbox" id="prep" checked> Préparer l'image (×2, niveaux de gris, contraste)</label>
+  <label class="opt"><input type="checkbox" id="invert"> Inverser (texte clair sur fond sombre)</label>
+</div>
+<div class="row">
+  <button id="run" type="button" disabled>Lire le texte</button>
+  <span id="status" class="stats" aria-live="polite">Chargez une image.</span>
+</div>
+
+<img id="preview" alt="Aperçu de la capture" hidden>
+
+<span class="label">Texte lu (OCR brut)</span>
+<textarea id="out" spellcheck="false" placeholder="Le texte lu apparaîtra ici."></textarea>
+
+<span class="label">Texte attendu (pour mesurer l'erreur, facultatif)</span>
+<textarea id="truth" spellcheck="false" placeholder="Collez ici le texte exact du dialogue."></textarea>
+
+<p class="stats" id="score"></p>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let image = null;           // HTMLImageElement ou canvas source
+let worker = null;
+
+function setStatus(t) { $("status").textContent = t; }
+
+function loadImage(src) {
+  return new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = src; });
+}
+
+function setImage(img) {
+  image = img;
+  $("preview").src = img.src || img.toDataURL();
+  $("preview").hidden = false;
+  $("run").disabled = false;
+  setStatus("Image chargée. Cliquez sur « Lire le texte ».");
+}
+
+// Préparation : agrandir x2, niveaux de gris, contraste, seuil doux
+function prepare(img) {
+  const scale = $("prep").checked ? 2 : 1;
+  const c = document.createElement("canvas");
+  c.width = img.naturalWidth * scale; c.height = img.naturalHeight * scale;
+  const g = c.getContext("2d");
+  g.imageSmoothingEnabled = true;
+  g.drawImage(img, 0, 0, c.width, c.height);
+  if ($("prep").checked || $("invert").checked) {
+    const d = g.getImageData(0, 0, c.width, c.height), p = d.data;
+    for (let i = 0; i < p.length; i += 4) {
+      let v = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
+      v = (v - 128) * 1.4 + 128;             // contraste
+      v = Math.max(0, Math.min(255, v));
+      if ($("invert").checked) v = 255 - v;
+      p[i] = p[i + 1] = p[i + 2] = v;
+    }
+    g.putImageData(d, 0, 0);
+  }
+  return c;
+}
+
+async function getWorker() {
+  if (!worker) {
+    setStatus("Chargement du moteur OCR et du modèle français (une fois)…");
+    worker = await Tesseract.createWorker("fra", 1, {
+      logger: m => { if (m.status === "recognizing text") setStatus(`Lecture : ${Math.round(m.progress * 100)} %`); }
+    });
+  }
+  return worker;
+}
+
+$("file").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  setImage(await loadImage(URL.createObjectURL(f)));
+});
+
+document.addEventListener("paste", async e => {
+  const item = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith("image/"));
+  if (!item) return;
+  setImage(await loadImage(URL.createObjectURL(item.getAsFile())));
+});
+
+$("screen").addEventListener("click", async () => {
+  try {
+    const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+    const video = document.createElement("video");
+    video.srcObject = stream; await video.play();
+    await new Promise(r => setTimeout(r, 300));
+    const c = document.createElement("canvas");
+    c.width = video.videoWidth; c.height = video.videoHeight;
+    c.getContext("2d").drawImage(video, 0, 0);
+    stream.getTracks().forEach(t => t.stop());
+    setImage(await loadImage(c.toDataURL("image/png")));
+    setStatus("Capture prise. Recadrez-la hors de la bulle si besoin, puis lisez.");
+  } catch (err) { setStatus("Capture annulée ou refusée."); }
+});
+
+$("run").addEventListener("click", async () => {
+  if (!image) return;
+  $("run").disabled = true;
+  const t0 = performance.now();
+  try {
+    const w = await getWorker();
+    const { data } = await w.recognize(prepare(image));
+    $("out").value = data.text.trim();
+    const secs = ((performance.now() - t0) / 1000).toFixed(1);
+    setStatus(`Terminé en ${secs} s, confiance moyenne ${Math.round(data.confidence)} %.`);
+  } catch (err) {
+    setStatus("Erreur pendant la lecture : " + err.message);
+  }
+  $("run").disabled = false;
+  scoreIt();
+});
+
+// Taux d'erreur caractères (distance de Levenshtein / longueur du texte attendu)
+function lev(a, b) {
+  const m = a.length, n = b.length; let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++)
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
+}
+
+function scoreIt() {
+  const truth = $("truth").value.trim(), got = $("out").value.trim();
+  if (!truth) { $("score").textContent = ""; return; }
+  const norm = s => s.replace(/\s+/g, " ");
+  const e = lev(norm(truth), norm(got)) / norm(truth).length;
+  $("score").textContent = `Erreur caractères : ${(e * 100).toFixed(1)} % (plus bas = mieux).`;
+}
+$("truth").addEventListener("input", scoreIt);
+</script>
+</body>
+</html>

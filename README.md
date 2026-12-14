@@ -12,6 +12,7 @@ Livret, récit court, site hors ligne, carte mentale des personnages et plan d'u
 - `Personnages_Dofus_Sylvestre_mindmap.md` : carte mentale (Markmap)
 - `Plan_overlay_Dofus_lecture_vocale.md` : plan du futur overlay
 - `00_LIRE_EN_PREMIER_contexte_du_projet.md` : contexte pour reprendre le travail
+- `prototype-ocr/index.html` : prototype OCR (étape 2) : lecture d'une capture avec Tesseract.js, mesure du taux d'erreur. Ouvrir dans Edge ou Chrome.
 - `sources/` : scripts Python qui génèrent le livret, la carte, le site
 
 ## Carte

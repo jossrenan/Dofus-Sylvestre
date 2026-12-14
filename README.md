@@ -29,6 +29,14 @@ Clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu. La 
 
 **Jeu de test** : chaque nouvelle bulle lue est gardée en mémoire (image + texte de l'OCR). Le bouton « Exporter les bulles lues » télécharge un fichier JSON ; range-le dans `prototype-ocr/test/captures/`. Ce dossier est exclu de git : les captures restent sur ton PC.
 
+## Une voix par personnage
+
+- Pendant la surveillance, la page lit aussi le **nom du PNJ** dans le bandeau parchemin au-dessus de la bulle. Testé sur une capture de Draconiros à 100, 75, 60 et 50 % de la taille d'origine.
+- Chaque PNJ rencontré entre dans un **registre** gardé dans le navigateur et affiché dans un tableau sous les réglages. Les noms abîmés par l'OCR (« Draconiras ») sont rattachés au bon personnage, et l'orthographe lue le plus souvent l'emporte.
+- **Sexe** : il vient du lore quand celui-ci le dit explicitement (`prototype-ocr/personnages.json`, avec la citation). Sinon, choisis-le dans le tableau. Tant qu'il est inconnu, le PNJ garde la voix par défaut des personnages.
+- **Voix** : un PNJ dont le sexe est connu reçoit une voix française de ce sexe, différente de celle des autres PNJ si possible, et la garde ensuite. Tu peux la changer dans le tableau ; ton choix est conservé.
+- Tests : `node prototype-ocr/tests/personnages.test.js`.
+
 ## Voix naturelle : serveur Pocket TTS (facultatif)
 
 La page peut lire les dialogues avec **Pocket TTS** de Kyutai, plus naturel que les voix du navigateur. Il tourne sur ton PC, sur le processeur, sans connexion après le premier téléchargement du modèle.

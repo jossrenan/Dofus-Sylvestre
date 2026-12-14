@@ -14,6 +14,9 @@
   #view { max-width: 100%; border: 1px solid #ccc; margin-top: .5rem; cursor: crosshair; touch-action: none; }
   .hint { font-size: .9rem; color: #555; margin: .25rem 0 0; }
   .stats { font-size: .9rem; color: #555; }
+  #npcTable { border-collapse: collapse; margin: .5rem 0 1rem; font-size: .95rem; }
+  #npcTable caption { text-align: left; color: #555; font-size: .9rem; padding-bottom: .3rem; }
+  #npcTable th, #npcTable td { border-bottom: 1px solid #ddd; padding: .3rem .6rem; text-align: left; }
   .label { font-weight: 600; margin-top: 1rem; display: block; }
   label.opt { font-size: .9rem; }
 </style>
@@ -60,6 +63,15 @@
   </label>
   <label class="opt">Voix du narrateur <select id="narrVoice"></select></label>
 </div>
+<div class="row">
+  <label class="opt"><input type="checkbox" id="perNpc" checked> Une voix par personnage (nom lu dans le bandeau de la bulle)</label>
+  <span id="npcInfo" class="stats" aria-live="polite"></span>
+</div>
+<table id="npcTable" hidden>
+  <caption>Personnages rencontrés : le sexe choisit la voix ; changez-le ou changez la voix si besoin.</caption>
+  <thead><tr><th scope="col">Personnage</th><th scope="col">Sexe</th><th scope="col">Voix</th><th scope="col">Actions</th></tr></thead>
+  <tbody></tbody>
+</table>
 <div class="row">
   <button id="testVoice" type="button">Tester la voix</button>
   <button id="skip" type="button">Passer la phrase</button>
@@ -309,6 +321,107 @@ function findDialogue(frame) {
   };
 }
 
+// ---------- Nom du PNJ ----------
+// Dofus affiche le nom dans un bandeau parchemin posé à cheval sur le haut de la bulle.
+// On repère le parchemin juste sous le bord haut du panneau (là, le décor du jeu ne gêne pas),
+// puis on découpe la bande du texte, écrit en blanc.
+function parchment(r, g, b) {
+  return r >= 100 && r <= 235 && r > g && g > b && r - b >= 45 && g - b >= 25;
+}
+
+// pix : pixels RGBA de l'image entière (W × H) ; z : zone de la bulle (findDialogue).
+// Renvoie le rectangle du nom en pixels, ou null s'il n'y a pas de bandeau.
+function locateNameBanner(pix, W, H, z) {
+  // bord haut réel du panneau, mesuré sur une colonne à gauche du bandeau
+  const px = Math.round(z.x + z.w * 0.08);
+  let top = -1;
+  for (let y = Math.max(0, z.y); y < Math.min(H, z.y + 40); y++) {
+    const i = (y * W + px) * 4; if (dark(pix[i], pix[i + 1], pix[i + 2])) { top = y; break; }
+  }
+  if (top < 0) return null;
+  const rows = [];
+  for (let y = top + 3; y <= top + 10 && y < H; y++) rows.push(y);
+  const x0 = Math.max(0, z.x), x1 = Math.min(W - 1, z.x + z.w);
+  const hit = [];
+  for (let x = x0; x <= x1; x++) {
+    let n = 0;
+    for (const y of rows) { const i = (y * W + x) * 4; if (parchment(pix[i], pix[i + 1], pix[i + 2])) n++; }
+    hit.push(n >= rows.length / 2);
+  }
+  // plus longue suite de colonnes « parchemin » (trous de 4 px tolérés : lettres, ombres)
+  let best = null, start = -1, gap = 0;
+  for (let i = 0; i <= hit.length; i++) {
+    if (i < hit.length && hit[i]) { if (start < 0) start = i; gap = 0; }
+    else if (start >= 0 && ++gap > 4 || i === hit.length) {
+      if (start >= 0) {
+        const end = i - gap;
+        if (!best || end - start > best[1] - best[0]) best = [start, end];
+      }
+      start = -1; gap = 0;
+    }
+  }
+  if (!best || best[1] - best[0] < 50) return null;
+  const bx0 = x0 + best[0], bx1 = x0 + best[1], cx = (bx0 + bx1) >> 1;
+  // bas du bandeau : on descend depuis le bord du panneau tant que la ligne est du parchemin
+  // (mesuré sur 5 colonnes autour du milieu, trous de 2 lignes tolérés)
+  let bottom = top, miss = 0;
+  for (let y = top + 1; y < Math.min(H, top + 80) && miss <= 2; y++) {
+    let n = 0;
+    for (let d = -10; d <= 10; d += 5) { const i = (y * W + cx + d) * 4; if (parchment(pix[i], pix[i + 1], pix[i + 2])) n++; }
+    if (n >= 3) { bottom = y; miss = 0; } else miss++;
+  }
+  const s = Math.max(0.5, (bottom - top) / 30);  // échelle (30 px à 1080p)
+  const bw = bx1 - bx0;
+  const y = Math.max(0, Math.round(bottom - 50 * s));
+  return { x: Math.round(bx0 + bw * 0.06), y, w: Math.round(bw * 0.88), h: Math.round(bottom - 12 * s) - y };
+}
+
+// Texte du nom : blanc presque neutre -> noir sur blanc (le parchemin et le décor disparaissent).
+function nameMask(pix, W, r) {
+  const out = new Uint8ClampedArray(r.w * r.h * 4);
+  for (let y = 0; y < r.h; y++) for (let x = 0; x < r.w; x++) {
+    const i = ((r.y + y) * W + r.x + x) * 4, o = (y * r.w + x) * 4;
+    const R = pix[i], G = pix[i + 1], B = pix[i + 2];
+    const mn = Math.min(R, G, B), mx = Math.max(R, G, B);
+    const v = mn >= 185 && mx - mn <= 40 ? 0 : 255;
+    out[o] = out[o + 1] = out[o + 2] = v; out[o + 3] = 255;
+  }
+  return out;
+}
+
+// Moteur OCR à part pour les noms : réglé sur « une seule ligne ».
+let nameWorker = null;
+async function getNameWorker() {
+  if (!nameWorker) {
+    nameWorker = await Tesseract.createWorker("fra");
+    await nameWorker.setParameters({ tessedit_pageseg_mode: "7" });
+  }
+  return nameWorker;
+}
+
+// Lit le nom du PNJ au-dessus de la bulle ; "" s'il n'y en a pas ou s'il est illisible.
+async function readNpcName(frame, z) {
+  const W = frame.width, H = frame.height;
+  const pix = frame.getContext("2d").getImageData(0, 0, W, H).data;
+  const r = locateNameBanner(pix, W, H, z);
+  if (!r || r.w < 10 || r.h < 6) return "";
+  const k = 3, src = document.createElement("canvas");
+  src.width = r.w; src.height = r.h;
+  src.getContext("2d").putImageData(new ImageData(nameMask(pix, W, r), r.w, r.h), 0, 0);
+  const c = document.createElement("canvas");
+  c.width = r.w * k; c.height = r.h * k;
+  const g = c.getContext("2d"); g.imageSmoothingEnabled = false;
+  g.drawImage(src, 0, 0, c.width, c.height);
+  const { data } = await (await getNameWorker()).recognize(c);
+  return data.confidence >= 30 ? cleanName(data.text) : "";
+}
+
+// Nettoie le nom lu : lettres, espaces, apostrophes et tirets seulement.
+function cleanName(raw) {
+  const s = raw.replace(/[^A-Za-zÀ-ÿ' \-]/g, " ").replace(/\s+/g, " ").trim();
+  return /[A-Za-zÀ-ÿ]{2,}/.test(s) ? s : "";
+}
+
 // Empreinte grossière de la zone : sert à savoir si la bulle a changé.
 function signature(frame, z) {
   const c = document.createElement("canvas"); c.width = 48; c.height = 12;
@@ -381,8 +494,14 @@ async function tick() {
     const text = cleanText(data.text);
     if (text && text !== lastText) {
       lastText = text;
-      if (speakDialogue(text, false)) {
-        keepCapture(frame, z, data.text);
+      let speaker = null;
+      if ($("perNpc").checked) {
+        const raw = await readNpcName(frame, z).catch(() => "");
+        speaker = raw ? meetNpc(raw) : null;
+        $("npcInfo").textContent = speaker ? `Personnage : ${speaker}` : "Nom du personnage non lu : voix par défaut.";
+      }
+      if (speakDialogue(text, false, speaker)) {
+        keepCapture(frame, z, data.text, speaker);
         $("out").value += ($("out").value ? "\n\n" : "") + text;
         scoreIt();
         setStatus("Nouveau dialogue ajouté à la file. Surveillance active.");
@@ -400,11 +519,13 @@ async function tick() {
 // « Exporter » télécharge un fichier JSON à ranger dans prototype-ocr/test/captures/ (exclu de git).
 const captures = [];
 
-function keepCapture(frame, z, rawText) {
+function keepCapture(frame, z, rawText, speaker = null) {
+  // la bulle et le bandeau du nom au-dessus
+  const up = Math.min(z.y, Math.round(z.h * 0.4)), y = z.y - up, h = z.h + up;
   const c = document.createElement("canvas");
-  c.width = Math.round(z.w); c.height = Math.round(z.h);
-  c.getContext("2d").drawImage(frame, z.x, z.y, z.w, z.h, 0, 0, c.width, c.height);
-  captures.push({ date: new Date().toISOString(), ocr: rawText, image: c.toDataURL("image/png") });
+  c.width = Math.round(z.w); c.height = Math.round(h);
+  c.getContext("2d").drawImage(frame, z.x, y, z.w, h, 0, 0, c.width, c.height);
+  captures.push({ date: new Date().toISOString(), ocr: rawText, personnage: speaker, image: c.toDataURL("image/png") });
   if (captures.length > 300) captures.shift();
   $("export").textContent = `Exporter les bulles lues (${captures.length})`;
 }
@@ -539,13 +660,14 @@ function splitSentences(flat) {
 }
 
 // Renvoie true si le dialogue est nouveau (et donc mis en file), false s'il a déjà été lu.
-function speakDialogue(text, force) {
+// speaker : nom du personnage (registre des PNJ), ou null s'il n'a pas été lu.
+function speakDialogue(text, force, speaker = null) {
   if (!text) return false;
   if (!force && alreadyRead(text)) return false;
   remember(text);
   if ($("tts").checked) {
     const withNarr = $("narr").value === "voice";
-    queue.push(...toSentences(text).filter(it => !it.narr || withNarr));
+    queue.push(...toSentences(text).filter(it => !it.narr || withNarr).map(it => ({ ...it, speaker })));
     speakNext();
   }
   return true;
@@ -581,10 +703,132 @@ function fillVoices() {
   fillSelect($("narrVoice"), voices, narr);
 }
 
-function currentVoice(narr) {
-  const name = narr ? $("narrVoice").value : $("voice").value;
+function currentVoice(narr, speaker = null) {
+  const name = narr ? $("narrVoice").value : (npcVoice(speaker, "browser") || $("voice").value);
   return frenchVoices().find(v => v.name === name) || null;
 }
+
+// ---------- Une voix par personnage ----------
+// Registre gardé dans ce navigateur : nom -> { sexe, voix (serveur local), voixNav (navigateur), vu }.
+// Le sexe vient du lore quand il le dit (personnages.json), sinon de vous (tableau).
+// Sexe inconnu : voix par défaut. Sexe connu : une voix de ce sexe, différente des autres PNJ si possible.
+const NPC_KEY = "personnages";
+let npcs = JSON.parse(localStorage.getItem(NPC_KEY) || "{}");
+let loreSexes = {};
+fetch("personnages.json").then(r => r.json()).then(d => { loreSexes = d.sexes || {}; renderNpcs(); }).catch(() => {});
+
+// Sexe des voix du navigateur, d'après la liste officielle des voix Microsoft (Edge).
+const BROWSER_SEX = {
+  F: /Denise|Eloise|Vivienne|Hortense|Julie|Brigitte|Celeste|Coralie|Jacqueline|Josephine|Yvette|Sylvie|Charline|Ariane|Amelie|Am[ée]lie/i,
+  M: /Henri|Paul|R[ée]my|Alain|Claude|Jerome|J[ée]r[ôo]me|Maurice|Yves|Lucien|Jean|Antoine|Thierry|Gerard|G[ée]rard|Fabrice/i
+};
+function browserSex(name) {
+  return BROWSER_SEX.F.test(name) ? "F" : BROWSER_SEX.M.test(name) ? "M" : "";
+}
+
+function saveNpcs() { localStorage.setItem(NPC_KEY, JSON.stringify(npcs)); }
+
+// Forme de comparaison : sans accents ni casse, et confusions classiques de l'OCR ramenées à une seule forme.
+const normName = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]/g, "")
+  .replace(/rn/g, "m").replace(/cl/g, "d").replace(/vv/g, "w");
+
+// Rattache un nom lu par l'OCR (parfois abîmé : « Draconiras ») à un personnage déjà connu.
+function canonName(raw) {
+  const n = normName(raw);
+  if (n.length < 2) return null;
+  let best = null, bestD = 1;
+  for (const k of [...Object.keys(npcs), ...Object.keys(loreSexes)]) {
+    const m = normName(k), d = lev(n, m) / Math.max(n.length, m.length);
+    if (d < bestD) { best = k; bestD = d; }
+  }
+  return best && bestD <= 0.25 ? best : raw;
+}
+
+function meetNpc(raw) {
+  let name = canonName(raw);
+  if (!name) return null;
+  if (!npcs[name]) {
+    npcs[name] = { sexe: loreSexes[name]?.sexe || "", voix: "", voixNav: "", vu: Date.now(), lu: {} };
+  }
+  const e = npcs[name];
+  e.vu = Date.now();
+  // Vote : on garde l'orthographe lue le plus souvent (une première lecture abîmée se corrige seule).
+  e.lu = e.lu || { [name]: 1 };
+  e.lu[raw] = (e.lu[raw] || 0) + 1;
+  const best = Object.entries(e.lu).sort((a, b) => b[1] - a[1])[0][0];
+  if (best !== name && !npcs[best] && !loreSexes[name]) {
+    delete npcs[name]; npcs[best] = e; name = best;
+    if (!e.sexe && loreSexes[best]) e.sexe = loreSexes[best].sexe;
+  }
+  saveNpcs(); renderNpcs();
+  return name;
+}
+
+// Petit hachage stable : le même PNJ retombe toujours sur la même voix.
+function hashName(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+
+function voicePool(kind, sexe) {
+  if (kind === "local") {
+    if (!pocketVoices) return [];
+    return pocketVoices.filter(v => {
+      const f = voiceInfo[v] || {};
+      return !f.exclue && f.sexe === sexe && f.sexe_sur && f.langue === "français" && v !== $("pocketNarr").value;
+    });
+  }
+  return frenchVoices().map(v => v.name).filter(n => browserSex(n) === sexe && n !== $("narrVoice").value);
+}
+
+// Voix du PNJ pour le moteur donné ; "" = voix par défaut des personnages.
+function npcVoice(speaker, kind) {
+  if (!speaker || !$("perNpc").checked || !npcs[speaker]) return "";
+  const e = npcs[speaker], key = kind === "local" ? "voix" : "voixNav";
+  const pool = e.sexe ? voicePool(kind, e.sexe) : [];
+  if (e[key] && (!pool.length || pool.includes(e[key]) || e.choisie)) return e[key];
+  if (!pool.length) return "";
+  const used = new Set(Object.entries(npcs).filter(([n]) => n !== speaker).map(([, o]) => o[key]));
+  const free = pool.filter(v => !used.has(v));
+  const list = free.length ? free : pool;
+  e[key] = list[hashName(speaker) % list.length];
+  saveNpcs(); renderNpcs();
+  return e[key];
+}
+
+function renderNpcs() {
+  const names = Object.keys(npcs).sort((a, b) => npcs[b].vu - npcs[a].vu);
+  $("npcTable").hidden = !names.length;
+  const kind = usePocket() ? "local" : "browser", key = kind === "local" ? "voix" : "voixNav";
+  const all = kind === "local" ? (pocketVoices || []) : frenchVoices().map(v => v.name);
+  const tb = $("npcTable").tBodies[0];
+  tb.innerHTML = "";
+  for (const n of names) {
+    const e = npcs[n], tr = tb.insertRow();
+    tr.insertCell().textContent = n;
+    const sx = document.createElement("select");
+    sx.setAttribute("aria-label", `Sexe de ${n}`);
+    for (const [v, l] of [["", "inconnu"], ["F", "femme"], ["M", "homme"]]) sx.add(new Option(l, v));
+    sx.value = e.sexe;
+    sx.title = loreSexes[n] ? `Lore : ${loreSexes[n].source}` : "";
+    sx.addEventListener("change", () => { e.sexe = sx.value; e.voix = e.voixNav = ""; e.choisie = false; saveNpcs(); renderNpcs(); });
+    tr.insertCell().append(sx);
+    const vs = document.createElement("select");
+    vs.setAttribute("aria-label", `Voix de ${n}`);
+    vs.add(new Option(e.sexe ? "automatique" : "par défaut (sexe inconnu)", ""));
+    for (const v of all) vs.add(new Option(v, v));
+    vs.value = all.includes(e[key]) ? e[key] : "";
+    vs.addEventListener("change", () => { e[key] = vs.value; e.choisie = !!vs.value; saveNpcs(); });
+    tr.insertCell().append(vs);
+    const td = tr.insertCell();
+    const play = document.createElement("button");
+    play.type = "button"; play.textContent = "Écouter";
+    play.addEventListener("click", () => { queue.push({ text: `Je suis ${n}.`, narr: false, speaker: n }); speakNext(); });
+    const del = document.createElement("button");
+    del.type = "button"; del.textContent = "Oublier";
+    del.addEventListener("click", () => { delete npcs[n]; saveNpcs(); renderNpcs(); });
+    td.append(play, " ", del);
+  }
+}
+$("perNpc").checked = localStorage.getItem("voixParPersonnage") !== "non";
+$("perNpc").addEventListener("change", () => localStorage.setItem("voixParPersonnage", $("perNpc").checked ? "oui" : "non"));
 
 function updateQueueInfo() {
   $("queueInfo").textContent = speaking || queue.length
@@ -606,7 +850,7 @@ async function checkPocket() {
     const changed = JSON.stringify(d.voices) !== JSON.stringify(pocketVoices);
     pocketVoices = d.voices;
     voiceInfo = d.info || {};
-    if (changed) fillPocketVoices();
+    if (changed) { fillPocketVoices(); renderNpcs(); }
     $("engineInfo").textContent = `Serveur de voix connecté (${d.voices.length} voix).`;
   } catch (e) {
     pocketVoices = null;
@@ -659,7 +903,8 @@ let pendingItem = null;      // phrase en cours de génération
 
 function pocketAudio(item) {
   if (!item.audio) {
-    const voice = item.narr ? $("pocketNarr").value : ($("pocketVoice").value || "estelle");
+    const voice = item.narr ? $("pocketNarr").value
+      : (npcVoice(item.speaker, "local") || $("pocketVoice").value || "estelle");
     item.audio = fetch(POCKET + "/tts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -723,7 +968,7 @@ function speakNext() {
 function speakBrowser(item) {
   speaking = true;
   const u = new SpeechSynthesisUtterance(item.text);
-  const v = currentVoice(item.narr);
+  const v = currentVoice(item.narr, item.speaker);
   if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "fr-FR"; }
   u.rate = parseFloat($("rate").value);
   const next = () => { speaking = false; speakNext(); };

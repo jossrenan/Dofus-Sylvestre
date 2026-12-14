@@ -1,0 +1,59 @@
+// Tests du registre des personnages : rattachement des noms mal lus et choix des voix.
+// Lancer : node prototype-ocr/tests/personnages.test.js
+const fs = require("fs");
+const path = require("path");
+const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+const pick = n => html.match(new RegExp(`function ${n}\\([\\s\\S]*?\\n}\\n`))[0];
+const pickConst = n => html.match(new RegExp(`const ${n} = [\\s\\S]*?;\\n`))[0];
+
+// Faux environnement de page : localStorage, sélecteurs et voix du serveur.
+const env = `
+  const store = {}; const localStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => store[k] = String(v) };
+  const els = { perNpc: { checked: true }, pocketNarr: { value: "browser" }, narrVoice: { value: "" } };
+  const $ = id => els[id];
+  let npcs = {}, loreSexes = { "Rathrosk": { sexe: "M" } };
+  let pocketVoices = ["estelle", "piper-jessica", "piper-siwis", "piper-pierre", "piper-gilles", "javert"];
+  const voiceInfo = {
+    "piper-jessica": { sexe: "F", sexe_sur: true, langue: "français" },
+    "piper-siwis": { sexe: "F", sexe_sur: true, langue: "français" },
+    "piper-pierre": { sexe: "M", sexe_sur: true, langue: "français" },
+    "piper-gilles": { sexe: "M", sexe_sur: true, langue: "français" },
+    "javert": { sexe: "M", sexe_sur: true, langue: "anglais" },
+  };
+  const frenchVoices = () => [];
+  function saveNpcs() {} function renderNpcs() {}
+`;
+const api = new Function(env + [pickConst("normName"), pick("lev"), pick("canonName"), pick("meetNpc"),
+  pick("hashName"), pick("voicePool"), pick("npcVoice"), pick("browserSex")].join("\n") +
+  "\nconst BROWSER_SEX = { F: /Denise/i, M: /Henri/i };" +
+  "\nreturn { meetNpc, npcVoice, npcs: () => npcs };")();
+
+let ok = 0, total = 0;
+function check(label, cond, got) {
+  total++; if (cond) ok++;
+  console.log(`${cond ? "OK   " : "ÉCHEC"}  ${label}${cond ? "" : " -> " + JSON.stringify(got)}`);
+}
+
+const a = api.meetNpc("Draconiros");
+check("nouveau personnage", a === "Draconiros", a);
+const b = api.meetNpc("Draconiras");
+check("nom abîmé par l'OCR rattaché (Draconiras -> Draconiros)", b === "Draconiros", b);
+api.meetNpc("Tiarna");                       // première lecture abîmée (rn au lieu de m)
+api.meetNpc("Tiama"); const c = api.meetNpc("Tiama");
+check("vote : l'orthographe la plus lue remplace une première lecture abîmée", c === "Tiama" && !api.npcs()["Tiarna"], Object.keys(api.npcs()));
+check("nom différent = autre personnage", c !== "Draconiros", c);
+check("sexe inconnu -> voix par défaut", api.npcVoice("Draconiros", "local") === "", api.npcVoice("Draconiros", "local"));
+const r = api.meetNpc("Rathrosk");
+check("sexe tiré du lore (Rathrosk : M)", api.npcs()[r].sexe === "M", api.npcs()[r]);
+const vr = api.npcVoice("Rathrosk", "local");
+check("voix d'homme, française", ["piper-pierre", "piper-gilles"].includes(vr), vr);
+check("voix stable d'une phrase à l'autre", api.npcVoice("Rathrosk", "local") === vr, api.npcVoice("Rathrosk", "local"));
+api.npcs()["Sigrid"] = { sexe: "M", voix: "", voixNav: "", vu: 0 };
+const vs = api.npcVoice("Sigrid", "local");
+check("deux PNJ masculins -> deux voix différentes", vs !== vr && ["piper-pierre", "piper-gilles"].includes(vs), vs);
+api.npcs()["Tiama"].sexe = "F";
+const vt = api.npcVoice("Tiama", "local");
+check("voix de femme pour un PNJ féminin", ["piper-jessica", "piper-siwis"].includes(vt), vt);
+
+console.log(`${ok}/${total} cas corrects`);
+process.exit(ok === total ? 0 : 1);

@@ -9,7 +9,7 @@ const pickConst = n => html.match(new RegExp(`const ${n} = [\\s\\S]*?;\\n`))[0];
 // Faux environnement de page : localStorage, sélecteurs et voix du serveur.
 const env = `
   const store = {}; const localStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => store[k] = String(v) };
-  const els = { perNpc: { checked: true }, accents: { checked: false }, pocketNarr: { value: "browser" }, narrVoice: { value: "" } };
+  const els = { perNpc: { checked: true }, accents: { checked: false }, pocketNarr: { value: "browser" }, narrVoice: { value: "" }, engine: { value: "pocket" } };
   const $ = id => els[id];
   let npcs = {}, loreSexes = { "Rathrosk": { sexe: "M" } };
   let pocketVoices = ["estelle", "piper-jessica", "piper-siwis", "piper-pierre", "piper-gilles", "piper-mls-1", "javert", "piper-floue"];  // estelle sans fiche : jamais choisie

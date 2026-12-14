@@ -47,6 +47,12 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 main{padding:clamp(20px,3vw,40px) max(5vw,16px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px;align-items:start}
 .card.full{grid-column:1/-1}
+.choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:8px}
+.opt-card{border:1px solid #c9a24a55;border-radius:14px;padding:16px 18px;background:#141b25}
+.opt-card h3{font-family:Cinzel,serif;color:#f3d27a;font-size:21px;margin:0 0 .3em}
+.opt-card p{margin:.3em 0 .6em}.facts{margin:.3em 0 .7em;padding-left:1.2em;display:grid;gap:.3em}
+.steps.small{font-size:16px}
+progress{width:100%;height:12px;accent-color:var(--teal);margin-top:6px}
 .hero .howto{font-size:22px;margin:.9em 0 .2em}.hero .tip{max-width:36em}
 .steps{margin:.4em 0 .8em;padding-left:1.4em;display:grid;gap:.55em;font-size:17px}.steps li::marker{color:var(--gold);font-weight:700}.steps b{color:#f7dc8f}
 .adv > summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;min-height:44px}
@@ -102,12 +108,12 @@ footer a{color:var(--gold2)}
     <p>Tout se passe sur votre ordinateur : rien n'est envoyé en ligne.</p>
     <h2 class="howto">Comment faire</h2>
     <ol class="steps">
-    <li><b>Ouvrez cette page depuis le site local.</b> Double-cliquez sur <strong>Lancer_le_site.bat</strong> dans le dossier du projet : il démarre les voix et ouvre le site. Ensuite, il démarre tout seul avec Windows.</li>
+    <li><b>Choisissez comment avoir les voix</b>, juste en dessous : sans installation, ou installation complète.</li>
     <li><b>Lancez Dofus</b> et connectez-vous à votre personnage.</li>
     <li><b>Cliquez sur « Surveiller la fenêtre Dofus »</b>, choisissez la fenêtre du jeu dans la liste, puis cliquez sur <strong>Partager</strong>.</li>
     <li><b>Parlez à un PNJ.</b> La bulle est lue à voix haute, avec une voix propre au personnage.</li>
   </ol>
-  <p class="stats tip">Gardez cet onglet ouvert pendant que vous jouez. « Passer la phrase » coupe la réplique en cours ; vous pouvez lui donner une touche du clavier qui marche même dans le jeu (Réglages avancés, Raccourcis clavier). La toute première fois, installez le projet en double-cliquant sur <strong>Installer.bat</strong> (voir LISEZ-MOI.txt).</p>
+  <p class="stats tip">Gardez cet onglet ouvert pendant que vous jouez. « Passer la phrase » coupe la réplique en cours ; vous pouvez lui donner une touche du clavier qui marche même dans le jeu (Réglages avancés, Raccourcis clavier ; installation complète seulement).</p>
     <p id="fileNotice" class="notice" hidden>Ouverte comme fichier, la page ne peut pas joindre le serveur de voix. Lancez <strong>Lancer_le_site.bat</strong> à la racine du projet : il ouvre le site à la bonne adresse.</p>
   </div>
   <div class="live" aria-labelledby="enjeu">
@@ -128,6 +134,35 @@ footer a{color:var(--gold2)}
 
 <main id="app"><div class="wrap grid">
 
+<section class="card full" aria-labelledby="h-choix">
+  <h2 id="h-choix">Deux façons d'avoir les voix</h2>
+  <div class="choix">
+    <div class="opt-card">
+      <h3>Sans installation</h3>
+      <p>Les voix sont fabriquées dans cette page : rien n'est installé sur l'ordinateur.</p>
+      <ul class="facts">
+        <li>17 voix françaises, choisies parmi les plus claires</li>
+        <li>Un seul téléchargement, d'environ 280 Mo, gardé ensuite par le navigateur</li>
+        <li>« Passer la phrase » au clavier seulement quand cette page a le focus</li>
+      </ul>
+      <p class="stats">Rien n'est téléchargé tant que vous n'avez pas cliqué.</p>
+      <div class="row"><button id="webOn" type="button" class="solid">Activer les voix dans le navigateur</button></div>
+      <progress id="webBar" max="100" value="0" hidden></progress>
+      <p id="webInfo" class="stats" aria-live="polite"></p>
+    </div>
+    <div class="opt-card">
+      <h3>Installation complète</h3>
+      <p>Toutes les voix, dont les plus naturelles, et des touches qui marchent pendant le jeu. Windows 10 ou 11.</p>
+      <ol class="steps small">
+        <li>Récupérez le dossier du projet (le fichier <strong>Dofus-Sylvestre.zip</strong> qu'on vous a partagé) et décompressez-le.</li>
+        <li>Double-cliquez sur <strong>Installer.bat</strong> : 10 à 20 minutes, environ 1,5 Go, sans droits administrateur.</li>
+        <li>Ensuite, ouvrez cette page avec <strong>Lancer_le_site.bat</strong> : les 156 voix sont détectées toutes seules.</li>
+      </ol>
+      <p class="stats">Le détail est dans LISEZ-MOI.txt, dans le dossier du projet.</p>
+    </div>
+  </div>
+</section>
+
 <section class="card full" aria-labelledby="h-rapide">
   <h2 id="h-rapide">Voix</h2>
   <div class="row">
@@ -145,6 +180,7 @@ footer a{color:var(--gold2)}
     <label class="opt">Moteur
       <select id="engine">
         <option value="pocket">Serveur local (Pocket TTS + Piper)</option>
+        <option value="web">Voix dans le navigateur (Piper, sans installation)</option>
         <option value="browser">Voix du navigateur (Edge)</option>
       </select>
     </label>
@@ -1060,7 +1096,7 @@ function applyGameProfile(name, p) {
 
 // Interroge le serveur local : fiche du PNJ et texte exact du message (null si indisponible).
 async function lookupNpc(rawName, text) {
-  if (pocketVoices === null) return null;
+  if (!serverUp) return webReady ? webLookupNpc(rawName, text) : null;
   try {
     const r = await fetch(POCKET + "/pnj", {
       method: "POST", headers: { "Content-Type": "application/json" },
@@ -1091,7 +1127,7 @@ function voicePool(kind, sexe) {
       // qualité : ta note d'abord ; sinon la note du modèle (sous 2, la voix est écartée)
       // clarté : une voix qui avale ou déforme les mots (mesuré par transcription) est écartée
       const bad = f.qualite ? f.qualite <= 2
-        : (f.qualite_auto != null && f.qualite_auto < 2) || (f.clarte != null && f.clarte < CLARTE_MIN);
+        : (f.qualite_auto != null && f.qualite_auto < 2) || (f.clarte != null && f.clarte < ($("engine").value === "web" ? 0.72 : CLARTE_MIN));
       return !f.exclue && !bad && f.sexe === sexe && f.sexe_sur &&
              (f.langue === "français" || $("accents").checked) && v !== $("pocketNarr").value;
     });
@@ -1167,11 +1203,201 @@ function updateQueueInfo() {
     ? `Lecture en cours, ${queue.length} phrase(s) en attente.` : "";
 }
 
+// ---------- Voix dans le navigateur (Piper en WebAssembly, sans installation) ----------
+// Activées seulement à la demande (bouton en haut de la page) : 4 modèles (~280 Mo), téléchargés une fois
+// puis gardés par le navigateur. Découpage en sons : piper-phonemize (espeak-ng) ; calcul : onnxruntime-web.
+// Voix retenues : les plus claires (transcription ≥ 72 % des mots), fiches tirées du serveur local.
+const WEB_VOICES = {"piper-siwis":{"sexe":"F","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.948,"qualite_auto":3.49,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (SIWIS)"},"piper-jessica":{"sexe":"F","sexe_sur":true,"registre":"aigu","age":"adulte","clarte":0.957,"qualite_auto":2.58,"langue":"français","moteur":"piper","licence":"CC BY-SA 4.0 (UPMC)"},"piper-pierre":{"sexe":"M","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.914,"qualite_auto":2.57,"langue":"français","moteur":"piper","licence":"CC BY-SA 4.0 (UPMC)"},"piper-gilles":{"sexe":"M","sexe_sur":true,"registre":"grave","age":"âgé","clarte":0.819,"qualite_auto":3.04,"langue":"français","moteur":"piper","licence":"CC0"},"piper-mls-2825":{"sexe":"M","sexe_sur":true,"registre":"grave","age":"âgé","clarte":0.773,"qualite_auto":2.34,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-5840":{"sexe":"M","sexe_sur":true,"registre":"grave","age":"âgé","clarte":0.773,"qualite_auto":2.39,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-13611":{"sexe":"F","sexe_sur":true,"registre":"moyen","age":"jeune","clarte":0.77,"qualite_auto":1.67,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-115":{"sexe":"F","sexe_sur":true,"registre":"moyen","age":"jeune","clarte":0.763,"qualite_auto":1.74,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-6070":{"sexe":"F","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.762,"qualite_auto":1.6,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-5232":{"sexe":"F","sexe_sur":true,"registre":"grave","age":"âgé","clarte":0.753,"qualite_auto":1.58,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-5764":{"sexe":"M","sexe_sur":true,"registre":"grave","age":"adulte","clarte":0.753,"qualite_auto":1.38,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-2596":{"sexe":"M","sexe_sur":true,"registre":"aigu","age":"adulte","clarte":0.743,"qualite_auto":2.03,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-6362":{"sexe":"F","sexe_sur":true,"registre":"grave","age":"adulte","clarte":0.734,"qualite_auto":2.01,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-7150":{"sexe":"M","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.732,"qualite_auto":1.97,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-7377":{"sexe":"M","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.723,"qualite_auto":1.54,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-2946":{"sexe":"M","sexe_sur":true,"registre":"grave","age":"adulte","clarte":0.721,"qualite_auto":1.88,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"},"piper-mls-2904":{"sexe":"M","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.72,"qualite_auto":2.07,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (Multilingual LibriSpeech)"}};
+const WEB_HF = "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/";
+const WEB_MODELS = { siwis: "siwis/medium/fr_FR-siwis-medium", upmc: "upmc/medium/fr_FR-upmc-medium",
+                     gilles: "gilles/low/fr_FR-gilles-low", mls: "mls/medium/fr_FR-mls-medium" };
+const WEB_PHON = "https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize";
+const WEB_ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
+let webReady = false, webLoading = null, webPhon = null;
+const webSessions = new Map();
+
+function webModelOf(v) {
+  if (v === "piper-siwis") return ["siwis", null];
+  if (v === "piper-gilles") return ["gilles", null];
+  if (v.startsWith("piper-mls-")) return ["mls", v.slice(10)];
+  return ["upmc", v.slice(6)];                       // piper-jessica, piper-pierre
+}
+function loadScript(src) {
+  return new Promise((ok, ko) => { const el = document.createElement("script"); el.src = src; el.onload = ok;
+    el.onerror = () => ko(new Error("chargement impossible (connexion ?)")); document.head.append(el); });
+}
+async function webBytes(url, onProgress) {
+  let cache = null;
+  try { cache = await caches.open("piper-voix-v1"); } catch (e) {}
+  const hit = cache && await cache.match(url);
+  if (hit) return new Uint8Array(await hit.arrayBuffer());
+  const r = await fetch(url);
+  if (!r.ok) throw new Error("téléchargement refusé (HTTP " + r.status + ")");
+  const total = +r.headers.get("Content-Length") || 0, reader = r.body.getReader(), parts = [];
+  let got = 0;
+  for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; onProgress && onProgress(got, total); }
+  const buf = new Uint8Array(got); let o = 0; for (const x of parts) { buf.set(x, o); o += x.length; }
+  if (cache) try { await cache.put(url, new Response(buf)); } catch (e) {}
+  return buf;
+}
+async function webSession(key) {
+  if (!webSessions.has(key)) webSessions.set(key, (async () => {
+    const path = WEB_MODELS[key];
+    const config = JSON.parse(new TextDecoder().decode(await webBytes(WEB_HF + path + ".onnx.json")));
+    const session = await ort.InferenceSession.create(await webBytes(WEB_HF + path + ".onnx"), { executionProviders: ["wasm"] });
+    return { config, session };
+  })());
+  try { return await webSessions.get(key); } catch (e) { webSessions.delete(key); throw e; }
+}
+// Texte -> numéros de sons. Le module est créé une fois et réutilisé (~15 ms par phrase).
+// Numéros recalculés avec la table du modèle (elle varie d'un modèle à l'autre) : ^, chaque son suivi de _, $.
+async function webPhonemize(text, config) {
+  if (!webPhon) webPhon = await createPiperPhonemize({
+    print: d => { webPhon.out = d; }, printErr: () => {},
+    locateFile: u => u.endsWith(".wasm") ? WEB_PHON + ".wasm" : u.endsWith(".data") ? WEB_PHON + ".data" : u,
+  });
+  webPhon.out = null;
+  webPhon.callMain(["-l", config.espeak.voice, "--input", JSON.stringify([{ text }]), "--espeak_data", "/espeak-ng-data"]);
+  if (!webPhon.out) throw new Error("découpage en sons impossible");
+  const j = JSON.parse(webPhon.out), ph = j.phonemes && [].concat(...j.phonemes), map = config.phoneme_id_map;
+  if (!ph || !map) return j.phoneme_ids;
+  const id = c => map[c] || [], ids = [...id("^"), ...id("_")];
+  for (const c of ph) { const x = map[c]; if (x) ids.push(...x, ...id("_")); }
+  ids.push(...id("$"));
+  return ids;
+}
+function pcmToWav(pcm, sr) {
+  const b = new ArrayBuffer(44 + pcm.length * 2), v = new DataView(b), w = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+  v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  w(36, "data"); v.setUint32(40, pcm.length * 2, true);
+  for (let i = 0; i < pcm.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 32767, true);
+  return new Blob([b], { type: "audio/wav" });
+}
+async function synthWeb(text, voice) {
+  if (!webReady) await enableWeb();
+  const [key, spk] = webModelOf(WEB_VOICES[voice] ? voice : "piper-siwis");
+  const { config: c, session } = await webSession(key);
+  const ids = await webPhonemize(text, c);
+  const feeds = {
+    input: new ort.Tensor("int64", BigInt64Array.from(ids.map(BigInt)), [1, ids.length]),
+    input_lengths: new ort.Tensor("int64", BigInt64Array.from([BigInt(ids.length)])),
+    scales: new ort.Tensor("float32", Float32Array.from([c.inference.noise_scale, c.inference.length_scale, c.inference.noise_w])),
+  };
+  if (c.num_speakers > 1) feeds.sid = new ort.Tensor("int64", BigInt64Array.from([BigInt(c.speaker_id_map[spk] ?? 0)]));
+  const out = await session.run(feeds);
+  return pcmToWav(out.output.data, c.audio.sample_rate);
+}
+// Active les voix dans le navigateur : bibliothèques, puis les 4 modèles (barre de progression).
+function webProgress(t, pct) {
+  $("webInfo").textContent = t;
+  $("webBar").hidden = pct == null; if (pct != null) $("webBar").value = pct;
+}
+async function enableWeb() {
+  if (webReady) return;
+  if (!webLoading) webLoading = (async () => {
+    webProgress("Chargement du moteur de voix…", 0);
+    await loadScript(WEB_ORT + "ort.min.js");
+    await loadScript(WEB_PHON + ".js");
+    ort.env.wasm.wasmPaths = WEB_ORT;
+    ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
+    const keys = Object.keys(WEB_MODELS);
+    for (let i = 0; i < keys.length; i++) {
+      const path = WEB_MODELS[keys[i]];
+      await webBytes(WEB_HF + path + ".onnx.json");
+      await webBytes(WEB_HF + path + ".onnx", (got, total) => webProgress(
+        `Téléchargement des voix : modèle ${i + 1} sur ${keys.length} (${(got / 1e6).toFixed(0)}${total ? " / " + (total / 1e6).toFixed(0) : ""} Mo)`,
+        ((i + (total ? got / total : 0.5)) / keys.length) * 100));
+    }
+    await webSession("siwis");                       // première voix prête tout de suite
+    webReady = true;
+    try { localStorage.setItem("voixNavigateur", "oui"); } catch (e) {}
+    webProgress(`Voix prêtes dans le navigateur : ${Object.keys(WEB_VOICES).length} voix. Elles restent enregistrées pour les prochaines fois.`, null);
+    $("webOn").textContent = "Utiliser les voix dans le navigateur";
+  })();
+  try { await webLoading; }
+  catch (e) { webLoading = null; webProgress("Activation impossible : " + e.message + ". Réessayez.", null); throw e; }
+  finally { refreshVoices(); engineStatus(); }
+}
+// Réplique et fiche du PNJ, demandées à DofusDB depuis la page (sans serveur local).
+const webNpcCache = new Map();
+const ACCENTS = { a: "aàâä", c: "cç", e: "eéèêë", i: "iîï", o: "oôö", u: "uùûü", y: "yÿ" };
+function nameRegex(name) {
+  return [...name.normalize("NFD").replace(/[\u0300-\u036f]/g, "")].map(ch => {
+    const l = ch.toLowerCase();
+    if (/[a-z]/.test(l)) { const set = ACCENTS[l] || l; return "[" + set + set.toUpperCase() + "]"; }
+    return ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }).join("");
+}
+// « #1 » = nom du joueur : on prend le nom lu dans la bulle, entre les mots qui l'entourent
+// (même logique que tts-server/dofusdb.py) ; à défaut le dernier nom trouvé ; sinon on retire le code.
+const wordsOf = t => t.match(/[^\W_][\w'’-]*/gu) || [];
+const normW = w => w.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+let lastPlayer = "";
+function fillPlayer(game, ocr) {
+  const m = /#\d/.exec(game);
+  if (!m) return game;
+  const before = wordsOf(game.slice(0, m.index)), after = wordsOf(game.slice(m.index + 2)), ow = wordsOf(ocr);
+  const near = (a, b) => { a = normW(a); b = normW(b); return lev(a, b) / Math.max(a.length, b.length, 1) <= 0.34; };
+  let name = "";
+  search: for (let i = 0; i < ow.length; i++) {
+    if (before.length && !near(ow[i], before[before.length - 1])) continue;
+    const start = before.length ? i + 1 : 0;
+    if (before.length >= 2 && (i === 0 || !near(ow[i - 1], before[before.length - 2]))) continue;
+    for (let j = start + 1; j <= Math.min(start + 3, ow.length); j++)
+      if ((j === ow.length && !after.length) || (j < ow.length && after.length && near(ow[j], after[0]))) { name = ow.slice(start, j).join(" "); break search; }
+    if (!before.length) break;
+  }
+  name = name || lastPlayer;
+  if (name) { lastPlayer = name; return game.replace(/#\d/g, name); }
+  const out = game.replace(/\s*,?\s*#\d/g, "").replace(/^[\s,]+/, "");
+  return out.charAt(0).toUpperCase() + out.slice(1);
+}
+async function webLookupNpc(rawName, text) {
+  const name = rawName ? canonName(rawName) || rawName : "";
+  if (!name) return null;
+  try {
+    let found = webNpcCache.get(name);
+    if (found === undefined) {
+      const q = new URLSearchParams({ "name.fr": name, "$limit": "5" });
+      for (const f of ["id", "name", "gender", "dialogMessages"]) q.append("$select[]", f);
+      let d = await (await fetch("https://api.dofusdb.fr/npcs?" + q, { signal: AbortSignal.timeout(3000) })).json();
+      if (!d.data?.length) {     // l'OCR perd souvent les accents : nom exact, mais sans tenir compte des accents ni des majuscules
+        q.delete("name.fr"); q.set("name.fr[$regex]", "^" + nameRegex(name) + "$");
+        d = await (await fetch("https://api.dofusdb.fr/npcs?" + q, { signal: AbortSignal.timeout(3000) })).json();
+      }
+      found = d.data && d.data.length ? d.data : null;
+      webNpcCache.set(name, found);
+    }
+    if (!found) return null;
+    const g = found[0].gender;
+    const pnj = { nom: found[0].name.fr, sexe: g === 1 ? "F" : g === 0 ? "M" : "", sexe_sur: g === 1,
+                  sexe_detail: g === 1 ? "femme" : g === 0 ? "homme (probable)" : "esprit, objet ou créature" };
+    let message = null;
+    const ids = [...new Set(found.flatMap(n => (n.dialogMessages || []).map(m => m && m[0]).filter(Number.isFinite)))].slice(0, 50);
+    if (ids.length && text) {
+      const q = new URLSearchParams({ "$limit": "50" });
+      for (const i of ids) q.append("id[$in][]", i);
+      const msgs = (await (await fetch("https://api.dofusdb.fr/npc-messages?" + q, { signal: AbortSignal.timeout(3000) })).json()).data || [];
+      const a = normalize(text);
+      let best = "", score = 0;
+      for (const m of msgs) {
+        const t = (m.message?.fr || "").replace(/<[^>]+>/g, "").trim(), b = normalize(t);
+        const sc = 1 - lev(a, b) / Math.max(a.length, b.length, 1);
+        if (sc > score) { score = sc; best = t; }
+      }
+      if (best && score >= 0.6) message = { texte: fillPlayer(best, text) };
+    }
+    return { pnj, message };
+  } catch (e) { return null; }
+}
+
 // ---------- Moteur Pocket TTS (serveur local, voir tts-server/) ----------
 // Chaque phrase est demandée au serveur ; la suivante est préparée pendant la lecture de la courante.
 // Si le serveur ne répond pas, la page repasse sur les voix du navigateur.
 const POCKET = "http://127.0.0.1:8765";
-let pocketVoices = null;     // liste renvoyée par le serveur, ou null s'il est absent
+let pocketVoices = null;     // voix du moteur choisi (serveur ou navigateur), ou null si indisponible
+let serverUp = false, serverVoices = null, serverInfo = {};
 let voiceInfo = {};          // fiches des voix : sexe, registre, moteur, langue, licence
 let currentAudio = null;
 
@@ -1179,22 +1405,38 @@ async function checkPocket() {
   try {
     const r = await fetch(POCKET + "/voices", { signal: AbortSignal.timeout(2000) });
     const d = await r.json();
-    const changed = JSON.stringify(d.voices) !== JSON.stringify(pocketVoices);
-    pocketVoices = d.voices;
-    voiceInfo = d.info || {};
-    if (changed) { fillPocketVoices(); renderNpcs(); if ($("atelier").open) atRefresh(); }
+    serverVoices = d.voices; serverInfo = d.info || {}; serverUp = true;
     if (!keysSent) sendKeys();   // à chaque (re)démarrage du serveur, on lui redonne les raccourcis
-    $("engineInfo").textContent = `Serveur de voix connecté (${d.voices.length} voix).`;
   } catch (e) {
-    pocketVoices = null;
+    serverUp = false; serverVoices = null;
     if (keysSent) { keysSent = false; keysGlobal = {}; renderKeys(); }
-    $("engineInfo").textContent = $("engine").value === "pocket"
-      ? "Serveur de voix non lancé : voix du navigateur utilisées. Lancez Lancer_le_site.bat (ou redémarrez la session Windows) ; la page le détecte seule." : "";
   }
+  refreshVoices(); engineStatus();
+}
+
+// Voix du moteur choisi : serveur local, ou Piper dans le navigateur une fois activé.
+function refreshVoices() {
+  const eng = $("engine").value;
+  const [list, info] = eng === "web" ? (webReady ? [Object.keys(WEB_VOICES), WEB_VOICES] : [null, {}])
+    : eng === "pocket" && serverUp ? [serverVoices, serverInfo] : [null, {}];
+  const changed = JSON.stringify(list) !== JSON.stringify(pocketVoices);
+  pocketVoices = list; voiceInfo = info;
+  if (changed && list) { fillPocketVoices(); renderNpcs(); if ($("atelier").open) atRefresh(); }
+}
+
+function engineStatus() {
+  const eng = $("engine").value;
+  $("engineInfo").textContent = eng === "web"
+    ? (webReady ? `Voix dans le navigateur prêtes (${Object.keys(WEB_VOICES).length} voix).`
+       : webLoading ? "Préparation des voix dans le navigateur…"
+       : "Voix dans le navigateur pas encore activées : bouton « Activer les voix dans le navigateur » en haut de la page.")
+    : eng === "pocket" ? (serverUp ? `Serveur de voix connecté (${serverVoices.length} voix).`
+       : "Serveur de voix non lancé : voix du navigateur utilisées. Lancez Lancer_le_site.bat (ou redémarrez la session Windows) ; la page le détecte seule.")
+    : "";
 }
 
 function usePocket() {
-  return $("engine").value === "pocket" && pocketVoices !== null;
+  return pocketVoices !== null;
 }
 
 // Didascalies : voix narrateur du navigateur par défaut, ou une voix Pocket choisie dans la liste.
@@ -1228,7 +1470,7 @@ function fillPocketVoices() {
       sel.append(og);
     }
   }
-  keep(main, localStorage.getItem("voixPocket"), "estelle");
+  keep(main, localStorage.getItem("voixPocket"), pocketVoices.includes("estelle") ? "estelle" : "piper-siwis");
   keep(narr, localStorage.getItem("voixPocketNarrateur"), "browser");
 }
 $("pocketVoice").addEventListener("change", () => localStorage.setItem("voixPocket", $("pocketVoice").value));
@@ -1239,14 +1481,18 @@ function pocketAudio(item) {
   if (!item.audio) {
     const voice = item.narr ? $("pocketNarr").value
       : (npcVoice(item.speaker, "local") || $("pocketVoice").value || "estelle");
-    item.audio = fetch(POCKET + "/tts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: item.text, voice })
-    }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.blob(); });
+    item.audio = synthAny(item.text, voice);
     item.audio.catch(() => {});  // l'erreur est traitée au moment de la lecture
   }
   return item.audio;
+}
+
+// Une phrase en audio : Piper dans le navigateur, ou serveur local.
+function synthAny(text, voice) {
+  if ($("engine").value === "web") return synthWeb(text, voice);
+  return fetch(POCKET + "/tts", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, voice })
+  }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.blob(); });
 }
 
 function playPocket(item) {
@@ -1264,8 +1510,12 @@ function playPocket(item) {
   }).catch(() => {
     pendingItem = null;
     if (item.cancelled) { speaking = false; speakNext(); return; }
+    if ($("engine").value === "web") {          // erreur ponctuelle : cette phrase passe par la voix Edge
+      $("engineInfo").textContent = "Une phrase n'a pas pu être fabriquée dans le navigateur : voix Edge utilisée.";
+      speakBrowser(item); return;
+    }
     // Serveur coupé en cours de route : cette phrase et les suivantes passent par le navigateur.
-    pocketVoices = null;
+    serverUp = false; pocketVoices = null;
     $("engineInfo").textContent = "Serveur de voix ne répond plus : voix du navigateur utilisées.";
     speakBrowser(item);
   });
@@ -1311,7 +1561,19 @@ function speakBrowser(item) {
 }
 
 $("engine").value = localStorage.getItem("moteur") || "pocket";
-$("engine").addEventListener("change", () => { localStorage.setItem("moteur", $("engine").value); checkPocket(); });
+$("engine").addEventListener("change", () => {
+  localStorage.setItem("moteur", $("engine").value);
+  // Piper dans le navigateur : seulement si la personne l'a déjà activé (sinon : bouton en haut)
+  if ($("engine").value === "web" && !webReady && localStorage.getItem("voixNavigateur") === "oui") enableWeb().catch(() => {});
+  checkPocket();
+});
+$("webOn").addEventListener("click", async () => {
+  $("webOn").disabled = true;
+  try { await enableWeb(); $("engine").value = "web"; localStorage.setItem("moteur", "web"); refreshVoices(); engineStatus(); }
+  catch (e) {} finally { $("webOn").disabled = false; }
+});
+// Déjà activées lors d'une visite précédente : on les recharge (depuis le cache du navigateur).
+if ($("engine").value === "web" && localStorage.getItem("voixNavigateur") === "oui") enableWeb().catch(() => {});
 checkPocket();
 setInterval(() => { if (!speaking) checkPocket(); }, 15000);   // détecte un serveur lancé après la page
 
@@ -1361,12 +1623,12 @@ function renderKeys(msg) {
   if (!set.length) { $("keysInfo").textContent = ""; return; }
   const global = set.every(a => keysGlobal[a] === keys[a]);
   $("keysInfo").textContent = global ? "Actifs partout, même en jeu."
-    : pocketVoices === null ? "Serveur local non lancé : touches actives seulement quand cette page a le focus."
+    : !serverUp ? "Sans serveur local : touches actives seulement quand cette page a le focus."
     : "Certaines touches ne marchent que quand cette page a le focus.";
 }
 
 async function sendKeys() {
-  if (pocketVoices === null) { keysSent = false; keysGlobal = {}; renderKeys(); return; }
+  if (!serverUp) { keysSent = false; keysGlobal = {}; renderKeys(); return; }
   try {
     const r = await fetch(POCKET + "/hotkeys", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(keys)
@@ -1379,7 +1641,7 @@ async function sendKeys() {
   if (!events) {
     events = new EventSource(POCKET + "/events");
     events.onmessage = ev => { const f = KEY_ACTIONS[ev.data]; if (f) f(); };
-    events.onerror = () => { if (pocketVoices === null) { events.close(); events = null; } };
+    events.onerror = () => { if (!serverUp) { events.close(); events = null; } };
   }
 }
 
@@ -1480,9 +1742,7 @@ async function atPlay() {
   const key = v + "\n" + text;
   try {
     if (!atCache.has(key)) {
-      atCache.set(key, fetch(POCKET + "/tts", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, voice: v })
-      }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.blob(); }));
+      atCache.set(key, synthAny(text, v));
     }
     const blob = await atCache.get(key);
     if (atList[atIndex] !== v) return;                 // on a changé de voix entre-temps

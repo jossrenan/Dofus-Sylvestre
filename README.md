@@ -13,6 +13,9 @@ Sans compte Hugging Face, tes amis ont 156 voix (27 Pocket TTS + 129 Piper) : le
 
 ## Prototype sans installation (voix dans le navigateur)
 
+La page « Voix des PNJ » propose maintenant les deux façons en haut : **sans installation** (bouton « Activer les voix dans le navigateur » : 17 voix Piper parmi les plus claires, ~280 Mo téléchargés seulement au clic, puis gardés ; PNJ et texte exact demandés à DofusDB par la page, nom du joueur remis à la place de « #1 ») ou **installation complète** (Installer.bat, 156 voix, raccourcis en jeu). Le moteur se choisit aussi dans Réglages avancés. Pour que tes amis profitent du mode sans installation avec un simple lien, la page doit être hébergée en ligne (site statique en HTTPS) ; en local, elle passe par `serveur_site.py`.
+
+
 `prototype-web/` (http://localhost:8000/prototype-web/) fabrique les voix Piper dans la page elle-même : piper-phonemize (espeak-ng) en WebAssembly et onnxruntime-web, modèles téléchargés depuis Hugging Face puis gardés par le navigateur. DofusDB est interrogé directement depuis la page (l'API autorise les autres sites). Aucun serveur de voix : une fois hébergée sur un site statique, la page marcherait avec un simple lien.
 
 Mesures sur ce PC, un seul cœur : premier chargement d'un modèle 4 à 11 s (60 à 76 Mo, une fois) ; ensuite une phrase de 100 caractères est calculée en 1,2 à 1,6 s pour environ 6 s d'audio (3 à 4,5 fois le temps réel). Voix testées : Siwis, Jessica, Pierre, Gilles et des lecteurs MLS (choix du lecteur par numéro). Limites : pas de voix Pocket TTS ni de raccourcis qui marchent pendant le jeu.

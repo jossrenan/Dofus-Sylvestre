@@ -15,7 +15,7 @@ function Ok($texte) { Write-Host "      $texte" -ForegroundColor Green }
 
 try {
     Write-Host 'Installation des voix des PNJ (Dofus Sylvestre)' -ForegroundColor Cyan
-    Write-Host 'Comptez 10 à 20 minutes : environ 950 Mo à télécharger, 1,5 Go sur le disque.'
+    Write-Host 'Comptez 10 à 20 minutes : environ 880 Mo à télécharger, 1,4 Go sur le disque.'
 
     # 1. Python 3.12 -------------------------------------------------------------------------
     Etape 1 'Python 3.12'
@@ -53,11 +53,11 @@ try {
     Ok 'Installées.'
 
     # 4. Voix françaises Piper -----------------------------------------------------------------
-    Etape 4 'Voix françaises Piper (environ 280 Mo)'
+    Etape 4 'Voix françaises Piper (environ 200 Mo)'
     $dir = Join-Path $PSScriptRoot 'tts-server\piper-voices'
     New-Item -ItemType Directory -Force $dir | Out-Null
     $base = 'https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR'
-    foreach ($v in 'mls/medium/fr_FR-mls-medium', 'upmc/medium/fr_FR-upmc-medium', 'siwis/medium/fr_FR-siwis-medium', 'gilles/low/fr_FR-gilles-low') {
+    foreach ($v in 'upmc/medium/fr_FR-upmc-medium', 'siwis/medium/fr_FR-siwis-medium', 'gilles/low/fr_FR-gilles-low') {
         foreach ($ext in '.onnx.json', '.onnx') {
             $nom = ($v -split '/')[-1] + $ext
             $dest = Join-Path $dir $nom

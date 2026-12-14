@@ -1,10 +1,10 @@
 # Voix des PNJ : installation complète
 
-Pendant que vous jouez à Dofus, les bulles de dialogue sont lues à voix haute, avec une voix propre à chaque personnage. L'installation complète donne **33 voix claires** (10 françaises et 23 à léger accent étranger), dont les plus naturelles, et des **touches qui marchent pendant le jeu** (passer une phrase, vider la file). Tout reste sur votre ordinateur.
+Pendant que vous jouez à Dofus, les bulles de dialogue sont lues à voix haute, avec une voix propre à chaque personnage. L'installation complète donne **26 voix claires** (5 françaises et 21 à léger accent étranger), dont les plus naturelles, et des **touches qui marchent pendant le jeu** (passer une phrase, vider la file). Tout reste sur votre ordinateur.
 
 Il faut **Windows 10 ou 11**. Aucun droit administrateur n'est demandé.
 
-> Envie d'essayer d'abord sans rien installer ? Sur la page « Voix des PNJ » du site, cliquez sur « Activer les voix dans le navigateur » (9 voix).
+> Envie d'essayer d'abord sans rien installer ? Sur la page « Voix des PNJ » du site, cliquez sur « Activer les voix dans le navigateur » (4 voix).
 
 ## 1. Télécharger le projet
 
@@ -23,7 +23,7 @@ Gardez ensuite le dossier à cet endroit : les voix en dépendent.
 Dans le dossier, double-cliquez sur **Installer.bat**.
 
 - Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur **Informations complémentaires**, puis **Exécuter quand même**.
-- L'installation télécharge Python (si besoin), les bibliothèques et les voix. Comptez **10 à 20 minutes** : environ **950 Mo à télécharger** (1,5 Go sur le disque).
+- L'installation télécharge Python (si besoin), les bibliothèques et les voix. Comptez **10 à 20 minutes** : environ **880 Mo à télécharger** (1,4 Go sur le disque).
 - À la fin, répondez **O** pour que les voix démarrent avec Windows (conseillé).
 
 ## 4. Jouer

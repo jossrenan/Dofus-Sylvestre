@@ -11,7 +11,7 @@ avec une voix par personnage. Tout reste sur votre ordinateur. Windows 10 ou 11.
    Si Windows affiche « Windows a protégé votre ordinateur » : cliquez sur
    « Informations complémentaires », puis « Exécuter quand même ».
    L'installation télécharge Python (si besoin), les bibliothèques et les voix :
-   10 à 20 minutes, environ 950 Mo à télécharger (1,5 Go sur le disque). Rien ne demande de droits administrateur.
+   10 à 20 minutes, environ 880 Mo à télécharger (1,4 Go sur le disque). Rien ne demande de droits administrateur.
 
 3. À la fin, répondez O pour que les voix démarrent avec Windows (conseillé).
 

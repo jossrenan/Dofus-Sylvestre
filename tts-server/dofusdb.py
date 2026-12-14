@@ -214,8 +214,51 @@ def find_message(text: str, profile=None):
         best, best_d = _find_by_fragments(text, target, profile)
     if not best or best_d > 0.3:
         return None
-    return {"id": best["id"], "texte": best["message"]["fr"], "humeur": best.get("messageNpcMoodId"),
-            "ecart": round(best_d, 3)}
+    return {"id": best["id"], "texte": fill_placeholders(best["message"]["fr"], text),
+            "humeur": best.get("messageNpcMoodId"), "ecart": round(best_d, 3)}
+
+
+# Les messages du jeu écrivent « #1 » à la place du nom du personnage du joueur.
+PLACEHOLDER = re.compile(r"#\d")
+_last_name = {"nom": ""}
+
+
+def _words(t: str):
+    return re.findall(r"[^\W_][\w'’-]*", t)
+
+
+def player_name(game: str, ocr: str) -> str:
+    """Nom du joueur lu par l'OCR à l'endroit du « #1 » : entre le mot qui le précède
+    et celui qui le suit dans le message du jeu."""
+    m = PLACEHOLDER.search(game)
+    if not m:
+        return ""
+    before, after = _words(game[:m.start()]), _words(game[m.end():])
+    ow = _words(ocr)
+    near = lambda a, b: lev_ratio(norm(a), norm(b)) <= 0.34
+    for i, w in enumerate(ow):
+        if before and not near(w, before[-1]):
+            continue
+        start = i + 1 if before else 0
+        if before and len(before) >= 2 and (i == 0 or not near(ow[i - 1], before[-2])):
+            continue                                   # deux mots d'ancrage quand on les a
+        for j in range(start + 1, min(start + 4, len(ow) + 1)):
+            if (j == len(ow) and not after) or (j < len(ow) and after and near(ow[j], after[0])):
+                return " ".join(ow[start:j])
+    return ""
+
+
+def fill_placeholders(game: str, ocr: str) -> str:
+    """Remplace « #1 » par le nom lu dans la bulle ; à défaut, par le dernier nom trouvé ;
+    sinon on retire le code et sa virgule (« Bonjour, #1. » -> « Bonjour. »)."""
+    if not PLACEHOLDER.search(game):
+        return game
+    name = player_name(game, ocr) or _last_name["nom"]
+    if name:
+        _last_name["nom"] = name
+        return PLACEHOLDER.sub(name, game)
+    out = re.sub(r"^[\s,]+", "", re.sub(r"\s*,?\s*#\d", "", game))
+    return out[:1].upper() + out[1:]
 
 
 def _find_by_fragments(text, target, profile):

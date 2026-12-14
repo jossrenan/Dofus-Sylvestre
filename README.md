@@ -38,6 +38,8 @@ Clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu. La 
 
 **Délai** : la page regarde la fenêtre 4 fois par seconde, et lit le texte et le nom du PNJ en même temps. Le texte exact vient de tous les messages du PNJ, chargés une fois (moins d'une seconde) puis gardés en cache. Une longue première phrase est coupée à sa première pause pour que la voix commence plus tôt.
 
+**Texte prononçable** : avant la voix, le texte est nettoyé. Les lettres étirées sont ramenées (« Deeeemandez » devient « Demandez », « Hmmm » devient « Hmm »), la ponctuation répétée et les symboles sont simplifiés, les rires deviennent « ha ha ha », les mots en capitales passent en minuscules et les nombres s'écrivent en lettres (« 5 reflets » devient « cinq reflets », « 2e » devient « deuxième »). Le code `#1` des textes du jeu est remplacé par le nom de ton personnage lu dans la bulle. Tests : `node prototype-ocr/tests/parole.test.js`.
+
 **Jeu de test** : chaque nouvelle bulle lue est gardée en mémoire (image + texte de l'OCR). Le bouton « Exporter les bulles lues » télécharge un fichier JSON ; range-le dans `prototype-ocr/test/captures/`. Ce dossier est exclu de git : les captures restent sur ton PC.
 
 ## Une voix par personnage

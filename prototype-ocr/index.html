@@ -840,6 +840,72 @@ function splitSentences(flat) {
 
 // Renvoie true si le dialogue est nouveau (et donc mis en file), false s'il a déjà été lu.
 // speaker : nom du personnage (registre des PNJ), ou null s'il n'a pas été lu.
+// ---------- Texte prononçable ----------
+// Les voix trébuchent sur l'écrit « expressif » : lettres étirées (« Deeeemandez »),
+// ponctuation répétée, rires, mots en capitales (lus lettre par lettre), chiffres, symboles.
+const UNITS = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix",
+  "onze", "douze", "treize", "quatorze", "quinze", "seize"];
+const TENS = ["", "dix", "vingt", "trente", "quarante", "cinquante", "soixante"];
+function frNumber(n) {
+  if (n < 17) return UNITS[n];
+  if (n < 20) return "dix-" + UNITS[n - 10];
+  if (n < 70) { const t = Math.floor(n / 10), u = n % 10; return TENS[t] + (u === 1 ? " et un" : u ? "-" + UNITS[u] : ""); }
+  if (n < 80) return n === 71 ? "soixante et onze" : "soixante-" + frNumber(n - 60);
+  if (n < 100) return n === 80 ? "quatre-vingts" : "quatre-vingt-" + frNumber(n - 80);
+  if (n < 1000) {
+    const c = Math.floor(n / 100), r = n % 100;
+    const head = c === 1 ? "cent" : UNITS[c] + " cent" + (r ? "" : "s");
+    return r ? head + " " + frNumber(r) : head;
+  }
+  if (n < 1e6) {
+    const k = Math.floor(n / 1000), r = n % 1000;
+    const head = k === 1 ? "mille" : frNumber(k).replace(/(cent|vingt)s$/, "$1") + " mille";
+    return r ? head + " " + frNumber(r) : head;
+  }
+  if (n < 1e9) {
+    const m = Math.floor(n / 1e6), r = n % 1e6;
+    const head = frNumber(m) + (m > 1 ? " millions" : " million");
+    return r ? head + " " + frNumber(r) : head;
+  }
+  return String(n);
+}
+
+function frOrdinal(n) {
+  const w = frNumber(n).replace(/(cent|vingt)s$/, "$1");
+  if (/cinq$/.test(w)) return w + "uième";
+  if (/neuf$/.test(w)) return w.slice(0, -1) + "vième";
+  return w.replace(/e$/, "") + "ième";
+}
+
+function forSpeech(t) {
+  return t
+    // nombres : « 100 000 » ou « 100.000 » -> 100000 ; 1er/1re ; décimales ; entiers
+    .replace(/(\d)[\s  .](?=\d{3}\b)/g, "$1")
+    .replace(/#\d+/g, " ")                                    // code du nom du joueur resté dans le texte
+    .replace(/\b1(er|re)\b/g, (m, s) => (s === "er" ? "premier" : "première"))
+    .replace(/\b(\d+)(?:e|è|ème|eme)\b/g, (m, n) => frOrdinal(+n))
+    .replace(/\b(\d+),(\d+)\b/g, (m, a, b) => frNumber(+a) + " virgule " + frNumber(+b))
+    .replace(/\b\d{1,9}\b/g, m => frNumber(+m))
+    // rires : « hahaha », « mouhahaha », « hihihi » -> « ha ha ha »
+    .replace(/(?<!\p{L})(mou)?((?:h[aiéeo]){2,}|(?:[aiéo]h){2,}h?)(?!\p{L})/giu, (m, mou, r) => {
+      const syl = /h([aiéeo])/i.exec(r) || /([aiéo])h/i.exec(r);
+      const s = "h" + syl[1].toLowerCase();
+      return (mou ? "mou" : "") + [s, s, s].join(" ");
+    })
+    // lettres étirées : 3 fois ou plus -> 1 (« Deeeemandez », « Nooon ») ;
+    // mots sans voyelle (« Hmmm », « Grrr », « Pfff ») -> 2
+    .replace(/\p{L}+/gu, w => /[aeiouyàâäéèêëîïôöùûüÿœæ]/i.test(w)
+      ? w.replace(/(\p{L})\1{2,}/gu, "$1") : w.replace(/(\p{L})\1{2,}/gu, "$1$1"))
+    // mots en capitales (cris) : sinon certaines voix les épellent
+    .replace(/(?<!\p{L})\p{Lu}{4,}(?!\p{L})/gu, w => w.toLowerCase())
+    // ponctuation répétée
+    .replace(/\.{3,}/g, "…").replace(/([!?])[!?]+/g, (m, a) => (m.includes("?") ? "?" : a) + (m.includes("!") && m.includes("?") ? "!" : ""))
+    // symboles que les voix lisent ou butent dessus
+    .replace(/[~♪♫#_^|<>{}\[\]\\]/g, " ")
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, " ")
+    .replace(/\s+/g, " ").trim();
+}
+
 // La voix locale met ~0,7 s + ~1,3 s par 100 caractères avant de parler : une longue première
 // phrase est coupée à sa première pause (virgule, deux-points…) pour qu'on l'entende plus tôt ;
 // la suite est préparée pendant la lecture du début.
@@ -858,7 +924,7 @@ function speakDialogue(text, force, speaker = null) {
     const withNarr = $("narr").value === "voice";
     const items = toSentences(text).filter(it => !it.narr || withNarr);
     if (items.length) items.splice(0, 1, ...quickStart(items[0]));
-    queue.push(...items.map(it => ({ ...it, speaker })));
+    queue.push(...items.map(it => ({ ...it, text: forSpeech(it.text), speaker })).filter(it => it.text));
     speakNext();
   }
   return true;

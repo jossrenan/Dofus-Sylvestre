@@ -148,6 +148,14 @@ u1 = dofusdb.API + "/npc-messages?" + "x" * 300 + "a"
 u2 = dofusdb.API + "/npc-messages?" + "x" * 300 + "b"
 check("cache DofusDB : pas de collision entre requêtes longues", dofusdb.cache_file(u1) != dofusdb.cache_file(u2))
 
+# Code « #1 » du jeu remplacé par le nom du joueur lu dans la bulle, ou retiré
+dofusdb._last_name["nom"] = ""
+check("#1 -> nom lu dans la bulle", dofusdb.fill_placeholders("Bonjour, #1. Ta venue en ces lieux",
+      "Bonjour, Sbyre-Xll. Ta venue en ces lieux") == "Bonjour, Sbyre-Xll. Ta venue en ces lieux")
+dofusdb._last_name["nom"] = ""
+check("#1 retiré si le nom n'est pas lu", dofusdb.fill_placeholders("Tu as été suivi, #1. Que les Douze",
+      "Tu as ete suivi Que les Douze") == "Tu as été suivi. Que les Douze")
+
 # DNS rebinding : un Host qui n'est pas local est refusé
 req = urllib.request.Request(base + "/voices", headers={"Host": "attaquant.example:8765"})
 try:

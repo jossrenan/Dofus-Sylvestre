@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le chemin du Dofus Sylvestre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* VOICE: un atlas de lore, calme et précis, qui se lit comme un livre.
+   IDEA: la carte d'un voyageur du Krosmoz, annotée chapitre par chapitre.
+   PICTURE: la carte schématique cliquable du Monde des Douze, en tête de page.
+   COLOUR and TYPE: vert forêt profond (le Sylvestre), mousse claire, accent ocre (l'œuf de Dofus) ; Marcellus + Spectral.
+   LAYOUT: bande verte pleine largeur avec la carte, puis sommaire par parties ; pages de chapitre en colonne de lecture. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#1b241d,#e6ece5);--mute:light-dark(#4f5c52,#a9baad);--forest:light-dark(#17331f,#12281a);--moss:light-dark(#e7efe2,#1a2a1f);--line:light-dark(#d3dccf,#2b3d30);--ocre:light-dark(#8f5a0c,#e8a845);--card:light-dark(#f6f9f3,#16221a);--gold:#e8a845}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Spectral,Georgia,serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+a{color:var(--ocre)}a:focus-visible,button:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;font:inherit;background:none;cursor:pointer}
+.btn.solid{background:#e8a845;border-color:#e8a845;color:#1b1206}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.skip{position:absolute;left:-999px;top:8px;z-index:9;background:var(--ocre);color:#fff;padding:10px 14px;border-radius:8px}.skip:focus{left:12px}
+.top{position:sticky;top:0;z-index:5;background:var(--forest);color:#eef3ea;border-bottom:1px solid #ffffff22}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px max(5vw,16px)}
+.top b{font-family:Marcellus,serif;font-weight:400;font-size:19px;margin-right:auto}
+.top a{color:#eef3ea;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
+.top a[aria-current]{color:var(--gold);border-bottom:2px solid var(--gold)}
+#bar{height:3px;background:var(--gold);width:0;transition:width .3s}
+</style>
+<a class="skip" href="#app">Aller au contenu</a>
+<header class="top"><div class="wrap"><b>Le chemin du Dofus Sylvestre</b>
+<nav><a href="#accueil" data-v="accueil">Accueil</a><a href="#carte" data-v="carte">Carte</a><a href="#frise" data-v="frise">Frise</a><a href="#personnages" data-v="personnages">Personnages</a><a href="#ch-1" data-v="ch">Chapitres</a></nav></div><div id="bar"></div></header>
+
+<main id="app">
+<style>
+.hero{background:var(--forest);color:#eef3ea}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(20px,3vw,44px);align-items:start}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{max-width:34em;color:#d6e2d3}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.legend{font-size:14px;color:#b9c9b6;margin-top:18px}
+.fan{display:inline-block;font:600 12px/1.6 Spectral,serif;color:#1b1206;background:var(--gold);border-radius:4px;padding:0 6px;vertical-align:1px}
+.map{background:#0b1d12;border-radius:14px;padding:10px;border:1px solid #ffffff1f}
+.map svg{width:100%;height:auto;display:block}
+.mapwrap{position:relative}.map{padding:0;background:none;border:0;border-radius:12px;overflow:hidden;touch-action:none;cursor:grab}.map.drag{cursor:grabbing}.map svg{width:100%;height:auto;display:block}
+.zoom{position:absolute;bottom:34px;left:10px;display:flex;flex-direction:column;gap:6px}.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid #ffffff55;background:#17331fdd;color:#eef3ea;font:22px/1 Spectral,serif;cursor:pointer}.map svg text{font-family:Spectral,Georgia,serif}
+.map .z{cursor:pointer}.map .z .pill{transition:fill .2s}.map .z:hover .pill,.map .z.on .pill{fill:#f1c46f;fill-opacity:1}
+.map .z:focus{outline:none}.map .z:focus-visible .pill{stroke:#e8a845;stroke-width:3}.map .z text{pointer-events:none}
+.panel{background:#ffffff10;border-radius:12px;padding:14px 16px;margin-top:12px;min-height:118px}
+.panel h2{font-size:22px;color:#fff}.panel{scroll-margin-top:80px;outline:none}.panel .go{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.panel .go a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--gold);color:#1b1206;text-decoration:none}
+@keyframes flash{from{box-shadow:0 0 0 3px var(--gold)}to{box-shadow:0 0 0 3px transparent}}.panel.flash{animation:flash 1.4s ease-out}.panel p{margin:.2em 0}
+.panel a.cref,.chips a{color:var(--gold)}
+.legd{margin-top:10px;color:#d6e2d3}.legd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:14px;color:#d6e2d3}.leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:14px;height:11px;border-radius:3px;border:1px solid #ffffff66;display:inline-block}
+.pnav{display:flex;gap:10px;align-items:center;margin:12px 0 8px}.pnav button{min-height:44px;min-width:44px;border-radius:999px;border:1px solid #ffffff55;background:#ffffff12;color:#eef3ea;font:18px Spectral,serif;cursor:pointer}.pnav span{color:#c9d8c5;font-size:15px}
+.pstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 10px}
+.pc{flex:none;width:170px;scroll-snap-align:start;text-align:start;border-radius:12px;border:1px solid #ffffff30;background:#ffffff10;color:#eef3ea;padding:10px 12px;font:14px/1.35 Spectral,serif;cursor:pointer}
+.pc b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:17px;color:#fff;margin-bottom:3px}.pc small{display:block;color:#f6d796;margin-top:5px}
+.pc i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-right:6px;vertical-align:1px}
+.pc:hover,.pc.on{background:#ffffff22;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.map .z.on circle{r:9;fill:#fff;stroke:#e8a845;stroke-width:4}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{font:15px Spectral,serif;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #ffffff40;background:none;color:#eef3ea;cursor:pointer}
+.chips button.on{background:var(--gold);color:#1b1206;border-color:var(--gold)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-accueil" class="view">
+<div class="hero band"><div class="wrap">
+<div>
+<h1>Le chemin du Dofus Sylvestre</h1>
+<p>Toute l'histoire qui mène au Dofus Sylvestre, racontée comme un livre : des premiers dragons jusqu'au petit pin d'Albuera. Ici, seulement le lore, aucune étape de quête.</p>
+<p class="legend">Ce qui vient de wikis ou de chronologies de fans porte la marque <span class="fan">fan</span>. Tout le reste vient des quêtes et des récits d'Ankama. Aucune théorie.</p>
+</div>
+<div>
+<h2 class="hs">Par où commencer&nbsp;?</h2>
+<div class="paths">
+<a class="path" href="#ch-1" id="startbtn"><b>Je découvre l'histoire</b><span>Lire les 40 chapitres dans l'ordre, du début du monde au Dofus Sylvestre.</span></a>
+<a class="path" href="#frise"><b>Je veux une vue d'ensemble</b><span>La frise : 22 événements, de l'aube du Krosmoz à l'ère de Waven, en quelques minutes.</span></a>
+<a class="path" href="#carte"><b>Je cherche un lieu</b><span>La carte du Monde des Douze : 17 lieux du récit, avec leurs chapitres.</span></a>
+<a class="path" href="#personnages"><b>Je cherche un personnage</b><span>La carte des personnages : une cinquantaine de noms rangés par famille.</span></a>
+</div>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2 class="sec">Comment le site est organisé</h2>
+<p class="intro">Le livret est découpé en six parties qui suivent l'ordre de l'histoire. Touchez une partie pour l'ouvrir à son premier chapitre.</p>
+<ol class="flow" id="flow"></ol>
+<div class="feats">
+<a class="feat" href="#ch-1"><b>Les chapitres</b><span>Le texte complet, chapitre par chapitre. Un sommaire de chapitre à gauche, des boutons « précédent » et « suivant » en bas, et les lieux du chapitre sous le titre.</span></a>
+<a class="feat" href="#frise"><b>La frise</b><span>Les grands événements sur une bande horizontale, ère par ère. Touchez un événement pour son résumé et ses chapitres.</span></a>
+<a class="feat" href="#carte"><b>La carte</b><span>Le Monde des Douze et ses 17 lieux du récit. Parcourez-les un par un ou touchez la carte ; zoom et déplacement au doigt.</span></a>
+<a class="feat" href="#personnages"><b>Les personnages</b><span>Une carte mentale des cinquante personnages, rangés par famille, avec un lien vers leurs chapitres.</span></a>
+</div>
+<h2 class="sec" style="margin-top:1.4em">Chercher dans le livret</h2>
+
+<label class="srch"><span>Un nom, un lieu, une quête</span><input id="q" type="search" placeholder="Ex. : Allisterine, tumulus, Valonia…" autocomplete="off"></label>
+<div id="res" class="res" aria-live="polite"></div>
+
+</div></div>
+
+<div class="hero band" id="carte-band"><div class="wrap mapgrid">
+<div><h2 class="sec" style="color:#fff">La carte du Monde des Douze</h2>
+<p class="legend">Touchez un lieu sur la carte, ou parcourez-les avec les flèches. La description et les chapitres s'affichent dessous.</p></div>
+<div id="carte-zone">
+<div class="mapwrap"><div class="map" id="map" aria-label="Carte du Monde des Douze"></div><div class="zoom" role="group" aria-label="Zoom de la carte"><button id="zin" aria-label="Zoomer">+</button><button id="zout" aria-label="Dézoomer">−</button><button id="zre" aria-label="Vue entière">⤢</button></div></div>
+<details class="legd"><summary>Légende des couleurs</summary><div class="leg" id="leg"></div></details>
+<div class="pnav"><button id="pprev" aria-label="Lieu précédent">←</button><button id="pnext" aria-label="Lieu suivant">→</button><span id="ppos">Parcourez les lieux un par un, ou touchez-en un sur la carte.</span></div>
+<div class="pstrip" id="pstrip" tabindex="0" aria-label="Lieux de l'histoire"></div>
+<div class="panel" id="panel" aria-live="polite" tabindex="-1"><h2>Touchez un lieu</h2><p>Chaque région de la carte renvoie aux chapitres qui s'y déroulent.</p></div>
+<p class="legend">Les autres plans du Krosmoz</p>
+<div class="chips" id="dims"></div>
+<p class="legend">Carte originale dessinée pour ce site, d'après les coordonnées du jeu. Les côtes sont approximatives.</p>
+</div>
+</div></div>
+
+<style>
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.sec{font-size:clamp(26px,3.6vw,36px)}.intro{max-width:60ch;color:var(--mute)}
+.paths{display:grid;gap:12px}.path{display:block;padding:16px 18px;border-radius:14px;background:#ffffff12;border:1px solid #ffffff30;color:#eef3ea;text-decoration:none}
+.path b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:22px;color:#fff;margin-bottom:4px}.path span{color:#d6e2d3;font-size:16px}
+.path:hover,.path:focus-visible{border-color:var(--gold);background:#ffffff1c}.path:first-child{background:var(--gold);border-color:var(--gold)}.path:first-child b,.path:first-child span{color:#1b1206}
+.flow{list-style:none;padding:0;margin:18px 0 26px;display:flex;flex-wrap:wrap;gap:8px;counter-reset:f}
+.flow li{counter-increment:f}.flow a{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 16px 6px 8px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+.flow a::before{content:counter(f);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--forest);color:#fff;font:15px Marcellus,serif}
+.flow a:hover{border-color:var(--ocre)}.flow small{color:var(--mute)}
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.feat{display:block;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+.feat b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:21px;color:var(--ocre);margin-bottom:6px}.feat span{font-size:16px;color:light-dark(#334036,#cdd8ca)}
+.feat:hover{border-color:var(--ocre)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.hsearch{margin-top:34px}.hs{font-size:24px;color:#fff}.hero .srch span{color:#c9d8c5}.hero .res a{background:#ffffff12;border-color:#ffffff30;color:#eef3ea}.hero .res a small{color:#c9d8c5}.hero .res a b{color:var(--gold)}.hero .res .note{color:#c9d8c5}
+.srch{display:block;max-width:640px}.srch span{display:block;color:var(--mute);font-size:15px;margin-bottom:6px}
+.srch input{width:100%;min-height:48px;font:16px Spectral,serif;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.res{margin:14px 0 0;display:grid;gap:10px;max-width:860px}.res a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--card)}
+.res a b{font-family:Marcellus,serif;font-weight:400;color:var(--ocre)}.res a small{display:block;color:var(--mute)}.res mark{background:#f1c46f;color:#1b1206;border-radius:3px}
+.places{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.places button{font:15px Spectral,serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--moss);color:var(--ink);cursor:pointer}
+.places button::before{content:"◉ ";color:var(--ocre)}
+.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.part small{color:var(--mute);font-style:italic}.part h3{font-size:26px;margin-top:4px}
+.part ol{list-style:none;margin:0;padding:0}.part li{border-top:1px solid var(--line)}
+.part li a{display:flex;gap:10px;min-height:44px;align-items:center;color:var(--ink);text-decoration:none;padding:4px 0}
+.part li a span{color:var(--ocre);font-family:Marcellus,serif;width:3.2em;flex:none}
+.part li a:hover{color:var(--ocre)}
+</style>
+<div class="band"><div class="wrap">
+<h2 class="sec">Le sommaire complet</h2><div class="parts" id="parts"></div></div></div>
+</section>
+
+<style>
+.fwrap{max-width:1240px;margin:0 auto}
+.eras{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.eras button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Spectral,serif;cursor:pointer}
+.eras button.on{background:var(--forest);color:#eef3ea;border-color:var(--forest)}
+.track{position:relative;display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:0 0 14px;border-radius:14px}
+.era{flex:none;display:flex;flex-direction:column;scroll-snap-align:start;border-radius:12px;margin-right:10px;padding:12px 12px 14px}
+.era h2{font-size:22px;margin:0 0 10px;color:#1b241d;position:sticky;left:12px;align-self:flex-start}
+.era[data-e="0"]{background:#EADFC6}.era[data-e="1"]{background:#DCE8D4}.era[data-e="2"]{background:#DCE6EE}.era[data-e="3"]{background:#E8DDEE}
+.evs{display:flex;gap:10px;position:relative}
+.evs::before{content:"";position:absolute;left:0;right:0;top:22px;height:3px;background:#8A6A2A55}
+.ev{position:relative;flex:none;width:190px;text-align:start;background:#ffffffd9;border:1px solid #00000018;border-radius:12px;padding:34px 12px 12px;cursor:pointer;color:#1b241d;font:15px/1.35 Spectral,serif;scroll-snap-align:start}
+.ev::before{content:"";position:absolute;left:14px;top:14px;width:16px;height:16px;border-radius:50%;background:#8f5a0c;border:3px solid #fff;box-shadow:0 0 0 1px #8f5a0c}
+.ev b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:18px;color:#5e3a07;margin-bottom:4px}
+.ev:hover,.ev.on{background:#fff;border-color:#8f5a0c;box-shadow:0 0 0 2px #e8a845}
+.fnav{display:flex;gap:10px;align-items:center;margin:12px 0}
+.fnav button{min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Spectral,serif;cursor:pointer}
+.fnav span{color:var(--mute);font-size:15px}
+.fdet{margin-top:8px;border:1px solid var(--line);border-left:4px solid var(--ocre);border-radius:4px 14px 14px 4px;background:var(--card);padding:16px 20px;min-height:120px}
+.fdet h2{font-size:28px;margin:0 0 .2em}.fdet .era-l{color:var(--mute);font-style:italic;margin:0 0 .5em}.fdet p{margin:.3em 0}
+.fdet .go{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.fdet .go a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--moss)}
+</style>
+<section id="v-frise" class="view" hidden><div class="band"><div class="fwrap">
+<h1 style="font-size:clamp(32px,5vw,48px)">La frise du Krosmoz</h1>
+<p class="note">Faites défiler de gauche à droite, ou utilisez les flèches. Touchez un événement pour lire son résumé et ouvrir ses chapitres. Les dates absolues viennent de chronologies de fans ; l'ordre des événements vient des quêtes.</p>
+<div class="eras" id="eras" role="group" aria-label="Aller à une ère"></div>
+<div class="track" id="track" tabindex="0" aria-label="Frise chronologique"></div>
+<div class="fnav"><button id="fprev" aria-label="Événement précédent">←</button><button id="fnext" aria-label="Événement suivant">→</button><span id="fpos"></span></div>
+<div class="fdet" id="fdet" aria-live="polite"></div>
+</div></div></section>
+
+<style>
+/* Lecture : colonne calme, sommaire du chapitre à gauche, texte aligné à gauche */
+.chap{display:grid;grid-template-columns:minmax(0,230px) minmax(0,68ch);gap:clamp(24px,4vw,56px);justify-content:center;align-items:start}
+.toc{position:sticky;top:84px;font-size:15px;line-height:1.35}
+.toc b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:16px;color:var(--mute);margin-bottom:8px}
+.toc button{display:block;width:100%;text-align:start;background:none;border:0;border-inline-start:2px solid var(--line);color:var(--ink);font:inherit;padding:7px 0 7px 12px;min-height:36px;cursor:pointer}
+.toc button:hover,.toc button.on{border-color:var(--ocre);color:var(--ocre)}
+.toc .meta{margin-top:18px;color:var(--mute);font-size:14px}
+.read{font-size:18px;line-height:1.72}
+.crumb{color:var(--mute);font-size:15px;margin:0}
+.read h1{font-size:clamp(32px,4.8vw,48px);margin:.25em 0 .35em}
+.read h1 span{display:block;font-size:.5em;color:var(--ocre);letter-spacing:.04em;margin-bottom:.2em}
+.read .lead{font-size:20px;line-height:1.6;color:light-dark(#2d3a2f,#d7e2d4)}
+.read h2{font-size:26px;margin:2.1em 0 .5em;padding-top:.9em;border-top:1px solid var(--line);color:light-dark(#2d4a2f,#cfe3c8)}
+.read p{margin:0 0 1em;hyphens:manual}
+.read ul{padding-inline-start:1.2em;margin:0 0 1.2em}.read li{margin:.35em 0}.read li::marker{color:var(--ocre)}
+.read .note{color:var(--mute);font-size:16px;border-inline-start:2px solid var(--line);padding-inline-start:14px}
+.read blockquote{margin:1.4em 0;padding:2px 0 2px 20px;border-inline-start:3px solid var(--ocre);font-style:italic;font-size:20px;color:light-dark(#3f4a41,#c9d4c6)}
+.fan{font-size:11px;padding:0 5px;vertical-align:2px}
+.pov{margin:1.8em 0;padding:16px 20px;border-radius:4px 14px 14px 4px;border-inline-start:4px solid var(--ocre);background:var(--moss)}
+.pov .povt{font-family:Marcellus,serif;font-size:18px;font-style:normal;color:var(--ocre);margin:0 0 .35em}.pov p{margin:0;font-style:italic}
+.tw{overflow-x:auto;margin:1.4em 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45}th,td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:start}
+th{font-family:Marcellus,serif;font-weight:400;background:var(--moss)}tbody tr:nth-child(even){background:light-dark(#fafcf8,#131e16)}
+.ico svg{width:22px;height:18px;vertical-align:middle}
+figure.drw{margin:1.6em 0;background:#fff;border-radius:12px;padding:8px;border:1px solid var(--line)}figure.drw svg{width:100%;height:auto;display:block}
+figure.dg{margin:1.8em 0;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px;overflow-x:auto}
+figure.dg svg{display:block;width:100%;height:auto}@media(max-width:600px){figure.dg svg{min-width:640px}figure.dg::after{content:"Faites glisser le schéma pour le voir en entier.";display:block;font-size:14px;color:var(--mute);margin-top:6px}}
+figure.dg figcaption{font-size:15px;color:var(--mute);margin-top:8px}
+.dg text{font-family:Spectral,Georgia,serif}
+.seeview{margin:1.4em 0}.seeview .btn{color:var(--ocre)}
+.places{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.6em}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:56px 0 10px}
+.pn a{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--ink);min-height:44px;background:var(--card);font-size:17px}
+.pn a:hover{border-color:var(--ocre)}
+.pn a small{display:block;color:var(--mute);font-size:14px}.pn a b{font-family:Marcellus,serif;font-weight:400;color:var(--ocre)}
+.pn .nx{text-align:end}.pn .empty{visibility:hidden}
+.mtoc{display:none}
+@media(max-width:900px){.chap{grid-template-columns:minmax(0,1fr)}.toc{display:none}.mtoc{display:block;margin:0 0 1.4em;border:1px solid var(--line);border-radius:12px;padding:4px 14px;background:var(--card)}
+ .mtoc summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-family:Marcellus,serif}.mtoc button{display:block;background:none;border:0;color:var(--ink);font:16px Spectral,serif;padding:8px 0;min-height:40px;text-align:start;cursor:pointer}}
+@media(max-width:600px){.read{font-size:17px}.read .lead{font-size:18px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.pn{grid-template-columns:minmax(0,1fr)}.pn .nx{text-align:start}}
+</style>
+<style>
+.mmwrap{max-width:1240px;margin:0 auto}.mmbox{position:relative;height:min(78vh,760px);border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+#mm{width:100%;height:100%;display:block;--markmap-font:400 16px/20px Spectral,Georgia,serif}#mm a{color:#8f5a0c}.mmbox .zoom{bottom:14px;left:14px}
+.mmbox .zoom button{background:#17331f;color:#eef3ea}
+</style>
+<section id="v-personnages" class="view" hidden><div class="band"><div class="mmwrap">
+<h1 style="font-size:clamp(32px,5vw,48px)">La carte des personnages</h1>
+<p class="note">Touchez un nom pour déplier ou replier sa branche ; les numéros mènent au chapitre. Faites glisser et pincez pour vous déplacer.</p>
+<div class="mmbox"><svg id="mm" aria-label="Carte mentale des personnages"></svg><div class="zoom" role="group" aria-label="Zoom de la carte des personnages"><button id="mmin" aria-label="Zoomer">+</button><button id="mmout" aria-label="Dézoomer">−</button><button id="mmfit" aria-label="Tout afficher">⤢</button></div></div>
+<p id="mmerr" class="note" hidden>La carte n'a pas pu se charger. Vérifiez la connexion puis rechargez la page.</p>
+<script type="text/markdown" id="mmsrc"># Les personnages du Dofus Sylvestre
+
+## Les dragons
+- Grand Dragon
+  - avec la Grande Déesse Eliatrope ([I](#ch-1))
+- Prysmaradoth
+  - porte Incarnam ([II](#ch-2))
+  - Draconiros, Maître des rêves ([XVI](#ch-16), [XXII](#ch-22))
+- Thanatena, la Mort
+  - reine d&#x27;Externam ([VII](#ch-7))
+  - Rathrosk, son fils ([XXX](#ch-30))
+- Spiritia
+  - les quatre élémentaires ([IV](#ch-4))
+  - Terrakourial, geôlier de l&#x27;ambre ([XXVI](#ch-26))
+- Feu blanc et feu noir ([III](#ch-3))
+  - Dardondakal, Dofus Ivoire
+  - Grougalorasalar, Dofus Ébène
+
+## Les démons
+- Rushu, seigneur des démons ([V](#ch-5))
+  - Djaul, son bras droit
+- Helzbeth, Mère des Ravageurs
+  - a trahi le héros ([XXIII](#ch-23))
+- Reine cornue
+  - scellée sous le tumulus ([IX](#ch-9), [XXVI](#ch-26))
+- Médoroziam
+  - habite le Dark Vlad ([X](#ch-10))
+- Kabahal, chaman possédé ([XXII](#ch-22))
+
+## Le héros et ses guides
+- Le héros, le Dieu mort ([XXV](#ch-25))
+- Mériana, la sorcière ([VIII](#ch-8))
+- Rathrosk
+  - bourreau devenu protecteur ([XXX](#ch-30))
+  - Aure, le phénix ([XXXI](#ch-31))
+- Allisterine, du Dernier Espoir ([XXIV](#ch-24))
+- Entropix, né d&#x27;un paradoxe ([XIX](#ch-19))
+
+## Les Cavaliers de l&#x27;Éliocalypse
+- Guerre ([XVII](#ch-17))
+  - Sigrid, le chevalier de l&#x27;Automne
+- Misère
+  - Mazaithe et Cozaithe
+- Servitude
+  - la boîte à douze faces ([XX](#ch-20))
+- Corruption
+  - Kernuros, petit dieu du Renouveau
+
+## Les dieux
+- Xélor, la boîte et les Veilleurs ([VI](#ch-6))
+- Crâ et Sram, juges de la Reine cornue
+- Sadida et Eniripsa, la Sylve céleste
+- Enutrof, aimé de Barda Yaga
+
+## Gardiens et passeurs
+- Otomaï, gardien de l&#x27;Ocre ([IX](#ch-9))
+- Goultard, le demi-dieu ([X](#ch-10), [XI](#ch-11))
+- Maître Corbac, ancien Trépasseur ([XII](#ch-12))
+- Mage Ax, l&#x27;Arbre des vagabonds ([XXI](#ch-21))
+- Septange et Écho ([XX](#ch-20))
+
+## Valonia et le Sylvestre
+- Arthodan, roi de Valonia ([XXVIII](#ch-28))
+- Les Forgelances d&#x27;Albuera
+- Silvosse, Protecteur des forêts ([XXIX](#ch-29))
+  - Simple, l&#x27;enfant sadida</script>
+</div></div></section>
+<section id="v-ch" class="view" hidden><div class="band"><div class="chap"><nav class="toc" id="toc" aria-label="Dans ce chapitre"></nav><article class="read" id="read"></article></div></div></section>
+<p id="load" class="band" style="text-align:center;color:var(--mute)">Chargement du livret…</p>
+</main>
+
+<style>
+footer{background:var(--forest);color:#b9c9b6;font-size:15px}
+</style>
+<footer class="band"><div class="wrap">Livret de lore réalisé à partir des guides de quêtes (Dofus pour les Noobs, Dofuserie, Dofus-portals, JOL…), des récits officiels d'Ankama et de wikis de fans, signalés par la marque <span class="fan">fan</span>. Les sources détaillées sont au chapitre XL. Dofus est une marque d'Ankama ; ce site n'est pas affilié à Ankama.</div></footer>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R={I:1,V:5,X:10,L:50};
+const r2i=r=>[...r].reduce((t,c,i,a)=>t+(R[a[i+1]]>R[c]?-R[c]:R[c]),0);
+const refs=s=>s?s.replace(/\b([IVXL]+)\b/g,m=>`<a class="cref" href="#ch-${r2i(m)}">${m}</a>`):"";
+let D=null,flat=[];
+
+function buildHome(){
+  const mapEl=document.getElementById("map");mapEl.innerHTML=D.mapsvg;
+  { const svg=mapEl.querySelector("svg");const [x0,y0,W0,H0]=svg.getAttribute("viewBox").split(" ").map(Number);
+    let vb={x:x0,y:y0,w:W0,h:H0};
+    const set=()=>{vb.w=Math.min(W0,Math.max(W0/5,vb.w));vb.h=vb.w*H0/W0;vb.x=Math.min(W0-vb.w,Math.max(0,vb.x));vb.y=Math.min(H0-vb.h,Math.max(0,vb.y));svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)};
+    const zoom=(f,cx=vb.x+vb.w/2,cy=vb.y+vb.h/2)=>{const nw=vb.w*f;vb.x=cx-(cx-vb.x)*nw/vb.w;vb.y=cy-(cy-vb.y)*nw/vb.w;vb.w=nw;set()};
+    document.getElementById("zin").onclick=()=>zoom(0.7);document.getElementById("zout").onclick=()=>zoom(1/0.7);
+    document.getElementById("zre").onclick=()=>{vb={x:0,y:0,w:W0,h:H0};set()};
+    mapEl.addEventListener("wheel",e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoom(e.deltaY<0?0.85:1/0.85,vb.x+(e.clientX-r.left)/r.width*vb.w,vb.y+(e.clientY-r.top)/r.height*vb.h)},{passive:false});
+    let drag=null,moved=false;
+    mapEl.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};moved=false});
+    window.addEventListener("pointermove",e=>{if(!drag)return;const r=svg.getBoundingClientRect(),dx=(e.clientX-drag.x)/r.width*vb.w,dy=(e.clientY-drag.y)/r.height*vb.h;
+      if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>4){moved=true;mapEl.classList.add("drag")}
+      if(moved){vb.x=drag.vx-dx;vb.y=drag.vy-dy;set()}});
+    window.addEventListener("pointerup",()=>{drag=null;mapEl.classList.remove("drag")});
+    mapEl.addEventListener("click",e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+    window.focusPlace=name=>{const g=[...svg.querySelectorAll(".z")].find(x=>x.dataset.n===name);if(!g)return;const c=g.querySelector("circle")||g.querySelector("ellipse");if(!c)return;
+      const cx=+(c.getAttribute("cx")),cy=+(c.getAttribute("cy"));const tw=W0/2.2,th=tw*H0/W0;
+      const to={x:Math.min(W0-tw,Math.max(0,cx-tw/2)),y:Math.min(H0-th,Math.max(0,cy-th/2)),w:tw,h:th},from={...vb};
+      if(matchMedia("(prefers-reduced-motion:reduce)").matches){vb=to;set();return}
+      const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/450),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+        vb={x:from.x+(to.x-from.x)*e,y:from.y+(to.y-from.y)*e,w:from.w+(to.w-from.w)*e,h:from.h+(to.h-from.h)*e};set();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+  }
+  document.getElementById("leg").innerHTML=D.legend.map(([n,c])=>`<span><i style="background:${esc(c)}"></i>${esc(n)}</span>`).join("");
+  const panel=document.getElementById("panel");
+  const strip=document.getElementById("pstrip"),ppos=document.getElementById("ppos");
+  strip.innerHTML=D.markers.map((m,i)=>`<button class="pc" data-pi="${i}"><b><i></i>${esc(m.name)}</b>${esc(m.label)}<small>${(m.refs.match(/[IVXL]+/g)||[]).length} chapitre(s)</small></button>`).join("");
+  let pk=-1;
+  const pick=(i,opts={})=>{pk=(i+D.markers.length)%D.markers.length;const m=D.markers[pk];
+    strip.querySelectorAll(".pc").forEach(b=>b.classList.toggle("on",+b.dataset.pi===pk));
+    const el=strip.querySelector(`.pc[data-pi="${pk}"]`),sr=strip.getBoundingClientRect(),er=el.getBoundingClientRect();
+    strip.scrollTo({left:strip.scrollLeft+er.left-sr.left-sr.width/2+er.width/2});
+    ppos.textContent=`Lieu ${pk+1} sur ${D.markers.length}`;
+    window.focusPlace(m.name);show(m.name,opts.reveal!==false)};
+  window.pickPlace=name=>pick(D.markers.findIndex(m=>m.name===name));
+  strip.addEventListener("click",e=>{const b=e.target.closest(".pc");if(b)pick(+b.dataset.pi,{reveal:false})});
+  document.getElementById("pprev").onclick=()=>pick(pk<0?0:pk-1,{reveal:false});document.getElementById("pnext").onclick=()=>pick(pk+1,{reveal:false});
+  strip.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();pick(pk+1,{reveal:false})}if(e.key==="ArrowLeft"){e.preventDefault();pick(pk<0?0:pk-1,{reveal:false})}});
+  const show=window.showPlace=(name,doReveal=true)=>{
+    const z=D.markers.find(m=>m.name===name);if(!z)return;
+    document.querySelectorAll(".map .z").forEach(g=>g.classList.toggle("on",g.dataset.n===name));
+    const key=name.toLowerCase();
+    const more=D.lieux.filter(l=>{const n=l.name.toLowerCase();return key.includes(n.split(" ")[0])&&n.length>3&&(key.includes(n)||n.includes(key.split(" ").slice(-1)[0]))});
+    panel.innerHTML=`<h2>${esc(z.name)}</h2><p>${esc(z.label)}</p>`+more.map(l=>`<p>${esc(l.text)}</p>`).join("")+chapLinks(z.refs);
+    if(doReveal)reveal();else{panel.classList.remove("flash");void panel.offsetWidth;panel.classList.add("flash")}
+  };
+  const chapLinks=r=>{const chs=(r.match(/[IVXL]+/g)||[]);return chs.length?`<div class="go">${chs.map(x=>{const c=flat.find(y=>y.roman===x);return c?`<a href="#ch-${c.n}">Chapitre ${x} : ${esc(c.title)}</a>`:""}).join("")}</div>`:""};
+  const reveal=()=>{panel.classList.remove("flash");void panel.offsetWidth;panel.classList.add("flash");
+    const r=panel.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)panel.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});panel.focus({preventScroll:true})};
+  document.querySelectorAll(".map .z").forEach(g=>{g.addEventListener("click",()=>{const i=D.markers.findIndex(m=>m.name===g.dataset.n);if(i>=0)pick(i);else show(g.dataset.n)});g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();g.dispatchEvent(new MouseEvent("click"))}})});
+  const dims=document.getElementById("dims");
+  dims.innerHTML=D.dims.map((d,i)=>`<button data-d="${i}">${esc(d.name)}</button>`).join("");
+  dims.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+    dims.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+    document.querySelectorAll(".map .z").forEach(g=>g.classList.remove("on"));
+    const d=D.dims[b.dataset.d];panel.innerHTML=`<h2>${esc(d.name)}</h2><p>${esc(d.text)}</p>`+chapLinks(d.refs);reveal()});
+  document.getElementById("flow").innerHTML=D.parts.map(p=>`<li><a href="#ch-${p.chapters[0].n}">${esc(p.title)} <small>${p.chapters.length} ch.</small></a></li>`).join("");
+  document.getElementById("parts").innerHTML=D.parts.map(p=>`<div class="part"><small>${esc(p.label)}</small><h3>${esc(p.title)}</h3><ol>`+
+    p.chapters.map(c=>`<li><a href="#ch-${c.n}"><span>${c.roman}</span>${esc(c.title)}</a></li>`).join("")+`</ol></div>`).join("");
+}
+
+function buildFrise(){
+  const all=[];D.frise.forEach((e,ei)=>e.items.forEach(it=>all.push({...it,era:e.era,ei})));
+  const track=document.getElementById("track"),det=document.getElementById("fdet"),pos=document.getElementById("fpos");
+  let k=0,i0=0;
+  track.innerHTML=D.frise.map((e,ei)=>`<div class="era" data-e="${ei}"><h2>${esc(e.era)}</h2><div class="evs">`+
+    e.items.map(it=>`<button class="ev" data-i="${i0++}"><b>${esc(it.t)}</b>${esc(it.txt)}</button>`).join("")+`</div></div>`).join("");
+  document.getElementById("eras").innerHTML=D.frise.map((e,ei)=>`<button data-e="${ei}">${esc(e.era)}</button>`).join("");
+  const sel=(i,scroll=true)=>{k=Math.max(0,Math.min(all.length-1,i));const it=all[k];
+    track.querySelectorAll(".ev").forEach(b=>b.classList.toggle("on",+b.dataset.i===k));
+    document.querySelectorAll("#eras button").forEach(b=>b.classList.toggle("on",+b.dataset.e===it.ei));
+    const chs=it.refs.match(/[IVXL]+/g)||[];
+    det.innerHTML=`<p class="era-l">${esc(it.era)}</p><h2>${esc(it.t)}</h2><p>${esc(it.txt)}</p>`+
+      (chs.length?`<div class="go">${chs.map(r=>{const c=flat.find(x=>x.roman===r);return c?`<a href="#ch-${c.n}">Lire le chapitre ${r} : ${esc(c.title)}</a>`:""}).join("")}</div>`:"");
+    pos.textContent=`Événement ${k+1} sur ${all.length}`;
+    const el=track.querySelector(`.ev[data-i="${k}"]`);
+    if(scroll&&el){const tr=track.getBoundingClientRect(),er=el.getBoundingClientRect();track.scrollTo({left:track.scrollLeft+er.left-tr.left-tr.width/2+er.width/2})}
+    if(scroll==="det")det.scrollIntoView({behavior:"smooth",block:"nearest"});
+  };
+  track.addEventListener("click",e=>{const b=e.target.closest(".ev");if(b)sel(+b.dataset.i,"det")});
+  document.getElementById("eras").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sel(all.findIndex(x=>x.ei===+b.dataset.e))});
+  document.getElementById("fprev").onclick=()=>sel(k-1);document.getElementById("fnext").onclick=()=>sel(k+1);
+  track.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();sel(k+1)}if(e.key==="ArrowLeft"){e.preventDefault();sel(k-1)}});
+  sel(0,false);
+}
+
+function showChapter(n){
+  const k=flat.findIndex(c=>c.n===n);if(k<0)return route("accueil");
+  const c=flat[k],prev=flat[k-1],next=flat[k+1];
+  const places=D.markers.filter(m=>m.refs.split(/,\s*/).includes(c.roman));
+  try{localStorage.setItem("sylv-last",String(n))}catch(e){}
+  const card=(x,cls,lab)=>x?`<a class="${cls}" href="#ch-${x.n}"><small>${lab}</small><b>${x.roman}.</b> ${esc(x.title)}</a>`:`<span class="empty"></span>`;
+  let body=c.html.replace(/^<p>/,'<p class="lead">');
+  const dg=DIAG[n];
+  if(dg){const i=body.indexOf("</p>");const fig=`<figure class="dg">${drawGraph(dg)}<figcaption>${esc(dg.cap)}</figcaption></figure>`;body=i>0?body.slice(0,i+4)+fig+body.slice(i+4):fig+body}
+  const words=c.html.replace(/<[^>]+>/g," ").split(/\s+/).length,mins=Math.max(1,Math.round(words/220));
+  const read=document.getElementById("read");
+  read.innerHTML=`<p class="crumb">${esc(c.part.label)}, ${esc(c.part.title)}</p>`+
+    `<h1><span>Chapitre ${c.roman}</span>${esc(c.title)}</h1>`+
+    `<details class="mtoc"><summary>Dans ce chapitre</summary><div id="mtoc"></div></details>`+
+    (places.length?`<div class="places" aria-label="Lieux de ce chapitre sur la carte">${places.map(m=>`<button data-place="${esc(m.name)}">${esc(m.name)}</button>`).join("")}</div>`:"")+body+
+    `<nav class="pn" aria-label="Chapitres voisins">${card(prev,"pv","Chapitre précédent")}${card(next,"nx","Chapitre suivant")}</nav>`;
+  const hs=[...read.querySelectorAll("h2")];hs.forEach((h3,i)=>h3.id="s"+i);
+  const items=hs.map((h3,i)=>`<button data-s="${i}">${esc(h3.textContent)}</button>`).join("");
+  document.getElementById("toc").innerHTML=`<b>Dans ce chapitre</b>${items||'<span class="meta">Un seul tenant.</span>'}<p class="meta">${mins} min de lecture · chapitre ${k+1} sur ${flat.length}</p><p class="meta"><a href="#accueil">Retour au sommaire</a></p>`;
+  const m=document.getElementById("mtoc");if(m)m.innerHTML=items;if(!items&&m)m.closest("details").remove();
+  document.getElementById("bar").style.width=((k+1)/flat.length*100)+"%";
+  window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const t=document.getElementById("s"+b.dataset.s);if(t){t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});b.closest("details")?.removeAttribute("open")}});
+
+/* Schémas : boîtes reliées, dessinées à la taille du texte */
+function drawGraph(g){
+  const fs=22,pad=14,cw=11.4;
+  const box=n=>{const w=Math.max(n.t.length,(n.s||"").length*0.84)*cw+pad*2,h=n.s?66:46;return{w,h}};
+  const N={};g.nodes.forEach(n=>{N[n.id]={...n,...box(n)}});
+  const col={dr:"#E8EFDC",de:"#F2DCD6",he:"#F6E3BD",ev:"#E4ECF2",ne:"#EEEEE8"};
+  let s=`<svg viewBox="0 0 ${g.w} ${g.h}" role="img" aria-label="${esc(g.cap)}"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#8A6A2A"/></marker></defs>`;
+  const edge=(a,b)=>{const A=N[a],B=N[b];const dx=B.x-A.x,dy=B.y-A.y;
+    const cut=(n,ux,uy)=>{const tx=Math.abs(ux)>1e-6?(n.w/2)/Math.abs(ux):1e9,ty=Math.abs(uy)>1e-6?(n.h/2)/Math.abs(uy):1e9;return Math.min(tx,ty)};
+    const L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,ta=cut(A,ux,uy),tb=cut(B,ux,uy);
+    return[A.x+ux*(ta+3),A.y+uy*(ta+3),B.x-ux*(tb+5),B.y-uy*(tb+5)]};
+  g.edges.forEach(([a,b,lab,dash])=>{const[x1,y1,x2,y2]=edge(a,b);
+    s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#8A6A2A" stroke-width="1.6" ${dash?'stroke-dasharray="5 4"':""} marker-end="url(#ah)"/>`;
+    if(lab){const mx=(x1+x2)/2,my=(y1+y2)/2,w=lab.length*9.4+18;
+      s+=`<rect x="${mx-w/2}" y="${my-15}" width="${w}" height="30" rx="15" fill="#fff" stroke="#d3dccf"/><text x="${mx}" y="${my+6}" text-anchor="middle" font-size="17" font-style="italic" fill="#5d6a60">${esc(lab)}</text>`}});
+  Object.values(N).forEach(n=>{s+=`<g><rect x="${n.x-n.w/2}" y="${n.y-n.h/2}" width="${n.w}" height="${n.h}" rx="10" fill="${col[n.c]||col.ne}" stroke="#8A7A5A"/>`+
+    `<text x="${n.x}" y="${n.y+(n.s?-6:8)}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#1b241d">${esc(n.t)}</text>`+
+    (n.s?`<text x="${n.x}" y="${n.y+22}" text-anchor="middle" font-size="18" fill="#4b574d">${esc(n.s)}</text>`:"")+`</g>`});
+  return s+"</svg>";
+}
+const DIAG={
+ 3:{cap:"Les lignées de dragons, d'après les récits et les wikis de fans (pointillés : rattachement discuté entre les sources).",w:1000,h:560,
+  nodes:[{id:"gd",t:"Grand Dragon",s:"avec la Grande Déesse",x:500,y:40,c:"dr"},
+   {id:"pr",t:"Prysmaradoth",s:"porte Incarnam",x:290,y:160,c:"dr"},{id:"th",t:"Thanatena",s:"la Mort",x:720,y:160,c:"dr"},
+   {id:"dc",t:"Draconiros",s:"Maître des rêves",x:120,y:285,c:"dr"},{id:"sp",t:"Spiritia",s:"dragon d'Osamodas",x:460,y:285,c:"dr"},
+   {id:"ra",t:"Rathrosk",s:"Dofus Argenté",x:720,y:285,c:"dr"},
+   {id:"el",t:"Les quatre élémentaires",s:"Aerafal, Aguabrial, Ignemikhal, Terrakourial",x:470,y:410,c:"dr"},
+   {id:"he",t:"Hélioboros",s:"feu blanc",x:110,y:410,c:"ne"},{id:"ou",t:"Ouronigride",s:"feu noir",x:880,y:410,c:"ne"},
+   {id:"da",t:"Dardondakal",s:"Dofus Ivoire",x:110,y:520,c:"dr"},{id:"gr",t:"Grougalorasalar",s:"Dofus Ébène",x:860,y:520,c:"dr"}],
+  edges:[["gd","pr"],["gd","th"],["pr","dc"],["th","ra"],["pr","sp","selon certaines sources",1],["sp","el"],["he","da"],["ou","gr","anciens récits",1]]},
+ 5:{cap:"La fratrie de Rushu et ses liens avec le récit.",w:1000,h:420,
+  nodes:[{id:"dx",t:"Les dix démons primordiaux",s:"incarnés avec les dix Dieux",x:500,y:40,c:"de"},
+   {id:"ru",t:"Rushu",s:"tue sa fratrie",x:120,y:190,c:"de"},{id:"hz",t:"Helzbeth",s:"Mère des Ravageurs",x:370,y:190,c:"de"},
+   {id:"rc",t:"Reine cornue",s:"scellée dans l'ambre",x:630,y:190,c:"de"},{id:"me",t:"Médoroziam",s:"seul à fuir",x:880,y:190,c:"de"},
+   {id:"dj",t:"Djaul",s:"bras droit de Rushu",x:120,y:370,c:"de"},{id:"ca",t:"Les Cavaliers",s:"nés du Cauchemar",x:370,y:370,c:"ev"},
+   {id:"te",t:"Terrakourial",s:"son geôlier",x:630,y:370,c:"dr"},{id:"dv",t:"Le Dark Vlad",s:"Goultard possédé",x:880,y:370,c:"ne"}],
+  edges:[["dx","ru"],["dx","hz"],["dx","rc"],["dx","me"],["ru","dj","sert"],["hz","ca","arme"],["te","rc","scelle"],["me","dv","habite"]]},
+ 16:{cap:"De la rupture de l'Harmonie à l'Éliocalypse, d'après les quêtes et le wiki de fans.",w:1000,h:560,
+  nodes:[{id:"dj",t:"Djaul brise l'Harmonie",s:"froid du Long Descendre",x:250,y:45,c:"de"},
+   {id:"di",t:"La dissonance des Dofus",s:"cauchemar du dieu mort",x:250,y:165,c:"ev"},
+   {id:"hz",t:"Helzbeth s'en empare",s:"Cauchemar des Ravageurs",x:250,y:285,c:"de"},
+   {id:"pi",t:"La pierre tourmentée",s:"confiée aux Fléaux",x:250,y:405,c:"ev"},
+   {id:"ca",t:"Les quatre Cavaliers",s:"unis par un pacte",x:720,y:405,c:"ev"},
+   {id:"el",t:"L'Éliocalypse",s:"un futur ravagé",x:720,y:520,c:"ev"},
+   {id:"en",t:"Entropix",s:"paradoxe né d'un songe",x:720,y:285,c:"ne"},
+   {id:"ab",t:"Le Monde des Douze",s:"sa conscience asservie",x:720,y:150,c:"ne"}],
+  edges:[["dj","di"],["di","hz"],["hz","pi"],["pi","ca"],["ca","el"],["pi","en","crée"],["ca","ab","asservissent"]]},
+ 25:{cap:"Ce que les quêtes révèlent du héros, le Dieu mort.",w:1000,h:560,
+  nodes:[{id:"h",t:"Le héros",s:"le Dieu mort",x:500,y:285,c:"he"},
+   {id:"ca",t:"Les quatre Cavaliers",s:"nés de son cauchemar",x:170,y:70,c:"ev"},
+   {id:"hz",t:"Helzbeth",s:"l'a trahi, veut le posséder",x:500,y:60,c:"de"},
+   {id:"al",t:"Allisterine",s:"lui révèle sa nature",x:830,y:70,c:"ne"},
+   {id:"re",t:"Relique volée à Misère",s:"un fragment de lui",x:830,y:285,c:"ev"},
+   {id:"co",t:"Le coffret",s:"un os identique",x:830,y:495,c:"ev"},
+   {id:"dr",t:"Draconiros",s:"lui confie le Dofus du Cauchemar",x:450,y:500,c:"dr"},
+   {id:"sa",t:"Déesse Sacrieur",s:"voit la marque de l'enfer",x:160,y:400,c:"ne"}],
+  edges:[["h","ca","a rêvé"],["hz","h"],["al","h"],["re","h"],["co","h"],["dr","h"],["sa","h"]]},
+};
+
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-place]");if(!b)return;pendingPlace=b.dataset.place;location.hash="carte"});
+let pendingPlace=null;
+
+function buildSearch(){
+  const plain=flat.map(c=>({c,t:(c.title+" "+c.html.replace(/<[^>]+>/g," ")).replace(/\s+/g," ")}));
+  const q=document.getElementById("q"),res=document.getElementById("res");
+  const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  q.addEventListener("input",()=>{
+    const v=norm(q.value.trim());if(v.length<3){res.innerHTML="";return}
+    const hits=plain.map(p=>{const i=norm(p.t).indexOf(v);return i<0?null:{p,i}}).filter(Boolean);
+    res.innerHTML=hits.length?hits.slice(0,12).map(({p,i})=>{const a=Math.max(0,i-70),s=p.t.slice(a,i+v.length+90);
+      const j=i-a;return `<a href="#ch-${p.c.n}"><b>${p.c.roman}.</b> ${esc(p.c.title)}<small>…${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+v.length))}</mark>${esc(s.slice(j+v.length))}…</small></a>`}).join("")+(hits.length>12?`<p class="note">${hits.length-12} autres chapitres contiennent ce mot.</p>`:"")
+      :`<p class="note">Aucun chapitre ne contient « ${esc(q.value)} ».</p>`;
+  });
+}
+
+let mm=null;
+const loadJs=src=>new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
+async function showPersos(){
+  if(mm){mm.fit();return}
+  try{
+    if(!window.d3)await loadJs("https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js");
+    if(!window.markmap?.Markmap)await loadJs("https://cdn.jsdelivr.net/npm/markmap-view@0.18.12/dist/browser/index.js");
+    if(!window.markmap?.Transformer)await loadJs("https://cdn.jsdelivr.net/npm/markmap-lib@0.18.12/dist/browser/index.iife.js");
+    const md=document.getElementById("mmsrc").textContent;
+    const {root}=new markmap.Transformer().transform(md);
+    mm=markmap.Markmap.create("#mm",{autoFit:true,initialExpandLevel:3,duration:matchMedia("(prefers-reduced-motion:reduce)").matches?0:400},root);
+    document.getElementById("mmin").onclick=()=>mm.rescale(1.25);document.getElementById("mmout").onclick=()=>mm.rescale(0.8);document.getElementById("mmfit").onclick=()=>mm.fit();
+  }catch(e){document.getElementById("mmerr").hidden=false}
+}
+
+function route(v){
+  const h=v||location.hash.slice(1)||"accueil";
+  let view=h.startsWith("ch-")?"ch":(["frise","personnages"].includes(h)?h:"accueil");
+  document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+view);
+  document.querySelectorAll(".top a[data-v]").forEach(a=>a.toggleAttribute("aria-current",a.dataset.v===(h==="carte"?"carte":view)));
+  if(view!=="ch")document.getElementById("bar").style.width="0";
+  if(view==="personnages"){window.scrollTo(0,0);showPersos()}
+  if(view==="ch")showChapter(parseInt(h.slice(3),10));
+  else if(h==="carte"){document.getElementById("carte-band").scrollIntoView();if(pendingPlace){window.pickPlace(pendingPlace);pendingPlace=null}}
+  else window.scrollTo(0,0);
+}
+
+document.addEventListener("keydown",e=>{
+  if(!location.hash.startsWith("#ch-")||e.target.closest("input,textarea"))return;
+  const n=parseInt(location.hash.slice(4),10),k=flat.findIndex(c=>c.n===n);
+  if(e.key==="ArrowRight"&&flat[k+1])location.hash="ch-"+flat[k+1].n;
+  if(e.key==="ArrowLeft"&&flat[k-1])location.hash="ch-"+flat[k-1].n;
+});
+
+fetch("content.json").then(r=>r.json()).then(d=>{
+  D=d;D.parts.forEach(p=>p.chapters.forEach(c=>{c.part=p;flat.push(c)}));
+  document.getElementById("load").remove();
+  buildHome();buildFrise();buildSearch();
+  try{const last=+localStorage.getItem("sylv-last");const c=flat.find(x=>x.n===last);
+    if(c&&last>1){const b=document.getElementById("startbtn");b.href="#ch-"+c.n;b.innerHTML=`<b>Reprendre ma lecture</b><span>Chapitre ${c.roman} : ${esc(c.title)}</span>`}}catch(e){}
+  route();
+  window.addEventListener("hashchange",()=>route());
+}).catch(()=>{document.getElementById("load").textContent="Le contenu n'a pas pu être chargé. Rechargez la page."});
+}
+</script>
+</body>
+</html>

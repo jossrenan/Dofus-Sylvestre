@@ -429,6 +429,16 @@ function dark(r, g, b) {
 }
 
 // Repère la zone de dialogue : plus grand ensemble de pixels bleu nuit, hors du bas de l'écran (chat).
+// Part des pixels « rangée de réponse » (bleu nuit plus clair) dans un rectangle de l'image réduite.
+function replyRows(p, gw, x1, y1, x2, y2) {
+  let n = 0;
+  for (let y = y1; y <= y2; y++) for (let x = x1; x <= x2; x++) {
+    const i = (y * gw + x) * 4, r = p[i], g = p[i + 1], b = p[i + 2], mx = Math.max(r, g, b);
+    if (mx >= 62 && mx <= 110 && b >= r + 20 && b >= g + 15) n++;
+  }
+  return n / ((x2 - x1 + 1) * (y2 - y1 + 1));
+}
+
 function findDialogue(frame) {
   const step = 4, W = frame.width, H = frame.height;
   const gw = Math.floor(W / step), gh = Math.floor(H / step);
@@ -455,16 +465,21 @@ function findDialogue(frame) {
         if (mask[m] && !seen[m]) { seen[m] = 1; q.push(m); }
       }
     }
-    // Un panneau de dialogue est un rectangle plein et sombre, large et assez haut,
-    // situé au-dessus du bas de l'écran (où se trouve le chat).
+    // Un panneau de dialogue est un rectangle sombre presque plein (le texte blanc et la pointe
+    // de la bulle font des trous : ~80 % de remplissage), large et assez haut, large et assez haut,
+    // situé au-dessus du bas de l'écran (où se trouve le chat). Seuils relatifs à la taille
+    // de l'image : une bulle d'une ligne dans une petite fenêtre ne fait que ~30 px de haut.
     const bw = x2 - x1 + 1, bh = y2 - y1 + 1;
-    if (n / (bw * bh) >= 0.8 && bw * step >= 250 && bh * step >= 60 && y2 < gh * 0.8) {
-      parts.push({ n, x1, y1, x2, y2 });
+    if (n / (bw * bh) >= 0.7 && bw >= gw * 0.13 && bh >= gh * 0.025 && y2 < gh * 0.8) {
+      parts.push({ n, x1, y1, x2, y2, rows: replyRows(p, gw, x1, y1, x2, y2) });
     }
   }
-  if (!parts.length) return null;
-  // Le texte du personnage est le panneau le plus haut : les réponses du joueur sont en dessous.
-  const top = parts.reduce((a, b) => (b.y1 < a.y1 ? b : a));
+  // La liste de vos réponses est aussi un panneau sombre, mais couvert de rangées plus claires
+  // (plus de 50 % de ses pixels, contre 10 % au plus pour la bulle du PNJ) : on l'écarte.
+  const bubbles = parts.filter(b => b.rows < 0.3);
+  if (!bubbles.length) return null;
+  // Le texte du personnage est le panneau le plus haut.
+  const top = bubbles.reduce((a, b) => (b.y1 < a.y1 ? b : a));
   const x1 = top.x1, y1 = top.y1, x2 = top.x2, y2 = top.y2;
   const pad = 8;
   return {
@@ -592,7 +607,7 @@ async function startWatch() {
   $("watch").textContent = "Arrêter la surveillance";
   // Minuteur dans un Web Worker : les navigateurs ralentissent fortement les minuteurs
   // d'un onglet en arrière-plan, pas ceux d'un worker. La surveillance continue pendant le jeu.
-  const src = "setInterval(() => postMessage(0), 600);";
+  const src = "setInterval(() => postMessage(0), 250);";   // 4 regards par seconde : la bulle est vue vite
   timer = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
   timer.onmessage = tick;
   setStatus("Surveillance active : je cherche la bulle de dialogue.");
@@ -643,12 +658,14 @@ async function tick() {
       x: z.x / frame.width, y: (z.y + z.h * 0.25) / frame.height,
       w: (z.w * 0.94) / frame.width, h: (z.h * 0.75) / frame.height
     };
+    // Texte et nom du PNJ sont lus en même temps (deux moteurs OCR séparés).
+    const namePromise = $("perNpc").checked ? readNpcName(frame, z).catch(() => "") : Promise.resolve("");
     const { data } = await w.recognize(prepare(frame, rect));
     let text = cleanText(data.text);
     if (text && text !== lastText) {
       lastText = text;
       let speaker = null;
-      const raw = $("perNpc").checked ? await readNpcName(frame, z).catch(() => "") : "";
+      const raw = await namePromise;
       // Données du jeu : nom exact, sexe, carrure, et texte exact du message (remplace l'OCR).
       const info = await lookupNpc(raw, text);
       if (info?.message) text = info.message.texte;
@@ -823,13 +840,25 @@ function splitSentences(flat) {
 
 // Renvoie true si le dialogue est nouveau (et donc mis en file), false s'il a déjà été lu.
 // speaker : nom du personnage (registre des PNJ), ou null s'il n'a pas été lu.
+// La voix locale met ~0,7 s + ~1,3 s par 100 caractères avant de parler : une longue première
+// phrase est coupée à sa première pause (virgule, deux-points…) pour qu'on l'entende plus tôt ;
+// la suite est préparée pendant la lecture du début.
+function quickStart(item) {
+  const t = item.text;
+  if (t.length <= 70) return [item];
+  const m = /^(.{20,60}?[,;:—])\s+(\S.*)$/su.exec(t);
+  return m ? [{ ...item, text: m[1] }, { ...item, text: m[2] }] : [item];
+}
+
 function speakDialogue(text, force, speaker = null) {
   if (!text) return false;
   if (!force && alreadyRead(text)) return false;
   remember(text);
   if ($("tts").checked) {
     const withNarr = $("narr").value === "voice";
-    queue.push(...toSentences(text).filter(it => !it.narr || withNarr).map(it => ({ ...it, speaker })));
+    const items = toSentences(text).filter(it => !it.narr || withNarr);
+    if (items.length) items.splice(0, 1, ...quickStart(items[0]));
+    queue.push(...items.map(it => ({ ...it, speaker })));
     speakNext();
   }
   return true;
@@ -949,7 +978,7 @@ async function lookupNpc(rawName, text) {
     const r = await fetch(POCKET + "/pnj", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ nom: rawName ? canonName(rawName) || rawName : "", texte: text }),
-      signal: AbortSignal.timeout(6000)
+      signal: AbortSignal.timeout(3000)   // au-delà, on lit le texte de l'OCR sans attendre
     });
     return r.ok ? await r.json() : null;
   } catch (e) { return null; }

@@ -34,6 +34,10 @@ Le partage de fenêtre ne fonctionne que sur une page « sécurisée » (`http:/
 
 Clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu. La page repère la bulle du personnage, lit son texte, puis le dit à voix haute (voix Denise d'Edge par défaut). Les dialogues s'enchaînent dans une file : la lecture continue même si la bulle est fermée. Un dialogue déjà lu n'est jamais relu ; le bouton « Oublier les dialogues lus » efface cet historique.
 
+**Bulle et réponses** : la page repère la bulle du PNJ (panneau sombre) et écarte la liste de tes réponses, reconnaissable à ses rangées plus claires. Les seuils s'adaptent à la taille de la fenêtre du jeu, ce qui permet de lire aussi une bulle d'une seule ligne dans une petite fenêtre.
+
+**Délai** : la page regarde la fenêtre 4 fois par seconde, et lit le texte et le nom du PNJ en même temps. Le texte exact vient de tous les messages du PNJ, chargés une fois (moins d'une seconde) puis gardés en cache. Une longue première phrase est coupée à sa première pause pour que la voix commence plus tôt.
+
 **Jeu de test** : chaque nouvelle bulle lue est gardée en mémoire (image + texte de l'OCR). Le bouton « Exporter les bulles lues » télécharge un fichier JSON ; range-le dans `prototype-ocr/test/captures/`. Ce dossier est exclu de git : les captures restent sur ton PC.
 
 ## Une voix par personnage

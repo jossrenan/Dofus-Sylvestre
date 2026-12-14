@@ -11,8 +11,8 @@ const js = html.match(/<script>([\s\S]*)<\/script>/)[1];
 const fn = name => js.match(new RegExp("\\nfunction " + name + "\\([\\s\\S]*?\\n}\\n"))[0];
 const code = js.match(/\nconst MARK_START.*\n/)[0] +
   ["cleanText", "narrationCues", "isNarrationPara", "isNarrationLine", "stripMarks", "toSentences", "splitSentences"]
-    .map(fn).join("") + "\nreturn { cleanText, toSentences };";
-const { cleanText, toSentences } = new Function(code)();
+    .map(fn).join("") + fn("quickStart") + "\nreturn { cleanText, toSentences, quickStart };";
+const { cleanText, toSentences, quickStart } = new Function(code)();
 
 const TIAMA = "Voilà... Toi et ton ami... vous savez tout désormais, ou presque.\nLes eaux de la source se tarissent depuis cet affrontement.\n";
 const cases = [
@@ -42,5 +42,14 @@ for (const [name, raw, wantNarr] of cases) {
   if (!ok) failed++;
   console.log(`${ok ? "OK    " : "ÉCHEC "} ${name} -> narrateur : ${JSON.stringify(narr)}`);
 }
-console.log(`${cases.length - failed}/${cases.length} cas corrects`);
+// Démarrage rapide : une longue première phrase est coupée à sa première pause, sans rien perdre
+const longue = { text: "Ignore ce pâle reflet que l'on nomme réalité : rêve le monde tel qu'il est vraiment, sans crainte.", narr: false };
+const parts = quickStart(longue);
+const okQ = parts.length === 2 && parts[0].text.endsWith(":") && parts.map(p => p.text).join(" ") === longue.text;
+const okC = quickStart({ text: "Rêve le monde, mortel.", narr: false }).length === 1;
+for (const [n, ok, v] of [["longue première phrase coupée à la pause", okQ, parts.map(p => p.text)], ["phrase courte gardée entière", okC, ""]]) {
+  if (!ok) failed++;
+  console.log(`${ok ? "OK    " : "ÉCHEC "} ${n} ${ok ? "" : JSON.stringify(v)}`);
+}
+console.log(`${cases.length + 2 - failed}/${cases.length + 2} cas corrects`);
 process.exit(failed ? 1 : 0);

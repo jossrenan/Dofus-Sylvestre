@@ -12,6 +12,7 @@ Les textes appartiennent à Ankama et restent en local.
 """
 
 import hashlib
+from concurrent.futures import ThreadPoolExecutor
 import json
 import threading
 import re
@@ -169,11 +170,55 @@ def _fragments(text: str):
     return frags
 
 
+def npc_texts(profile):
+    """Tous les messages du PNJ (id -> message), chargés par paquets de 50 en parallèle,
+    puis gardés en cache disque : les bulles suivantes de ce PNJ ne coûtent plus de réseau."""
+    ids = sorted(profile.get("_messages") or [])
+    if not ids or len(ids) > 2000:
+        return {}
+    chunks = [ids[i:i + 50] for i in range(0, len(ids), 50)]
+    fetch = lambda c: _get("npc-messages", [("id[$in][]", i) for i in c] + [("$limit", 50)])
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        pages = list(pool.map(fetch, chunks))
+    return {m["id"]: m for page in pages for m in page.get("data", [])}
+
+
+def _closest(target: str, messages):
+    """Meilleur message pour le texte lu : préfiltre par mots communs, puis distance d'édition."""
+    tw = set(target.split())
+    scored = []
+    for m in messages:
+        fr = norm(m.get("message", {}).get("fr", ""))
+        if fr:
+            scored.append((len(tw & set(fr.split())) / max(1, len(tw)), fr, m))
+    scored.sort(key=lambda x: -x[0])
+    best, best_d = None, 1.0
+    for _, fr, m in scored[:8]:
+        d = lev_ratio(target, fr)
+        if len(target) >= 30 and len(fr) > len(target):   # bulle qui n'affiche que le début
+            d = min(d, lev_ratio(target, fr[:len(target)]) + 0.05)
+        if d < best_d:
+            best, best_d = m, d
+    return best, best_d
+
+
 def find_message(text: str, profile=None):
     """Message exact correspondant au texte lu ; None si rien d'assez proche."""
     target = norm(text)
     if len(target) < 12:
         return None
+    best, best_d = None, 1.0
+    if profile:                       # PNJ connu : recherche locale dans tous ses messages
+        best, best_d = _closest(target, npc_texts(profile).values())
+    if best_d > 0.3:                  # PNJ inconnu ou message absent : recherche par fragments
+        best, best_d = _find_by_fragments(text, target, profile)
+    if not best or best_d > 0.3:
+        return None
+    return {"id": best["id"], "texte": best["message"]["fr"], "humeur": best.get("messageNpcMoodId"),
+            "ecart": round(best_d, 3)}
+
+
+def _find_by_fragments(text, target, profile):
     best, best_d = None, 1.0
     for words in _fragments(text):
         rx = r"[^A-Za-z]+".join(re.escape(w) for w in words)   # espaces, ponctuation, retours à la ligne
@@ -189,10 +234,7 @@ def find_message(text: str, profile=None):
                 best, best_d = m, d
         if best_d < 0.1:
             break
-    if not best or best_d > 0.3:
-        return None
-    return {"id": best["id"], "texte": best["message"]["fr"], "humeur": best.get("messageNpcMoodId"),
-            "ecart": round(best_d, 3)}
+    return best, best_d
 
 
 def identify(name: str, text: str):

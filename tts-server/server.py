@@ -58,6 +58,8 @@ def merge_auto(fiche: dict, a: dict):
     Sexe : vote entre le corpus (s'il le donne), le modèle (s'il est assez sûr) et la hauteur ;
     « sûr » seulement si les indices concordent (le modèle seul : 88 % d'accord avec les corpus)."""
     fiche["qualite_auto"] = a.get("qualite_auto")
+    if a.get("clarte") is not None:
+        fiche["clarte"] = a["clarte"]            # part des mots bien compris (Whisper), 0 à 1
     if a.get("age_estime"):
         fiche["age"], fiche["age_source"] = a["age_estime"], f"estimé ({a.get('age_auto')} ans)"
     votes = []

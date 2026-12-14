@@ -135,7 +135,7 @@ footer a{color:var(--gold)}
   </div>
   <div class="row">
     <label class="opt"><input type="checkbox" id="perNpc" checked> Une voix par personnage (choisie d'après le lore et les données du jeu)</label>
-    <label class="opt"><input type="checkbox" id="accents"> Accepter les voix à accent étranger (souvent mieux notées)</label>
+    <label class="opt"><input type="checkbox" id="accents"> Accepter les voix à léger accent étranger (plus claires et plus variées)</label>
   </div>
   <div class="row"><button id="testVoice" type="button">Tester la voix</button></div>
 </section>
@@ -1048,13 +1048,17 @@ function wantedRegister(e) {
 // Petit hachage stable : le même PNJ retombe toujours sur la même voix.
 function hashName(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
 
+// Part minimale de mots bien compris par la transcription (voir tts-server/clarte_auto.py).
+const CLARTE_MIN = 0.8;
 function voicePool(kind, sexe) {
   if (kind === "local") {
     if (!pocketVoices) return [];
     return pocketVoices.filter(v => {
       const f = voiceInfo[v] || {};
       // qualité : ta note d'abord ; sinon la note du modèle (sous 2, la voix est écartée)
-      const bad = f.qualite ? f.qualite <= 2 : (f.qualite_auto != null && f.qualite_auto < 2);
+      // clarté : une voix qui avale ou déforme les mots (mesuré par transcription) est écartée
+      const bad = f.qualite ? f.qualite <= 2
+        : (f.qualite_auto != null && f.qualite_auto < 2) || (f.clarte != null && f.clarte < CLARTE_MIN);
       return !f.exclue && !bad && f.sexe === sexe && f.sexe_sur &&
              (f.langue === "français" || $("accents").checked) && v !== $("pocketNarr").value;
     });
@@ -1105,6 +1109,7 @@ function npcVoice(speaker, kind) {
   if (kind === "local") {
     list = narrow(list, v => info(v).qualite ? info(v).qualite >= 4 : (info(v).qualite_auto || 0) >= 2.5);
     list = narrow(list, v => (info(v).qualite || 0) >= 4);
+    list = narrow(list, v => info(v).qualite || (info(v).clarte ?? 1) >= 0.9);   // les plus claires d'abord
   }
   e[key] = list[hashName(speaker) % list.length];
   saveNpcs(); renderNpcs();
@@ -1113,7 +1118,9 @@ function npcVoice(speaker, kind) {
 
 // Le registre des PNJ reste interne : plus de tableau à remplir.
 function renderNpcs() {}
-$("accents").checked = localStorage.getItem("voixAccent") === "oui";
+// Activé par défaut : ces voix sont parmi les plus claires (83 à 96 % des mots compris) ;
+// sans elles, il ne reste que 5 voix assez claires.
+$("accents").checked = localStorage.getItem("voixAccent") !== "non";
 $("accents").addEventListener("change", () => {
   localStorage.setItem("voixAccent", $("accents").checked ? "oui" : "non");
   for (const e of Object.values(npcs)) if (!e.choisie) e.voix = "";   // nouvelles voix possibles
@@ -1424,6 +1431,7 @@ function atRender() {
     i.registre, i.hauteur && `${i.hauteur} Hz`, i.langue && i.langue !== "français" && `accent ${i.langue}`,
     i.age && `${i.age}${i.age_source && i.age_source !== "noté à l'écoute" ? ` (${i.age_source})` : ""}`,
     i.qualite && `ta note ${i.qualite}/5`, i.qualite_auto != null && `note du modèle ${i.qualite_auto}/5`,
+    i.clarte != null && `clarté ${Math.round(i.clarte * 100)} %`,
     i.exclue && "EXCLUE", i.licence].filter(Boolean).join(" · ");
   for (const b of document.querySelectorAll("#atButtons [data-note]")) {
     const k = b.dataset.note, val = b.dataset.val;

@@ -12,7 +12,7 @@ const env = `
   const els = { perNpc: { checked: true }, accents: { checked: false }, pocketNarr: { value: "browser" }, narrVoice: { value: "" } };
   const $ = id => els[id];
   let npcs = {}, loreSexes = { "Rathrosk": { sexe: "M" } };
-  let pocketVoices = ["estelle", "piper-jessica", "piper-siwis", "piper-pierre", "piper-gilles", "piper-mls-1", "javert"];  // estelle sans fiche : jamais choisie
+  let pocketVoices = ["estelle", "piper-jessica", "piper-siwis", "piper-pierre", "piper-gilles", "piper-mls-1", "javert", "piper-floue"];  // estelle sans fiche : jamais choisie
   const voiceInfo = {
     "piper-jessica": { sexe: "F", sexe_sur: true, langue: "français" },
     "piper-siwis": { sexe: "F", sexe_sur: true, langue: "français" },
@@ -20,6 +20,7 @@ const env = `
     "piper-gilles": { sexe: "M", sexe_sur: true, langue: "français", registre: "grave" },
     "piper-mls-1": { sexe: "M", sexe_sur: true, langue: "français", registre: "moyen" },
     "javert": { sexe: "M", sexe_sur: true, langue: "anglais" },
+    "piper-floue": { sexe: "F", sexe_sur: true, langue: "français", clarte: 0.6 },
   };
   const frenchVoices = () => [];
   function saveNpcs() {} function renderNpcs() {}
@@ -46,6 +47,9 @@ check("vote : l'orthographe la plus lue remplace une première lecture abîmée"
 check("nom différent = autre personnage", c !== "Draconiros", c);
 const anon1 = api.npcVoice(null, "local"), anon2 = api.npcVoice(null, "local");
 check("PNJ non reconnu -> voix au hasard, gardée pendant la conversation", anon1 !== "" && anon1 === anon2, [anon1, anon2]);
+check("voix peu claire (mots avalés) jamais attribuée",
+  ![..."abcdefghijklmnopqrstuvwxyz"].some(c => { const n = api.meetNpc("Femme" + c); api.npcs()[n].sexe = "F"; return api.npcVoice(n, "local") === "piper-floue"; }));
+for (const c of "abcdefghijklmnopqrstuvwxyz") delete api.npcs()["Femme" + c];
 const vInconnu = api.npcVoice("Draconiros", "local");
 check("sexe inconnu -> une voix propre au PNJ, pas la voix par défaut", vInconnu !== "" && api.npcVoice("Draconiros", "local") === vInconnu, vInconnu);
 delete api.npcs()["Draconiros"].voix; api.npcs()["Draconiros"].voix = "";   // la suite des tests repart de zéro

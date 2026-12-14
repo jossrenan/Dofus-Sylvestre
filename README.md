@@ -2,6 +2,15 @@
 
 Livret, récit court, site hors ligne, carte mentale des personnages et plan d'un futur overlay de lecture vocale, autour du lore fan-made « Dofus Sylvestre ».
 
+## Partager avec des amis
+
+1. Double-clique sur `Preparer_le_paquet.bat` : il crée `Dofus-Sylvestre.zip` à côté du dossier du projet (dernière version commitée, environ 700 Ko, sans voix ni caches).
+2. Envoie ce zip. Tes amis suivent `LISEZ-MOI.txt` : décompresser, double-cliquer sur `Installer.bat`, attendre (10 à 20 minutes, environ 1,5 Go), puis l'onglet « Voix des PNJ ».
+
+`Installer.ps1` installe Python 3.12 pour le compte de l'utilisateur si besoin (installeur officiel de python.org, signature vérifiée), crée l'environnement, installe les bibliothèques, télécharge les 4 modèles de voix Piper et le modèle Pocket TTS, propose le démarrage avec Windows, puis ouvre le site. Il est relançable : ce qui est déjà installé est gardé. Le journal va dans `installation.log`. `Desinstaller.bat` arrête les serveurs et retire le démarrage automatique.
+
+Sans compte Hugging Face, tes amis ont 156 voix (27 Pocket TTS + 129 Piper) : les 35 voix enregistrées `fr-01` à `fr-35` demandent une connexion Hugging Face (voir plus bas).
+
 ## Démarrage rapide
 
 1. Les serveurs (site et voix) démarrent seuls à l'ouverture de la session Windows. Sinon, double-clique sur `Lancer_le_site.bat`.

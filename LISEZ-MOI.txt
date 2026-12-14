@@ -1,0 +1,30 @@
+﻿VOIX DES PNJ (DOFUS SYLVESTRE) : INSTALLATION
+=============================================
+
+Pendant que vous jouez, le projet lit à voix haute les bulles de dialogue de Dofus,
+avec une voix par personnage. Tout reste sur votre ordinateur. Windows 10 ou 11.
+
+1. Décompressez le fichier zip (clic droit, « Extraire tout »), par exemple dans Documents.
+   Gardez le dossier à cet endroit ensuite : les voix en dépendent.
+
+2. Double-cliquez sur Installer.bat.
+   Si Windows affiche « Windows a protégé votre ordinateur » : cliquez sur
+   « Informations complémentaires », puis « Exécuter quand même ».
+   L'installation télécharge Python (si besoin), les bibliothèques et les voix :
+   10 à 20 minutes, environ 1,5 Go. Rien ne demande de droits administrateur.
+
+3. À la fin, répondez O pour que les voix démarrent avec Windows (conseillé).
+
+4. Le site s'ouvre dans le navigateur (Edge ou Chrome). Allez dans l'onglet
+   « Voix des PNJ » et suivez « Comment faire » en haut de la page.
+
+Les fois suivantes : lancez Dofus, ouvrez le site (Lancer_le_site.bat) et cliquez
+sur « Surveiller la fenêtre Dofus ».
+
+En cas de problème : relancez Installer.bat. Si ça recommence, envoyez le fichier
+installation.log (ou tts-server\serveur.log si les voix ne parlent pas).
+
+Désinstaller : double-cliquez sur Desinstaller.bat, puis supprimez le dossier.
+Python reste installé : retirez-le depuis Paramètres, Applications, si vous le souhaitez.
+
+Projet de fan, non officiel. Dofus et ses personnages appartiennent à Ankama.

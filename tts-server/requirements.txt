@@ -3,4 +3,4 @@ pocket-tts
 piper-tts
 scipy
 numpy
-# Notes automatiques des voix (facultatif, ~750 Mo de modèles) : voir requirements-notes.txt
+# Notes automatiques des voix (facultatif, ~750 Mo de modeles) : voir requirements-notes.txt

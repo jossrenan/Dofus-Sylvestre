@@ -1,3 +1,3 @@
-# Pour notes_auto.py seulement (qualité, âge et sexe estimés des voix)
+# Pour notes_auto.py seulement (qualitÃ©, Ã¢ge et sexe estimÃ©s des voix)
 utmos-pytorch
 transformers

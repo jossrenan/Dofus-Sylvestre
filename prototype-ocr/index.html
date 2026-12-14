@@ -47,6 +47,12 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 main{padding:clamp(20px,3vw,40px) max(5vw,16px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px;align-items:start}
 .card.full{grid-column:1/-1}
+.hero .howto{font-size:22px;margin:.9em 0 .2em}.hero .tip{max-width:36em}
+.steps{margin:.4em 0 .8em;padding-left:1.4em;display:grid;gap:.55em;font-size:17px}.steps li::marker{color:var(--gold);font-weight:700}.steps b{color:#f7dc8f}
+.adv > summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;min-height:44px}
+.adv > summary::-webkit-details-marker{display:none}.adv > summary h2{margin:0}
+.adv > summary::after{content:"Afficher";margin-left:auto;font-size:15px;color:var(--teal);font-weight:600}.adv[open] > summary::after{content:"Masquer"}
+.adv .sub{border-top:1px solid #c9a24a40;margin-top:22px;padding-top:18px}.adv .sub h3{font-size:22px;margin:0 0 .3em}
 .card h2{font-size:clamp(23px,2.4vw,29px)}
 .card > p:first-of-type{color:var(--mute);margin-top:-.2em}
 .row{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin:.75rem 0}
@@ -67,7 +73,7 @@ kbd{font:14px/1 ui-monospace,monospace;border:1px solid var(--line);border-botto
 #view{max-width:100%;border:1px solid var(--line);border-radius:10px;margin-top:.5rem;cursor:crosshair;touch-action:none}
 #atelier > summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 #atelier > summary::-webkit-details-marker{display:none}
-#atelier > summary h2{margin:0}
+#atelier > summary h2,#atelier > summary h3{margin:0}
 #atelier > summary::after{content:"Ouvrir";margin-left:auto;font-size:15px;color:var(--teal);font-weight:600}
 #atelier[open] > summary::after{content:"Fermer"}
 #atCard{background:#121821;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:12px 16px}
@@ -92,8 +98,16 @@ footer a{color:var(--gold2)}
 <section class="hero" aria-labelledby="titre"><div class="wrap">
   <div>
     <h1 id="titre">Voix des PNJ</h1>
-    <p>Pendant que vous jouez, cette page lit les bulles de dialogue de Dofus et les fait parler : une voix par personnage, choisie d'après son sexe, son âge et sa stature, avec le texte exact du jeu quand il est connu.</p>
-    <p>Tout se passe sur votre ordinateur : la lecture de l'écran dans le navigateur, les voix dans le serveur local.</p>
+    <p>Pendant que vous jouez, cette page lit les bulles de dialogue de Dofus à voix haute, avec une voix propre à chaque personnage.</p>
+    <p>Tout se passe sur votre ordinateur : rien n'est envoyé en ligne.</p>
+    <h2 class="howto">Comment faire</h2>
+    <ol class="steps">
+    <li><b>Ouvrez cette page depuis le site local.</b> Double-cliquez sur <strong>Lancer_le_site.bat</strong> dans le dossier du projet : il démarre les voix et ouvre le site. Ensuite, il démarre tout seul avec Windows.</li>
+    <li><b>Lancez Dofus</b> et connectez-vous à votre personnage.</li>
+    <li><b>Cliquez sur « Surveiller la fenêtre Dofus »</b>, choisissez la fenêtre du jeu dans la liste, puis cliquez sur <strong>Partager</strong>.</li>
+    <li><b>Parlez à un PNJ.</b> La bulle est lue à voix haute, avec une voix propre au personnage.</li>
+  </ol>
+  <p class="stats tip">Gardez cet onglet ouvert pendant que vous jouez. « Passer la phrase » coupe la réplique en cours ; vous pouvez lui donner une touche du clavier qui marche même dans le jeu (Réglages avancés, Raccourcis clavier). La toute première fois, le projet doit être installé : voir « Installation » dans le README.</p>
     <p id="fileNotice" class="notice" hidden>Ouverte comme fichier, la page ne peut pas joindre le serveur de voix. Lancez <strong>Lancer_le_site.bat</strong> à la racine du projet : il ouvre le site à la bonne adresse.</p>
   </div>
   <div class="live" aria-labelledby="enjeu">
@@ -114,8 +128,18 @@ footer a{color:var(--gold2)}
 
 <main id="app"><div class="wrap grid">
 
-<section class="card" aria-labelledby="h-voix">
-  <h2 id="h-voix">Voix</h2>
+<section class="card full" aria-labelledby="h-rapide">
+  <h2 id="h-rapide">Voix</h2>
+  <div class="row">
+    <label class="opt">Vitesse de lecture <input type="range" id="rate" min="0.7" max="1.5" step="0.05" value="1"></label>
+    <button id="testVoice" type="button">Tester la voix</button>
+  </div>
+</section>
+
+<details class="card full adv" id="reglages">
+  <summary><h2>Réglages avancés</h2><span class="stats">moteur, voix, raccourcis, atelier d'écoute, lecture de l'écran</span></summary>
+<section class="sub" aria-labelledby="h-voix">
+  <h3 id="h-voix">Moteur et voix</h3>
   <p>Le serveur local donne les voix les plus naturelles ; la voix du navigateur sert de secours.</p>
   <div class="row">
     <label class="opt">Moteur
@@ -134,7 +158,6 @@ footer a{color:var(--gold2)}
   </div>
   <div class="row">
     <label class="opt">Voix du navigateur <select id="voice"></select></label>
-    <label class="opt">Vitesse <input type="range" id="rate" min="0.7" max="1.5" step="0.05" value="1"></label>
   </div>
   <div class="row">
     <label class="opt">Didascalies (*…*)
@@ -146,11 +169,10 @@ footer a{color:var(--gold2)}
     <label class="opt"><input type="checkbox" id="perNpc" checked> Une voix par personnage (choisie d'après le lore et les données du jeu)</label>
     <label class="opt"><input type="checkbox" id="accents"> Accepter les voix à léger accent étranger (plus claires et plus variées)</label>
   </div>
-  <div class="row"><button id="testVoice" type="button">Tester la voix</button></div>
 </section>
 
-<section class="card" aria-labelledby="h-keys">
-  <h2 id="h-keys">Raccourcis clavier</h2>
+<section class="sub" aria-labelledby="h-keys">
+  <h3 id="h-keys">Raccourcis clavier</h3>
   <p>Ils marchent aussi quand le jeu a le focus, grâce au serveur local.</p>
   <div class="row">
     <label class="opt">Passer la phrase <button type="button" id="keySkip" data-action="skip">Choisir…</button></label>
@@ -160,15 +182,15 @@ footer a{color:var(--gold2)}
     <button type="button" id="keysReset">Retirer les raccourcis</button>
     <span id="keysInfo" class="stats" aria-live="polite"></span>
   </div>
-  <h2 style="margin-top:1.2em">Dialogues lus</h2>
+  <h3 style="margin-top:1.2em">Dialogues lus</h3>
   <div class="row">
     <button id="export" type="button">Exporter les bulles lues (0)</button>
   </div>
 </section>
 
-<section class="card full" aria-labelledby="h-atelier">
+<section class="sub" aria-labelledby="h-atelier">
 <details id="atelier">
-  <summary><h2 id="h-atelier">Atelier d'écoute des voix</h2> <span id="atProgress" class="stats"></span></summary>
+  <summary><h3 id="h-atelier">Atelier d'écoute des voix</h3> <span id="atProgress" class="stats"></span></summary>
   <p class="stats">Écoutez chaque voix et notez-la : la page s'en sert pour choisir la voix des personnages
     (une voix exclue ou notée 1 ou 2 n'est plus attribuée ; les mieux notées passent d'abord). Facultatif : les voix sont déjà notées automatiquement, vos notes passent avant.
     Clavier : <kbd>Espace</kbd> écouter · <kbd>1</kbd> à <kbd>5</kbd> qualité · <kbd>F</kbd> femme · <kbd>H</kbd> homme ·
@@ -206,8 +228,8 @@ footer a{color:var(--gold2)}
 </details>
 </section>
 
-<section class="card full" aria-labelledby="h-lecture">
-  <h2 id="h-lecture">Lecture de l'écran</h2>
+<section class="sub" aria-labelledby="h-lecture">
+  <h3 id="h-lecture">Lecture de l'écran</h3>
   <p>La page repère la bulle de dialogue dans la fenêtre du jeu et lit son texte avec Tesseract.js, en français, dans le navigateur.</p>
   <canvas id="view" aria-label="Image : glissez la souris pour délimiter la bulle de dialogue" hidden></canvas>
   <p class="hint">Glissez la souris sur l'image pour délimiter la bulle de dialogue. La zone est mémorisée dans ce navigateur et réutilisée pour les captures suivantes.</p>
@@ -230,6 +252,8 @@ footer a{color:var(--gold2)}
     <p class="stats" id="score"></p>
   </details>
 </section>
+
+</details>
 
 </div></main>
 <footer><div class="wrap">Projet de fan, non officiel. Dofus et ses personnages appartiennent à Ankama ; les textes exacts des dialogues viennent des données du jeu (DofusDB). <a href="../Site_lore_Dofus_Sylvestre.html#accueil">Retour au lore</a></div></footer>

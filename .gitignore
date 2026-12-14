@@ -19,3 +19,4 @@ tts-server/serveur.log
 # Version artifact du site (images du jeu téléchargées, propriété d'Ankama)
 sources/_artifact/
 installation.log
+site-netlify/

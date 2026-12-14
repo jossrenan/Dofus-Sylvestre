@@ -159,6 +159,7 @@ footer a{color:var(--gold2)}
         <li>Ensuite, ouvrez cette page avec <strong>Lancer_le_site.bat</strong> : les 156 voix sont détectées toutes seules.</li>
       </ol>
       <p class="stats">Le détail est dans LISEZ-MOI.txt, dans le dossier du projet.</p>
+      <p class="stats" id="fullHosted" hidden>Vous êtes sur la version en ligne : après l'installation, utilisez la page ouverte par Lancer_le_site.bat (adresse localhost), c'est elle qui parle aux voix installées.</p>
     </div>
   </div>
 </section>
@@ -1401,7 +1402,11 @@ let serverUp = false, serverVoices = null, serverInfo = {};
 let voiceInfo = {};          // fiches des voix : sexe, registre, moteur, langue, licence
 let currentAudio = null;
 
+// Page en ligne (Netlify) : on n'interroge pas le serveur local (le navigateur demanderait
+// l'accès au réseau local, et le serveur refuse cette origine) ; voix dans le navigateur seulement.
+const HOSTED = !["localhost", "127.0.0.1", ""].includes(location.hostname);
 async function checkPocket() {
+  if (HOSTED) { serverUp = false; serverVoices = null; refreshVoices(); engineStatus(); return; }
   try {
     const r = await fetch(POCKET + "/voices", { signal: AbortSignal.timeout(2000) });
     const d = await r.json();
@@ -1560,7 +1565,12 @@ function speakBrowser(item) {
   speech.speak(u);
 }
 
-$("engine").value = localStorage.getItem("moteur") || "pocket";
+$("engine").value = localStorage.getItem("moteur") || (HOSTED ? "web" : "pocket");
+if (HOSTED) {
+  if ($("engine").value === "pocket") $("engine").value = "web";
+  $("engine").querySelector('option[value="pocket"]').disabled = true;
+  $("fullHosted").hidden = false;
+}
 $("engine").addEventListener("change", () => {
   localStorage.setItem("moteur", $("engine").value);
   // Piper dans le navigateur : seulement si la personne l'a déjà activé (sinon : bouton en haut)

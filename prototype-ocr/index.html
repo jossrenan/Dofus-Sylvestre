@@ -36,6 +36,18 @@
   <button id="watch" type="button">Surveiller la fenêtre Dofus</button>
   <span id="status" class="stats" aria-live="polite">Chargez une image.</span>
 </div>
+<div class="row">
+  <label class="opt"><input type="checkbox" id="tts" checked> Lire à voix haute</label>
+  <label class="opt">Voix <select id="voice"></select></label>
+  <label class="opt">Vitesse <input type="range" id="rate" min="0.7" max="1.5" step="0.05" value="1"></label>
+</div>
+<div class="row">
+  <button id="testVoice" type="button">Tester la voix</button>
+  <button id="skip" type="button">Passer la phrase</button>
+  <button id="stopVoice" type="button">Vider la file</button>
+  <button id="forget" type="button">Oublier les dialogues lus</button>
+  <span id="queueInfo" class="stats" aria-live="polite"></span>
+</div>
 
 <canvas id="view" aria-label="Image : glissez la souris pour délimiter la bulle de dialogue" hidden></canvas>
 <p class="hint">Glissez la souris sur l'image pour délimiter la bulle de dialogue. La zone est mémorisée dans ce navigateur ; elle est réutilisée pour les captures suivantes.</p>
@@ -183,6 +195,7 @@ $("run").addEventListener("click", async () => {
     const w = await getWorker();
     const { data } = await w.recognize(prepare(image));
     $("out").value = data.text.trim();
+    speakDialogue(cleanText(data.text), true);   // lecture manuelle : toujours lue
     const secs = ((performance.now() - t0) / 1000).toFixed(1);
     setStatus(`Terminé en ${secs} s, confiance moyenne ${Math.round(data.confidence)} %.`);
   } catch (err) {
@@ -291,12 +304,17 @@ async function startWatch() {
   video.srcObject = stream; await video.play();
   stream.getVideoTracks()[0].addEventListener("ended", stopWatch);
   $("watch").textContent = "Arrêter la surveillance";
-  timer = setInterval(tick, 600);
+  // Minuteur dans un Web Worker : les navigateurs ralentissent fortement les minuteurs
+  // d'un onglet en arrière-plan, pas ceux d'un worker. La surveillance continue pendant le jeu.
+  const src = "setInterval(() => postMessage(0), 600);";
+  timer = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
+  timer.onmessage = tick;
   setStatus("Surveillance active : je cherche la bulle de dialogue.");
 }
 
 function stopWatch() {
-  clearInterval(timer); timer = null;
+  if (timer) timer.terminate();
+  timer = null;
   if (stream) stream.getTracks().forEach(t => t.stop());
   stream = null; lastSig = null; stableCount = 0;
   $("watch").textContent = "Surveiller la fenêtre Dofus";
@@ -341,14 +359,137 @@ async function tick() {
     const text = cleanText(data.text);
     if (text && text !== lastText) {
       lastText = text;
-      $("out").value += ($("out").value ? "\n\n" : "") + text;
-      scoreIt();
+      if (speakDialogue(text, false)) {
+        $("out").value += ($("out").value ? "\n\n" : "") + text;
+        scoreIt();
+        setStatus("Nouveau dialogue ajouté à la file. Surveillance active.");
+      } else {
+        setStatus("Dialogue déjà lu, ignoré. Surveillance active.");
+      }
     }
-    setStatus("Dialogue lu. Surveillance active.");
   } catch (err) {
     setStatus("Erreur de lecture : " + err.message);
   } finally { busy = false; }
 }
+
+// ---------- Lecture à voix haute (Web Speech API) ----------
+// La file est indépendante de la bulle : fermer la fenêtre de dialogue n'arrête pas la lecture.
+// Chaque dialogue n'est lu qu'une fois (comparaison tolérante aux petites erreurs d'OCR).
+
+const speech = window.speechSynthesis;
+const queue = [];            // phrases en attente
+let speaking = false;
+const READ_KEY = "dialoguesLus";
+let readHistory = [];
+try { readHistory = JSON.parse(localStorage.getItem(READ_KEY)) || []; } catch (e) { readHistory = []; }
+
+function normalize(t) {
+  return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function alreadyRead(text) {
+  const n = normalize(text);
+  if (n.length < 4) return true;
+  return readHistory.some(h => {
+    if (h === n) return true;
+    const longest = Math.max(h.length, n.length);
+    if (Math.abs(h.length - n.length) > longest * 0.2) return false;  // tailles trop différentes
+    return lev(h, n) / longest <= 0.15;                               // 85 % identiques ou plus
+  });
+}
+
+function remember(text) {
+  readHistory.push(normalize(text));
+  if (readHistory.length > 300) readHistory = readHistory.slice(-300);
+  localStorage.setItem(READ_KEY, JSON.stringify(readHistory));
+}
+
+// Remet le texte OCR en phrases lisibles : lignes recollées, didascalies sans astérisques.
+function toSentences(text) {
+  const flat = text.replace(/-\n(?=\p{Ll})/gu, "").replace(/\s*\n\s*/g, " ")
+    .replace(/\*([^*]+)\*/g, (m, d) => d.trim().replace(/[.!?…]*$/, ".") + " ")   // *didascalie* → phrase à part
+    .replace(/\*/g, "").replace(/\s+/g, " ").trim();
+  const parts = flat.match(/[^.!?…]+[.!?…]+["»)]*|[^.!?…]+$/g) || [flat];
+  const out = [];
+  for (let p of parts.map(s => s.trim()).filter(Boolean)) {
+    // Les voix naturelles d'Edge coupent au-delà d'environ 14 s : on découpe les phrases longues.
+    while (p.length > 220) {
+      const cut = Math.max(p.lastIndexOf(",", 220), p.lastIndexOf(" ", 220));
+      out.push(p.slice(0, cut + 1).trim()); p = p.slice(cut + 1).trim();
+    }
+    if (p) out.push(p);
+  }
+  return out;
+}
+
+// Renvoie true si le dialogue est nouveau (et donc mis en file), false s'il a déjà été lu.
+function speakDialogue(text, force) {
+  if (!text) return false;
+  if (!force && alreadyRead(text)) return false;
+  remember(text);
+  if ($("tts").checked) { queue.push(...toSentences(text)); speakNext(); }
+  return true;
+}
+
+function frenchVoices() {
+  return speech.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith("fr"));
+}
+
+function fillVoices() {
+  const voices = frenchVoices(), sel = $("voice");
+  const saved = localStorage.getItem("voix");
+  sel.innerHTML = "";
+  for (const v of voices) {
+    const o = document.createElement("option");
+    o.value = v.name; o.textContent = `${v.name} (${v.lang})`; sel.appendChild(o);
+  }
+  if (!voices.length) {
+    const o = document.createElement("option"); o.textContent = "Aucune voix française trouvée"; sel.appendChild(o);
+    return;
+  }
+  // Par défaut : Denise (voix naturelle d'Edge), sinon une voix « Natural », sinon la première.
+  const pick = voices.find(v => v.name === saved) || voices.find(v => /Denise/i.test(v.name)) ||
+               voices.find(v => /Natural/i.test(v.name)) || voices[0];
+  sel.value = pick.name;
+}
+
+function currentVoice() {
+  return frenchVoices().find(v => v.name === $("voice").value) || null;
+}
+
+function updateQueueInfo() {
+  $("queueInfo").textContent = speaking || queue.length
+    ? `Lecture en cours, ${queue.length} phrase(s) en attente.` : "";
+}
+
+function speakNext() {
+  updateQueueInfo();
+  if (speaking || !queue.length) return;
+  const u = new SpeechSynthesisUtterance(queue.shift());
+  const v = currentVoice();
+  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "fr-FR"; }
+  u.rate = parseFloat($("rate").value);
+  speaking = true;
+  const next = () => { speaking = false; speakNext(); };
+  u.onend = next; u.onerror = next;
+  speech.speak(u);
+  updateQueueInfo();
+}
+
+fillVoices();
+speech.addEventListener("voiceschanged", fillVoices);
+$("voice").addEventListener("change", () => localStorage.setItem("voix", $("voice").value));
+$("rate").value = localStorage.getItem("vitesse") || "1";
+$("rate").addEventListener("change", () => localStorage.setItem("vitesse", $("rate").value));
+$("testVoice").addEventListener("click", () => {
+  queue.push("Rêve le monde, mortel. Ignore ce pâle reflet que l'on nomme réalité."); speakNext();
+});
+$("skip").addEventListener("click", () => speech.cancel());       // passe à la phrase suivante
+$("stopVoice").addEventListener("click", () => { queue.length = 0; speech.cancel(); updateQueueInfo(); });
+$("forget").addEventListener("click", () => {
+  readHistory = []; localStorage.removeItem(READ_KEY); lastText = "";
+  setStatus("Historique effacé : les dialogues pourront être relus.");
+});
 
 $("watch").addEventListener("click", () => {
   if (stream) return stopWatch();

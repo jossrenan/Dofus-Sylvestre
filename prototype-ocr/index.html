@@ -45,6 +45,12 @@
     </select>
   </label>
   <span id="engineInfo" class="stats" aria-live="polite"></span>
+</div>
+<div class="row" id="pocketRow">
+  <label class="opt">Voix Pocket des personnages <select id="pocketVoice"></select></label>
+  <label class="opt">Voix Pocket du narrateur
+    <select id="pocketNarr"><option value="browser">Voix du navigateur</option></select>
+  </label>
   <label class="opt">Voix <select id="voice"></select></label>
   <label class="opt">Vitesse <input type="range" id="rate" min="0.7" max="1.5" step="0.05" value="1"></label>
 </div>
@@ -596,8 +602,10 @@ async function checkPocket() {
   try {
     const r = await fetch(POCKET + "/voices", { signal: AbortSignal.timeout(2000) });
     const d = await r.json();
+    const changed = JSON.stringify(d.voices) !== JSON.stringify(pocketVoices);
     pocketVoices = d.voices;
-    $("engineInfo").textContent = `Pocket TTS connecté (voix : ${d.voices.join(", ")}).`;
+    if (changed) fillPocketVoices();
+    $("engineInfo").textContent = `Pocket TTS connecté (${d.voices.length} voix).`;
   } catch (e) {
     pocketVoices = null;
     $("engineInfo").textContent = $("engine").value === "pocket"
@@ -609,17 +617,32 @@ function usePocket() {
   return $("engine").value === "pocket" && pocketVoices !== null;
 }
 
-// Une seule voix française est fournie : les didascalies gardent la voix narrateur du navigateur,
-// sauf si une voix « narrateur » a été ajoutée au serveur (tts-server/voices/narrateur.wav).
+// Didascalies : voix narrateur du navigateur par défaut, ou une voix Pocket choisie dans la liste.
 function pocketFor(item) {
-  return usePocket() && (!item.narr || pocketVoices.includes("narrateur"));
+  return usePocket() && (!item.narr || $("pocketNarr").value !== "browser");
 }
+
+function fillPocketVoices() {
+  const keep = (sel, saved, fallback) => {
+    const opts = [...sel.options].map(o => o.value);
+    sel.value = opts.includes(saved) ? saved : fallback;
+  };
+  const main = $("pocketVoice"), narr = $("pocketNarr");
+  main.innerHTML = ""; narr.innerHTML = '<option value="browser">Voix du navigateur</option>';
+  for (const v of pocketVoices) {
+    const label = v === "estelle" ? "estelle (française)" : v;
+    main.add(new Option(label, v)); narr.add(new Option(label, v));
+  }
+  keep(main, localStorage.getItem("voixPocket"), "estelle");
+  keep(narr, localStorage.getItem("voixPocketNarrateur"), "browser");
+}
+$("pocketVoice").addEventListener("change", () => localStorage.setItem("voixPocket", $("pocketVoice").value));
+$("pocketNarr").addEventListener("change", () => localStorage.setItem("voixPocketNarrateur", $("pocketNarr").value));
 let pendingItem = null;      // phrase en cours de génération
 
 function pocketAudio(item) {
   if (!item.audio) {
-    const voice = pocketVoices.includes(item.narr ? "narrateur" : "personnage")
-      ? (item.narr ? "narrateur" : "personnage") : "estelle";
+    const voice = item.narr ? $("pocketNarr").value : ($("pocketVoice").value || "estelle");
     item.audio = fetch(POCKET + "/tts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

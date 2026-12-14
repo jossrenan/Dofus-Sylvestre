@@ -58,6 +58,13 @@ check("POST /tts renvoie un WAV", s == 200 and h.get("Content-Type") == "audio/w
 s, h, b = call("/tts", {"text": "Bonjour.", "voice": "estelle"}, origin="https://exemple.com")
 check("autre site refusé (403)", s == 403)
 
+s, h, b = call("/tts", {"text": "Rêve le monde.", "voice": "marius"})
+check("voix du catalogue (marius) en français", s == 200 and b[:4] == b"RIFF")
+
+if not engine.cloning:
+    s, h, b = call("/tts", {"text": "Bonjour.", "voice": "fr-01"})
+    check("voix clonée refusée sans accès au clonage (400)", s == 400)
+
 s, h, b = call("/tts", {"text": "Bonjour.", "voice": "../../secret"})
 check("chemin de voix refusé (400)", s == 400)
 

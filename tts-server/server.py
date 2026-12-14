@@ -26,8 +26,22 @@ import scipy.io.wavfile
 from pocket_tts import TTSModel
 
 ALLOWED_ORIGINS = {"http://localhost:8000", "http://127.0.0.1:8000"}
-PRESET_VOICES = ["estelle"]          # voix françaises fournies avec Pocket TTS
+# Voix du catalogue intégré : utilisables sans compte. « estelle » est la voix française ;
+# les autres (anglaises, italiennes…) parlent aussi français avec le modèle français (testé).
+try:
+    from pocket_tts.utils.utils import _ORIGINS_OF_PREDEFINED_VOICES as _CATALOG
+    PRESET_VOICES = ["estelle"] + sorted(n for n in _CATALOG if n != "estelle")
+except ImportError:
+    PRESET_VOICES = ["estelle"]
 VOICES_DIR = Path(__file__).parent / "voices"
+
+# Voix françaises libres du dépôt de Kyutai (jeu de données CML-TTS, licence CC BY 4.0),
+# nommées fr-01 à fr-35. Ce sont des enregistrements : les utiliser demande le modèle « avec
+# clonage de voix », réservé aux comptes Hugging Face qui ont accepté ses conditions.
+# Le serveur vérifie au démarrage s'il y a accès, et ne les propose que dans ce cas.
+_cml = json.loads((Path(__file__).parent / "voix_cml_fr.json").read_text(encoding="utf-8"))
+CML_VOICES = {f"fr-{i + 1:02d}": f"hf://kyutai/tts-voices/cml-tts/fr/{vid}_enhanced.wav"
+              for i, vid in enumerate(_cml["ids"])}
 MAX_TEXT = 600                       # la page envoie une phrase à la fois
 NAME_RE = re.compile(r"^[\w\-]{1,64}$")
 
@@ -40,10 +54,26 @@ class Engine:
         self.voices = {}
         self.lock = threading.Lock()  # une génération à la fois
         print(f"Modèle « {language} » chargé en {time.time() - t:.1f} s (quantifié : {quantize}).")
+        self.cloning = self._check_cloning()
+
+    def _check_cloning(self) -> bool:
+        """Les voix enregistrées (CML-TTS, fichiers perso) exigent le modèle avec clonage."""
+        try:
+            self.voices["fr-01"] = self.model.get_state_for_audio_prompt(CML_VOICES["fr-01"])
+            print(f"Clonage de voix disponible : {len(CML_VOICES)} voix françaises libres ajoutées.")
+            return True
+        except Exception:
+            print("Clonage de voix indisponible : seules les voix du catalogue sont proposées.\n"
+                  "  Pour les 35 voix françaises libres : accepter les conditions sur\n"
+                  "  https://huggingface.co/kyutai/pocket-tts puis lancer « hf auth login ».")
+            return False
 
     def voice_names(self):
+        if not self.cloning:
+            return list(PRESET_VOICES)
         own = sorted({p.stem for p in VOICES_DIR.glob("*") if p.suffix in (".wav", ".safetensors")})
-        return PRESET_VOICES + [n for n in own if n not in PRESET_VOICES]
+        own = [n for n in own if n not in PRESET_VOICES and n not in CML_VOICES]
+        return PRESET_VOICES + own + list(CML_VOICES)
 
     def voice_state(self, name: str):
         if name in self.voices:
@@ -52,6 +82,10 @@ class Engine:
             raise KeyError(name)
         if name in PRESET_VOICES:
             prompt = name
+        elif not self.cloning:
+            raise KeyError(name)
+        elif name in CML_VOICES:
+            prompt = CML_VOICES[name]
         else:
             files = [p for p in VOICES_DIR.glob(name + ".*") if p.suffix in (".wav", ".safetensors")]
             if not files:
@@ -126,6 +160,9 @@ def make_handler(engine: Engine):
                 return self._json(400, {"error": "voix inconnue"})
             except (ValueError, json.JSONDecodeError):
                 return self._json(400, {"error": "requête invalide"})
+            except Exception as e:  # erreur du moteur : la page repassera sur le navigateur
+                print(f"Erreur de synthèse ({voice}) : {e}")
+                return self._json(503, {"error": "synthèse impossible"})
             self.send_response(200)
             self._cors()
             self.send_header("Content-Type", "audio/wav")

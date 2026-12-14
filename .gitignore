@@ -6,3 +6,8 @@ Thumbs.db
 
 # Captures de jeu exportées depuis le prototype (tests locaux, jamais publiées)
 prototype-ocr/test/captures/
+
+# Serveur Pocket TTS : environnement Python et voix personnelles (fichiers locaux)
+tts-server/.venv/
+tts-server/voices/
+__pycache__/

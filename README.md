@@ -29,6 +29,32 @@ Clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu. La 
 
 **Jeu de test** : chaque nouvelle bulle lue est gardée en mémoire (image + texte de l'OCR). Le bouton « Exporter les bulles lues » télécharge un fichier JSON ; range-le dans `prototype-ocr/test/captures/`. Ce dossier est exclu de git : les captures restent sur ton PC.
 
+## Voix naturelle : serveur Pocket TTS (facultatif)
+
+La page peut lire les dialogues avec **Pocket TTS** de Kyutai, plus naturel que les voix du navigateur. Il tourne sur ton PC, sur le processeur, sans connexion après le premier téléchargement du modèle.
+
+Installation (une fois, depuis le dossier du projet) :
+
+```powershell
+py -3.12 -m venv tts-server\.venv
+tts-server\.venv\Scripts\python.exe -m pip install -r tts-server\requirements.txt
+```
+
+Lancement (à laisser ouvert pendant que tu joues) :
+
+```powershell
+tts-server\.venv\Scripts\python.exe tts-server\server.py
+```
+
+Dans la page, choisis le moteur « Pocket TTS ». Si le serveur n'est pas lancé, la page utilise les voix du navigateur, et elle bascule toute seule dès que le serveur démarre.
+
+- Voix française fournie : `estelle`. Les didascalies gardent la voix narrateur du navigateur, pour qu'on les distingue.
+- Pour une autre voix : dépose un enregistrement `personnage.wav` ou `narrateur.wav` dans `tts-server/voices/`. Uniquement ta voix, ou une voix sous licence libre : pas d'imitation d'une vraie personne sans son accord (règle de Pocket TTS).
+- Option `--language french_24l` : meilleure qualité, mais plus lent.
+- Test du serveur : `tts-server\.venv\Scripts\python.exe tts-server\test_server.py`
+
+Crédits : Pocket TTS par [Kyutai](https://github.com/kyutai-labs/pocket-tts), code sous licence MIT, modèle sous licence CC BY 4.0.
+
 ## Carte
 
 Le site a deux cartes : une carte originale construite à partir des coordonnées du jeu (section « Carte »), et une section « La carte du jeu » qui intègre en iframe la carte de dofus-maps.com. Aucune image de carte n'est copiée dans le projet ; l'iframe affiche le site tiers.

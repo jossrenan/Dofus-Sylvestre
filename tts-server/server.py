@@ -1,0 +1,162 @@
+"""Serveur local de synthèse vocale pour le prototype de lecture des dialogues.
+
+Moteur : Pocket TTS de Kyutai (https://github.com/kyutai-labs/pocket-tts).
+Code sous licence MIT, poids du modèle sous CC BY 4.0 (crédit : Kyutai).
+
+Lancement (depuis le dossier du projet) :
+    tts-server\\.venv\\Scripts\\python.exe tts-server\\server.py
+
+Le serveur n'écoute que sur 127.0.0.1 et ne répond qu'à la page du prototype
+(http://localhost:8000). Il ne lit que la voix prédéfinie française ou les fichiers
+de voix rangés dans tts-server/voices/.
+"""
+
+import argparse
+import io
+import json
+import re
+import sys
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+import numpy as np
+import scipy.io.wavfile
+from pocket_tts import TTSModel
+
+ALLOWED_ORIGINS = {"http://localhost:8000", "http://127.0.0.1:8000"}
+PRESET_VOICES = ["estelle"]          # voix françaises fournies avec Pocket TTS
+VOICES_DIR = Path(__file__).parent / "voices"
+MAX_TEXT = 600                       # la page envoie une phrase à la fois
+NAME_RE = re.compile(r"^[\w\-]{1,64}$")
+
+
+class Engine:
+    def __init__(self, language: str, quantize: bool):
+        t = time.time()
+        self.model = TTSModel.load_model(language=language, quantize=quantize)
+        self.language = language
+        self.voices = {}
+        self.lock = threading.Lock()  # une génération à la fois
+        print(f"Modèle « {language} » chargé en {time.time() - t:.1f} s (quantifié : {quantize}).")
+
+    def voice_names(self):
+        own = sorted({p.stem for p in VOICES_DIR.glob("*") if p.suffix in (".wav", ".safetensors")})
+        return PRESET_VOICES + [n for n in own if n not in PRESET_VOICES]
+
+    def voice_state(self, name: str):
+        if name in self.voices:
+            return self.voices[name]
+        if not NAME_RE.match(name):
+            raise KeyError(name)
+        if name in PRESET_VOICES:
+            prompt = name
+        else:
+            files = [p for p in VOICES_DIR.glob(name + ".*") if p.suffix in (".wav", ".safetensors")]
+            if not files:
+                raise KeyError(name)
+            prompt = str(files[0])
+        state = self.model.get_state_for_audio_prompt(prompt)
+        self.voices[name] = state
+        return state
+
+    def synthesize(self, text: str, voice: str) -> bytes:
+        with self.lock:
+            state = self.voice_state(voice)
+            audio = self.model.generate_audio(state, text)
+        pcm = (np.clip(audio.numpy(), -1.0, 1.0) * 32767).astype(np.int16)
+        buf = io.BytesIO()
+        scipy.io.wavfile.write(buf, self.model.sample_rate, pcm)
+        return buf.getvalue()
+
+
+def make_handler(engine: Engine):
+    class Handler(BaseHTTPRequestHandler):
+        def _cors(self) -> bool:
+            origin = self.headers.get("Origin")
+            if origin in ALLOWED_ORIGINS:
+                self.send_header("Access-Control-Allow-Origin", origin)
+                self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+                self.send_header("Access-Control-Allow-Headers", "Content-Type")
+                self.send_header("Vary", "Origin")
+                return True
+            return origin is None  # outils locaux (curl, tests) sans en-tête Origin
+
+        def _json(self, code: int, data):
+            body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+            self.send_response(code)
+            self._cors()  # sans en-tête CORS, le navigateur d'une autre origine ne peut pas lire la réponse
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_OPTIONS(self):
+            self.send_response(204)
+            self._cors()
+            self.end_headers()
+
+        def do_GET(self):
+            if self.path == "/voices":
+                self._json(200, {"engine": "pocket-tts", "language": engine.language,
+                                 "voices": engine.voice_names(), "default": PRESET_VOICES[0]})
+            else:
+                self._json(404, {"error": "introuvable"})
+
+        def do_POST(self):
+            if self.path != "/tts":
+                return self._json(404, {"error": "introuvable"})
+            origin = self.headers.get("Origin")
+            if origin is not None and origin not in ALLOWED_ORIGINS:
+                return self._json(403, {"error": "origine refusée"})
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length > 8000:
+                    return self._json(413, {"error": "requête trop longue"})
+                data = json.loads(self.rfile.read(length) or b"{}")
+                text = str(data.get("text", "")).strip()
+                voice = str(data.get("voice") or PRESET_VOICES[0])
+                if not text or len(text) > MAX_TEXT:
+                    return self._json(400, {"error": f"texte vide ou plus long que {MAX_TEXT} caractères"})
+                t = time.time()
+                wav = engine.synthesize(text, voice)
+                print(f"{voice} : {len(text)} caractères en {time.time() - t:.1f} s")
+            except KeyError:
+                return self._json(400, {"error": "voix inconnue"})
+            except (ValueError, json.JSONDecodeError):
+                return self._json(400, {"error": "requête invalide"})
+            self.send_response(200)
+            self._cors()
+            self.send_header("Content-Type", "audio/wav")
+            self.send_header("Content-Length", str(len(wav)))
+            self.end_headers()
+            self.wfile.write(wav)
+
+        def log_message(self, *args):  # pas de journal à chaque requête
+            pass
+
+    return Handler
+
+
+def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)  # messages visibles tout de suite
+    p = argparse.ArgumentParser(description="Serveur Pocket TTS local pour le prototype.")
+    p.add_argument("--port", type=int, default=8765)
+    p.add_argument("--language", default="french", help="french (rapide) ou french_24l (meilleur, plus lent)")
+    p.add_argument("--no-quantize", action="store_true", help="désactive la quantification int8 (plus lent)")
+    args = p.parse_args()
+    VOICES_DIR.mkdir(exist_ok=True)
+    engine = Engine(args.language, quantize=not args.no_quantize)
+    engine.voice_state(PRESET_VOICES[0])  # préchargement de la voix par défaut
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(engine))
+    print(f"Pocket TTS prêt sur http://127.0.0.1:{args.port} (Ctrl+C pour arrêter).")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+if __name__ == "__main__":
+    main()

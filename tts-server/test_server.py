@@ -1,0 +1,72 @@
+"""Test du serveur sans le laisser tourner : il démarre dans un thread, on l'interroge, puis il s'arrête.
+
+Lancer depuis le dossier du projet :
+    tts-server\\.venv\\Scripts\\python.exe tts-server\\test_server.py
+"""
+
+import json
+import sys
+import threading
+import urllib.error
+import urllib.request
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import server  # noqa: E402
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+engine = server.Engine("french", quantize=True)
+httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.make_handler(engine))
+port = httpd.server_address[1]
+threading.Thread(target=httpd.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{port}"
+
+
+def call(path, body=None, origin="http://localhost:8000", method=None):
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(base + path, data=data, method=method)
+    if origin:
+        req.add_header("Origin", origin)
+    if data:
+        req.add_header("Content-Type", "application/json")
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return r.status, dict(r.headers), r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, dict(e.headers), e.read()
+
+
+failures = 0
+
+
+def check(name, cond):
+    global failures
+    failures += not cond
+    print(("OK     " if cond else "ÉCHEC  ") + name)
+
+
+s, h, b = call("/voices")
+check("GET /voices répond 200 et liste estelle", s == 200 and "estelle" in json.loads(b)["voices"])
+check("en-tête CORS pour la page", h.get("Access-Control-Allow-Origin") == "http://localhost:8000")
+
+s, h, b = call("/tts", {"text": "Rêve le monde, mortel.", "voice": "estelle"})
+check("POST /tts renvoie un WAV", s == 200 and h.get("Content-Type") == "audio/wav" and b[:4] == b"RIFF" and len(b) > 10000)
+
+s, h, b = call("/tts", {"text": "Bonjour.", "voice": "estelle"}, origin="https://exemple.com")
+check("autre site refusé (403)", s == 403)
+
+s, h, b = call("/tts", {"text": "Bonjour.", "voice": "../../secret"})
+check("chemin de voix refusé (400)", s == 400)
+
+s, h, b = call("/tts", {"text": "x" * 700})
+check("texte trop long refusé (400)", s == 400)
+
+s, h, b = call("/tts", None, method="OPTIONS")
+check("pré-vol CORS (204)", s == 204 and h.get("Access-Control-Allow-Methods"))
+
+httpd.shutdown()
+print("Tous les tests passent." if not failures else f"{failures} échec(s).")
+sys.exit(1 if failures else 0)

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voix des PNJ : le chemin du Dofus Sylvestre</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2317331f%27/%3E%3Cellipse cx=%2716%27 cy=%2717%27 rx=%279%27 ry=%2711%27 fill=%27%23e8a845%27/%3E%3Cpath d=%27M16 9c-4 4-4 10 0 15 4-5 4-11 0-15z%27 fill=%27%2317331f%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
@@ -15,7 +16,7 @@ h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15;ma
 a{color:var(--ocre)}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto}
-.skip{position:absolute;left:-999px;top:8px;z-index:9;background:var(--ocre);color:#fff;padding:10px 14px;border-radius:8px}.skip:focus{left:12px}
+.skip{position:absolute;left:-999px;top:8px;z-index:9;background:var(--gold);color:#1b1206;padding:10px 14px;border-radius:8px}.skip:focus{left:12px}
 .top{position:sticky;top:0;z-index:5;background:var(--forest);color:#eef3ea;border-bottom:1px solid #ffffff22}
 .top .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px max(5vw,16px)}
 .top b{font-family:Marcellus,serif;font-weight:400;font-size:19px;margin-right:auto}
@@ -1344,7 +1345,9 @@ function atRefresh(keepName) {
   atIndex = i >= 0 ? i : Math.min(atIndex, Math.max(0, atList.length - 1));
   const all = pocketVoices || [];
   const done = all.filter(v => (voiceInfo[v] || {}).qualite || (voiceInfo[v] || {}).exclue).length;
-  $("atProgress").textContent = pocketVoices ? `(${done}/${all.length} notées)` : "(serveur local non lancé)";
+  const unsure = all.filter(v => voiceInfo[v] && !voiceInfo[v].sexe_sur).length;
+  $("atProgress").textContent = pocketVoices
+    ? `(${done}/${all.length} notées à l'écoute${unsure ? ` · ${unsure} au sexe à confirmer` : ""})` : "(serveur local non lancé)";
   atRender();
 }
 
@@ -1437,6 +1440,8 @@ for (const b of document.querySelectorAll("#atButtons [data-note]")) {
 document.addEventListener("keydown", e => {
   if (!$("atelier").open || capturing || e.ctrlKey || e.altKey || e.metaKey) return;
   if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+  // seulement quand on travaille dans l'atelier (ou sans rien de sélectionné), pas ailleurs dans la page
+  if (e.target !== document.body && !$("atelier").contains(e.target)) return;
   const k = e.key.toLowerCase();
   const map = { f: ["sexe", "F"], h: ["sexe", "M"], j: ["age", "jeune"], a: ["age", "adulte"], v: ["age", "âgé"], x: ["exclue", "toggle"] };
   if (/^[1-5]$/.test(k)) { e.preventDefault(); atNote("qualite", k); }

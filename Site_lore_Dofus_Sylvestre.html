@@ -124,6 +124,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.
 .mapcard{padding:clamp(12px,1.8vw,20px)}
 .mapwrap{position:relative}
 .map{border-radius:12px;overflow:hidden;touch-action:none;cursor:grab;border:1px solid #c9a24a40}.map.drag{cursor:grabbing}
+.read .art{float:right;clear:right;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:6px 0 16px 24px;max-width:340px}
+.read .art .pt{width:156px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px 10px;border-radius:16px;border:1px solid #e9b94966;background:radial-gradient(circle at 50% 40%,#2d3f52,#121821 70%);box-shadow:0 6px 18px #0008}
+.read .art img{width:130px;height:130px;object-fit:contain;filter:drop-shadow(0 4px 6px #000a)}
+.read .art span{font-size:13.5px;font-weight:600;color:#f7dc8f;text-align:center;line-height:1.25}
+.read h2{clear:both}.read .pn{clear:both}.read .credit{clear:both;font-size:13px;color:#9fb0c0;margin-top:28px}
+@media(max-width:640px){.read .art{float:none;margin:8px auto 18px;max-width:none}}
 .map svg{width:100%;height:auto;max-height:78vh;display:block;background:#1b3a44}
 .map .z text{font-family:var(--sans)}.map .z:hover .pill,.map .z.on .pill{fill:#2a2414;fill-opacity:1;stroke-opacity:1}
 .map .z.on circle{fill:#fff;stroke:#e9b949;stroke-width:3}
@@ -557,6 +563,27 @@ function buildFrise(){
   sel(0,false);
 }
 
+// Illustrations : images du jeu (monstres et boss) affichées depuis DofusDB, rien n'est copié dans le projet.
+// chapitre -> [[gfxId, légende, début de titre de section (vide = après l'introduction)]]
+const ART={1:[[1286,"Esprit de Bolgrot","Le piège de Djaul"]],3:[[1789,"Grougalorasalar","Grougalorasalar"]],
+  8:[[650,"Dark Vlad","Le Dofus Émeraude"],[459,"Minotot","Le Dofus Pourpre"],[1298,"Furye","Le Dofus Turquoise"],[1795,"Crocoburio","Le Dofus Ébène"],[2678,"Tiama","La Source"],[2694,"Zuhul le Gardien","La Source"]],
+  9:[[55,"Hell Mina","Hell Mina"]],10:[[650,"Dark Vlad","Le Dark Vlad"]],12:[[177,"Maître Corbac",""]],
+  13:[[1002,"Ombre",""],[1497,"Kalisthe","Kalisthe"]],14:[[1808,"Avatar des Nordes","Le choix et le combat"]],
+  15:[[2123,"Manifestation du Wukin","Le Wukin"],[2116,"Manifestation du Wukang","Le Wukin"]],
+  16:[[1985,"Guerre","Guerre et le chevalier"],[1966,"Misère","Misère et la sacoche"]],
+  17:[[1958,"Servitude",""],[1966,"Misère",""],[1985,"Guerre",""],[1996,"Corruption",""]],
+  19:[[2243,"Cauchemar des Ravageurs","Le Cauchemar des Ravageurs"],[2229,"Entropix","Entropix"]],
+  21:[[1786,"Rathrosk","Rathrosk dans le futur"]],22:[[2192,"Kabahal","Le chaman possédé"]],
+  29:[[2408,"Silvosse","La trahison"]],30:[[1745,"Rathrosk",""]],38:[[1805,"Avatar de Septange","Septange"]]};
+function addArt(n,read){const list=ART[n];if(!list)return;
+  const fold=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(),groups=new Map();
+  list.forEach(a=>{const k=a[2];if(!groups.has(k))groups.set(k,[]);groups.get(k).push(a)});
+  groups.forEach((arr,sec)=>{const fig=document.createElement("figure");fig.className="art";
+    fig.innerHTML=arr.map(([g,cap])=>`<div class="pt"><img src="https://api.dofusdb.fr/img/monsters/${g}.png" alt="${esc(cap)}, tel qu'il apparaît en jeu" loading="lazy"><span>${esc(cap)}</span></div>`).join("");
+    fig.querySelectorAll("img").forEach(im=>im.addEventListener("error",()=>{im.parentNode.remove();if(!fig.querySelector(".pt"))fig.remove()}));
+    const h=sec&&[...read.querySelectorAll("h2")].find(x=>fold(x.textContent).startsWith(fold(sec)));
+    const at=h||read.querySelector("p.lead");if(at)at.after(fig);else (read.querySelector(".places")||read.querySelector(".mtoc")||read.querySelector("header.banner"))?.after(fig)});
+  read.querySelector(".pn")?.insertAdjacentHTML("beforebegin",`<p class="credit">Illustrations : images du jeu © Ankama, affichées depuis DofusDB.</p>`)}
 function showChapter(n){
   const k=flat.findIndex(c=>c.n===n);if(k<0)return route("accueil");
   const c=flat[k],prev=flat[k-1],next=flat[k+1];
@@ -578,7 +605,7 @@ function showChapter(n){
   const items=hs.map((h3,i)=>`<button data-s="${i}">${esc(h3.textContent)}</button>`).join("");
   document.getElementById("toc").innerHTML=`<b>Dans ce chapitre</b>${items||'<span class="meta">Un seul tenant.</span>'}<p class="meta">${mins} min de lecture · chapitre ${k+1} sur ${flat.length}</p><p class="meta"><a href="#accueil">Retour au sommaire</a></p>`;
   const m=document.getElementById("mtoc");if(m)m.innerHTML=items;if(!items&&m)m.closest("details").remove();
-  useIcons(read);
+  useIcons(read);addArt(n,read);
   document.getElementById("bar").style.width=((k+1)/flat.length*100)+"%";
   window.scrollTo(0,0);
   // ancre vers une section (« #ch-8~emeraude » depuis le cercle des Dofus)

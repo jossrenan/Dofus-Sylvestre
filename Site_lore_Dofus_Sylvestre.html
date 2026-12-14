@@ -9,6 +9,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <meta name="theme-color" content="#0e1218">
+<meta name="description" content="Toute l'histoire qui mène au Dofus Sylvestre, racontée comme un livre : 40 chapitres, la frise du Krosmoz, les personnages, la carte du Monde des Douze et les voix des PNJ.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le chemin du Dofus Sylvestre">
+<meta property="og:description" content="Le lore de Dofus raconté comme un livre : 40 chapitres, frise, personnages, carte du Monde des Douze, et des voix pour les PNJ pendant le jeu.">
+<meta property="og:image" content="https://api.dofusdb.fr/img/items/23036.png">
+<meta name="twitter:card" content="summary">
 <style>
 /* DA : grimoire nocturne du Krosmoz. Fond nuit étoilé et astrolabe, titres dorés en capitales,
    cartes ardoise à liseré doré, bannières en parchemin, perles turquoise, œufs de Dofus.
@@ -67,6 +74,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.
 .top nav a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 10px;font-size:16px;font-weight:500;border-bottom:2px solid transparent}
 .top nav a:hover{color:var(--gold2)}
 .top nav a[aria-current]{color:var(--gold);border-bottom-color:var(--gold)}
+@media(max-width:600px){.top .wrap{flex-wrap:nowrap;gap:4px;padding:2px 8px 2px 12px}.brand b{display:none}.brand{margin-right:0;flex:none}
+  .top nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}.top nav::-webkit-scrollbar{display:none}
+  .top nav{min-width:0}.top nav a{flex:none;padding:0 9px;white-space:nowrap;font-size:15.5px}.top nav a[data-v=accueil]{display:none}}
 #bar{height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;transition:width .3s}
 
 /* Accueil : héros */
@@ -265,7 +275,7 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 <body>
 
 <a class="skip" href="#app">Aller au contenu</a>
-<header class="top"><div class="wrap"><a class="brand" href="#accueil"><i class="egg" data-dofus="sylv" style="--c:#7fd14f" aria-hidden="true"></i><b>Le chemin du Dofus Sylvestre</b></a>
+<header class="top"><div class="wrap"><a class="brand" href="#accueil" aria-label="Le chemin du Dofus Sylvestre, accueil"><i class="egg" data-dofus="sylv" style="--c:#7fd14f" aria-hidden="true"></i><b>Le chemin du Dofus Sylvestre</b></a>
 <nav><a href="#accueil" data-v="accueil">Accueil</a><a href="#carte" data-v="carte">Carte</a><a href="#frise" data-v="frise">Frise</a><a href="#personnages" data-v="personnages">Personnages</a><a href="#ch-1" data-v="ch">Chapitres</a><a href="prototype-ocr/" data-voix>Voix des PNJ</a></nav></div><div id="bar"></div></header>
 
 <main id="app">
@@ -686,12 +696,15 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-place]");i
 let pendingPlace=null;
 
 function buildSearch(){
-  const plain=flat.map(c=>({c,t:(c.title+" "+c.html.replace(/<[^>]+>/g," ")).replace(/\s+/g," ")}));
-  const q=document.getElementById("q"),res=document.getElementById("res");
   const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  // texte normalisé caractère par caractère : même longueur que l'original, donc le passage surligné tombe juste
+  const norm1=t=>t.split("").map(ch=>{const n=norm(ch);return n.length===1?n:ch.toLowerCase()}).join("");
+  const tmp=document.createElement("div");
+  const plain=flat.map(c=>{tmp.innerHTML=c.html.replace(/<[^>]+>/g," ");const t=(c.title+" "+tmp.textContent).replace(/\s+/g," ");return {c,t,n:norm1(t)}});
+  const q=document.getElementById("q"),res=document.getElementById("res");
   q.addEventListener("input",()=>{
     const v=norm(q.value.trim());if(v.length<3){res.innerHTML="";return}
-    const hits=plain.map(p=>{const i=norm(p.t).indexOf(v);return i<0?null:{p,i}}).filter(Boolean);
+    const hits=plain.map(p=>{const i=p.n.indexOf(v);return i<0?null:{p,i}}).filter(Boolean);
     res.innerHTML=hits.length?hits.slice(0,12).map(({p,i})=>{const a=Math.max(0,i-70),s=p.t.slice(a,i+v.length+90);
       const j=i-a;return `<a href="#ch-${p.c.n}"><b>${p.c.roman}.</b> ${esc(p.c.title)}<small>…${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+v.length))}</mark>${esc(s.slice(j+v.length))}…</small></a>`}).join("")+(hits.length>12?`<p class="note">${hits.length-12} autres chapitres contiennent ce mot.</p>`:"")
       :`<p class="note">Aucun chapitre ne contient « ${esc(q.value)} ».</p>`;
@@ -718,6 +731,8 @@ function route(v){
   let view=h.startsWith("ch-")?"ch":(["frise","personnages"].includes(h)?h:"accueil");
   document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+view);
   document.querySelectorAll(".top a[data-v]").forEach(a=>a.toggleAttribute("aria-current",a.dataset.v===(h==="carte"?"carte":view)));
+  {const cur=document.querySelector(".top nav a[aria-current]"),nav=cur&&cur.parentElement;   // mobile : l'onglet actif reste visible
+   if(nav&&nav.scrollWidth>nav.clientWidth){const c=cur.getBoundingClientRect(),n=nav.getBoundingClientRect();nav.scrollLeft+=c.left-n.left-(n.width-c.width)/2}}
   if(view!=="ch")document.getElementById("bar").style.width="0";
   if(view==="personnages"){window.scrollTo(0,0);showPersos()}
   if(view==="ch")showChapter(parseInt(h.slice(3),10));

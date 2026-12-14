@@ -58,3 +58,5 @@ L'archive `Dofus_Sylvestre_sources.zip` contient les scripts Python qui génère
 - `geo.py` et `geo_render.py` (carte) ;
 - `make_site.py` (génère content.json pour le site) et `make_court.py` (récit court) ;
 - `site/index.html` et `site/content.json` (version du site en deux fichiers).
+- `build_site.py` : assemble `site/index.html` + `site/content.json` en `Site_lore_Dofus_Sylvestre.html` (fichier unique). Modifier la page dans `sources/site/index.html`, puis lancer `python sources/build_site.py`.
+- DA du site et de la page des voix : grimoire nocturne du Krosmoz (fond nuit étoilé, titres Cinzel dorés en capitales, cartes ardoise à liseré doré, bannières en parchemin, perles turquoise, œufs de Dofus), texte Inter clair et contrasté.

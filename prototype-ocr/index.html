@@ -6,78 +6,87 @@
 <title>Voix des PNJ : le chemin du Dofus Sylvestre</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2317331f%27/%3E%3Cellipse cx=%2716%27 cy=%2717%27 rx=%279%27 ry=%2711%27 fill=%27%23e8a845%27/%3E%3Cpath d=%27M16 9c-4 4-4 10 0 15 4-5 4-11 0-15z%27 fill=%27%2317331f%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Même charte que le site du lore : vert forêt, mousse, accent ocre ; Marcellus + Spectral. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#1b241d,#e6ece5);--mute:light-dark(#4f5c52,#a9baad);--forest:light-dark(#17331f,#12281a);--moss:light-dark(#e7efe2,#1a2a1f);--line:light-dark(#d3dccf,#2b3d30);--ocre:light-dark(#8f5a0c,#e8a845);--card:light-dark(#f6f9f3,#16221a);--gold:#e8a845}
+/* Même DA que le site du lore : grimoire nocturne du Krosmoz (fond nuit étoilé, titres dorés en capitales,
+   cartes ardoise à liseré doré, perles turquoise). Texte clair et contrasté, 17-18 px. */
+:root{color-scheme:dark;--night:#0e1218;--night2:#151b24;--line:#3a4558;--gold:#e9b949;--gold2:#f7dc8f;--teal:#4fd6c8;
+  --ink:#eee8da;--mute:#bdb5a5;--serif:Cinzel,Georgia,serif;--sans:Inter,"Segoe UI",system-ui,sans-serif;
+  --ocre:var(--gold2);--card:#1b2330;--bg:#121821;--moss:#121821;--forest:#0c1016}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Spectral,Georgia,serif;overflow-x:clip}
-h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15;margin:0 0 .5em}
-a{color:var(--ocre)}
-a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
+html{background:var(--night)}
+body{margin:0;color:var(--ink);font:17.5px/1.65 var(--sans);overflow-x:clip;
+  background:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 73% 9%,#fff7 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 41% 63%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 88% 47%,#fff7 50%,transparent 51%),
+    radial-gradient(1200px 700px at 85% -10%,#1d3340 0,transparent 60%),radial-gradient(900px 600px at -10% 40%,#241d30 0,transparent 60%),
+    linear-gradient(180deg,var(--night2),var(--night) 40%);
+  background-size:420px 420px,380px 380px,520px 520px,460px 460px,auto,auto,auto;background-attachment:fixed}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0 0 .5em;font-variant:small-caps;color:var(--gold)}
+h1{background:linear-gradient(180deg,#fff1c2,#f0c55a 45%,#c98f2c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #0009)}
+a{color:var(--gold2)}a:hover{color:#fff}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto}
 .skip{position:absolute;left:-999px;top:8px;z-index:9;background:var(--gold);color:#1b1206;padding:10px 14px;border-radius:8px}.skip:focus{left:12px}
-.top{position:sticky;top:0;z-index:5;background:var(--forest);color:#eef3ea;border-bottom:1px solid #ffffff22}
-.top .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px max(5vw,16px)}
-.top b{font-family:Marcellus,serif;font-weight:400;font-size:19px;margin-right:auto}
-.top b a{color:inherit;text-decoration:none}
-.top nav a{color:#eef3ea;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
-.top nav a[aria-current]{color:var(--gold);border-bottom:2px solid var(--gold)}
-.hero{background:var(--forest);color:#eef3ea;padding:clamp(24px,4vw,52px) max(5vw,16px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
-.hero h1{font-size:clamp(34px,5vw,52px)}
-.hero p{max-width:36em;color:#d6e2d3;margin:.3em 0}
-.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.live{background:#ffffff10;border:1px solid #ffffff22;border-radius:14px;padding:16px 18px}
-.live h2{font-size:20px;color:#fff;margin-bottom:.3em}
-.live .stats{color:#c9d8c5}
+.top{position:sticky;top:0;z-index:5;background:#0c1016e6;backdrop-filter:blur(8px);border-bottom:1px solid #c9a24a40}
+.top .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:6px max(5vw,16px)}
+.top b{font:700 19px var(--serif);font-variant:small-caps;margin-right:auto}
+.top b a{color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.egg{display:inline-block;width:16px;height:21px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:radial-gradient(circle at 36% 28%,#fffc 0 10%,transparent 24%),radial-gradient(circle at 40% 38%,#7fd14f 40%,#2f6b2a 100%);box-shadow:0 0 10px #7fd14f80}
+.top nav a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 10px;font-size:16px;font-weight:500;border-bottom:2px solid transparent}
+.top nav a:hover{color:var(--gold2)}.top nav a[aria-current]{color:var(--gold);border-bottom-color:var(--gold)}
+.hero{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.hero h1{font-size:clamp(38px,5.5vw,62px)}
+.hero p{max-width:36em;color:#e2dccd;margin:.3em 0}
+.live,.card{position:relative;background:linear-gradient(180deg,#1e2734,#171e29);border:1px solid #c9a24a70;border-radius:16px;box-shadow:0 14px 40px #0007,inset 0 1px 0 #ffffff0d;padding:clamp(16px,2.2vw,26px)}
+.live{border:1.5px solid #dcb75f}
+.live::before{content:"";position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8fffb,var(--teal) 55%,#167a72);box-shadow:0 0 10px #4fd6c8aa,-22px 4px 0 -3px var(--teal),22px 4px 0 -3px var(--teal)}
+.live h2{font-size:24px;margin-bottom:.3em}
 .live .acts{margin-top:10px}
-.hero .btn{color:#eef3ea}
 .notice{background:var(--gold);color:#1b1206;border-radius:10px;padding:10px 14px;margin-top:14px}
 main{padding:clamp(20px,3vw,40px) max(5vw,16px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px;align-items:start}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2vw,24px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px;align-items:start}
 .card.full{grid-column:1/-1}
-.card h2{font-size:clamp(22px,2.4vw,28px)}
+.card h2{font-size:clamp(23px,2.4vw,29px)}
 .card > p:first-of-type{color:var(--mute);margin-top:-.2em}
 .row{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin:.75rem 0}
-button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;cursor:pointer;text-decoration:none}
-button:hover{border-color:var(--ocre)}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #c9a24a80;background:#121821;color:var(--ink);font:500 16px var(--sans);cursor:pointer;text-decoration:none}
+button:hover{border-color:var(--gold);color:#fff}
 button:disabled{opacity:.5;cursor:default}
-.btn.solid,button.solid{background:var(--gold);border-color:var(--gold);color:#1b1206}
-.hero button:not(.solid){background:#ffffff12;border-color:#ffffff55;color:#eef3ea}
-select,input:not([type]),input[type=text],textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:40px}
-input[type=checkbox]{width:18px;height:18px;accent-color:var(--ocre);vertical-align:-3px}
-input[type=range]{accent-color:var(--ocre);vertical-align:middle}
-textarea{width:100%;min-height:110px;line-height:1.5;padding:.6rem}
+.btn.solid,button.solid{background:linear-gradient(180deg,#f6d27a,#d9a23c);border-color:#fff3;color:#1b1206;font-weight:700;box-shadow:0 8px 24px #e9b9493a}
+button.solid:hover{filter:brightness(1.07);color:#1b1206}
+select,input:not([type]),input[type=text],textarea{font:16px var(--sans);color:var(--ink);background:#0f141b;border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-height:42px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--gold);vertical-align:-3px}
+input[type=range]{accent-color:var(--gold);vertical-align:middle}
+textarea{width:100%;min-height:110px;line-height:1.55;padding:.6rem}
 label.opt{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:16px}
-.stats,.hint{font-size:15px;color:var(--mute)}
-.hero .stats{color:#c9d8c5}
-.label{font-family:Marcellus,serif;font-size:18px;margin-top:1rem;display:block}
-kbd{font:14px/1 ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:var(--bg)}
+label.opt:has(>input[type=checkbox]){flex-wrap:nowrap;align-items:flex-start;gap:10px}label.opt>input[type=checkbox]{flex:none;margin-top:4px}
+.stats,.hint{font-size:15.5px;color:var(--mute)}
+.label{font:700 18px var(--serif);font-variant:small-caps;color:var(--gold2);margin-top:1rem;display:block}
+kbd{font:14px/1 ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:#0f141b;color:var(--gold2)}
 #view{max-width:100%;border:1px solid var(--line);border-radius:10px;margin-top:.5rem;cursor:crosshair;touch-action:none}
 #atelier > summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 #atelier > summary::-webkit-details-marker{display:none}
 #atelier > summary h2{margin:0}
-#atelier > summary::after{content:"Ouvrir";margin-left:auto;font-size:15px;color:var(--ocre)}
+#atelier > summary::after{content:"Ouvrir";margin-left:auto;font-size:15px;color:var(--teal);font-weight:600}
 #atelier[open] > summary::after{content:"Fermer"}
-#atCard{background:var(--moss);border-radius:12px;padding:12px 16px}
-#atName{font-family:Marcellus,serif;font-size:22px;font-weight:400}
+#atCard{background:#121821;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:12px 16px}
+#atName{font:700 22px var(--serif);font-variant:small-caps;color:var(--gold)}
 #atButtons{gap:8px}
 #atButtons span{color:var(--mute);margin-left:8px}
 #atButtons button{min-width:44px;padding:0 12px}
-#atButtons button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+#atButtons button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1b1206}
 details.tools{margin-top:1rem}
-details.tools > summary{cursor:pointer;color:var(--ocre);min-height:44px;display:flex;align-items:center}
-footer{background:var(--forest);color:#b9c9b6;font-size:15px;padding:22px max(5vw,16px)}
-footer a{color:var(--gold)}
+details.tools > summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:44px;display:flex;align-items:center}
+footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-size:15px;padding:22px max(5vw,16px)}
+footer a{color:var(--gold2)}
 @media (max-width:800px){.hero .wrap{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#app">Aller au contenu</a>
-<header class="top"><div class="wrap"><b><a href="../Site_lore_Dofus_Sylvestre.html#accueil">Le chemin du Dofus Sylvestre</a></b>
+<header class="top"><div class="wrap"><b><a href="../Site_lore_Dofus_Sylvestre.html#accueil"><i class="egg" aria-hidden="true"></i> Le chemin du Dofus Sylvestre</a></b>
 <nav aria-label="Site"><a href="../Site_lore_Dofus_Sylvestre.html#accueil">Accueil</a><a href="../Site_lore_Dofus_Sylvestre.html#carte">Carte</a><a href="../Site_lore_Dofus_Sylvestre.html#frise">Frise</a><a href="../Site_lore_Dofus_Sylvestre.html#personnages">Personnages</a><a href="../Site_lore_Dofus_Sylvestre.html#ch-1">Chapitres</a><a href="./" aria-current="page">Voix des PNJ</a></nav></div></header>
 
 <section class="hero" aria-labelledby="titre"><div class="wrap">

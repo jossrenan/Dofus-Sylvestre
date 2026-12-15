@@ -845,5 +845,13 @@ fetch("content.json").then(r=>r.json()).then(d=>{
 }
 </script>
 <script>if(location.protocol==="file:")document.querySelectorAll("a[data-voix]").forEach(a=>a.href="http://localhost:8000/prototype-ocr/")</script>
+<style>
+/* Bandeau de contact fixé en bas de page */
+.contact-bar{position:fixed;left:0;right:0;bottom:0;z-index:1000;padding:10px 16px;text-align:center;
+  background:rgba(14,18,24,.94);border-top:1px solid var(--goldd);color:var(--ink);font-size:15px;line-height:1.5}
+.contact-bar strong{color:var(--gold2);font-family:var(--serif);letter-spacing:.02em}
+body{padding-bottom:52px}
+</style>
+<div class="contact-bar">💬 Un souci ou une bulle non lue ? Contacte-moi en jeu : <strong>/w Jojotora</strong></div>
 </body>
 </html>

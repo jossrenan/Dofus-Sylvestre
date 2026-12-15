@@ -847,14 +847,17 @@ Promise.resolve(window.__CONTENT__).then(d=>{
 </script>
 <script>if(location.protocol==="file:")document.querySelectorAll("a[data-voix]").forEach(a=>a.href="http://localhost:8000/prototype-ocr/")</script>
 <style>
-/* Bandeau de contact fixé en bas de page */
-.contact-bar{position:fixed;left:0;right:0;bottom:0;z-index:1000;padding:10px 16px;text-align:center;
+/* Bandeau de contact : fixé en bas sur PC (une ligne), en bas de page sur téléphone */
+.contact-bar{position:fixed;left:0;right:0;bottom:0;z-index:1000;padding:10px 16px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   background:rgba(14,18,24,.94);border-top:1px solid var(--goldd);color:var(--ink);font-size:15px;line-height:1.5}
 .contact-bar strong{color:var(--gold2);font-family:var(--serif);letter-spacing:.02em}
-/* Sur petit écran : texte court, sur deux lignes au plus, et place réservée sous le bandeau pour ne rien cacher */
-@media (max-width:700px){.contact-bar{font-size:14px;padding:8px 12px}.cb-long{display:none}}
-body{padding-bottom:72px}
-@media (min-width:701px){body{padding-bottom:52px}}
+body{padding-bottom:52px}
+/* Téléphone : le bandeau suit le texte, aligné à gauche, sur deux lignes ; la marge du bas laisse la place au badge Netlify */
+@media (max-width:700px){
+  .contact-bar{position:static;text-align:left;white-space:normal;padding:12px 16px 84px;font-size:14px}
+  .cb-long{display:none}
+  body{padding-bottom:0}
+}
 </style>
 <div class="contact-bar">💬 <span class="cb-long">Un souci ou une bulle non lue ? </span>Contacte-moi en jeu : <strong>/w Jojotora (Draconiros)</strong></div>
 </body>

@@ -158,8 +158,8 @@ footer a{color:var(--gold2)}
       <h3>Sans installation</h3>
       <p>Les voix sont fabriquées dans cette page : rien n'est installé sur l'ordinateur.</p>
       <ul class="facts">
-        <li>4 voix françaises claires (2 femmes, 2 hommes)</li>
-        <li>Un seul téléchargement, d'environ 200 Mo, gardé ensuite par le navigateur</li>
+        <li>15 voix françaises claires (6 femmes, 9 hommes) : 5 voix, chacune aussi en plus grave et plus aiguë</li>
+        <li>Un seul téléchargement, d'environ 265 Mo, gardé ensuite par le navigateur</li>
         <li>« Passer la phrase » au clavier seulement quand cette page a le focus</li>
       </ul>
       <p class="stats">Rien n'est téléchargé tant que vous n'avez pas cliqué.</p>
@@ -186,8 +186,8 @@ footer a{color:var(--gold2)}
       <thead><tr><th scope="col"><span class="visually-hidden">Critère</span></th><th scope="col">Voix du système</th><th scope="col">Voix dans le navigateur</th><th scope="col" class="best">Installation complète</th></tr></thead>
       <tbody>
         <tr><th scope="row">Ce qu'il faut</th><td>Rien, c'est le réglage de départ</td><td>Cliquer sur « Activer les voix dans le navigateur »</td><td class="best">Installer.bat (Windows 10 ou 11)</td></tr>
-        <tr><th scope="row">Téléchargement</th><td>Aucun</td><td>Environ 200 Mo, une seule fois</td><td class="best">Environ 880 Mo, une seule fois</td></tr>
-        <tr><th scope="row">Voix</th><td>2 à 4 voix françaises de Windows ou du navigateur</td><td>4 voix : Siwis et Jessica, Pierre et Gilles</td><td class="best">26 voix : 5 françaises, 21 à léger accent</td></tr>
+        <tr><th scope="row">Téléchargement</th><td>Aucun</td><td>Environ 265 Mo, une seule fois</td><td class="best">Environ 880 Mo, une seule fois</td></tr>
+        <tr><th scope="row">Voix</th><td>2 à 4 voix françaises de Windows ou du navigateur</td><td>15 voix : Siwis, Jessica, Pierre, Gilles et Tom, chacune en grave, normale et aiguë</td><td class="best">26 voix : 5 françaises, 21 à léger accent</td></tr>
         <tr><th scope="row">Rendu</th><td>Assez robotique (plus naturel sous Edge)</td><td>Net et clair</td><td class="best">Le plus naturel</td></tr>
         <tr><th scope="row">Une voix par PNJ</th><td>Beaucoup de PNJ partagent la même voix</td><td>Les PNJ d'un même sexe se partagent 2 voix</td><td class="best">Grande variété : chaque PNJ a plus de chances d'avoir la sienne</td></tr>
         <tr><th scope="row">Touches pendant le jeu</th><td>Non : boutons de la page</td><td>Non : boutons de la page</td><td class="best">Oui : passer la phrase, vider la file</td></tr>
@@ -1268,21 +1268,43 @@ function updateQueueInfo() {
 }
 
 // ---------- Voix dans le navigateur (Piper en WebAssembly, sans installation) ----------
-// Activées seulement à la demande (bouton en haut de la page) : 3 modèles (~200 Mo), téléchargés une fois
+// Activées seulement à la demande (bouton en haut de la page) : 4 modèles (~265 Mo), téléchargés une fois
 // puis gardés par le navigateur. Découpage en sons : piper-phonemize (espeak-ng) ; calcul : onnxruntime-web.
 // Voix retenues : celles que la page utilise vraiment (claires, bien notées), fiches tirées du serveur local.
-const WEB_VOICES = {"piper-siwis":{"sexe":"F","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.948,"qualite_auto":3.49,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (SIWIS)"},"piper-jessica":{"sexe":"F","sexe_sur":true,"registre":"aigu","age":"adulte","clarte":0.957,"qualite_auto":2.58,"langue":"français","moteur":"piper","licence":"CC BY-SA 4.0 (UPMC)"},"piper-pierre":{"sexe":"M","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.914,"qualite_auto":2.57,"langue":"français","moteur":"piper","licence":"CC BY-SA 4.0 (UPMC)"},"piper-gilles":{"sexe":"M","sexe_sur":true,"registre":"grave","age":"âgé","clarte":0.819,"qualite_auto":3.04,"langue":"français","moteur":"piper","licence":"CC0"}};
+const WEB_VOICES = {"piper-siwis":{"sexe":"F","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.948,"qualite_auto":3.49,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (SIWIS)"},"piper-jessica":{"sexe":"F","sexe_sur":true,"registre":"aigu","age":"adulte","clarte":0.957,"qualite_auto":2.58,"langue":"français","moteur":"piper","licence":"CC BY-SA 4.0 (UPMC)"},"piper-pierre":{"sexe":"M","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.914,"qualite_auto":2.57,"langue":"français","moteur":"piper","licence":"CC BY-SA 4.0 (UPMC)"},"piper-gilles":{"sexe":"M","sexe_sur":true,"registre":"grave","age":"âgé","clarte":0.819,"qualite_auto":3.04,"langue":"français","moteur":"piper","licence":"CC0"},"piper-tom":{"sexe":"M","sexe_sur":true,"registre":"moyen","hauteur":133,"clarte":0.933,"langue":"français","moteur":"piper","licence":"Piper : MIT ; enregistrements : AGPLv3"}};
+// Clarté (Whisper) des variantes grave et aiguë, mesurée à ×0,88 et ×1,12 par tts-server/clarte_navigateur.py
+// (la page utilise ×0,9 et ×1,1, moins marqué). Toutes passent le seuil ; MLS 1840 (0,781) a été écarté.
+const WEB_CLARTE_SHIFT = {
+  "piper-siwis": { grave: 0.937, aigu: 0.957 }, "piper-jessica": { grave: 0.967, aigu: 0.885 },
+  "piper-pierre": { grave: 0.935, aigu: 0.887 }, "piper-gilles": { grave: 0.892, aigu: 0.895 },
+  "piper-tom": { grave: 0.931, aigu: 0.953 } };
 const WEB_HF = "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/";
 const WEB_MODELS = { siwis: "siwis/medium/fr_FR-siwis-medium", upmc: "upmc/medium/fr_FR-upmc-medium",
-                     gilles: "gilles/low/fr_FR-gilles-low" };
+                     gilles: "gilles/low/fr_FR-gilles-low", tom: "tom/medium/fr_FR-tom-medium" };
 const WEB_PHON = "https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize";
 const WEB_ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
 let webReady = false, webLoading = null, webPhon = null;
 const webSessions = new Map();
 
+// Variantes de hauteur : chaque voix existe aussi un peu plus grave et un peu plus aiguë.
+// La phrase est produite plus lentement (length_scale × r) puis lue r fois plus vite (fréquence
+// d'échantillonnage × r) : même débit, hauteur × r. Plusieurs PNJ d'un même sexe ne partagent
+// ainsi plus la même voix, sans rien télécharger de plus.
+const WEB_SHIFT = { grave: 0.9, aigu: 1.1 };
+const REG_UP = { grave: "moyen", moyen: "aigu", aigu: "aigu" }, REG_DOWN = { aigu: "moyen", moyen: "grave", grave: "grave" };
+function webBase(v) { const m = /^(.*)~(grave|aigu)$/.exec(v); return m ? [m[1], WEB_SHIFT[m[2]]] : [v, 1]; }
+for (const [base, f] of Object.entries({ ...WEB_VOICES })) {
+  for (const [k, r] of Object.entries(WEB_SHIFT)) {
+    const clarte = (WEB_CLARTE_SHIFT[base] || {})[k];
+    if (clarte == null) continue;                    // variante non mesurée : pas proposée
+    WEB_VOICES[`${base}~${k}`] = { ...f, clarte, variante: k, registre: (r < 1 ? REG_DOWN : REG_UP)[f.registre || "moyen"] };
+  }
+}
 function webModelOf(v) {
+  v = webBase(v)[0];
   if (v === "piper-siwis") return ["siwis", null];
   if (v === "piper-gilles") return ["gilles", null];
+  if (v === "piper-tom") return ["tom", null];
   if (v.startsWith("piper-mls-")) return ["mls", v.slice(10)];
   return ["upmc", v.slice(6)];                       // piper-jessica, piper-pierre
 }
@@ -1340,17 +1362,18 @@ function pcmToWav(pcm, sr) {
 }
 async function synthWeb(text, voice) {
   if (!webReady) await enableWeb();
-  const [key, spk] = webModelOf(WEB_VOICES[voice] ? voice : "piper-siwis");
+  if (!WEB_VOICES[voice]) voice = "piper-siwis";
+  const [key, spk] = webModelOf(voice), r = webBase(voice)[1];
   const { config: c, session } = await webSession(key);
   const ids = await webPhonemize(text, c);
   const feeds = {
     input: new ort.Tensor("int64", BigInt64Array.from(ids.map(BigInt)), [1, ids.length]),
     input_lengths: new ort.Tensor("int64", BigInt64Array.from([BigInt(ids.length)])),
-    scales: new ort.Tensor("float32", Float32Array.from([c.inference.noise_scale, c.inference.length_scale, c.inference.noise_w])),
+    scales: new ort.Tensor("float32", Float32Array.from([c.inference.noise_scale, c.inference.length_scale * r, c.inference.noise_w])),
   };
   if (c.num_speakers > 1) feeds.sid = new ort.Tensor("int64", BigInt64Array.from([BigInt(c.speaker_id_map[spk] ?? 0)]));
   const out = await session.run(feeds);
-  return pcmToWav(out.output.data, c.audio.sample_rate);
+  return pcmToWav(out.output.data, Math.round(c.audio.sample_rate * r));
 }
 // Active les voix dans le navigateur : bibliothèques, puis les 4 modèles (barre de progression).
 function webProgress(t, pct) {

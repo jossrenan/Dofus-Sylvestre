@@ -69,12 +69,29 @@ et la finesse du son (16 kHz pour low, 22 kHz pour medium et high). Seules la cl
 | `paul` | pocket | anglais | M | moyen | jeune | 110 Hz | 3.68 | 0.832 | CC BY 4.0 |
 | `piper-gilles` | piper | français | M | grave | âgé | 95 Hz | 3.04 | 0.819 | CC0 |
 
+## Mode « sans installation » (voix dans le navigateur)
+
+Mesuré par `clarte_navigateur.py`, même méthode que la clarté ci-dessus. Les variantes de hauteur sont
+produites plus lentement puis lues plus vite : même débit, hauteur × 0,88 (grave) ou × 1,12 (aiguë).
+La page utilise × 0,9 et × 1,1, un peu moins forts que ce qui a été mesuré. Retenues : Siwis, Jessica, Pierre, Gilles et Tom avec leurs deux variantes (15 voix). MLS 1840 est écarté (0,781 à hauteur normale). Tom : modèle Piper MIT, enregistrements sous licence AGPLv3.
+
+| Voix | Grave (× 0,88) | Normale | Aiguë (× 1,12) |
+|---|---|---|---|
+| gilles | **0.892** | **0.885** | **0.895** |
+| jessica | **0.967** | **0.935** | **0.885** |
+| mls1840 | **0.821** | 0.781 | **0.907** |
+| pierre | **0.935** | **0.882** | **0.887** |
+| siwis | **0.937** | **0.957** | **0.957** |
+| tom | **0.931** | **0.933** | **0.953** |
+
+En gras : au moins 0,80, le seuil de la page.
+
 ## Les 130 voix écartées
 
 | Voix | Moteur | Langue | Sexe | Registre | Âge | Hauteur | Qualité | Clarté | Licence | Raison |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `caro_davy` | pocket | anglais | F (?) | grave | adulte | 154 Hz | 3.92 | 0.893 | voir kyutai/tts-voices | sexe incertain |
-| `eponine` | pocket | anglais | F (?) | grave | jeune | 154 Hz | 3.64 | 0.875 | CC BY 4.0 | sexe incertain |
+| `caro_davy` | pocket | anglais | M (?) | aigu | adulte | 154 Hz | 3.92 | 0.893 | voir kyutai/tts-voices | sexe incertain |
+| `eponine` | pocket | anglais | M (?) | aigu | jeune | 154 Hz | 3.64 | 0.875 | CC BY 4.0 | sexe incertain |
 | `george` | pocket | anglais | M | moyen | adulte | 107 Hz | 3.48 | 0.792 | CC BY 4.0 | clarté 0.792 < 0.8 |
 | `piper-mls-2825` | piper | français | M | grave | âgé | 100 Hz | 2.34 | 0.773 | CC BY 4.0 (Multilingual LibriSpeech) | clarté 0.773 < 0.8 |
 | `piper-mls-5840` | piper | français | M | grave | âgé | 98 Hz | 2.39 | 0.773 | CC BY 4.0 (Multilingual LibriSpeech) | clarté 0.773 < 0.8 |
@@ -115,7 +132,7 @@ et la finesse du son (16 kHz pour low, 22 kHz pour medium et high). Seules la cl
 | `piper-mls-12501` | piper | français | M | moyen | adulte | 125 Hz | 1.59 | 0.686 | CC BY 4.0 (Multilingual LibriSpeech) | qualité 1.59 < 2.0, clarté 0.686 < 0.8 |
 | `piper-mls-1817` | piper | français | M | grave | âgé | 104 Hz | 1.72 | 0.684 | CC BY 4.0 (Multilingual LibriSpeech) | qualité 1.72 < 2.0, clarté 0.684 < 0.8 |
 | `piper-mls-12981` | piper | français | F | grave | adulte | 166 Hz | 1.77 | 0.682 | CC BY 4.0 (Multilingual LibriSpeech) | qualité 1.77 < 2.0, clarté 0.682 < 0.8 |
-| `marius` | pocket | anglais | F (?) | moyen | adulte | 197 Hz | 2.34 | 0.681 | CC0 | clarté 0.681 < 0.8, sexe incertain |
+| `marius` | pocket | anglais | M (?) | aigu | adulte | 197 Hz | 2.34 | 0.681 | CC0 | clarté 0.681 < 0.8, sexe incertain |
 | `piper-mls-3182` | piper | français | M | moyen | adulte | 116 Hz | 1.42 | 0.681 | CC BY 4.0 (Multilingual LibriSpeech) | qualité 1.42 < 2.0, clarté 0.681 < 0.8 |
 | `piper-mls-3698` | piper | français | F | grave | adulte | 168 Hz | 1.68 | 0.681 | CC BY 4.0 (Multilingual LibriSpeech) | qualité 1.68 < 2.0, clarté 0.681 < 0.8 |
 | `piper-mls-5295` | piper | français | M | moyen | jeune | 128 Hz | 1.78 | 0.681 | CC BY 4.0 (Multilingual LibriSpeech) | qualité 1.78 < 2.0, clarté 0.681 < 0.8 |
@@ -180,7 +197,7 @@ et la finesse du son (16 kHz pour low, 22 kHz pour medium et high). Seules la cl
 | `piper-mls-694` | piper | français | F | moyen | adulte | 193 Hz | 1.31 | 0.554 | CC BY 4.0 (Multilingual LibriSpeech) | qualité 1.31 < 2.0, clarté 0.554 < 0.8 |
 | `piper-mls-11772` | piper | français | F | moyen | adulte | 190 Hz | 1.46 | 0.548 | CC BY 4.0 (Multilingual LibriSpeech) | qualité 1.46 < 2.0, clarté 0.548 < 0.8 |
 | `piper-mls-13658` | piper | français | M | aigu | adulte | 160 Hz | 1.68 | 0.539 | CC BY 4.0 (Multilingual LibriSpeech) | qualité 1.68 < 2.0, clarté 0.539 < 0.8 |
-| `piper-mls-27` | piper | français | F (?) | moyen | adulte | 190 Hz | 1.46 | 0.535 | CC BY 4.0 (Multilingual LibriSpeech) | qualité 1.46 < 2.0, clarté 0.535 < 0.8, sexe incertain |
+| `piper-mls-27` | piper | français | M (?) | aigu | adulte | 190 Hz | 1.46 | 0.535 | CC BY 4.0 (Multilingual LibriSpeech) | qualité 1.46 < 2.0, clarté 0.535 < 0.8, sexe incertain |
 | `piper-mls-12713` | piper | français | M | aigu | âgé | 150 Hz | 1.45 | 0.529 | CC BY 4.0 (Multilingual LibriSpeech) | qualité 1.45 < 2.0, clarté 0.529 < 0.8 |
 | `piper-mls-3270` | piper | français | F | moyen | jeune | 188 Hz | 1.95 | 0.520 | CC BY 4.0 (Multilingual LibriSpeech) | qualité 1.95 < 2.0, clarté 0.520 < 0.8 |
 | `piper-mls-5612` | piper | français | F | moyen | adulte | 216 Hz | 1.69 | 0.504 | CC BY 4.0 (Multilingual LibriSpeech) | qualité 1.69 < 2.0, clarté 0.504 < 0.8 |

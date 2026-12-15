@@ -144,7 +144,7 @@ def main():
               "",
               "Mesuré par `clarte_navigateur.py`, même méthode que la clarté ci-dessus. Les variantes de hauteur sont",
               "produites plus lentement puis lues plus vite : même débit, hauteur × 0,88 (grave) ou × 1,12 (aiguë).",
-              "La page utilise × 0,9 et × 1,1, un peu moins forts que ce qui a été mesuré.",
+              "La page utilise × 0,9 et × 1,1, un peu moins forts que ce qui a été mesuré. Retenues : Siwis, Jessica, Pierre, Gilles et Tom avec leurs deux variantes (15 voix). MLS 1840 est écarté (0,781 à hauteur normale). Tom : modèle Piper MIT, enregistrements sous licence AGPLv3.",
               "",
               "| Voix | Grave (× 0,88) | Normale | Aiguë (× 1,12) |",
               "|---|---|---|---|"]

@@ -1,0 +1,5 @@
+# Netlify relié au dépôt GitHub : à chaque mise à jour de la branche main,
+# le site est reconstruit (scripts Python sans dépendance) et republié tout seul.
+[build]
+  command = "python3 sources/build_site.py && python3 sources/build_netlify.py"
+  publish = "site-netlify"

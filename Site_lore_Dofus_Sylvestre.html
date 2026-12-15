@@ -851,8 +851,10 @@ Promise.resolve(window.__CONTENT__).then(d=>{
 .contact-bar{position:fixed;left:0;right:0;bottom:0;z-index:1000;padding:10px 16px;text-align:center;
   background:rgba(14,18,24,.94);border-top:1px solid var(--goldd);color:var(--ink);font-size:15px;line-height:1.5}
 .contact-bar strong{color:var(--gold2);font-family:var(--serif);letter-spacing:.02em}
+/* Le badge « Powered by Netlify » (version gratuite) se pose en bas à droite : on laisse la place */
+@media (max-width:700px){.contact-bar{text-align:left;padding-right:190px}}
 body{padding-bottom:52px}
 </style>
-<div class="contact-bar">💬 Un souci ou une bulle non lue ? Contacte-moi en jeu : <strong>/w Jojotora</strong></div>
+<div class="contact-bar">💬 Un souci ou une bulle non lue ? Contacte-moi en jeu : <strong>/w Jojotora (Draconiros)</strong></div>
 </body>
 </html>

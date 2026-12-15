@@ -50,6 +50,23 @@ main{padding:clamp(20px,3vw,40px) max(5vw,16px)}
 .choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:8px}
 .opt-card{border:1px solid #c9a24a55;border-radius:14px;padding:16px 18px;background:#141b25}
 .opt-card h3{font-family:Cinzel,serif;color:#f3d27a;font-size:21px;margin:0 0 .3em}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cmp{margin-top:22px}
+.cmp h3{font-family:Cinzel,serif;color:#f3d27a;font-size:19px;margin:0 0 .5em}
+.cmp-wrap{overflow-x:auto;border:1px solid #3a4558;border-radius:12px}
+.cmp table{width:100%;min-width:620px;border-collapse:collapse;font-size:15.5px}
+.cmp th,.cmp td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #2a3342}
+.cmp tr:last-child>*{border-bottom:0}
+.cmp thead th{background:#1a2230;color:#f3d27a;font-weight:700}
+.cmp tbody th{color:#c9d3df;font-weight:600;white-space:nowrap;background:#121821}
+.cmp .best{background:#4fd6c814}.cmp thead th.best{color:#9ff3ea}
+.cmp .note{margin:.6em 0 0}
+.cmp-cards{display:none;gap:12px}
+.cmp-cards section{border:1px solid #3a4558;border-radius:12px;padding:12px 14px;background:#121821}
+.cmp-cards section.best{border-color:#4fd6c899;background:#4fd6c80f}
+.cmp-cards h4{margin:0 0 .4em;font-size:17px;color:#f3d27a}.cmp-cards section.best h4{color:#9ff3ea}
+.cmp-cards dl{margin:0;display:grid;gap:6px}.cmp-cards dt{font-size:13.5px;color:#9fb0c2;font-weight:600}.cmp-cards dd{margin:0 0 4px}
+@media(max-width:640px){.cmp-wrap{display:none}.cmp-cards{display:grid}}
 .opt-card p{margin:.3em 0 .6em}.facts{margin:.3em 0 .7em;padding-left:1.2em;display:grid;gap:.3em}
 .steps.small{font-size:16px}
 progress{width:100%;height:12px;accent-color:var(--teal);margin-top:6px}
@@ -161,6 +178,24 @@ footer a{color:var(--gold2)}
       <div class="row"><a class="btn" href="https://github.com/jossrenan/Dofus-Sylvestre/blob/main/INSTALLATION.md" target="_blank" rel="noopener">Guide d'installation pas à pas (GitHub)</a></div>
       <p class="stats" id="fullHosted" hidden>Vous êtes sur la version en ligne : après l'installation, utilisez la page ouverte par Lancer_le_site.bat (adresse localhost), c'est elle qui parle aux voix installées.</p>
     </div>
+  </div>
+  <div class="cmp">
+    <h3>Ce que change le téléchargement</h3>
+    <div class="cmp-wrap" role="region" aria-label="Comparaison des trois façons d'avoir les voix" tabindex="0">
+    <table>
+      <thead><tr><th scope="col"><span class="visually-hidden">Critère</span></th><th scope="col">Voix du système</th><th scope="col">Voix dans le navigateur</th><th scope="col" class="best">Installation complète</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Ce qu'il faut</th><td>Rien, c'est le réglage de départ</td><td>Cliquer sur « Activer les voix dans le navigateur »</td><td class="best">Installer.bat (Windows 10 ou 11)</td></tr>
+        <tr><th scope="row">Téléchargement</th><td>Aucun</td><td>Environ 200 Mo, une seule fois</td><td class="best">Environ 880 Mo, une seule fois</td></tr>
+        <tr><th scope="row">Voix</th><td>2 à 4 voix françaises de Windows ou du navigateur</td><td>4 voix : Siwis et Jessica, Pierre et Gilles</td><td class="best">26 voix : 5 françaises, 21 à léger accent</td></tr>
+        <tr><th scope="row">Rendu</th><td>Assez robotique (plus naturel sous Edge)</td><td>Net et clair</td><td class="best">Le plus naturel</td></tr>
+        <tr><th scope="row">Une voix par PNJ</th><td>Beaucoup de PNJ partagent la même voix</td><td>Les PNJ d'un même sexe se partagent 2 voix</td><td class="best">Grande variété : chaque PNJ a plus de chances d'avoir la sienne</td></tr>
+        <tr><th scope="row">Touches pendant le jeu</th><td>Non : boutons de la page</td><td>Non : boutons de la page</td><td class="best">Oui : passer la phrase, vider la file</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="cmp-cards" id="cmpCards"></div>
+    <p class="stats note">Dans les trois cas, la page repère les bulles de la même façon, retrouve le texte exact du jeu et remplace « #1 » par le nom de votre personnage.</p>
   </div>
 </section>
 
@@ -1849,6 +1884,16 @@ $("watch").addEventListener("click", () => {
     "Ouvrez la page depuis http://localhost (voir le README), et choisissez la fenêtre Dofus dans la boîte de partage."
   ));
 });
+</script>
+<script>
+// Petits écrans : le tableau comparatif devient trois fiches (une par façon d'avoir les voix).
+(function () {
+  const t = document.querySelector(".cmp table"), box = document.getElementById("cmpCards");
+  if (!t || !box) return;
+  const heads = [...t.tHead.rows[0].cells].slice(1), rows = [...t.tBodies[0].rows];
+  box.innerHTML = heads.map((h, c) => `<section class="${h.className}"><h4>${h.innerHTML}</h4><dl>` +
+    rows.map(r => `<dt>${r.cells[0].innerHTML}</dt><dd>${r.cells[c + 1].innerHTML}</dd>`).join("") + "</dl></section>").join("");
+})();
 </script>
 </body>
 </html>

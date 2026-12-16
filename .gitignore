@@ -20,3 +20,7 @@ tts-server/serveur.log
 sources/_artifact/
 installation.log
 site-netlify/
+
+# Entraînement des voix : audio et journaux (régénérables)
+entrainement-voix/donnees/
+entrainement-voix/*.log

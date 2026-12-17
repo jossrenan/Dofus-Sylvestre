@@ -1,6 +1,6 @@
 """Fabrique le dossier à déposer sur Netlify : site-netlify/ (exclu de git).
 
-Contenu : le site (index.html), la page « Voix des PNJ », sa fiche personnages.json et ses voix maison (voix/),
+Contenu : le site (index.html), la page « Voix des PNJ », ses fiches personnages.json et pnj.tsv et ses voix maison (voix/),
 sw.js (le site s'ouvre sans connexion après une première visite) et _headers (pas d'indexation par les moteurs de recherche, en-têtes de sécurité).
 Les images du jeu ne sont pas copiées : la page en ligne les lit chez DofusDB.
 Lancer après sources/build_site.py.
@@ -48,7 +48,8 @@ def main():
     (OUT / "index.html").write_text(with_sw(site, "./"), encoding="utf-8", newline="\n")
     page = (ROOT / "prototype-ocr" / "index.html").read_text(encoding="utf-8")
     (OUT / "prototype-ocr" / "index.html").write_text(with_sw(page, "../"), encoding="utf-8", newline="\n")
-    shutil.copy2(ROOT / "prototype-ocr" / "personnages.json", OUT / "prototype-ocr" / "personnages.json")
+    for f in ("personnages.json", "pnj.tsv"):           # pnj.tsv : fiche de tous les PNJ (tts-server/fiche_pnj.py)
+        shutil.copy2(ROOT / "prototype-ocr" / f, OUT / "prototype-ocr" / f)
     sw = (ROOT / "sources" / "sw.js").read_text(encoding="utf-8").replace("__VERSION__", time.strftime("%Y%m%d%H%M%S"))
     (OUT / "sw.js").write_text(sw, encoding="utf-8", newline="\n")
     shutil.copytree(ROOT / "prototype-ocr" / "voix", OUT / "prototype-ocr" / "voix")  # voix entraînées par le projet

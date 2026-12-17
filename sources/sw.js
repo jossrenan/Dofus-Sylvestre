@@ -2,11 +2,12 @@
 // Pages du site : réseau d'abord (les mises à jour arrivent tout de suite), copie gardée en secours.
 // Bibliothèques (jsdelivr) et polices : copie gardée d'abord (adresses versionnées).
 // Les modèles de voix (.onnx) ne passent pas ici : la page les garde déjà dans son propre cache (piper-voix-v1).
-// Les appels à DofusDB et les images du jeu ne sont pas gardés.
+// Les appels à DofusDB et les images du jeu ne sont pas gardés (la fiche pnj.tsv suffit hors ligne).
 const VERSION = "__VERSION__";
 const PAGES = "sylvestre-pages-" + VERSION;
 const LIBS = "sylvestre-libs-v1";
-const PRECACHE = ["./", "./index.html", "./prototype-ocr/", "./prototype-ocr/index.html", "./prototype-ocr/personnages.json"];
+const PRECACHE = ["./", "./index.html", "./prototype-ocr/", "./prototype-ocr/index.html", "./prototype-ocr/personnages.json",
+                 "./prototype-ocr/pnj.tsv"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(PAGES).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));

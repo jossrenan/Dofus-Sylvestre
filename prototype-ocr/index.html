@@ -163,7 +163,9 @@ footer a{color:var(--gold2)}
         <li>« Passer la phrase » au clavier seulement quand cette page a le focus</li>
       </ul>
       <p class="stats">Rien n'est téléchargé tant que vous n'avez pas cliqué.</p>
-      <div class="row"><button id="webOn" type="button" class="solid">Activer les voix dans le navigateur</button></div>
+      <div class="row"><button id="webOn" type="button" class="solid">Activer les voix dans le navigateur</button>
+        <button id="webCancel" type="button" hidden>Annuler le téléchargement</button>
+        <button id="webDelete" type="button" hidden>Supprimer les voix téléchargées</button></div>
       <progress id="webBar" max="100" value="0" hidden></progress>
       <p id="webInfo" class="stats" aria-live="polite"></p>
     </div>
@@ -1159,7 +1161,7 @@ function applyGameProfile(name, p) {
 
 // Interroge le serveur local : fiche du PNJ et texte exact du message (null si indisponible).
 async function lookupNpc(rawName, text) {
-  if (!serverUp) return webReady ? webLookupNpc(rawName, text) : null;
+  if (!serverUp) return webLookupNpc(rawName, text);
   try {
     const r = await fetch(POCKET + "/pnj", {
       method: "POST", headers: { "Content-Type": "application/json" },
@@ -1316,12 +1318,14 @@ function loadScript(src) {
   return new Promise((ok, ko) => { const el = document.createElement("script"); el.src = src; el.onload = ok;
     el.onerror = () => ko(new Error("chargement impossible (connexion ?)")); document.head.append(el); });
 }
+let webAbort = null;          // arrête le téléchargement en cours (bouton « Annuler »)
+const WEB_CACHE = "piper-voix-v1";
 async function webBytes(url, onProgress) {
   let cache = null;
-  try { cache = await caches.open("piper-voix-v1"); } catch (e) {}
+  try { cache = await caches.open(WEB_CACHE); } catch (e) {}
   const hit = cache && await cache.match(url);
   if (hit) return new Uint8Array(await hit.arrayBuffer());
-  const r = await fetch(url);
+  const r = await fetch(url, { signal: webAbort && webAbort.signal });
   if (!r.ok) throw new Error("téléchargement refusé (HTTP " + r.status + ")");
   const total = +r.headers.get("Content-Length") || 0, reader = r.body.getReader(), parts = [];
   let got = 0;
@@ -1388,6 +1392,7 @@ function webProgress(t, pct) {
 async function enableWeb() {
   if (webReady) return;
   if (!webLoading) webLoading = (async () => {
+    webAbort = new AbortController(); $("webCancel").hidden = false; $("webDelete").hidden = true;
     webProgress("Chargement du moteur de voix…", 0);
     await loadScript(WEB_ORT + "ort.min.js");
     await loadScript(WEB_PHON + ".js");
@@ -1408,8 +1413,37 @@ async function enableWeb() {
     $("webOn").textContent = "Utiliser les voix dans le navigateur";
   })();
   try { await webLoading; }
-  catch (e) { webLoading = null; webProgress("Activation impossible : " + e.message + ". Réessayez.", null); throw e; }
-  finally { refreshVoices(); engineStatus(); }
+  catch (e) {
+    webLoading = null;
+    webProgress(e.name === "AbortError" ? "Téléchargement annulé. Les modèles déjà téléchargés sont gardés : il reprendra là où il s'est arrêté."
+                                        : "Activation impossible : " + e.message + ". Réessayez.", null);
+    throw e;
+  }
+  finally { webAbort = null; $("webCancel").hidden = true; webStored(); refreshVoices(); engineStatus(); }
+}
+// Place prise par les voix gardées dans le navigateur ; le bouton « Supprimer » n'apparaît que s'il y a quelque chose.
+async function webStored() {
+  let n = 0;
+  try {
+    if (await caches.has(WEB_CACHE)) {
+      const c = await caches.open(WEB_CACHE);
+      for (const r of await c.keys()) n += (await (await c.match(r)).blob()).size;
+    }
+  } catch (e) {}
+  $("webDelete").hidden = !n || !!webAbort;
+  if (n) $("webDelete").textContent = `Supprimer les voix téléchargées (${n < 1e6 ? "moins de 1" : Math.round(n / 1e6)} Mo)`;
+  return n;
+}
+async function deleteWeb() {
+  if (!confirm("Supprimer les voix téléchargées dans ce navigateur ? Il faudra les télécharger de nouveau pour les utiliser.")) return;
+  if (webAbort) webAbort.abort();
+  try { await caches.delete(WEB_CACHE); } catch (e) {}
+  for (const s of webSessions.values()) s.then(x => x.session.release && x.session.release()).catch(() => {});
+  webSessions.clear(); webReady = false; webLoading = null;
+  try { localStorage.removeItem("voixNavigateur"); } catch (e) {}
+  $("webOn").textContent = "Activer les voix dans le navigateur";
+  webProgress("Voix supprimées de ce navigateur.", null);
+  await webStored(); refreshVoices(); engineStatus();
 }
 // Réplique et fiche du PNJ, demandées à DofusDB depuis la page (sans serveur local).
 const webNpcCache = new Map();
@@ -1445,26 +1479,64 @@ function fillPlayer(game, ocr) {
   const out = game.replace(/\s*,?\s*#\d/g, "").replace(/^[\s,]+/, "");
   return out.charAt(0).toUpperCase() + out.slice(1);
 }
+// Fiche de tous les PNJ (pnj.tsv, faite par tts-server/fiche_pnj.py, ~45 Ko compressé) : la page trouve
+// le sexe, la nature, la taille et l'âge sans DofusDB, même hors ligne. Recherche : nom exact (table), puis
+// nom le plus proche parmi ceux de longueur voisine (OCR abîmé), en quelques millisecondes.
+let pnjIndex = null;
+const PNJ_DETAIL = { F: "femme", M: "homme", P: "homme (probable)", N: "esprit, objet ou créature", "?": "inconnu" };
+const PNJ_NATURE = { h: "humanoïde", c: "créature", e: "esprit ou objet" };
+const pnjLoad = fetch("pnj.tsv").then(r => r.ok ? r.text() : "").then(t => {
+  const by = new Map(), len = new Map();
+  for (const line of t.split("\n")) {
+    if (!line) continue;
+    const row = line.split("\t"), k = normName(row[0]);
+    if (!k || by.has(k)) continue;
+    by.set(k, row);
+    if (!len.has(k.length)) len.set(k.length, []);
+    len.get(k.length).push(k);
+  }
+  pnjIndex = { by, len };
+}).catch(() => {});
+function pnjFind(raw) {
+  if (!pnjIndex || !raw) return null;
+  const n = normName(raw);
+  if (n.length < 2) return null;
+  const hit = pnjIndex.by.get(n);
+  if (hit || n.length < 4) return hit || null;
+  let best = null, bestD = 0.25;
+  for (let L = n.length - 3; L <= n.length + 3; L++)
+    for (const k of pnjIndex.len.get(L) || []) {
+      if (Math.abs(k.length - n.length) / Math.max(k.length, n.length) > bestD) continue;
+      const d = lev(n, k) / Math.max(n.length, k.length);
+      if (d <= bestD) { bestD = d; best = k; }
+    }
+  return best ? pnjIndex.by.get(best) : null;
+}
+function pnjProfile(row) {
+  const [nom, s = "", detail = "?", nature = "", taille = "", age = ""] = row;
+  return { nom, sexe: s.toUpperCase(), sexe_sur: s === "F" || s === "M", sexe_detail: PNJ_DETAIL[detail[0]] || "inconnu",
+           desaccord: detail.endsWith("!"), nature: [...nature].map(c => PNJ_NATURE[c]).filter(Boolean).join(" / "),
+           taille: +taille || 100, age: { a: "âgé", j: "jeune" }[age] || null };
+}
 async function webLookupNpc(rawName, text) {
   const name = rawName ? canonName(rawName) || rawName : "";
   if (!name) return null;
+  await pnjLoad;
+  const row = pnjFind(name) || (name !== rawName ? pnjFind(rawName) : null);
+  const pnj = row ? pnjProfile(row) : null;
+  if (!pnj) return null;
+  // Texte exact de la réplique : demandé à DofusDB quand la connexion est là (corrige l'OCR) ;
+  // sinon, ou s'il ne répond pas, on lit le texte de l'OCR.
   try {
-    let found = webNpcCache.get(name);
+    let found = webNpcCache.get(pnj.nom);
     if (found === undefined) {
-      const q = new URLSearchParams({ "name.fr": name, "$limit": "5" });
-      for (const f of ["id", "name", "gender", "dialogMessages"]) q.append("$select[]", f);
-      let d = await (await fetch("https://api.dofusdb.fr/npcs?" + q, { signal: AbortSignal.timeout(3000) })).json();
-      if (!d.data?.length) {     // l'OCR perd souvent les accents : nom exact, mais sans tenir compte des accents ni des majuscules
-        q.delete("name.fr"); q.set("name.fr[$regex]", "^" + nameRegex(name) + "$");
-        d = await (await fetch("https://api.dofusdb.fr/npcs?" + q, { signal: AbortSignal.timeout(3000) })).json();
-      }
+      const q = new URLSearchParams({ "name.fr": pnj.nom, "$limit": "20" });
+      for (const f of ["id", "dialogMessages"]) q.append("$select[]", f);
+      const d = await (await fetch("https://api.dofusdb.fr/npcs?" + q, { signal: AbortSignal.timeout(3000) })).json();
       found = d.data && d.data.length ? d.data : null;
-      webNpcCache.set(name, found);
+      webNpcCache.set(pnj.nom, found);
     }
-    if (!found) return null;
-    const g = found[0].gender;
-    const pnj = { nom: found[0].name.fr, sexe: g === 1 ? "F" : g === 0 ? "M" : "", sexe_sur: g === 1,
-                  sexe_detail: g === 1 ? "femme" : g === 0 ? "homme (probable)" : "esprit, objet ou créature" };
+    if (!found) return { pnj, message: null };
     let message = null;
     const ids = [...new Set(found.flatMap(n => (n.dialogMessages || []).map(m => m && m[0]).filter(Number.isFinite)))].slice(0, 50);
     if (ids.length && text) {
@@ -1481,7 +1553,7 @@ async function webLookupNpc(rawName, text) {
       if (best && score >= 0.6) message = { texte: fillPlayer(best, text) };
     }
     return { pnj, message };
-  } catch (e) { return null; }
+  } catch (e) { return { pnj, message: null }; }
 }
 
 // ---------- Moteur Pocket TTS (serveur local, voir tts-server/) ----------
@@ -1674,6 +1746,9 @@ $("webOn").addEventListener("click", async () => {
   try { await enableWeb(); $("engine").value = "web"; localStorage.setItem("moteur", "web"); refreshVoices(); engineStatus(); }
   catch (e) {} finally { $("webOn").disabled = false; }
 });
+$("webCancel").addEventListener("click", () => webAbort && webAbort.abort());
+$("webDelete").addEventListener("click", deleteWeb);
+webStored();
 // Déjà activées lors d'une visite précédente : on les recharge (depuis le cache du navigateur).
 if ($("engine").value === "web" && localStorage.getItem("voixNavigateur") === "oui") enableWeb().catch(() => {});
 checkPocket();

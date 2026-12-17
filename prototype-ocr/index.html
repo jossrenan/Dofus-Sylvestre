@@ -1328,6 +1328,7 @@ async function webBytes(url, onProgress) {
   for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; onProgress && onProgress(got, total); }
   const buf = new Uint8Array(got); let o = 0; for (const x of parts) { buf.set(x, o); o += x.length; }
   if (cache) try { await cache.put(url, new Response(buf)); } catch (e) {}
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}   // garder les voix même si la place manque
   return buf;
 }
 async function webSession(key) {

@@ -1,8 +1,7 @@
-# Netlify relié au dépôt GitHub : à chaque mise à jour de la branche main,
-# le site est reconstruit (scripts Python sans dépendance) et republié tout seul.
-# Chaque publication coûte des crédits Netlify (offre gratuite : 300 par mois) : on ne republie que si un
-# fichier du site a changé (« ignore » : code 0 = rien à publier, la construction est sautée).
+# Netlify relié au dépôt GitHub. Le site n'est republié QUE sur accord explicite du propriétaire :
+# le message du commit doit contenir « [publier] ». Sinon la construction est sautée (« ignore » : code 0).
+# Chaque publication coûte des crédits Netlify (offre gratuite : 300 par mois).
 [build]
   command = "python3 sources/build_site.py && python3 sources/build_netlify.py"
   publish = "site-netlify"
-  ignore = "git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- sources/site sources/build_site.py sources/build_netlify.py sources/sw.js prototype-ocr/index.html prototype-ocr/personnages.json prototype-ocr/pnj.tsv prototype-ocr/voix"
+  ignore = "! git log -1 --format=%B \"$COMMIT_REF\" | grep -qF '[publier]'"

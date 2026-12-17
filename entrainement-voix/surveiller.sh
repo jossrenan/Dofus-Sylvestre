@@ -23,6 +23,6 @@ while true; do
       fi
     fi
   fi
-  grep -q "max_epochs=.*reached" $W/runs/$VOIX/entrainement2.log 2>/dev/null && { echo "ENTRAÎNEMENT FINI"; exit 0; }
+  grep -q "max_epochs=.*reached" $W/runs/$VOIX/entrainement*.log 2>/dev/null && { echo "ENTRAÎNEMENT FINI"; exit 0; }
   sleep 120
 done

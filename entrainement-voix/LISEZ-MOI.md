@@ -32,3 +32,14 @@ Testé sur une RTX 3050 portable (4 Go) : lots de 12, environ une seconde par pa
   par leurs auteurs sont utilisées.
 - Modèle obtenu : affiné depuis Piper siwis (CC BY 4.0, SIWIS) ; audio produit par Pocket TTS
   (Kyutai, modèle CC BY 4.0). À citer avec la voix.
+
+## Résultat : Estelle (17 décembre 2026)
+
+- Corpus : 572 phrases gardées sur 638 (37 min d'audio), environ 3 h de génération sur deux processus.
+- Entraînement : 250 passages, environ 24 h sur une RTX 3050 portable de 4 Go. Les lots de 12 débordaient
+  de la mémoire de la carte (6 min par passage) ; en lots de 6, environ 3 min 30.
+- Clarté (moyenne de 3 mesures, la mesure seule varie de ±0,05) : 0,832 normale, 0,819 grave, 0,767 aiguë.
+  Normale et grave sont dans la page (`prototype-ocr/voix/`, 63 Mo, servie par Netlify avec la page) ;
+  l'aiguë est écartée. Fiche : `prototype-ocr/voix/MODEL_CARD.md`.
+- La voix d'origine (Pocket) a une clarté de 0,921 : l'élève reste en dessous. Piste pour faire mieux :
+  un corpus 2 à 3 fois plus grand (la documentation de Piper conseille au moins une heure).

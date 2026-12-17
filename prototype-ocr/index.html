@@ -130,7 +130,7 @@ footer a{color:var(--gold2)}
     <li><b>Cliquez sur « Surveiller la fenêtre Dofus »</b>, choisissez la fenêtre du jeu dans la liste, puis cliquez sur <strong>Partager</strong>.</li>
     <li><b>Parlez à un PNJ.</b> La bulle est lue à voix haute, avec une voix propre au personnage.</li>
   </ol>
-  <p class="stats tip">Gardez cet onglet ouvert pendant que vous jouez. « Fenêtre flottante » ouvre une petite fenêtre toujours au premier plan, à poser sur le jeu, avec Pause, Passer et Vider (Chrome et Edge). « Passer la phrase » coupe la réplique en cours ; vous pouvez lui donner une touche du clavier qui marche même dans le jeu (Réglages avancés, Raccourcis clavier ; installation complète seulement).</p>
+  <p class="stats tip">Gardez cet onglet ouvert pendant que vous jouez. « Fenêtre flottante » ouvre une petite fenêtre toujours au premier plan, à poser sur le jeu, avec Pause, Passer et Vider (Chrome, Edge, Brave, Opera et Firefox récents, sur ordinateur). « Passer la phrase » coupe la réplique en cours ; vous pouvez lui donner une touche du clavier qui marche même dans le jeu (Réglages avancés, Raccourcis clavier ; installation complète seulement).</p>
     <p id="fileNotice" class="notice" hidden>Ouverte comme fichier, la page ne peut pas joindre le serveur de voix. Lancez <strong>Lancer_le_site.bat</strong> à la racine du projet : il ouvre le site à la bonne adresse.</p>
   </div>
   <div class="live" aria-labelledby="enjeu">
@@ -1790,7 +1790,7 @@ $("pause").addEventListener("click", togglePause);
 $("overlayOn").addEventListener("click", openOverlay);
 
 // ---------- Fenêtre flottante ----------
-// Petite fenêtre toujours au premier plan (Document Picture-in-Picture : Chrome et Edge sur ordinateur),
+// Petite fenêtre toujours au premier plan (Document Picture-in-Picture : navigateurs Chromium ≥ 116 et Firefox ≥ 151, sur ordinateur),
 // à poser où l'on veut sur le jeu : qui parle, la phrase lue, la file, et les boutons Pause, Passer, Vider.
 let overlay = null;
 const OVERLAY_CSS = `
@@ -1807,7 +1807,7 @@ const OVERLAY_CSS = `
 async function openOverlay() {
   if (overlay && !overlay.closed) { overlay.focus(); return; }
   if (!("documentPictureInPicture" in window)) {
-    $("queueInfo").textContent = "Fenêtre flottante : disponible dans Chrome et Edge sur ordinateur seulement.";
+    $("queueInfo").textContent = "Fenêtre flottante : ce navigateur ne la permet pas (essayez Chrome, Edge, Brave ou Firefox à jour, sur ordinateur).";
     return;
   }
   try { overlay = await documentPictureInPicture.requestWindow({ width: 340, height: 160 }); }

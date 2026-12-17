@@ -130,7 +130,7 @@ footer a{color:var(--gold2)}
     <li><b>Cliquez sur « Surveiller la fenêtre Dofus »</b>, choisissez la fenêtre du jeu dans la liste, puis cliquez sur <strong>Partager</strong>.</li>
     <li><b>Parlez à un PNJ.</b> La bulle est lue à voix haute, avec une voix propre au personnage.</li>
   </ol>
-  <p class="stats tip">Gardez cet onglet ouvert pendant que vous jouez. « Passer la phrase » coupe la réplique en cours ; vous pouvez lui donner une touche du clavier qui marche même dans le jeu (Réglages avancés, Raccourcis clavier ; installation complète seulement).</p>
+  <p class="stats tip">Gardez cet onglet ouvert pendant que vous jouez. « Fenêtre flottante » ouvre une petite fenêtre toujours au premier plan, à poser sur le jeu, avec Pause, Passer et Vider (Chrome et Edge). « Passer la phrase » coupe la réplique en cours ; vous pouvez lui donner une touche du clavier qui marche même dans le jeu (Réglages avancés, Raccourcis clavier ; installation complète seulement).</p>
     <p id="fileNotice" class="notice" hidden>Ouverte comme fichier, la page ne peut pas joindre le serveur de voix. Lancez <strong>Lancer_le_site.bat</strong> à la racine du projet : il ouvre le site à la bonne adresse.</p>
   </div>
   <div class="live" aria-labelledby="enjeu">
@@ -142,8 +142,10 @@ footer a{color:var(--gold2)}
     <p id="npcInfo" class="stats" aria-live="polite"></p>
     <p id="status" class="stats" aria-live="polite">Prêt. Ouvrez Dofus, puis cliquez sur « Surveiller la fenêtre Dofus » et choisissez la fenêtre du jeu.</p>
     <div class="row">
+      <button id="pause" type="button">Pause</button>
       <button id="skip" type="button">Passer la phrase</button>
       <button id="stopVoice" type="button">Vider la file</button>
+      <button id="overlayOn" type="button" title="Petite fenêtre toujours au premier plan, à poser sur le jeu">Fenêtre flottante</button>
       <span id="queueInfo" class="stats" aria-live="polite"></span>
     </div>
   </div>
@@ -339,7 +341,7 @@ const $ = id => document.getElementById(id);
 let image = null;           // HTMLImageElement ou canvas source
 let worker = null;
 
-function setStatus(t) { $("status").textContent = t; }
+function setStatus(t) { $("status").textContent = t; if (typeof overlayUpdate === "function") overlayUpdate(); }
 
 function loadImage(src) {
   return new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = src; });
@@ -1264,9 +1266,21 @@ $("accents").addEventListener("change", () => {
 $("perNpc").checked = localStorage.getItem("voixParPersonnage") !== "non";
 $("perNpc").addEventListener("change", () => localStorage.setItem("voixParPersonnage", $("perNpc").checked ? "oui" : "non"));
 
+let paused = false, currentItem = null;
 function updateQueueInfo() {
-  $("queueInfo").textContent = speaking || queue.length
-    ? `Lecture en cours, ${queue.length} phrase(s) en attente.` : "";
+  $("queueInfo").textContent = paused ? `En pause, ${queue.length + (speaking ? 1 : 0)} phrase(s) en attente.`
+    : speaking || queue.length ? `Lecture en cours, ${queue.length} phrase(s) en attente.` : "";
+  $("pause").textContent = paused ? "Reprendre" : "Pause";
+  overlayUpdate();
+}
+// Pause : la phrase en cours s'arrête où elle en est, les bulles suivantes s'ajoutent à la file.
+function togglePause() {
+  paused = !paused;
+  if (paused) { if (currentAudio) currentAudio.pause(); else speech.pause(); }
+  else if (currentAudio) currentAudio.play().catch(() => {});
+  else if (speaking) speech.resume();
+  else speakNext();
+  updateQueueInfo();
 }
 
 // ---------- Voix dans le navigateur (Piper en WebAssembly, sans installation) ----------
@@ -1673,8 +1687,9 @@ function playPocket(item) {
     const a = new Audio(url);
     a.playbackRate = parseFloat($("rate").value);
     currentAudio = a;
-    const done = () => { URL.revokeObjectURL(url); currentAudio = null; speaking = false; speakNext(); };
+    const done = () => { URL.revokeObjectURL(url); currentAudio = null; currentItem = null; speaking = false; speakNext(); };
     a.onended = done; a.onerror = done;
+    if (paused) return;                            // « Reprendre » la lancera
     return a.play();
   }).catch(() => {
     pendingItem = null;
@@ -1691,6 +1706,7 @@ function playPocket(item) {
 }
 
 function stopCurrent() {
+  if (paused && !currentAudio && speaking) { speech.cancel(); speech.resume(); }
   if (currentAudio) { currentAudio.pause(); currentAudio.onended(); }
   else if (pendingItem) pendingItem.cancelled = true;   // sera sautée dès que le serveur répond
   else speech.cancel();
@@ -1703,11 +1719,12 @@ function prefetchNext() {
 
 function speakNext() {
   updateQueueInfo();
-  if (speaking || !queue.length) {
-    if (speaking) prefetchNext();          // préparer la phrase suivante pendant la lecture
+  if (speaking || !queue.length || paused) {
+    if (speaking || paused) prefetchNext();          // préparer la phrase suivante pendant la lecture
     return;
   }
   const item = queue.shift();
+  currentItem = item;
   speaking = true;
   if (pocketFor(item)) {
     playPocket(item);
@@ -1724,7 +1741,7 @@ function speakBrowser(item) {
   const v = currentVoice(item.narr, item.speaker);
   if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "fr-FR"; }
   u.rate = parseFloat($("rate").value);
-  const next = () => { speaking = false; speakNext(); };
+  const next = () => { speaking = false; currentItem = null; speakNext(); };
   u.onend = next; u.onerror = next;
   speech.speak(u);
 }
@@ -1769,6 +1786,54 @@ $("narr").value = localStorage.getItem("didascalies") || "skip";
 $("narr").addEventListener("change", () => localStorage.setItem("didascalies", $("narr").value));
 function clearQueue() { queue.length = 0; stopCurrent(); updateQueueInfo(); }
 $("skip").addEventListener("click", stopCurrent);                 // passe à la phrase suivante
+$("pause").addEventListener("click", togglePause);
+$("overlayOn").addEventListener("click", openOverlay);
+
+// ---------- Fenêtre flottante ----------
+// Petite fenêtre toujours au premier plan (Document Picture-in-Picture : Chrome et Edge sur ordinateur),
+// à poser où l'on veut sur le jeu : qui parle, la phrase lue, la file, et les boutons Pause, Passer, Vider.
+let overlay = null;
+const OVERLAY_CSS = `
+  body{margin:0;font:13px/1.35 Inter,system-ui,sans-serif;background:#15110b;color:#f3e7cf;display:flex;flex-direction:column;height:100vh}
+  header{display:flex;gap:6px;align-items:center;padding:6px 8px;background:#221a10;border-bottom:1px solid #4a3a20}
+  #who{font-weight:700;color:#f6d27a;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #state{font-size:11px;color:#bba98a}
+  #txt{flex:1;padding:6px 8px;overflow:auto;color:#e9dcc2}
+  footer{display:flex;gap:6px;padding:6px 8px;border-top:1px solid #4a3a20}
+  button{flex:1;padding:6px 4px;border:1px solid #6b5430;border-radius:6px;background:#2e2414;color:#f3e7cf;font:inherit;cursor:pointer}
+  button:hover{background:#3d301a}
+  button:focus-visible{outline:2px solid #f6d27a;outline-offset:1px}
+  #p.on{background:#d9a23c;color:#1b1206;border-color:#f6d27a}`;
+async function openOverlay() {
+  if (overlay && !overlay.closed) { overlay.focus(); return; }
+  if (!("documentPictureInPicture" in window)) {
+    $("queueInfo").textContent = "Fenêtre flottante : disponible dans Chrome et Edge sur ordinateur seulement.";
+    return;
+  }
+  try { overlay = await documentPictureInPicture.requestWindow({ width: 340, height: 160 }); }
+  catch (e) { $("queueInfo").textContent = "Fenêtre flottante refusée par le navigateur."; return; }
+  const d = overlay.document;
+  d.title = "Voix des PNJ";
+  const st = d.createElement("style"); st.textContent = OVERLAY_CSS; d.head.append(st);
+  d.body.innerHTML = `<header><span id="who">—</span><span id="state"></span></header>
+    <div id="txt" aria-live="polite"></div>
+    <footer><button id="p" type="button">Pause</button><button id="s" type="button">Passer</button><button id="c" type="button">Vider (0)</button></footer>`;
+  d.getElementById("p").onclick = togglePause;
+  d.getElementById("s").onclick = stopCurrent;
+  d.getElementById("c").onclick = clearQueue;
+  overlay.addEventListener("pagehide", () => { overlay = null; });
+  overlayUpdate();
+}
+function overlayUpdate() {
+  if (!overlay || overlay.closed) return;
+  const d = overlay.document, it = currentItem;
+  d.getElementById("who").textContent = it ? (it.narr ? "Narrateur" : it.speaker || "PNJ") : (stream ? "En attente d'une bulle" : "Surveillance arrêtée");
+  d.getElementById("txt").textContent = it ? it.text : (stream ? "" : "Cliquez sur « Surveiller la fenêtre Dofus » dans la page.");
+  d.getElementById("state").textContent = paused ? "en pause" : speaking ? "lecture" : "";
+  const p = d.getElementById("p");
+  p.textContent = paused ? "Reprendre" : "Pause"; p.classList.toggle("on", paused);
+  d.getElementById("c").textContent = `Vider (${queue.length})`;
+}
 $("stopVoice").addEventListener("click", clearQueue);
 
 // ---------- Raccourcis clavier ----------

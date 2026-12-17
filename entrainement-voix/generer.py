@@ -42,7 +42,11 @@ state = model.get_state_for_audio_prompt(VOICE)
 asr = pipeline("automatic-speech-recognition", model="openai/whisper-small", device="cpu")
 sr = model.sample_rate
 t0, kept = time.time(), len(done)
+import os
+LIMITE = int(os.environ.get("LIMITE", "0"))      # essai : s'arrêter après les LIMITE premières phrases
 for i, text in enumerate(lines):
+    if LIMITE and i >= LIMITE:
+        break
     name = f"{VOICE}_{i:04d}"
     if i % NPART != PART or name + ".wav" in done or name in rej:
         continue

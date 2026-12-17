@@ -35,10 +35,15 @@ refs = [ca.norm_words(p) for p in ca.PHRASES]
 cases = [(n, m, s, r) for n, m, s in [("siwis", "fr_FR-siwis-medium", None), ("pierre", "fr_FR-upmc-medium", 1), ("jessica", "fr_FR-upmc-medium", 0),
           ("gilles", "fr_FR-gilles-low", None), ("tom", "fr_FR-tom-medium", None), ("mls1840", "fr_FR-mls_1840-low", None)]
          for r in (0.88, 1.0, 1.12)]
-# Voix entraînées par le projet : « nom=chemin/modele.onnx » en arguments ; mesurées seules, ajoutées au fichier.
+# Voix entraînées par le projet : « nom=chemin/modele.onnx » en arguments (« nom=chemin.onnx#3 » pour la voix 3
+# d'un modèle à plusieurs voix) ; mesurées seules, ajoutées au fichier.
 OUT = ROOT / "tts-server" / "clarte_navigateur.json"
 if len(sys.argv) > 1:
-    cases = [(a.split("=", 1)[0], a.split("=", 1)[1], None, r) for a in sys.argv[1:] for r in (0.88, 1.0, 1.12)]
+    def _arg(a):
+        n, m = a.split("=", 1)
+        m, _, sid = m.partition("#")
+        return n, m, int(sid) if sid else None
+    cases = [(*_arg(a), r) for a in sys.argv[1:] for r in (0.88, 1.0, 1.12)]
 res = json.loads(OUT.read_text(encoding="utf-8")) if len(sys.argv) > 1 and OUT.exists() else {}
 for n, m, s, r in cases:
     t = time.time(); errs = []

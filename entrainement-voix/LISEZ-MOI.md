@@ -43,3 +43,20 @@ Testé sur une RTX 3050 portable (4 Go) : lots de 12, environ une seconde par pa
   l'aiguë est écartée. Fiche : `prototype-ocr/voix/MODEL_CARD.md`.
 - La voix d'origine (Pocket) a une clarté de 0,921 : l'élève reste en dessous. Piste pour faire mieux :
   un corpus 2 à 3 fois plus grand (la documentation de Piper conseille au moins une heure).
+
+## Modèle à plusieurs voix (lancé le 17 décembre 2026)
+
+Un seul modèle Piper pour 11 voix de Pocket sous licence libre, plutôt qu'un modèle par voix : environ 77 Mo
+au lieu de 11 × 63 Mo à télécharger dans le navigateur.
+
+- Voix : Javert (CC0, dons de voix Kyutai) ; Charles, Michael, Eponine, Paul, Jane, Mary, Eve, Azelma, Anna,
+  Vera (CC BY 4.0, enregistrements VCTK, Centre for Speech Technology Research, université d'Édimbourg).
+  Ce sont des voix de personnes anglophones : le modèle garde probablement un léger accent anglais.
+- Lancer (reprend là où il s'est arrêté, à tout moment) : `bash entrainement-voix/entrainer_groupe.sh`
+  1. `generer.py` lit le corpus avec chaque voix (3 processus, ~2 h 30 par voix), Whisper vérifie ;
+  2. `assembler.py` réunit les corpus (lignes `voix/wav/fichier|voix|texte`) ;
+  3. entraînement à 11 voix depuis siwis (`--model.num_speakers 11`, `--model.warmstart_ckpt`) : Piper part du
+     modèle de base pour toutes les voix (conditionnement des voix mis à zéro), 60 époques, batch 6 ;
+  4. export ONNX dans `modeles/`.
+- Mesure : `tts-server/clarte_navigateur.py "nom=modele.onnx#3"` pour la voix 3 du modèle.
+- Essai validé avant le lancement : 2 voix, 13 phrases, 2 époques ; export et lecture de chaque voix corrects.

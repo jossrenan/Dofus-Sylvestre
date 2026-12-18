@@ -49,15 +49,17 @@ Testé sur une RTX 3050 portable (4 Go) : lots de 12, environ une seconde par pa
 Un seul modèle Piper pour 11 voix de Pocket sous licence libre, plus Estelle (ajoutée le 18 décembre), plutôt
 qu'un modèle par voix : environ 77 Mo au lieu de 12 × 63 Mo à télécharger dans le navigateur.
 
-- Voix (6 hommes, 6 femmes) : Javert (CC0, dons de voix Kyutai) ; Charles, Michael, Eponine (CC BY 4.0,
-  enregistrements VCTK, Centre for Speech Technology Research, université d'Édimbourg ; anglophones, léger
-  accent possible) ; fr-35, fr-11, fr-10, fr-29, fr-23, fr-26, fr-32 (lecteurs français natifs du jeu de données
+- Voix (6 hommes, 6 femmes) : Javert (CC0, dons de voix Kyutai) ; Charles (CC BY 4.0, enregistrement VCTK,
+  Centre for Speech Technology Research, université d'Édimbourg ; anglophone, léger accent possible) ;
+  fr-35, fr-11, fr-10, fr-29, fr-23, fr-26, fr-32, fr-20, fr-21 (lecteurs français natifs du jeu de données
   CML-TTS, CC BY 4.0, via kyutai/tts-voices ; demandent le modèle Pocket avec clonage, donc la connexion
   Hugging Face) ; Estelle en dernier.
 - Choix du 18 décembre : les 35 voix CML mesurées (`clarte_auto.py fr-`) ont de 0,86 à 0,967 de clarté, 21 au-dessus
   de 0,93 ; les 7 voix VCTK pas encore générées (Paul, Jane, Mary, Eve, Azelma, Anna, Vera : 0,83 à 0,90) ont
   été remplacées par les meilleures voix françaises, en équilibrant hommes et femmes (sexe estimé par
-  `notes_auto.py`). Le début du corpus de Paul (donnees/paul) n'est pas utilisé.
+  `notes_auto.py`). Le début du corpus de Paul (donnees/paul) n'est pas utilisé. Puis Michael (0,887) et
+  Eponine (0,875), déjà générées mais avec seulement 175 phrases gardées chacune, remplacées par fr-20 (0,967)
+  et fr-21 (0,948) ; leurs corpus restent dans donnees/ sans servir.
 - Lancer (reprend là où il s'est arrêté, à tout moment) : `bash entrainement-voix/entrainer_groupe.sh`
   1. `generer.py` lit le corpus avec chaque voix (3 processus, ~2 h 30 par voix), Whisper vérifie ;
   2. `assembler.py` réunit les corpus (lignes `voix/wav/fichier|voix|texte`), Estelle en dernier (`AJOUT`) ;
@@ -71,5 +73,5 @@ qu'un modèle par voix : environ 77 Mo au lieu de 12 × 63 Mo à télécharger d
   et relancer avec plus d'époques (`EPOCHS=75`) : l'entraînement repart du modèle fini, pas de zéro.
   Le nombre de places est figé à la création ; au-delà de 16, il faudrait tout réentraîner.
   Essai validé le 18 décembre : 2 voix sur 4 places, puis une 3ᵉ ajoutée par reprise ; numéros conservés.
-- Autres bonnes voix françaises pour les places libres : fr-07, fr-08, fr-19, fr-20, fr-30 (0,967), fr-24,
+- Autres bonnes voix françaises pour les places libres : fr-07, fr-08, fr-19, fr-30 (0,967), fr-24,
   fr-28, fr-15 (0,957).

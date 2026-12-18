@@ -6,7 +6,7 @@
 # reprend depuis son dernier point de sauvegarde (last.ckpt).
 set -e
 NOM=${NOM:-groupe}; EPOCHS=${EPOCHS:-60}
-VOIX=${VOIX:-"javert charles michael eponine fr-35 fr-11 fr-10 fr-29 fr-23 fr-26 fr-32"}
+VOIX=${VOIX:-"javert charles fr-35 fr-11 fr-10 fr-29 fr-23 fr-26 fr-32 fr-20 fr-21"}
 ICI="$(cd "$(dirname "$0")" && pwd)"; PROJET="$(dirname "$ICI")"
 W=${W:-/c/Users/Josselin/Documents/voix-entrainement}
 VENV=$W/.venv/Scripts/python.exe; BASE=$W/base/siwis.ckpt; PY=$PROJET/tts-server/.venv/Scripts/python.exe

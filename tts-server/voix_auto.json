@@ -95,6 +95,286 @@
   "sexe_auto": "F",
   "sexe_auto_p": 0.993
  },
+ "fr-01": {
+  "age_auto": 37,
+  "age_estime": "adulte",
+  "clarte": 0.917,
+  "qualite_auto": 3.35,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.75
+ },
+ "fr-02": {
+  "age_auto": 32,
+  "age_estime": "adulte",
+  "clarte": 0.917,
+  "qualite_auto": 2.55,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.979
+ },
+ "fr-03": {
+  "age_auto": 26,
+  "age_estime": "jeune",
+  "clarte": 0.942,
+  "qualite_auto": 2.26,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.955
+ },
+ "fr-04": {
+  "age_auto": 25,
+  "age_estime": "jeune",
+  "clarte": 0.946,
+  "qualite_auto": 2.41,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.914
+ },
+ "fr-05": {
+  "age_auto": 32,
+  "age_estime": "adulte",
+  "clarte": 0.898,
+  "qualite_auto": 3.19,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.993
+ },
+ "fr-06": {
+  "age_auto": 30,
+  "age_estime": "adulte",
+  "clarte": 0.937,
+  "qualite_auto": 2.87,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.87
+ },
+ "fr-07": {
+  "age_auto": 34,
+  "age_estime": "adulte",
+  "clarte": 0.967,
+  "qualite_auto": 3.31,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "fr-08": {
+  "age_auto": 23,
+  "age_estime": "jeune",
+  "clarte": 0.967,
+  "qualite_auto": 3.18,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.773
+ },
+ "fr-09": {
+  "age_auto": 47,
+  "age_estime": "adulte",
+  "clarte": 0.89,
+  "qualite_auto": 2.7,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "fr-10": {
+  "age_auto": 30,
+  "age_estime": "adulte",
+  "clarte": 0.967,
+  "qualite_auto": 3.31,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "fr-11": {
+  "age_auto": 40,
+  "age_estime": "adulte",
+  "clarte": 0.967,
+  "qualite_auto": 3.33,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.932
+ },
+ "fr-12": {
+  "age_auto": 42,
+  "age_estime": "adulte",
+  "clarte": 0.948,
+  "qualite_auto": 3.75,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "fr-13": {
+  "age_auto": 26,
+  "age_estime": "jeune",
+  "clarte": 0.86,
+  "qualite_auto": 3.0,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "fr-14": {
+  "age_auto": 23,
+  "age_estime": "jeune",
+  "clarte": 0.875,
+  "qualite_auto": 3.3,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.733
+ },
+ "fr-15": {
+  "age_auto": 25,
+  "age_estime": "jeune",
+  "clarte": 0.957,
+  "qualite_auto": 3.02,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.999
+ },
+ "fr-16": {
+  "age_auto": 28,
+  "age_estime": "adulte",
+  "clarte": 0.917,
+  "qualite_auto": 3.23,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.631
+ },
+ "fr-17": {
+  "age_auto": 42,
+  "age_estime": "adulte",
+  "clarte": 0.948,
+  "qualite_auto": 3.04,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.999
+ },
+ "fr-18": {
+  "age_auto": 31,
+  "age_estime": "adulte",
+  "clarte": 0.925,
+  "qualite_auto": 2.98,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "fr-19": {
+  "age_auto": 56,
+  "age_estime": "âgé",
+  "clarte": 0.967,
+  "qualite_auto": 2.48,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "fr-20": {
+  "age_auto": 38,
+  "age_estime": "adulte",
+  "clarte": 0.967,
+  "qualite_auto": 2.69,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "fr-21": {
+  "age_auto": 41,
+  "age_estime": "adulte",
+  "clarte": 0.948,
+  "qualite_auto": 2.76,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.986
+ },
+ "fr-22": {
+  "age_auto": 22,
+  "age_estime": "jeune",
+  "clarte": 0.953,
+  "qualite_auto": 1.83,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.99
+ },
+ "fr-23": {
+  "age_auto": 19,
+  "age_estime": "jeune",
+  "clarte": 0.957,
+  "qualite_auto": 3.43,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.99
+ },
+ "fr-24": {
+  "age_auto": 46,
+  "age_estime": "adulte",
+  "clarte": 0.957,
+  "qualite_auto": 3.42,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "fr-25": {
+  "age_auto": 39,
+  "age_estime": "adulte",
+  "clarte": 0.918,
+  "qualite_auto": 2.29,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.868
+ },
+ "fr-26": {
+  "age_auto": 41,
+  "age_estime": "adulte",
+  "clarte": 0.957,
+  "qualite_auto": 2.55,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.993
+ },
+ "fr-27": {
+  "age_auto": 38,
+  "age_estime": "adulte",
+  "clarte": 0.937,
+  "qualite_auto": 3.31,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.996
+ },
+ "fr-28": {
+  "age_auto": 44,
+  "age_estime": "adulte",
+  "clarte": 0.957,
+  "qualite_auto": 3.31,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "fr-29": {
+  "age_auto": 43,
+  "age_estime": "adulte",
+  "clarte": 0.967,
+  "qualite_auto": 3.19,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.901
+ },
+ "fr-30": {
+  "age_auto": 24,
+  "age_estime": "jeune",
+  "clarte": 0.967,
+  "qualite_auto": 2.89,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.656
+ },
+ "fr-31": {
+  "age_auto": 42,
+  "age_estime": "adulte",
+  "clarte": 0.901,
+  "qualite_auto": 2.89,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "fr-32": {
+  "age_auto": 44,
+  "age_estime": "adulte",
+  "clarte": 0.942,
+  "qualite_auto": 3.4,
+  "sexe_auto": "F",
+  "sexe_auto_p": 0.814
+ },
+ "fr-33": {
+  "age_auto": 53,
+  "age_estime": "adulte",
+  "clarte": 0.935,
+  "qualite_auto": 3.28,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.999
+ },
+ "fr-34": {
+  "age_auto": 35,
+  "age_estime": "adulte",
+  "clarte": 0.911,
+  "qualite_auto": 3.18,
+  "sexe_auto": "M",
+  "sexe_auto_p": 1.0
+ },
+ "fr-35": {
+  "age_auto": 51,
+  "age_estime": "adulte",
+  "clarte": 0.967,
+  "qualite_auto": 3.34,
+  "sexe_auto": "M",
+  "sexe_auto_p": 0.999
+ },
  "george": {
   "age_auto": 34,
   "age_estime": "adulte",

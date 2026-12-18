@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Un seul modèle Piper pour plusieurs voix maison : corpus de chaque voix (generer.py), réunion (assembler.py),
 # entraînement à plusieurs voix depuis siwis, puis export ONNX.
-#   bash entrainement-voix/entrainer_groupe.sh            (les 11 voix, 60 époques)
+#   bash entrainement-voix/entrainer_groupe.sh            (11 voix + Estelle, 60 époques)
 # Peut être arrêté et relancé à tout moment : la génération saute les phrases déjà faites, l'entraînement
 # reprend depuis son dernier point de sauvegarde (last.ckpt).
 set -e
 NOM=${NOM:-groupe}; EPOCHS=${EPOCHS:-60}
-VOIX=${VOIX:-"javert charles michael eponine paul jane mary eve azelma anna vera"}
+VOIX=${VOIX:-"javert charles michael eponine fr-35 fr-11 fr-10 fr-29 fr-23 fr-26 fr-32"}
 ICI="$(cd "$(dirname "$0")" && pwd)"; PROJET="$(dirname "$ICI")"
 W=${W:-/c/Users/Josselin/Documents/voix-entrainement}
 VENV=$W/.venv/Scripts/python.exe; BASE=$W/base/siwis.ckpt; PY=$PROJET/tts-server/.venv/Scripts/python.exe

@@ -10,10 +10,11 @@ Le serveur de voix doit tourner (les phrases sont produites par lui, comme en je
 Sortie : champ « clarte » (0 à 1, 1 = tout compris) ajouté à tts-server/voix_auto.json.
 
 Lancer depuis le dossier du projet (~20 min pour 156 voix) :
-    tts-server\\.venv\\Scripts\\python.exe tts-server\\clarte_auto.py
+    tts-server\\.venv\\Scripts\\python.exe tts-server\\clarte_auto.py [préfixe, ex. fr-]
 """
 
 import io
+import os
 import json
 import re
 import sys
@@ -29,7 +30,7 @@ import scipy.signal
 
 HERE = Path(__file__).parent
 OUT = HERE / "voix_auto.json"
-SERVER = "http://127.0.0.1:8765"
+SERVER = os.environ.get("SERVEUR_VOIX", "http://127.0.0.1:8765")
 
 # Répliques typiques : phrase longue, ponctuation, noms propres du jeu.
 PHRASES = [
@@ -70,6 +71,8 @@ def main():
     voices = json.load(urllib.request.urlopen(SERVER + "/voices"))
     voices = voices.get("voices", voices) if isinstance(voices, dict) else voices
     names = [v if isinstance(v, str) else v.get("name") or v.get("id") for v in voices]
+    if len(sys.argv) > 1:                            # ex. « fr- » : seulement les voix dont le nom commence ainsi
+        names = [n for n in names if n.startswith(sys.argv[1])]
     from transformers import pipeline
     asr = pipeline("automatic-speech-recognition", model="openai/whisper-small", device="cpu")
     out = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}

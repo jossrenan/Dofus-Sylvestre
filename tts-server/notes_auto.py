@@ -91,7 +91,7 @@ def main():
     utmos = UTMOSScoreTorch(device="cpu")
     processor, agm = age_gender_model()
     print(f"Modèles chargés en {time.time() - t:.0f} s. {len(files)} voix à noter.")
-    out = {}
+    out = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}  # garde la clarté (clarte_auto.py)
     for f in files:
         x = load_16k(f)
         with torch.no_grad():
@@ -101,8 +101,8 @@ def main():
         p = g[0].tolist()                                  # femme, homme, enfant
         k = int(np.argmax(p))
         years = float(age[0, 0]) * 100
-        out[f.stem] = {"qualite_auto": round(q, 2), "age_auto": round(years), "age_estime": age_class(years),
-                       "sexe_auto": ["F", "M", "enfant"][k], "sexe_auto_p": round(p[k], 3)}
+        out.setdefault(f.stem, {}).update({"qualite_auto": round(q, 2), "age_auto": round(years), "age_estime": age_class(years),
+                       "sexe_auto": ["F", "M", "enfant"][k], "sexe_auto_p": round(p[k], 3)})
         print(f.stem, out[f.stem])
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
 

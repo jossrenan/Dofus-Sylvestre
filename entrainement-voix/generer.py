@@ -38,7 +38,12 @@ rej = set(rej_p.read_text(encoding="utf-8").splitlines()) if rej_p.exists() else
 from pocket_tts import TTSModel
 from transformers import pipeline
 model = TTSModel.load_model(language="french", quantize=False)
-state = model.get_state_for_audio_prompt(VOICE)
+prompt = VOICE
+if re.fullmatch(r"fr-\d\d", VOICE):            # voix françaises CML-TTS (CC BY 4.0) : enregistrement, clonage requis
+    import json
+    ids = json.loads((HERE.parent / "tts-server" / "voix_cml_fr.json").read_text(encoding="utf-8"))["ids"]
+    prompt = f"hf://kyutai/tts-voices/cml-tts/fr/{ids[int(VOICE[3:]) - 1]}_enhanced.wav"
+state = model.get_state_for_audio_prompt(prompt)
 asr = pipeline("automatic-speech-recognition", model="openai/whisper-small", device="cpu")
 sr = model.sample_rate
 t0, kept = time.time(), len(done)

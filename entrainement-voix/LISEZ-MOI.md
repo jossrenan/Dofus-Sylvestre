@@ -65,3 +65,5 @@ qu'un modèle par voix : environ 77 Mo au lieu de 12 × 63 Mo à télécharger d
   et relancer avec plus d'époques (`EPOCHS=75`) : l'entraînement repart du modèle fini, pas de zéro.
   Le nombre de places est figé à la création ; au-delà de 16, il faudrait tout réentraîner.
   Essai validé le 18 décembre : 2 voix sur 4 places, puis une 3ᵉ ajoutée par reprise ; numéros conservés.
+- Prévu ensuite : mesurer la clarté des 35 voix françaises CML-TTS (CC BY 4.0 ; il faut d'abord se connecter
+  à Hugging Face, voir le README), puis ajouter les 4 meilleures dans les places libres.

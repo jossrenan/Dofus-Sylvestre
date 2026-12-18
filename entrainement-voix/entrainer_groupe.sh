@@ -23,17 +23,23 @@ for v in $VOIX; do
   for i in $(seq 0 $((P - 1))); do "$PY" generer.py "$v" $i $P > "generer_${v}_$i.log" 2>&1 & done
   wait
 done
-"$PY" assembler.py "$NOM" $VOIX
-N=$(echo $VOIX | wc -w)
+# Estelle (corpus déjà fait, voix à part) est ajoutée à la réunion, en dernier : les numéros de voix suivent
+# l'ordre d'apparition, donc une voix ajoutée plus tard doit toujours venir en fin de liste.
+AJOUT=${AJOUT-estelle}
+"$PY" assembler.py "$NOM" $VOIX $AJOUT
+N=$(echo $VOIX $AJOUT | wc -w)
+# Places de voix : plus que de voix, pour pouvoir en ajouter plus tard en repartant de ce modèle
+# (le nombre de places est figé à la création ; les places vides ne coûtent presque rien).
+PLACES=${PLACES:-16}
 
 # 2. Entraînement à plusieurs voix (reprise si un point de sauvegarde existe).
 LAST=$(ls -t "$R"/run/lightning_logs/*/checkpoints/last.ckpt 2>/dev/null | head -1 || true)
 REPRISE=(); [ -n "$LAST" ] && REPRISE=(--ckpt_path "$LAST")
-echo "Entraînement : $N voix, $EPOCHS époques ${LAST:+(reprise de $LAST)} $(date '+%d/%m %T')"
+echo "Entraînement : $N voix sur $PLACES places, $EPOCHS époques ${LAST:+(reprise de $LAST)} $(date '+%d/%m %T')"
 "$VENV" -m piper_tts.train fit \
   --data.voice_name "sylvestre-$NOM" --data.csv_path "$ICI/donnees/$NOM/metadata.csv" --data.audio_dir "$ICI/donnees" \
-  --model.sample_rate 22050 --model.num_speakers "$N" --data.espeak_voice fr --data.cache_dir "$R/cache" \
-  --data.config_path "$R/config.json" --data.batch_size 6 --data.num_workers 0 --data.num_test_examples 11 \
+  --model.sample_rate 22050 --model.num_speakers "$PLACES" --data.espeak_voice fr --data.cache_dir "$R/cache" \
+  --data.config_path "$R/config.json" --data.batch_size 6 --data.num_workers 0 --data.num_test_examples "$N" \
   --model.warmstart_ckpt "$BASE" --trainer.max_epochs "$EPOCHS" --trainer.check_val_every_n_epoch 5 \
   --trainer.default_root_dir "$R/run" "${REPRISE[@]}" >> "$R/entrainement.log" 2>&1
 

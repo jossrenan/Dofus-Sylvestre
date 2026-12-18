@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Voix des PNJ : le chemin du Dofus Sylvestre</title>
+<title>Voix des PNJ de Dofus</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2317331f%27/%3E%3Cellipse cx=%2716%27 cy=%2717%27 rx=%279%27 ry=%2711%27 fill=%27%23e8a845%27/%3E%3Cpath d=%27M16 9c-4 4-4 10 0 15 4-5 4-11 0-15z%27 fill=%27%2317331f%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
@@ -111,12 +111,14 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 footer a{color:var(--gold2)}
 @media (max-width:800px){.hero .wrap{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#fichiersVoix td:nth-child(3){white-space:nowrap}
+code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,monospace}
 </style>
 </head>
 <body>
 <a class="skip" href="#app">Aller au contenu</a>
-<header class="top"><div class="wrap"><b><a href="../Site_lore_Dofus_Sylvestre.html#accueil"><i class="egg" aria-hidden="true"></i> Le chemin du Dofus Sylvestre</a></b>
-<nav aria-label="Site"><a href="../Site_lore_Dofus_Sylvestre.html#accueil">Accueil</a><a href="../Site_lore_Dofus_Sylvestre.html#carte">Carte</a><a href="../Site_lore_Dofus_Sylvestre.html#frise">Frise</a><a href="../Site_lore_Dofus_Sylvestre.html#personnages">Personnages</a><a href="../Site_lore_Dofus_Sylvestre.html#ch-1">Chapitres</a><a href="./" aria-current="page">Voix des PNJ</a></nav></div></header>
+<header class="top"><div class="wrap"><b><a href="./"><i class="egg" aria-hidden="true"></i> Voix des PNJ de Dofus</a></b>
+<nav aria-label="Site"><a href="./" aria-current="page">Voix des PNJ</a><a href="#h-confiance">Sécurité</a><a href="../Site_lore_Dofus_Sylvestre.html#accueil">Le lore du Dofus Sylvestre</a></nav></div></header>
 
 <section class="hero" aria-labelledby="titre"><div class="wrap">
   <div>
@@ -127,7 +129,7 @@ footer a{color:var(--gold2)}
     <ol class="steps">
     <li><b>Choisissez comment avoir les voix</b>, juste en dessous : sans installation, ou installation complète.</li>
     <li><b>Lancez Dofus</b> et connectez-vous à votre personnage.</li>
-    <li><b>Cliquez sur « Surveiller la fenêtre Dofus »</b>, choisissez la fenêtre du jeu dans la liste, puis cliquez sur <strong>Partager</strong>.</li>
+    <li><b>Cliquez sur « Surveiller la fenêtre Dofus »</b>, choisissez la fenêtre du jeu dans la liste, puis cliquez sur <strong>Partager</strong>. Seules les fenêtres sont proposées : la page ne voit jamais votre écran entier.</li>
     <li><b>Parlez à un PNJ.</b> La bulle est lue à voix haute, avec une voix propre au personnage.</li>
   </ol>
   <p class="stats tip">Gardez cet onglet ouvert pendant que vous jouez. « Fenêtre flottante » ouvre une petite fenêtre toujours au premier plan, à poser sur le jeu, avec Pause, Passer et Vider (Chrome, Edge, Brave, Opera et Firefox récents, sur ordinateur). « Passer la phrase » coupe la réplique en cours ; vous pouvez lui donner une touche du clavier qui marche même dans le jeu (Réglages avancés, Raccourcis clavier ; installation complète seulement).</p>
@@ -201,6 +203,24 @@ footer a{color:var(--gold2)}
     <div class="cmp-cards" id="cmpCards"></div>
     <p class="stats note">Dans les trois cas, la page repère les bulles de la même façon, retrouve le texte exact du jeu et remplace « #1 » par le nom de votre personnage.</p>
   </div>
+</section>
+
+<section class="card full" aria-labelledby="h-confiance">
+  <h2 id="h-confiance">Sécurité : ce que vous téléchargez, et comment le vérifier</h2>
+  <ul class="facts">
+    <li><b>Aucun programme n'est installé.</b> « Sans installation » télécharge uniquement des fichiers de voix (.onnx) : ce sont des tableaux de nombres, pas des programmes. Ils sont lus dans cet onglet par onnxruntime-web (bibliothèque de Microsoft, licence MIT), dans l'espace isolé du navigateur : la page ne peut ni lire vos fichiers ni voir vos autres fenêtres.</li>
+    <li><b>Chaque fichier est vérifié.</b> Après le téléchargement, la page calcule son empreinte SHA-256 et la compare à celle publiée ci-dessous. Si elle diffère, le fichier est rejeté. Vous pouvez comparer ces empreintes avec celles affichées par Hugging Face pour chaque fichier.</li>
+    <li><b>Vos images restent chez vous.</b> La fenêtre Dofus est lue sur votre ordinateur. Seul le nom du PNJ est envoyé à DofusDB (base de données publique du jeu) pour retrouver le texte exact de la réplique. Pour le vérifier : touche F12, onglet « Réseau ».</li>
+    <li><b>Vous gardez la main.</b> Rien n'est téléchargé avant votre clic. Le bouton « Supprimer les voix téléchargées » efface tout du navigateur.</li>
+    <li><b>Le code est public.</b> Toute la page et la façon dont Estelle a été entraînée sont lisibles sur <a href="https://github.com/jossrenan/Dofus-Sylvestre" target="_blank" rel="noopener">GitHub</a>.</li>
+  </ul>
+  <details class="tools">
+    <summary>Liste des fichiers téléchargés, avec leur empreinte SHA-256</summary>
+    <div class="cmp-wrap" role="region" aria-label="Fichiers de voix téléchargés" tabindex="0"><table id="fichiersVoix">
+      <thead><tr><th scope="col">Voix</th><th scope="col">Provenance</th><th scope="col">Taille</th><th scope="col">Licence</th><th scope="col">Empreinte SHA-256 du modèle</th></tr></thead>
+      <tbody></tbody></table></div>
+    <p class="stats">S'y ajoutent les bibliothèques onnxruntime-web 1.22.0 et piper-phonemize (jsDelivr, versions fixes), et les polices de Google Fonts.</p>
+  </details>
 </section>
 
 <section class="card full" aria-labelledby="h-rapide">
@@ -447,9 +467,23 @@ document.addEventListener("paste", async e => {
   setImage(await loadImage(URL.createObjectURL(item.getAsFile())));
 });
 
+// Partage limité à une fenêtre (celle de Dofus) : l'écran entier et les onglets ne sont pas proposés
+// (Chrome, Edge, Brave), et refusés s'ils sont choisis quand même. Le navigateur ne donne pas le titre
+// de la fenêtre partagée : la page ne peut pas vérifier elle-même que c'est Dofus.
+async function captureDofus(video = {}) {
+  const s = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: "window", ...video }, audio: false,
+    selfBrowserSurface: "exclude", surfaceSwitching: "exclude", monitorTypeSurfaces: "exclude" });
+  const t = s.getVideoTracks()[0], surface = t.getSettings ? t.getSettings().displaySurface : null;
+  if (surface && surface !== "window") {
+    s.getTracks().forEach(x => x.stop());
+    const e = new Error("choisissez la fenêtre de Dofus, pas l'écran entier ni un onglet"); e.name = "Fenêtre requise"; throw e;
+  }
+  return s;
+}
+
 $("screen").addEventListener("click", async () => {
   try {
-    const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+    const stream = await captureDofus();
     const video = document.createElement("video");
     video.srcObject = stream; await video.play();
     await new Promise(r => setTimeout(r, 300));
@@ -459,7 +493,7 @@ $("screen").addEventListener("click", async () => {
     stream.getTracks().forEach(t => t.stop());
     setImage(await loadImage(c.toDataURL("image/png")));
     setStatus("Capture prise. Recadrez-la hors de la bulle si besoin, puis lisez.");
-  } catch (err) { setStatus("Capture annulée ou refusée."); }
+  } catch (err) { setStatus(err.name === "Fenêtre requise" ? "Capture refusée : " + err.message + "." : "Capture annulée ou refusée."); }
 });
 
 $("run").addEventListener("click", async () => {
@@ -710,7 +744,7 @@ function signature(frame, z) {
 }
 
 async function startWatch() {
-  stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 5 }, audio: false });
+  stream = await captureDofus({ frameRate: 5 });
   video.srcObject = stream; await video.play();
   stream.getVideoTracks()[0].addEventListener("ended", stopWatch);
   $("watch").textContent = "Arrêter la surveillance";
@@ -1300,6 +1334,30 @@ const webUrl = p => p.startsWith("./") ? new URL(p, location.href).href : WEB_HF
 const WEB_MODELS = { siwis: "siwis/medium/fr_FR-siwis-medium", upmc: "upmc/medium/fr_FR-upmc-medium",
                      gilles: "gilles/low/fr_FR-gilles-low", tom: "tom/medium/fr_FR-tom-medium",
                      estelle: "./voix/fr_FR-sylvestre_estelle-medium" };   // hébergée avec la page
+// Empreintes SHA-256 publiées de chaque fichier (Hugging Face les affiche pour ses modèles ; pour Estelle,
+// celle du fichier du dépôt GitHub). Un fichier téléchargé dont l'empreinte diffère est rejeté, pas gardé.
+const WEB_FILES = {
+  siwis:   { onnx: ["b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef", 63221984], json: "3b3efdbcdcae930c40d8255527170ec5c87bf05e510b67f53d75fd028df40f43",
+             voix: "Siwis", source: "Hugging Face, dépôt rhasspy/piper-voices", licence: "CC BY 4.0" },
+  upmc:    { onnx: ["5fb1f33170653efe62f5d209d7c89743c5402e24e6010cb0b66cd39ec836e315", 76753841], json: "ee6df9a4ee72b042c0f8dc666bf3045c8a0c126c71b7bc5e45d2c61bcbdf8954",
+             voix: "Jessica et Pierre", source: "Hugging Face, dépôt rhasspy/piper-voices", licence: "CC BY-SA 4.0" },
+  gilles:  { onnx: ["5cd711846720e261c2a176f6924c198a7424d0a75dd4b0a5357a5fb9cb739285", 63104526], json: "5a47cc0789e91267d17666bbec842dd92950669271a09023eb6970ee364cf88a",
+             voix: "Gilles", source: "Hugging Face, dépôt rhasspy/piper-voices", licence: "CC0" },
+  tom:     { onnx: ["bf65074ccdeeeeaa832e75edb1c0a513c01c9a972bdf085ff8a6e71ea234fd41", 63511038], json: "2f7f885ad5a0aad802e3cc24e4f57239febdcb142b4876de5d238094674361cc",
+             voix: "Tom", source: "Hugging Face, dépôt rhasspy/piper-voices", licence: "MIT ; enregistrements AGPLv3" },
+  estelle: { onnx: ["cd2620500a7982c73be2ae55afa472fe18a9ba67fcbaf08ea7ffe32637a8b9f2", 63516050], json: "af1b09369b2d2e816e2c60cb8c7c7b318f4e9b2d8ac288024141f9351ad76578",
+             voix: "Estelle", source: "ce site (fichier du dépôt GitHub du projet)", licence: "CC BY 4.0" } };
+const WEB_SHA = {};
+for (const [k, f] of Object.entries(WEB_FILES)) {
+  WEB_SHA[webUrl(WEB_MODELS[k]) + ".onnx"] = f.onnx[0]; WEB_SHA[webUrl(WEB_MODELS[k]) + ".onnx.json"] = f.json;
+}
+{ const tb = document.querySelector("#fichiersVoix tbody");          // tableau de la section « Sécurité »
+  if (tb) tb.innerHTML = Object.entries(WEB_FILES).map(([k, f]) => `<tr><td>${f.voix}</td><td>${f.source}</td>` +
+    `<td>${Math.round(f.onnx[1] / 1e6)} Mo</td><td>${f.licence}</td><td><code class="sha">${f.onnx[0]}</code></td></tr>`).join(""); }
+async function sha256Hex(buf) {
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", buf));
+  return [...h].map(x => x.toString(16).padStart(2, "0")).join("");
+}
 const WEB_PHON = "https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize";
 const WEB_ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
 let webReady = false, webLoading = null, webPhon = null;
@@ -1345,6 +1403,9 @@ async function webBytes(url, onProgress) {
   let got = 0;
   for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; onProgress && onProgress(got, total); }
   const buf = new Uint8Array(got); let o = 0; for (const x of parts) { buf.set(x, o); o += x.length; }
+  const want = WEB_SHA[url];
+  if (want && crypto.subtle && await sha256Hex(buf) !== want)       // fichier abîmé ou modifié : refusé, pas gardé
+    throw new Error("le fichier reçu ne correspond pas à son empreinte publiée, il a été rejeté (" + url.split("/").pop() + ")");
   if (cache) try { await cache.put(url, new Response(buf)); } catch (e) {}
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}   // garder les voix même si la place manque
   return buf;
@@ -2049,7 +2110,7 @@ $("watch").addEventListener("click", () => {
   if (stream) return stopWatch();
   startWatch().catch(err => setStatus(
     `Partage non démarré (${err.name || "erreur"} : ${err.message || "sans détail"}). ` +
-    "Ouvrez la page depuis http://localhost (voir le README), et choisissez la fenêtre Dofus dans la boîte de partage."
+    "Dans la boîte de partage, choisissez l'onglet « Fenêtre », puis la fenêtre de Dofus."
   ));
 });
 </script>

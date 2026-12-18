@@ -6,8 +6,7 @@
 const VERSION = "__VERSION__";
 const PAGES = "sylvestre-pages-" + VERSION;
 const LIBS = "sylvestre-libs-v1";
-const PRECACHE = ["./", "./index.html", "./prototype-ocr/", "./prototype-ocr/index.html", "./prototype-ocr/personnages.json",
-                 "./prototype-ocr/pnj.tsv"];
+const PRECACHE = ["./", "./index.html", "./personnages.json", "./pnj.tsv", "./lore/", "./lore/index.html"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(PAGES).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));

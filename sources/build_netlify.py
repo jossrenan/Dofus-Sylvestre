@@ -1,6 +1,7 @@
 """Fabrique le dossier à déposer sur Netlify : site-netlify/ (exclu de git).
 
-Contenu : le site (index.html), la page « Voix des PNJ », ses fiches personnages.json et pnj.tsv et ses voix maison (voix/),
+Contenu : la page « Voix des PNJ » en page d'accueil (index.html), ses fiches personnages.json et pnj.tsv et ses voix
+maison (voix/), le site du lore sous lore/, _redirects (anciennes adresses /prototype-ocr/ vers l'accueil),
 sw.js (le site s'ouvre sans connexion après une première visite) et _headers (pas d'indexation par les moteurs de recherche, en-têtes de sécurité).
 Les images du jeu ne sont pas copiées : la page en ligne les lit chez DofusDB.
 Lancer après sources/build_site.py.
@@ -19,7 +20,7 @@ HEADERS = """/*
   Referrer-Policy: no-referrer
   X-Frame-Options: DENY
 
-/prototype-ocr/personnages.json
+/personnages.json
   Cache-Control: no-cache
 
 /sw.js
@@ -42,17 +43,23 @@ def with_sw(html, path):
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
-    (OUT / "prototype-ocr").mkdir(parents=True)
+    (OUT / "lore").mkdir(parents=True)
+    # Accueil : la page des voix (l'outil principal du site). Ses liens vers le lore passent à lore/.
+    page = (ROOT / "prototype-ocr" / "index.html").read_text(encoding="utf-8")
+    page = page.replace("../Site_lore_Dofus_Sylvestre.html", "lore/")
+    (OUT / "index.html").write_text(with_sw(page, "./"), encoding="utf-8", newline="\n")
+    for f in ("personnages.json", "pnj.tsv"):           # pnj.tsv : fiche de tous les PNJ (tts-server/fiche_pnj.py)
+        shutil.copy2(ROOT / "prototype-ocr" / f, OUT / f)
+    # Le lore, sous lore/ : ses liens vers la page des voix pointent vers l'accueil.
     site = (ROOT / "Site_lore_Dofus_Sylvestre.html").read_text(encoding="utf-8")
     site = site.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
-    (OUT / "index.html").write_text(with_sw(site, "./"), encoding="utf-8", newline="\n")
-    page = (ROOT / "prototype-ocr" / "index.html").read_text(encoding="utf-8")
-    (OUT / "prototype-ocr" / "index.html").write_text(with_sw(page, "../"), encoding="utf-8", newline="\n")
-    for f in ("personnages.json", "pnj.tsv"):           # pnj.tsv : fiche de tous les PNJ (tts-server/fiche_pnj.py)
-        shutil.copy2(ROOT / "prototype-ocr" / f, OUT / "prototype-ocr" / f)
+    site = site.replace('href="prototype-ocr/"', 'href="../"')
+    (OUT / "lore" / "index.html").write_text(with_sw(site, "../"), encoding="utf-8", newline="\n")
+    # Anciennes adresses (favoris, liens partagés) : redirigées vers l'accueil.
+    (OUT / "_redirects").write_text("/prototype-ocr/*  /:splat  301\n", encoding="utf-8", newline="\n")
     sw = (ROOT / "sources" / "sw.js").read_text(encoding="utf-8").replace("__VERSION__", time.strftime("%Y%m%d%H%M%S"))
     (OUT / "sw.js").write_text(sw, encoding="utf-8", newline="\n")
-    shutil.copytree(ROOT / "prototype-ocr" / "voix", OUT / "prototype-ocr" / "voix")  # voix entraînées par le projet
+    shutil.copytree(ROOT / "prototype-ocr" / "voix", OUT / "voix")  # voix entraînées par le projet
     (OUT / "_headers").write_text(HEADERS, encoding="utf-8", newline="\n")
     n = sum(1 for p in OUT.rglob("*") if p.is_file())
     print(f"{n} fichiers dans {OUT} : glissez ce dossier sur https://app.netlify.com/drop")

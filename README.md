@@ -60,6 +60,10 @@ Les deux serveurs n'écoutent que ton ordinateur (127.0.0.1). Le serveur du site
 - `Plan_overlay_Dofus_lecture_vocale.md` : plan du futur overlay
 - `00_LIRE_EN_PREMIER_contexte_du_projet.md` : contexte pour reprendre le travail
 - `prototype-ocr/index.html` : la page « Voix des PNJ » du site : lecture des bulles (Tesseract.js), voix par personnage, atelier d'écoute.
+  En ligne, c'est la page d'accueil (le lore est sous `/lore/`, les anciennes adresses `/prototype-ocr/` y redirigent).
+  Le partage d'écran est limité à une fenêtre (pas l'écran entier, pas d'onglet) ; le navigateur ne donne pas le titre
+  de la fenêtre, la page ne peut donc pas vérifier elle-même que c'est Dofus. Chaque fichier de voix téléchargé est
+  vérifié par son empreinte SHA-256 (`WEB_FILES`) : à mettre à jour quand un modèle change.
 - `tts-server/` : serveur local des voix (Pocket TTS, Piper), données du jeu (DofusDB), raccourcis globaux.
 - `sources/` : scripts Python qui génèrent le livret, la carte, le site
 

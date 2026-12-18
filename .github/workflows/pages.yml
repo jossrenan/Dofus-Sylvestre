@@ -1,0 +1,37 @@
+# Publication du site sur GitHub Pages (https://jossrenan.github.io/Dofus-Sylvestre/).
+# Le site n'est republié QUE sur accord explicite du propriétaire : le message du commit poussé doit contenir
+# « [publier] », ou la publication est lancée à la main (onglet Actions, « Run workflow »).
+name: Publier le site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  construire:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[publier]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python sources/build_site.py && python sources/build_netlify.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site-netlify
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4

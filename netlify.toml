@@ -1,7 +1,7 @@
-# Netlify relié au dépôt GitHub. Le site n'est republié QUE sur accord explicite du propriétaire :
-# le message du commit doit contenir « [publier] ». Sinon la construction est sautée (« ignore » : code 0).
-# Chaque publication coûte des crédits Netlify (offre gratuite : 300 par mois).
+# Netlify n'est plus utilisé (depuis le 18 décembre 2026) : le site est publié sur GitHub Pages
+# (.github/workflows/pages.yml). Tant que le site Netlify reste relié au dépôt, la construction y est
+# toujours sautée (« ignore » : code 0), pour ne plus consommer de crédits.
 [build]
   command = "python3 sources/build_site.py && python3 sources/build_netlify.py"
   publish = "site-netlify"
-  ignore = "! git log -1 --format=%B \"$COMMIT_REF\" | grep -qF '[publier]'"
+  ignore = "exit 0"

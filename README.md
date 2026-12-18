@@ -13,16 +13,15 @@ Le plus simple : envoie le lien de [INSTALLATION.md](INSTALLATION.md) (guide pas
 
 Sans compte Hugging Face, tes amis ont 156 voix (27 Pocket TTS + 129 Piper) : les 35 voix enregistrées `fr-01` à `fr-35` demandent une connexion Hugging Face (voir plus bas).
 
-## Mettre le site en ligne (Netlify, gratuit)
+## Mettre le site en ligne (GitHub Pages, gratuit)
 
-Pour donner à tes amis un simple lien (site + voix dans le navigateur, sans rien installer) :
+Adresse : https://jossrenan.github.io/Dofus-Sylvestre/ (la page « Voix des PNJ » est l'accueil, le lore est sous `lore/`).
 
-1. Double-clique sur **Preparer_Netlify.bat** : il refait le site et remplit le dossier `site-netlify/` (4 fichiers, exclu de git), puis ouvre https://app.netlify.com/drop et le dossier.
-2. Connecte-toi à Netlify (compte gratuit, sans carte bancaire ; « Sign up with GitHub » marche).
-3. Glisse le dossier **site-netlify** sur la zone de dépôt de la page. Netlify donne une adresse du type `https://nom-au-hasard.netlify.app` (renommable dans *Site configuration → Change site name*).
-4. Envoie l'adresse à tes amis : la page « Voix des PNJ » est accessible par le menu du site.
-
-Mise à jour : refais l'étape 1, puis dans Netlify ouvre le site → *Deploys* → glisse de nouveau le dossier (l'adresse reste la même).
+- Activation, une seule fois : sur GitHub, dépôt → *Settings → Pages → Build and deployment → Source : GitHub Actions*.
+- Publication : seulement sur accord du propriétaire, par un commit dont le message contient `[publier]`, ou à la main
+  (onglet *Actions* → « Publier le site » → *Run workflow*). Le workflow `.github/workflows/pages.yml` lance
+  `sources/build_site.py` puis `sources/build_netlify.py` et publie le dossier `site-netlify/`.
+- Netlify n'est plus utilisé : `netlify.toml` y saute toute construction tant que le site Netlify reste relié au dépôt.
 
 Bon à savoir : n'importe qui ayant le lien peut voir le site (il n'est pas indexé par les moteurs de recherche : `noindex`). La version en ligne n'utilise que les voix dans le navigateur ; avec l'installation complète, on passe par la page locale (Lancer_le_site.bat). Les images du jeu ne sont pas hébergées : la page les lit chez DofusDB.
 

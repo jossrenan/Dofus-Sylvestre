@@ -1,4 +1,5 @@
-"""Fabrique le dossier à déposer sur Netlify : site-netlify/ (exclu de git).
+"""Fabrique le dossier du site en ligne : site-netlify/ (exclu de git). Publié sur GitHub Pages par
+.github/workflows/pages.yml (Netlify n'est plus utilisé ; _headers et _redirects ne servent qu'à Netlify).
 
 Contenu : la page « Voix des PNJ » en page d'accueil (index.html), ses fiches personnages.json et pnj.tsv et ses voix
 maison (voix/), le site du lore sous lore/, _redirects (anciennes adresses /prototype-ocr/ vers l'accueil),
@@ -47,6 +48,7 @@ def main():
     # Accueil : la page des voix (l'outil principal du site). Ses liens vers le lore passent à lore/.
     page = (ROOT / "prototype-ocr" / "index.html").read_text(encoding="utf-8")
     page = page.replace("../Site_lore_Dofus_Sylvestre.html", "lore/")
+    page = page.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
     (OUT / "index.html").write_text(with_sw(page, "./"), encoding="utf-8", newline="\n")
     for f in ("personnages.json", "pnj.tsv"):           # pnj.tsv : fiche de tous les PNJ (tts-server/fiche_pnj.py)
         shutil.copy2(ROOT / "prototype-ocr" / f, OUT / f)
@@ -57,12 +59,19 @@ def main():
     (OUT / "lore" / "index.html").write_text(with_sw(site, "../"), encoding="utf-8", newline="\n")
     # Anciennes adresses (favoris, liens partagés) : redirigées vers l'accueil.
     (OUT / "_redirects").write_text("/prototype-ocr/*  /:splat  301\n", encoding="utf-8", newline="\n")
+    # GitHub Pages n'a pas de redirections : une petite page renvoie vers l'accueil.
+    (OUT / "prototype-ocr").mkdir()
+    (OUT / "prototype-ocr" / "index.html").write_text(
+        '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">'
+        '<meta http-equiv="refresh" content="0; url=../"><title>Voix des PNJ de Dofus</title></head>'
+        '<body><a href="../">La page des voix a déménagé : cliquez ici.</a></body></html>\n', encoding="utf-8", newline="\n")
+    (OUT / ".nojekyll").write_text("", encoding="utf-8")   # GitHub Pages : servir les fichiers tels quels
     sw = (ROOT / "sources" / "sw.js").read_text(encoding="utf-8").replace("__VERSION__", time.strftime("%Y%m%d%H%M%S"))
     (OUT / "sw.js").write_text(sw, encoding="utf-8", newline="\n")
     shutil.copytree(ROOT / "prototype-ocr" / "voix", OUT / "voix")  # voix entraînées par le projet
     (OUT / "_headers").write_text(HEADERS, encoding="utf-8", newline="\n")
     n = sum(1 for p in OUT.rglob("*") if p.is_file())
-    print(f"{n} fichiers dans {OUT} : glissez ce dossier sur https://app.netlify.com/drop")
+    print(f"{n} fichiers dans {OUT}")
 
 
 if __name__ == "__main__":

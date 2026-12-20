@@ -33,6 +33,8 @@ N=$(echo $VOIX $AJOUT | wc -w)
 PLACES=${PLACES:-16}
 
 # 2. Entraînement à plusieurs voix (reprise si un point de sauvegarde existe).
+# Validation à chaque époque : Lightning n'écrit last.ckpt qu'après une validation (toutes les 5 époques,
+# c'était jusqu'à 3 h 30 perdues en cas de coupure, vécu le 19/12).
 LAST=$(ls -t "$R"/run/lightning_logs/*/checkpoints/last.ckpt 2>/dev/null | head -1 || true)
 REPRISE=(); [ -n "$LAST" ] && REPRISE=(--ckpt_path "$LAST")
 echo "Entraînement : $N voix sur $PLACES places, $EPOCHS époques ${LAST:+(reprise de $LAST)} $(date '+%d/%m %T')"
@@ -40,7 +42,7 @@ echo "Entraînement : $N voix sur $PLACES places, $EPOCHS époques ${LAST:+(repr
   --data.voice_name "sylvestre-$NOM" --data.csv_path "$ICI/donnees/$NOM/metadata.csv" --data.audio_dir "$ICI/donnees" \
   --model.sample_rate 22050 --model.num_speakers "$PLACES" --data.espeak_voice fr --data.cache_dir "$R/cache" \
   --data.config_path "$R/config.json" --data.batch_size 6 --data.num_workers 0 --data.num_test_examples "$N" \
-  --model.warmstart_ckpt "$BASE" --trainer.max_epochs "$EPOCHS" --trainer.check_val_every_n_epoch 5 \
+  --model.warmstart_ckpt "$BASE" --trainer.max_epochs "$EPOCHS" --trainer.check_val_every_n_epoch 1 \
   --trainer.default_root_dir "$R/run" "${REPRISE[@]}" >> "$R/entrainement.log" 2>&1
 
 # 3. Export.

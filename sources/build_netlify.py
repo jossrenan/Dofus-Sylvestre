@@ -41,6 +41,17 @@ def with_sw(html, path):
     return html[:i] + SW_SCRIPT.format(path=path) + html[i + len("</body>"):] if i >= 0 else html
 
 
+MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
+
+
+def with_date(html):
+    """Date de mise à jour (celle de la construction, donc de la publication) en fin de pied de page."""
+    t = time.localtime()
+    mention = (f' <span class="maj">Mis à jour le <time datetime="{time.strftime("%Y-%m-%d", t)}">'
+               f'{t.tm_mday} {MOIS[t.tm_mon - 1]} {t.tm_year}</time>.</span></div></footer>')
+    return html.replace("</div></footer>", mention, 1)
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -49,14 +60,14 @@ def main():
     page = (ROOT / "prototype-ocr" / "index.html").read_text(encoding="utf-8")
     page = page.replace("../Site_lore_Dofus_Sylvestre.html", "lore/")
     page = page.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
-    (OUT / "index.html").write_text(with_sw(page, "./"), encoding="utf-8", newline="\n")
+    (OUT / "index.html").write_text(with_sw(with_date(page), "./"), encoding="utf-8", newline="\n")
     for f in ("personnages.json", "pnj.tsv"):           # pnj.tsv : fiche de tous les PNJ (tts-server/fiche_pnj.py)
         shutil.copy2(ROOT / "prototype-ocr" / f, OUT / f)
     # Le lore, sous lore/ : ses liens vers la page des voix pointent vers l'accueil.
     site = (ROOT / "Site_lore_Dofus_Sylvestre.html").read_text(encoding="utf-8")
     site = site.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
     site = site.replace('href="prototype-ocr/"', 'href="../"')
-    (OUT / "lore" / "index.html").write_text(with_sw(site, "../"), encoding="utf-8", newline="\n")
+    (OUT / "lore" / "index.html").write_text(with_sw(with_date(site), "../"), encoding="utf-8", newline="\n")
     # Anciennes adresses (favoris, liens partagés) : redirigées vers l'accueil.
     (OUT / "_redirects").write_text("/prototype-ocr/*  /:splat  301\n", encoding="utf-8", newline="\n")
     # GitHub Pages n'a pas de redirections : une petite page renvoie vers l'accueil.

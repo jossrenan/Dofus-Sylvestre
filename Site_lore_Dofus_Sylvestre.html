@@ -859,6 +859,25 @@ body{padding-bottom:52px}
   body{padding-bottom:0}
 }
 </style>
+<style>
+/* Retour en haut : apparaît après un écran et demi de défilement, au-dessus du bandeau de contact */
+#haut{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:68px;z-index:999;width:46px;height:46px;display:grid;place-items:center;
+  border-radius:50%;border:1px solid #c9a24a99;background:#161c26f2;color:var(--gold);cursor:pointer;box-shadow:0 8px 22px #0008;
+  transition:opacity 170ms ease,transform 170ms cubic-bezier(.23,1,.32,1),border-color 170ms ease,color 170ms ease}
+#haut[hidden]{display:grid;opacity:0;transform:translateY(8px);pointer-events:none;visibility:hidden}
+#haut:hover{border-color:var(--gold);color:var(--gold2)}
+#haut:active{transform:scale(.94)}
+#haut svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:700px){#haut{bottom:max(16px,env(safe-area-inset-bottom))}}
+</style>
+<button id="haut" type="button" aria-label="Retour en haut de la page" title="Retour en haut" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+{const b=document.getElementById("haut");let t=0;
+ const maj=()=>{t=0;b.hidden=scrollY<innerHeight*1.5};
+ addEventListener("scroll",()=>{if(!t)t=requestAnimationFrame(maj)},{passive:true});maj();
+ b.addEventListener("click",()=>{scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+   document.querySelector(".brand")?.focus({preventScroll:true})});}
+</script>
 <div class="contact-bar">💬 <span class="cb-long">Un souci ou une bulle non lue ? </span>Contacte-moi en jeu : <strong>/w Jojotora (Draconiros)</strong></div>
 </body>
 </html>

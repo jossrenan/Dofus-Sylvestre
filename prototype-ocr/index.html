@@ -112,6 +112,35 @@ footer a{color:var(--gold2)}
 @media (max-width:800px){.hero .wrap{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #fichiersVoix td:nth-child(3){white-space:nowrap}
+/* Refonte 20/12 (règles ui-ux-pro-max : une action principale, hiérarchie, longueur de ligne, états animés 150-200 ms). */
+:root{--dur:170ms;--ease:cubic-bezier(.2,.7,.2,1);--ombre:0 14px 40px #0007,inset 0 1px 0 #ffffff0d}
+h1,h2,h3{text-wrap:balance}
+.hero p.lead{font-size:clamp(19px,1.6vw,21px);color:#f1ebdd;max-width:30em}
+.hero p.sure{display:flex;gap:10px;align-items:center;color:var(--teal);font-weight:600;font-size:16px;margin-top:.9em}
+.hero p.sure .ico{width:22px;height:22px;flex:none}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.etapes{padding:0 max(5vw,16px) clamp(8px,1.5vw,16px)}
+.etapes h2{font-size:clamp(23px,2.4vw,29px)}
+.stepper{list-style:none;counter-reset:etape;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.stepper{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.stepper{grid-template-columns:1fr}}
+.stepper li{counter-increment:etape;position:relative;background:linear-gradient(180deg,#1b2330,#151c26);border:1px solid #c9a24a45;border-radius:14px;padding:18px 18px 16px;font-size:16px;line-height:1.55;color:#ddd6c6;transition:border-color var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.stepper li:hover{border-color:#c9a24a99;transform:translateY(-2px)}
+.stepper li::before{content:counter(etape);position:absolute;top:14px;right:16px;font:700 30px/1 var(--serif);color:#e9b94933}
+.stepper .ico{color:var(--gold);width:30px;height:30px;display:block;margin-bottom:10px}
+.stepper b{display:block;color:var(--gold2);font-size:17px;margin-bottom:4px;padding-right:28px}
+.etapes .tip{max-width:75ch;margin:14px 0 0}
+.facts.garanties{list-style:none;padding:0;gap:14px}
+.facts.garanties li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px;max-width:78ch}
+.facts.garanties .ico{color:var(--teal);margin-top:2px;grid-row:span 2}
+.facts.garanties b{color:var(--gold2)}
+.card > p,.opt-card > p,.facts li{max-width:75ch}
+#status{display:flex;gap:10px;align-items:flex-start;background:#0f141b;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+#status::before{content:"";flex:none;width:9px;height:9px;margin-top:.55em;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal)}
+.live{box-shadow:0 18px 50px #000a,0 0 0 1px #e9b94922,inset 0 1px 0 #ffffff12}
+button,.btn{transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),filter var(--dur) var(--ease),transform 90ms var(--ease)}
+button:not(:disabled):active,.btn:active{transform:scale(.97)}
+.top nav a{transition:color var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.opt-card{transition:border-color var(--dur) var(--ease)}.opt-card:hover{border-color:#c9a24a99}
 code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,monospace}
 </style>
 </head>
@@ -123,16 +152,8 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
 <section class="hero" aria-labelledby="titre"><div class="wrap">
   <div>
     <h1 id="titre">Voix des PNJ</h1>
-    <p>Pendant que vous jouez, cette page lit les bulles de dialogue de Dofus à voix haute, avec une voix propre à chaque personnage.</p>
-    <p>Tout se passe sur votre ordinateur : rien n'est envoyé en ligne.</p>
-    <h2 class="howto">Comment faire</h2>
-    <ol class="steps">
-    <li><b>Choisissez comment avoir les voix</b>, juste en dessous : sans installation, ou installation complète.</li>
-    <li><b>Lancez Dofus</b> et connectez-vous à votre personnage.</li>
-    <li><b>Cliquez sur « Surveiller la fenêtre Dofus »</b>, choisissez la fenêtre du jeu dans la liste, puis cliquez sur <strong>Partager</strong>. Seules les fenêtres sont proposées : la page ne voit jamais votre écran entier.</li>
-    <li><b>Parlez à un PNJ.</b> La bulle est lue à voix haute, avec une voix propre au personnage.</li>
-  </ol>
-  <p class="stats tip">Gardez cet onglet ouvert pendant que vous jouez. « Fenêtre flottante » ouvre une petite fenêtre toujours au premier plan, à poser sur le jeu, avec Pause, Passer et Vider (Chrome, Edge, Brave, Opera et Firefox récents, sur ordinateur). « Passer la phrase » coupe la réplique en cours ; vous pouvez lui donner une touche du clavier qui marche même dans le jeu (Réglages avancés, Raccourcis clavier ; installation complète seulement).</p>
+    <p class="lead">Pendant que vous jouez, cette page lit les bulles de dialogue de Dofus à voix haute, avec une voix propre à chaque personnage.</p>
+    <p class="sure"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg>Tout se passe sur votre ordinateur : rien n'est envoyé en ligne.</p>
     <p id="fileNotice" class="notice" hidden>Ouverte comme fichier, la page ne peut pas joindre le serveur de voix. Lancez <strong>Lancer_le_site.bat</strong> à la racine du projet : il ouvre le site à la bonne adresse.</p>
   </div>
   <div class="live" aria-labelledby="enjeu">
@@ -151,6 +172,17 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
       <span id="queueInfo" class="stats" aria-live="polite"></span>
     </div>
   </div>
+</div></section>
+
+<section class="etapes" aria-labelledby="h-etapes"><div class="wrap">
+  <h2 id="h-etapes">Comment faire</h2>
+  <ol class="stepper">
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><b>Choisissez comment avoir les voix</b> juste en dessous : sans installation, ou installation complète.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg><b>Lancez Dofus</b> et connectez-vous à votre personnage.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg><b>Cliquez sur « Surveiller la fenêtre Dofus »</b> choisissez la fenêtre du jeu, puis <strong>Partager</strong>. La page ne voit que cette fenêtre, jamais votre écran entier.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 10.5h7"/></svg><b>Parlez à un PNJ.</b> La bulle est lue à voix haute, avec une voix propre au personnage.</li>
+  </ol>
+  <p class="stats tip">Gardez cet onglet ouvert pendant que vous jouez. « Fenêtre flottante » ouvre une petite fenêtre toujours au premier plan, à poser sur le jeu, avec Pause, Passer et Vider (Chrome, Edge, Brave, Opera et Firefox récents, sur ordinateur). « Passer la phrase » coupe la réplique en cours ; vous pouvez lui donner une touche du clavier qui marche même dans le jeu (Réglages avancés, Raccourcis clavier ; installation complète seulement).</p>
 </div></section>
 
 <main id="app"><div class="wrap grid">
@@ -207,12 +239,12 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
 
 <section class="card full" aria-labelledby="h-confiance">
   <h2 id="h-confiance">Sécurité : ce que vous téléchargez, et comment le vérifier</h2>
-  <ul class="facts">
-    <li><b>Aucun programme n'est installé.</b> « Sans installation » télécharge uniquement des fichiers de voix (.onnx) : ce sont des tableaux de nombres, pas des programmes. Ils sont lus dans cet onglet par onnxruntime-web (bibliothèque de Microsoft, licence MIT), dans l'espace isolé du navigateur : la page ne peut ni lire vos fichiers ni voir vos autres fenêtres.</li>
-    <li><b>Chaque fichier est vérifié.</b> Après le téléchargement, la page calcule son empreinte SHA-256 et la compare à celle publiée ci-dessous. Si elle diffère, le fichier est rejeté. Vous pouvez comparer ces empreintes avec celles affichées par Hugging Face pour chaque fichier.</li>
-    <li><b>Vos images restent chez vous.</b> La fenêtre Dofus est lue sur votre ordinateur. Seul le nom du PNJ est envoyé à DofusDB (base de données publique du jeu) pour retrouver le texte exact de la réplique. Pour le vérifier : touche F12, onglet « Réseau ».</li>
-    <li><b>Vous gardez la main.</b> Rien n'est téléchargé avant votre clic. Le bouton « Supprimer les voix téléchargées » efface tout du navigateur.</li>
-    <li><b>Le code est public.</b> Toute la page et la façon dont Estelle a été entraînée sont lisibles sur <a href="https://github.com/jossrenan/Dofus-Sylvestre" target="_blank" rel="noopener">GitHub</a>.</li>
+  <ul class="facts garanties">
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><b>Aucun programme n'est installé.</b> « Sans installation » télécharge uniquement des fichiers de voix (.onnx) : ce sont des tableaux de nombres, pas des programmes. Ils sont lus dans cet onglet par onnxruntime-web (bibliothèque de Microsoft, licence MIT), dans l'espace isolé du navigateur : la page ne peut ni lire vos fichiers ni voir vos autres fenêtres.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><b>Chaque fichier est vérifié.</b> Après le téléchargement, la page calcule son empreinte SHA-256 et la compare à celle publiée ci-dessous. Si elle diffère, le fichier est rejeté. Vous pouvez comparer ces empreintes avec celles affichées par Hugging Face pour chaque fichier.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Vos images restent chez vous.</b> La fenêtre Dofus est lue sur votre ordinateur. Seul le nom du PNJ est envoyé à DofusDB (base de données publique du jeu) pour retrouver le texte exact de la réplique. Pour le vérifier : touche F12, onglet « Réseau ».</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg><b>Vous gardez la main.</b> Rien n'est téléchargé avant votre clic. Le bouton « Supprimer les voix téléchargées » efface tout du navigateur.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><b>Le code est public.</b> Toute la page et la façon dont Estelle a été entraînée sont lisibles sur <a href="https://github.com/jossrenan/Dofus-Sylvestre" target="_blank" rel="noopener">GitHub</a>.</li>
   </ul>
   <details class="tools">
     <summary>Liste des fichiers téléchargés, avec leur empreinte SHA-256</summary>

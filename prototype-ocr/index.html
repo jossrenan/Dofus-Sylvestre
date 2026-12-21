@@ -216,10 +216,28 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg><b>Cliquez sur « Surveiller la fenêtre Dofus »</b> choisissez la fenêtre du jeu, puis <strong>Partager</strong>. La page ne voit que cette fenêtre, jamais votre écran entier.</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 10.5h7"/></svg><b>Parlez à un PNJ.</b> La bulle est lue à voix haute, avec une voix propre au personnage.</li>
   </ol>
-  <p class="stats tip">Gardez cet onglet ouvert pendant que vous jouez. « Fenêtre flottante » ouvre une petite fenêtre toujours au premier plan, à poser sur le jeu, avec Pause, Passer et Vider (Chrome, Edge, Brave, Opera et Firefox récents, sur ordinateur). « Passer la phrase » coupe la réplique en cours ; vous pouvez lui donner une touche du clavier qui marche même dans le jeu (Réglages avancés, Raccourcis clavier ; installation complète seulement).</p>
+  <p class="stats tip">Gardez cet onglet ouvert pendant que vous jouez. Astuce : « Fenêtre flottante » garde Pause, Passer et Vider au-dessus du jeu.</p>
 </div></section>
 
 <main id="app"><div class="wrap grid">
+
+<section class="card full faq" aria-labelledby="h-faq">
+  <h2 id="h-faq">Questions fréquentes</h2>
+  <details><summary>C'est gratuit ? Faut-il un compte ?</summary>
+    <p>Gratuit et sans compte. C'est un projet de fan, non officiel.</p></details>
+  <details><summary>La page touche-t-elle au jeu ?</summary>
+    <p>Non. Elle regarde seulement l'image de la fenêtre que vous partagez, comme un partage d'écran en visio. Elle ne modifie ni le jeu ni ses fichiers et ne lui envoie rien.</p></details>
+  <details><summary>Pourquoi partager la fenêtre de Dofus ?</summary>
+    <p>C'est ce qui permet à la page de voir les bulles de dialogue. Elle ne voit que cette fenêtre, jamais votre écran entier, et l'image est lue sur votre ordinateur. Seul le nom du PNJ est envoyé à DofusDB, pour retrouver le texte exact de la réplique.</p></details>
+  <details><summary>Quel navigateur utiliser ?</summary>
+    <p>Un navigateur récent sur ordinateur : Chrome, Edge, Brave, Opera ou Firefox. Gardez l'onglet ouvert pendant que vous jouez.</p></details>
+  <details><summary>Le texte lu est-il exactement celui du jeu ?</summary>
+    <p>Oui. La page repère la bulle, puis retrouve la réplique exacte dans les données du jeu (DofusDB), et remplace « #1 » par le nom de votre personnage.</p></details>
+  <details><summary>Pourquoi deux PNJ ont-ils parfois la même voix ?</summary>
+    <p>Il y a plus de PNJ que de voix. Avec les voix dans le navigateur, les PNJ d'un même sexe se partagent quelques voix ; l'installation complète en propose davantage.</p></details>
+  <details><summary>Comment retirer les voix téléchargées ?</summary>
+    <p>Bouton « Supprimer les voix téléchargées », dans « Des voix plus naturelles » : tout est effacé du navigateur.</p></details>
+</section>
 
 <section class="card full" aria-labelledby="h-choix">
   <h2 id="h-choix">Des voix plus naturelles</h2>
@@ -270,24 +288,6 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
     <div class="cmp-cards" id="cmpCards"></div>
     <p class="stats note">Dans les trois cas, la page repère les bulles de la même façon, retrouve le texte exact du jeu et remplace « #1 » par le nom de votre personnage.</p>
   </div>
-</section>
-
-<section class="card full faq" aria-labelledby="h-faq">
-  <h2 id="h-faq">Questions fréquentes</h2>
-  <details><summary>C'est gratuit ? Faut-il un compte ?</summary>
-    <p>Gratuit et sans compte. C'est un projet de fan, non officiel.</p></details>
-  <details><summary>La page touche-t-elle au jeu ?</summary>
-    <p>Non. Elle regarde seulement l'image de la fenêtre que vous partagez, comme un partage d'écran en visio. Elle ne modifie ni le jeu ni ses fichiers et ne lui envoie rien.</p></details>
-  <details><summary>Pourquoi partager la fenêtre de Dofus ?</summary>
-    <p>C'est ce qui permet à la page de voir les bulles de dialogue. Elle ne voit que cette fenêtre, jamais votre écran entier, et l'image est lue sur votre ordinateur. Seul le nom du PNJ est envoyé à DofusDB, pour retrouver le texte exact de la réplique.</p></details>
-  <details><summary>Quel navigateur utiliser ?</summary>
-    <p>Un navigateur récent sur ordinateur : Chrome, Edge, Brave, Opera ou Firefox. Gardez l'onglet ouvert pendant que vous jouez.</p></details>
-  <details><summary>Le texte lu est-il exactement celui du jeu ?</summary>
-    <p>Oui. La page repère la bulle, puis retrouve la réplique exacte dans les données du jeu (DofusDB), et remplace « #1 » par le nom de votre personnage.</p></details>
-  <details><summary>Pourquoi deux PNJ ont-ils parfois la même voix ?</summary>
-    <p>Il y a plus de PNJ que de voix. Avec les voix dans le navigateur, les PNJ d'un même sexe se partagent quelques voix ; l'installation complète en propose davantage.</p></details>
-  <details><summary>Comment retirer les voix téléchargées ?</summary>
-    <p>Bouton « Supprimer les voix téléchargées », dans « Des voix plus naturelles » : tout est effacé du navigateur.</p></details>
 </section>
 
 <section class="card full" aria-labelledby="h-confiance">

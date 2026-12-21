@@ -24,3 +24,6 @@ site-netlify/
 # Entraînement des voix : audio et journaux (régénérables)
 entrainement-voix/donnees/
 entrainement-voix/*.log
+
+# Parcours détaillé : matière première tirée de DofusDB (textes d'Ankama, jamais publiés)
+sources/_parcours/

@@ -281,6 +281,16 @@ figure.dg figcaption{font-size:15px;color:var(--mute);margin-top:10px;text-align
 .pn a small{display:block;color:var(--teal);font-size:14px;font-weight:600}.pn a b{font-family:var(--serif);color:var(--gold)}
 .pn .nx{text-align:end}.pn .empty{visibility:hidden}
 .mtoc{display:none}
+.parcours{clear:both;margin:2.2em 0 0;border:1px solid var(--line);border-radius:14px;background:var(--night2)}
+.parcours summary{cursor:pointer;padding:14px 18px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;list-style-position:inside}
+.parcours summary b{font-family:var(--serif);color:var(--gold2)}.parcours summary span{font-size:.85em;color:var(--mute)}
+.parcours[open] summary{border-bottom:1px solid var(--line)}
+.parcours .pi{margin:14px 18px;color:var(--mute);font-style:italic}
+.parcours ol{list-style:none;margin:0;padding:0 18px}
+.parcours li{border-left:2px solid var(--goldd);padding:0 0 4px 18px;margin:0 0 6px 12px;position:relative}
+.parcours h3{font-size:1.02em;margin:0 0 .3em;line-height:1.4}.parcours h3 small{color:var(--mute);font-weight:400;font-size:.8em;margin-left:6px}
+.parcours .qn{position:absolute;left:-13px;top:1px;width:24px;height:24px;border-radius:50%;background:var(--slate2);border:1px solid var(--goldd);color:var(--gold);font-size:.75em;display:grid;place-items:center}
+.parcours li p{margin:0 0 .8em}.parcours .ps{margin:8px 18px 14px;font-size:.8em;color:var(--mute)}
 @media(max-width:900px){.chap{grid-template-columns:minmax(0,1fr)}.toc{display:none}.mtoc{display:block;margin:0 0 1.4em;border:1px solid #3a4558;border-radius:12px;padding:4px 14px;background:#121821}
  .mtoc summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-family:var(--serif);color:var(--gold)}.mtoc button{display:block;background:none;border:0;color:var(--ink);font:16px var(--sans);padding:8px 0;min-height:42px;text-align:start;cursor:pointer}}
 
@@ -691,6 +701,12 @@ function addArt(n,read){const list=ART[n];if(!list)return;
     const h=sec&&[...read.querySelectorAll("h2")].find(x=>fold(x.textContent).startsWith(fold(sec)));
     const at=h||read.querySelector("p.lead");if(at)at.after(fig);else (read.querySelector(".places")||read.querySelector(".mtoc")||read.querySelector("header.banner"))?.after(fig)});
   read.querySelector(".pn")?.insertAdjacentHTML("beforebegin",`<p class="credit">Illustrations : images du jeu © Ankama, affichées depuis DofusDB.</p>`)}
+// Parcours détaillé : l'aventure du héros quête par quête, replié par défaut (spoilers).
+function parcoursHtml(n){
+  const p=D.parcours&&D.parcours[n];if(!p)return"";
+  const q=p.quetes.map((x,i)=>`<li><h3><span class="qn">${i+1}</span>${esc(x.nom)} <small>niv. ${esc(x.niv)}</small></h3><p>${esc(x.texte)}</p></li>`).join("");
+  return `<details class="parcours"><summary><b>Le parcours détaillé, quête par quête</b><span>${p.quetes.length} quêtes · facultatif, contient des spoilers</span></summary><p class="pi">${esc(p.intro)}</p><ol>${q}</ol><p class="ps">Récit écrit d'après les objectifs des quêtes du jeu (données DofusDB). Les textes du jeu appartiennent à Ankama.</p></details>`;
+}
 function showChapter(n){
   const k=flat.findIndex(c=>c.n===n);if(k<0)return route("accueil");
   const c=flat[k],prev=flat[k-1],next=flat[k+1];
@@ -706,7 +722,7 @@ function showChapter(n){
     `<p class="kick">${esc(c.part.label)} · ${esc(c.part.title)}</p><h1 class="title"><span class="visually-hidden">Chapitre ${c.roman} : </span>${esc(c.title)}</h1>`+
     `<p class="meta">Chapitre <b>${c.roman}</b> · ${mins} min de lecture · ${k+1} sur ${flat.length}</p></header>`+
     `<details class="mtoc"><summary>Dans ce chapitre</summary><div id="mtoc"></div></details>`+
-    (places.length?`<div class="places" aria-label="Lieux de ce chapitre sur la carte">${places.map(m=>`<button data-place="${esc(m.name)}">${esc(m.name)}</button>`).join("")}</div>`:"")+body+
+    (places.length?`<div class="places" aria-label="Lieux de ce chapitre sur la carte">${places.map(m=>`<button data-place="${esc(m.name)}">${esc(m.name)}</button>`).join("")}</div>`:"")+body+parcoursHtml(n)+
     `<nav class="pn" aria-label="Chapitres voisins">${card(prev,"pv","Chapitre précédent")}${card(next,"nx","Chapitre suivant")}</nav>`;
   const hs=[...read.querySelectorAll("h2")];hs.forEach((h3,i)=>h3.id="s"+i);
   const items=hs.map((h3,i)=>`<button data-s="${i}">${esc(h3.textContent)}</button>`).join("");

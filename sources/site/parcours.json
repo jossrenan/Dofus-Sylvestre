@@ -6,7 +6,8 @@
    {
     "nom": "Amaknanomalie",
     "niv": "200",
-    "texte": "L'Envoyée de Xélor t'a envoyé dans une nouvelle anomalie temporelle : un village incendié. Après avoir vaincu ses gardiens et le chef du village, tu en es ressorti avec un œuf couleur de rubis, le Dofus Vulbis, et des dragoeufs à tes trousses. Dans le Xélorium, la docteure Emiette Borgne t'a aidé à stabiliser son énergie avant que tu puisses le porter."
+    "texte": "L'Envoyée de Xélor t'a envoyé dans une nouvelle anomalie temporelle : un village incendié. Après avoir vaincu ses gardiens et le chef du village, tu en es ressorti avec un œuf couleur de rubis, le Dofus Vulbis, et des dragoeufs à tes trousses. Dans le Xélorium, la docteure Emiette Borgne t'a aidé à stabiliser son énergie avant que tu puisses le porter.",
+    "groupe": "Le Dofus Vulbis"
    },
    {
     "nom": "La mère des Dragoeufs",
@@ -119,12 +120,12 @@
     "groupe": "Le Dofus Turquoise",
     "nom": "Plongeon et dragon",
     "niv": "100 à 140",
-    "texte": "D'après Mériana, Aguabrial, le dragon des eaux, cherchait un nouveau gardien pour le Dofus Turquoise. Pour obtenir une entrevue, il fallait deux clefs : la Clef Dentée du Dragon Cochon et la Clef Griffue du Chêne Mou. Au village des Brigandins, Mama Ayuto et Girle Pylote t'ont conduit vers une île mystérieuse. Tu as passé son sanctuaire et sa gardienne, jusqu'à la caverne d'Aguabrial et son ami Ereziah Melkewel."
+    "texte": "D'après Mériana, Aguabrial, le dragon des eaux, cherchait un nouveau gardien pour le Dofus Turquoise. Pour obtenir une entrevue, il fallait deux clefs : la Clef Dentée du Dragon Cochon et la Clef Griffue du Chêne Mou. Au village des Brigandins, Mama Ayuto, qui protège ses « enfants » et fait confiance au jugement de Mériana, t'a conduit avec Girle Pylote vers une île mystérieuse. Au bout de son sanctuaire, Aguabrial t'a reçu froidement : les mortels sont obsédés par les Dofus, pourquoi te confierait-il le sien ? Son ami l'alchimiste Ereziah Melkewel t'a alors raconté l'histoire de l'œuf. Une sorcière s'en était emparée, Furye, l'ancienne gardienne, tombée sous l'influence de Bolgrot, un dragon au cœur noir né des manigances du démon Djaul. Bolgrot était le fils d'Aguabrial, renié par lui, et il avait voulu prendre le Dofus de son père. Pour l'en empêcher, Mériana avait accepté de sacrifier sa propre fille : Furye."
    },
    {
     "nom": "Extinction des feux",
     "niv": "140",
-    "texte": "Ta candidature a été retenue, mais à une condition : affronter l'esprit d'un dragon consumé par la colère. Avec Géo Trouvetrou et Snuffles, tu as profané une tombe du champ du repos, vaincu un feu spirituel et une gargrouille, puis attiré un obscurantus dans un temple pour libérer l'esprit de Bolgrot. Le Mage Ax t'a tissé un voile astral, avec lequel tu es entré dans la Dimension Abyssale. Là, l'esprit de Bolgrot t'a parlé, avant que Mériana et Mama Ayuto te donnent la suite du plan."
+    "texte": "Ta candidature a été retenue, mais à une condition : délivrer l'âme de Furye, toujours consumée par la colère de Bolgrot. Ereziah t'a confié une dague née d'une larme d'Aguabrial, capable de détruire cette influence. Il fallait d'abord affronter l'esprit du dragon. Avec Géo Trouvetrou et Snuffles, tu as profané une tombe du champ du repos, vaincu un feu spirituel et une gargrouille, puis attiré un obscurantus dans un temple pour faire paraître l'esprit de Bolgrot. Le Mage Ax t'a tissé un voile astral, et Mériana et Mama Ayuto t'ont donné les parchemins pour entrer dans la Dimension Abyssale, au large de Sufokia. L'esprit de Bolgrot y a reconnu sur toi l'empreinte de son « détestable géniteur »."
    },
    {
     "nom": "On dirait le Sud",
@@ -149,7 +150,7 @@
    {
     "nom": "Une âme en colère",
     "niv": "180",
-    "texte": "Seul, tu n'avais aucune chance contre Furye. Avec des globes mystiques, tu as capturé cinq esprits aquatiques pour combattre à tes côtés. Puis tu as placé les quatre totems et soufflé dans la conque. Furye est apparu, tu l'as vaincu, puis tu as parlé avec son âme apaisée. Aguabrial t'a confié le Dofus Turquoise."
+    "texte": "Seul, tu n'avais aucune chance contre Furye. Avec des globes mystiques, tu as capturé cinq esprits aquatiques pour combattre à tes côtés. Mama Ayuto t'a remis la Conque des Regrets, dont le son porte jusqu'en Externam. Tu as placé les quatre totems et soufflé dans la conque : Furye est apparue, furieuse d'être arrachée à la mort, maudissant sa mère qui l'avait sacrifiée et Aguabrial qui avait renié son fils. Tu l'as vaincue. Libérée du feu de Bolgrot, son âme a enfin pu partir vers Incarnam. Aguabrial, qui voyait désormais en toi plus qu'un aventurier, t'a confié le Dofus Turquoise."
    }
   ]
  },
@@ -159,7 +160,8 @@
    {
     "nom": "Le Dofus et l'alchimiste",
     "niv": "40",
-    "texte": "Mériana t'a envoyé sur l'île d'Otomaï, à la rencontre du plus célèbre alchimiste du Monde des Douze. Otomaï garde le Dofus Ocre, et il étudie les Dofus depuis longtemps : leur forme, leur poids, tout ce qui se mesure, sans avoir percé ce qui les rend vivants."
+    "texte": "Mériana t'a envoyé sur l'île d'Otomaï, à la rencontre du plus célèbre alchimiste du Monde des Douze. Otomaï garde le Dofus Ocre, et il étudie les Dofus depuis longtemps : leur forme, leur poids, tout ce qui se mesure, sans avoir percé ce qui les rend vivants.",
+    "groupe": "Le Dofus Ocre"
    },
    {
     "nom": "L'éternelle moisson",
@@ -205,7 +207,8 @@
    {
     "nom": "Retourner voir le Dark Vlad, toujours sans mourir",
     "niv": "45",
-    "texte": "Mériana t'a convaincu de partir chercher le Dofus Émeraude. Tu as d'abord cueilli pour elle des plantes des marais (fleur des marais, trèfle putride, racines sanguines, clochettes odorantes…) et goûté la mixture de son chaudron. De retour dans la clairière du Dark Vlad, c'est Hell Mina que tu as trouvée, ensorcelée. Après l'avoir vaincue, tu as lu une lettre du Dark Vlad et tu l'as montrée à Mériana. Sa boussole t'a alors conduit chez Bowisse."
+    "texte": "Mériana t'a convaincu de partir chercher le Dofus Émeraude. Tu as d'abord cueilli pour elle des plantes des marais (fleur des marais, trèfle putride, racines sanguines, clochettes odorantes…) et goûté la mixture de son chaudron. De retour dans la clairière du Dark Vlad, c'est Hell Mina que tu as trouvée, ensorcelée. Après l'avoir vaincue, tu as lu une lettre du Dark Vlad et tu l'as montrée à Mériana. Sa boussole t'a alors conduit chez Bowisse.",
+    "groupe": "Le Dofus Émeraude"
    },
    {
     "nom": "Qui botte le cul des Culs Bottés ?",
@@ -215,17 +218,17 @@
    {
     "nom": "Le voleur d'âmes",
     "niv": "50 à 80",
-    "texte": "Pour devenir shamane, Toungousa devait affronter un esprit malveillant, lié à l'histoire du Dark Vlad, mais qui refusait de se montrer. Pour le rituel d'invocation, tu as rapporté les âmes de cinq gardiens de donjon : Draegnerys, Boostache, Kanniboul Ebil, Nelween et Wa Wobot. L'esprit de Tonam Etamwa a fini par apparaître ; une fois vaincu, il a accepté de te parler. La boussole t'a ensuite mené devant des tombes, puis chez Sellia Renuf."
+    "texte": "Toungousa, une apprentie de Surivitna, avait vu un Iop aux cheveux de feu passer sur la côte, et senti avec lui une présence maléfique : l'esprit de Tonam Etamwa, un chaman mort depuis plus de deux siècles. Or, pour achever sa formation de shamane, elle devait justement l'affronter, mais il refusait de se montrer. Pour le rituel d'invocation, tu lui as rapporté les âmes de cinq gardiens de donjon : Draegnerys, Boostache, Kanniboul Ebil, Nelween et Wa Wobot. L'esprit est apparu ; Toungousa n'était pas prête, et c'est toi qui l'as vaincu. La boussole de Mériana t'a ensuite mené au cimetière, où Sellia Renuf avait vu un grand Iop à l'épée ardente s'arrêter devant la tombe de Nabur, un maître d'armes des temps anciens tué jadis par le Dark Vlad. Depuis, la tombe était vide."
    },
    {
     "nom": "L'amour perdu de Nabur",
     "niv": "90",
-    "texte": "Maître Nabur, qui avait formé de nombreux héros, a quitté sa tombe du cimetière de Bonta après plus de trois siècles de repos, et le Dark Vlad y serait pour quelque chose. Avec l'aide de Kerubim Crépin, tu l'as retrouvé et tu as appris ce qui était arrivé à Nabura et au village dévasté. Tu as vaincu le chef des pillards, puis emmené Nabur au château d'Amakna. Tu y as vu Georges de Segrob et consulté les archives, avant de découvrir le caveau des Nabur et de rencontrer Una. La boussole t'a ensuite envoyé chez le capitaine Starky."
+    "texte": "Maître Nabur, qui avait formé de nombreux héros, avait quitté sa tombe du cimetière de Bonta après plus de trois siècles, réveillé par le passage du Dark Vlad. Kerubim Crépin, qui racontait autrefois ses histoires, t'a aidé à le retrouver devant son village dévasté. Nabur voulait savoir : où reposait sa femme, Dulcenia ? Et qu'était devenue Nabura, leur fille ? Après avoir chassé des pillards qui en voulaient à ses os, tu l'as emmené au château d'Amakna. Georges de Segrob t'a ouvert les archives, qui menaient au caveau des Nabur, où tu as rencontré Una, une lointaine descendante, ravie de découvrir ce vieil ancêtre. Nabur a pu enfin reposer auprès des siens. La boussole t'a ensuite envoyé chez le capitaine Starky, à Bonta."
    },
    {
     "nom": "Naissance d'une vocation",
     "niv": "100",
-    "texte": "Selon le capitaine Starky, un éleveur en colère avait payé des voyous pour profaner la statue de Iop à l'entrée de la milice, juste après un passage du Dark Vlad. Tu as battu les coupables, Profana Tryss et Nikono Klaste, et rapporté un document compromettant. L'enquête t'a mené à Hogias, puis à Édémaga, à qui tu as appris le métier d'éleveur, de l'apprivoisement d'une monture jusqu'à la mise bas, en lui ramenant trois dragodindes : une rousse, une amande et une dorée. L'arche de l'ancien quartier des éleveurs et la boussole t'ont conduit à Nistracolamus, puis sur la trace du Dark Vlad, avant ton retour chez Mériana."
+    "texte": "Quelques jours plus tôt, le Dark Vlad était passé à Bonta, et des voyous avaient couvert d'insultes la statue de Iop de la milice : le seigneur de la forêt Maléfique est un Iop, et certains accusaient le dieu d'être son complice. Tu as battu les coupables, Profana Tryss et Nikono Klaste, et rapporté un document au sceau de la famille Hogias, des éleveurs. Hogias a fini par avouer : sa famille avait jadis la charge des écuries royales, jusqu'au jour où le Dark Vlad était entré dans Bonta et avait tué le roi. Le revoir l'avait rendu fou de colère. Son autre peine : sa fille Édémaga, sa seule héritière, refusait d'entendre parler de dragodindes. Il a promis d'oublier si elle prenait sa suite. Tu lui as donc appris le métier, de l'apprivoisement à la mise bas, avec trois dragodindes, une rousse, une amande et une dorée. Au quartier des éleveurs, puis à Astrub, le prêtre Nistracolamus sentait les esprits agités par la présence du seigneur de la forêt Maléfique : la boussole t'a lancé sur sa trace, avant ton retour chez Mériana."
    },
    {
     "nom": "Les bandits de Cania",
@@ -240,7 +243,7 @@
    {
     "nom": "Ultime réminiscence",
     "niv": "120",
-    "texte": "Direction Incarnam, la terre céleste où naissent les héros. Des rumeurs y couraient : avec la milice, tu as vaincu un bandit chafer puis les Trois Crânes, et parlé à Malo Crâne. Dans la salle de l'Orbalantyr, tu as pu parler à Mériana. Une mystérieuse inconnue t'a ensuite fait suivre Strig, depuis l'Aire de l'Envol jusqu'à la pointe de la Queue du Dragon. Là, tu as enfin vaincu le Dark Vlad. Après avoir parlé à Goultard, puis à Mériana, tu as pris le Dofus Émeraude."
+    "texte": "Direction Incarnam, la terre céleste où naissent les héros. Des rumeurs y couraient : avec la milice et le capitaine des Kerubims, tu as vaincu un bandit chafer puis les Trois Crânes. Malo Crâne, qui n'avait jamais été loyal à personne, t'a tout raconté : c'était le Dark Vlad qui les avait tirés de leur sommeil éternel, il y a bien longtemps, parce qu'il avait besoin d'eux. Dans la salle de l'Orbalantyr, tu as pu parler à Mériana. Une mystérieuse inconnue t'a fait suivre Strig, depuis l'Aire de l'Envol jusqu'à la pointe de la Queue du Dragon. Là, tu as vaincu le Dark Vlad. Celui qui se tenait devant toi ensuite, c'était Goultard, enfin libéré de son double maléfique et d'une grande partie de sa haine, et il te le devait. Après avoir parlé à Mériana, tu as pris le Dofus Émeraude."
    }
   ]
  },
@@ -250,32 +253,33 @@
    {
     "nom": "Le livre des Taures",
     "niv": "110",
-    "texte": "Avant d'affronter le Minotoror, Mériana voulait un ancien grimoire dont une formule pourrait te servir. Tu as fait le tour des savants et des libraires : Jean-Sol Patre, Marcelle Rouste, Narber à la bibliothèque, le docteur Hou, Harry Stote, puis un bouquiniste d'Astrub et Oz Dralett. La piste menait au Maître Corbac : tu lui as volé le Livre des Taures pour le remettre à Mériana."
+    "texte": "Avant d'affronter le Minotoror, Mériana voulait un ancien grimoire dont une formule pourrait te servir. Tu as fait le tour des savants et des libraires : Jean-Sol Patre, Marcelle Rouste, Narber à la bibliothèque, le docteur Hou, Harry Stote, puis un bouquiniste d'Astrub et Oz Dralett. La piste menait au Maître Corbac : tu lui as volé le Livre des Taures pour le remettre à Mériana.",
+    "groupe": "Le Dofus Pourpre"
    },
    {
     "nom": "Taures et détours",
     "niv": "120",
-    "texte": "Armé de cette magie, tu as pris l'escalier du labyrinthe du Minotoror. Lorkos t'a guidé jusqu'au Refuge des Cent Détours et à sa propriétaire, Apisaphé. Dans la salle du Minotoror, tu as vaincu le maître des lieux, puis lancé le sortilège de vérité sur le trône de l'antichambre : il a révélé le véritable gardien du Dofus Pourpre, le Minotot."
+    "texte": "Armé de cette magie, tu as pris l'escalier du labyrinthe du Minotoror. Lorkos, un archéologue qui en connaît les vingt-cinq salles, t'a guidé jusqu'au Refuge des Cent Détours, où Apisaphé soigne les aventuriers blessés avec un lait doré. Dans la salle du Minotoror, tu as vaincu le maître des lieux, puis lancé le sortilège de vérité sur le trône de l'antichambre. Il a révélé le vrai maître du labyrinthe et gardien du Dofus Pourpre, l'œuf d'Ignemikhal : le Minotot, un magicien taure qui regardait les combats, caché par sa magie."
    },
    {
     "nom": "Le trésor de Totankama",
     "niv": "130",
-    "texte": "Le Minotot t'a proposé un marché : le Dofus contre le masque de Totankama. Avec l'aide de Mériana, tu as réuni de quoi te protéger de la malédiction qui frappe les pilleurs de trésors (une perle de lait doré, l'anneau de Tot, de la poudre d'éternaile). Tatine t'a aidé à lire la tablette de Totankama, et sa chasse au trésor t'a mené au masque maudit. Tu l'as rapporté au Minotot, et tu as pris le Dofus Pourpre."
+    "texte": "Le Minotot t'a proposé un marché : le Dofus contre le masque de Totankama, sculpté par l'un de ses ancêtres et caché selon la légende. Avec l'aide de Mériana, tu as réuni de quoi te protéger de la malédiction qui frappe les pilleurs de trésors (une perle de lait doré, l'anneau de Tot, de la poudre d'éternaile). Tatine, qui organise les chasses aux trésors pour Enutrof, t'a aidé à lire la tablette de Totankama, et sa piste t'a mené au masque maudit. Le Minotot, qui ne te croyait pas capable de réussir, a reçu son masque, et tu as pris le Dofus Pourpre."
    },
    {
     "nom": "Une âme en peine",
     "niv": "130",
-    "texte": "Mais le Minotot t'avait trompé : ton âme était restée prisonnière du labyrinthe. Pour la récupérer, tu as vaincu le minogolem séculaire, puis tu es retourné voir Lorkos et Apisaphé."
+    "texte": "Mais le Minotot n'honore jamais ses promesses : ton âme était restée prisonnière du labyrinthe, et tu étais revenu à la case départ. Pour la récupérer, tu as vaincu le minogolem séculaire, puis tu es retourné voir Lorkos et Apisaphé."
    },
    {
     "nom": "Le pouvoir derrière le trône",
     "niv": "130",
-    "texte": "Furieuse qu'on t'ait trompé, Apisaphé t'a remis la clef de la salle du Dofus Pourpre. Pour s'en servir, il fallait un Taure : Gavroch, que tu as retrouvé dans la serre du Royalmouth. Après avoir vaincu le Royalmouth et Soun Rinos, tu lui as confié la clef du trône, et tu as enfin pris le vrai Dofus Pourpre."
+    "texte": "Furieuse que le Minotot t'ait trompé une fois de plus, Apisaphé t'a confié une clef. Elle ouvrait un passage derrière le trône de pierre, vers la vraie salle du Dofus Pourpre, mais seul un Taure pouvait s'en servir. Tu as retrouvé Gavroch, un jeune Taure parti explorer le monde, dans la serre du Royalmouth. Il voulait d'abord voir comment tu t'y prenais : vous avez vaincu le Royalmouth, puis Soun Rinos, un Roublard lui aussi sur la piste du Dofus. Gavroch a ouvert l'escalier, et tu es devenu le nouveau gardien du Dofus Pourpre."
    },
    {
     "nom": "Comment perdre ses plumes",
     "niv": "130",
-    "texte": "Depuis le labyrinthe, un Tofu te suivait. Selon Mériana, il était maudit, et il fallait le libérer sans violence. L'enquête t'a mené à Alain Bougredegrain et à son laboratoire secret : tu y as vaincu la Mutatruche, puis rapporté trois œufs à Mériana (de Monarque, végétal et surprenant), avant d'aller voir Éner Brelloq."
+    "texte": "Depuis le labyrinthe, un Tofu te suivait. Selon Mériana, il était maudit, et il fallait le libérer sans violence. L'enquête t'a mené à Alain Bougredegrain, captif du laboratoire secret d'Elbert Weskarre, qui voulait faire de lui le sujet de ses expériences. Tu as vaincu la Mutatruche, et Alain t'a aidé à trouver trois œufs : celui du Tofu Royal, celui du Rasboul Majeur et un œuf « surprenant ». Le Tofu a retrouvé sa forme : c'était Éner Brelloq, un chasseur de trésors qui avait voulu marchander avec le Minotot, et qui avait erré des années sous forme de tofu."
    }
   ]
  },
@@ -285,7 +289,8 @@
    {
     "nom": "L'ombre et la proie",
     "niv": "140",
-    "texte": "Avant cela, une affaire de Bonta : l'Huppermage Jed Reivrepel cherchait son apprentie, disparue après le vol de l'Œil de Grougalorasalar, et Joris t'a confié l'enquête. Après la tante Zilda, la piste t'a mené sur l'île de Moon. Tu as interrogé ses visiteurs et ses habitants jusqu'à une clairière obscure, où tu as vaincu un Gloutovore obscur et une Ombre funeste. Tu as retrouvé l'apprentie, Nabrisa, et tu l'as escortée au palais de Bonta, où tu as assisté l'Huppermage pendant son exorcisme."
+    "texte": "Avant cela, une affaire de Bonta : l'Huppermage Jed Reivrepel cherchait son apprentie, disparue après le vol de l'Œil de Grougalorasalar, et Joris t'a confié l'enquête. Après la tante Zilda, la piste t'a mené sur l'île de Moon. Tu as interrogé ses visiteurs et ses habitants jusqu'à une clairière obscure, où tu as vaincu un Gloutovore obscur et une Ombre funeste. Tu as retrouvé l'apprentie, Nabrisa, et tu l'as escortée au palais de Bonta, où tu as assisté l'Huppermage pendant son exorcisme.",
+    "groupe": "Ombre, Kalisthe et le sang des dragons"
    },
    {
     "nom": "La dernière pierre",
@@ -397,7 +402,8 @@
    {
     "nom": "Le réveil de Pandala",
     "niv": "30",
-    "texte": "En une nuit, le feu blanc et le feu noir ont fait renaître Pandala, mais le pont posait encore problème. Après avoir aidé Moktwa contre des Martoa et des Pikdoa, il fallait te protéger de la Pandrista : Nibé Lulle t'a aidé à préparer un sérum. Une fois le pont traversé, le garde Chopynju t'a fait boire une bière qui ouvre la conscience aux esprits. Dans une chambre, un esprit t'a parlé : le Yokai Doukwang."
+    "texte": "En une nuit, le feu blanc et le feu noir ont fait renaître Pandala, mais le pont posait encore problème. Après avoir aidé Moktwa contre des Martoa et des Pikdoa, il fallait te protéger de la Pandrista : Nibé Lulle t'a aidé à préparer un sérum. Une fois le pont traversé, le garde Chopynju t'a fait boire une bière qui ouvre la conscience aux esprits. Dans une chambre, un esprit t'a parlé : le Yokai Doukwang.",
+    "groupe": "Pandala : le Domakuro et le Dorigami"
    },
    {
     "nom": "À la croisée des mondes",
@@ -472,7 +478,8 @@
    {
     "nom": "Chaque chose en son temps",
     "niv": "50 à 200",
-    "texte": "Des anomalies temporelles menaçaient le Kontinuum. L'Envoyée de Xélor t'a demandé d'en rapporter un fragment, volé à une créature touchée par l'une d'elles. Dans le Xélorium, la docteure Emiette Borgne a examiné ce « pixel perpétuel ». Avec Hypéria Gritch, devant le Mégalithe, tu as observé la réaction de la Fraktale en sa présence, et tu as fait la rencontre d'Entropix, que tu as ramené au camp des Voyageurs."
+    "texte": "Des anomalies temporelles menaçaient le Kontinuum. L'Envoyée de Xélor t'a demandé d'en rapporter un fragment, volé à une créature touchée par l'une d'elles. Dans le Xélorium, la docteure Emiette Borgne a examiné ce « pixel perpétuel ». Avec Hypéria Gritch, devant le Mégalithe, tu as observé la réaction de la Fraktale en sa présence, et tu as fait la rencontre d'Entropix, que tu as ramené au camp des Voyageurs.",
+    "groupe": "L'Éliocalypse : les anomalies et la prophétie"
    },
    {
     "nom": "Aux frontières du réel",
@@ -532,7 +539,8 @@
    {
     "nom": "L'avis de la Mort",
     "niv": "200",
-    "texte": "Pour dissuader la Mort de rejoindre les Cavaliers, il fallait la rencontrer sous son aspect le plus menaçant. Le Maître Corbac connaissait un moyen : il t'a envoyé chez une sorcière, puis au temple secret du dieu des chachas noirs, Chatan. Une prophétie parlait d'un chacha noir : avec l'aide de Maisial, tu as débusqué Chabuz grâce à de l'herbe à chacha divine, et tu as appelé la Mort. Après avoir vaincu une Valkyr, tu as convaincu Thanatena de ne pas rejoindre les Cavaliers."
+    "texte": "Pour dissuader la Mort de rejoindre les Cavaliers, il fallait la rencontrer sous son aspect le plus menaçant. Le Maître Corbac connaissait un moyen : il t'a envoyé chez une sorcière, puis au temple secret du dieu des chachas noirs, Chatan. Une prophétie parlait d'un chacha noir : avec l'aide de Maisial, tu as débusqué Chabuz grâce à de l'herbe à chacha divine, et tu as appelé la Mort. Après avoir vaincu une Valkyr, tu as convaincu Thanatena de ne pas rejoindre les Cavaliers.",
+    "groupe": "La chute des Cavaliers et le Dofus cauchemardesque"
    },
    {
     "nom": "La guerre de Cania n'aura pas lieu",
@@ -636,7 +644,8 @@
    {
     "nom": "Le poids de son regard",
     "niv": "200",
-    "texte": "Tous les mortels font des cauchemars, mais toi, tu as pu entrer dans celui des Ravageurs. Il a suffi de jeter un rêve d'harmonie dans le puits démoniaque, puis de soutenir le regard du Ch'Tyx."
+    "texte": "Tous les mortels font des cauchemars, mais toi, tu as pu entrer dans celui des Ravageurs. Il a suffi de jeter un rêve d'harmonie dans le puits démoniaque, puis de soutenir le regard du Ch'Tyx.",
+    "groupe": "Le Cauchemar des Ravageurs"
    },
    {
     "nom": "Leçon d'histoire",
@@ -675,13 +684,93 @@
    }
   ]
  },
+ "21": {
+  "intro": "Les tours de la Fratrie des Oubliés : la protection des dieux contre les Trépamorts, les Submergés de la côte frigostienne, les Calcinés des Marches magmatiques, puis les cœurs livides des tours de Solar et de Bethel. Quelques quêtes secondaires de ces zones sont laissées de côté.",
+  "quetes": [
+   {
+    "groupe": "Contre les Trépamorts",
+    "nom": "La colère des dieux",
+    "niv": "200",
+    "texte": "Pour passer les frontières des territoires tenus par la Fratrie, il fallait la protection des dieux, sans quoi tu finirais toi aussi en Trépamort. Tu as prié pour entrer dans le Domaine des dieux, où la Voix des Douze t'a reçu, puis une prêtresse de Féca et la déesse Féca elle-même."
+   },
+   {
+    "nom": "L'arme fatale",
+    "niv": "200",
+    "texte": "Le nécronyx a le pouvoir de pétrifier les Trépamorts. Tu as rapporté un bloc brut au forgeron Gobanos, puis réuni pour une prêtresse de Sadida de quoi confectionner une poupée de nécronyx, en y mettant un peu de toi-même. Tu lui as sacrifié des Armutins, des Goules, des Maudits et des Brûlâmes, avant de rencontrer le dieu Sadida."
+   },
+   {
+    "nom": "La guerre des Marches",
+    "niv": "200",
+    "texte": "L'histoire des Marches magmatiques cachait peut-être une arme. À la bibliothèque de Brâkmar et le long des panneaux du parcours, tu as appris ce qu'avait été cette guerre. Un œil vitrifié, puis un temple démoniaque, t'ont mené à la légende du Tueur de mort. Pour éveiller le démon du puits, tu as versé du sang offert par un arbre, et prié devant le tombeau du Tueur, qui s'est montré. Ensemble, vous avez vaincu le démon."
+   },
+   {
+    "groupe": "Les Submergés",
+    "nom": "Au-delà de la Côte",
+    "niv": "200",
+    "texte": "Des Frigostiens voulaient convaincre Cantile, le maire de Frigost, d'envoyer des soldats contre les Submergés. Avec Gaymoff, Ilnya Padkoi et Sroness, tu as capturé un Submergé, repoussé une horde et parlé aux Steamers, avant de passer par la Taverne d'Argent."
+   },
+   {
+    "nom": "La croisière, ça m'use",
+    "niv": "200",
+    "texte": "Sroness avait besoin de matériel de combat sous-marin. Skorpaine t'a envoyé fouiller une épave, où tu as croisé Pépé Déa, Catherine, Vincent Leçou, Mac Lesguignol et deux Sœur Sourire peu commodes."
+   },
+   {
+    "nom": "Toucher le fond",
+    "niv": "200",
+    "texte": "Le récit d'un explorateur parlait d'une épave et d'un esprit torturé. Après avoir interrogé les gens de la côte, aidé Albert Paisse et Zrid Rahys, tu as emprunté le vortex sous-marin, vaincu un monolithe ébréché et suivi un passage souterrain à la recherche d'une sortie."
+   },
+   {
+    "nom": "La mort de ma vie",
+    "niv": "200",
+    "texte": "Il restait une faible chance de sauver Clarisse, emmenée au nord. Tu l'as délivrée pour la ramener à Talmon. Zrid Rahys a préparé un remède à base de poudre de nécronyx, d'une perle d'éternité, d'un iris d'os et de l'âme absorbée d'un fantôme. Mais il a fallu, à la fin, affronter Clarisse elle-même."
+   },
+   {
+    "nom": "Krobe en bourg",
+    "niv": "200",
+    "texte": "Jean-Pierre Pekno, blessé et affamé, t'a mis sur la piste des Krobes. Après Zrid Rahys et Gaymoff, tu les as trouvés, et tu as vaincu les Nékrobes."
+   },
+   {
+    "groupe": "Les Calcinés",
+    "nom": "Cœur de pierre",
+    "niv": "200",
+    "texte": "Dans les Marches magmatiques, Robert Lafondu t'a demandé d'espionner un groupe de Brâkmariens. Pour Brak Pitt, tu as récolté des cœurs de Calcinés, puis vaincu Rogg et Scryde. Au Brakdad café, tu as écouté une conversation, suivi un individu discret et fouillé son repaire."
+   },
+   {
+    "nom": "Les pierres à feu",
+    "niv": "200",
+    "texte": "Claude M'Sé avait un plan pour atteindre le cœur livide de la tour de Solar : tu l'as suivi, en combattant des Calcinés et des brigands."
+   },
+   {
+    "nom": "Du feu de dieu",
+    "niv": "200",
+    "texte": "Aux côtés de la tribu des Pagneuls de Rodak, tu as combattu les Trépamorts et cherché les Pagneuls disparus. Tu as réuni les talismans de Laly, de Binos et d'Ys, ce dernier vaincu, puis Guy Mauve t'a conduit à un repaire caché : celui de Claude M'Sé, que tu as dû vaincre."
+   },
+   {
+    "groupe": "Les cœurs livides",
+    "nom": "La quête sous l'eau",
+    "niv": "200",
+    "texte": "Un prêtre de Sram t'a demandé d'aider la nécromancienne Lilia Nha, qui étudiait la magie des Trépamorts. Avec des éclats d'océan, tu as vaincu et dompté une colère de l'océan, puis consulté Rimanda."
+   },
+   {
+    "nom": "Craquements de cœur",
+    "niv": "200",
+    "texte": "Un prêtre de Iop voulait le cœur d'un craqueleur ancestral. Tu as escorté un shaman craqueleur jusqu'à une tour brisée et protégé son rituel, puis vaincu le craqueleur ancestral. Tu as montré son cœur au prêtre, puis tu es allé voir le dieu Iop."
+   },
+   {
+    "nom": "Les cœurs livides",
+    "niv": "200",
+    "texte": "La Voix des Douze espérait détruire les cœurs livides, les artefacts qui avaient créé les Trépamorts. Avec les prêtres d'Ouginak, de Sram et de Iop, tu as confirmé leur lien avec les forces élémentaires et fait battre le cœur d'un craqueleur ancestral. Dans la tour de Solar, tu as vaincu Solar et Bethel Akarna, puis écouté battre le cœur des Calcinés. Le dieu Sram t'a mené à la tour de Bethel et au cœur des Submergés, et enfin à Raval le Terrible."
+   }
+  ]
+ },
  "23": {
   "intro": "L'Atoll des Possédés : les disparitions, le Pandamonium et Kabahal, puis la révolte de Gob'Li'Terr.",
   "quetes": [
    {
     "nom": "Toute possession dépossède",
     "niv": "200",
-    "texte": "Une prêtresse des Douze s'inquiétait : beaucoup de ses disciples avaient disparu, et les Ravageurs en seraient responsables. Ton enquête chez les Bworks, les Gobelins et les Porkass t'a mené sur Grobe, au port des Ravageurs. Tu y as retrouvé la trace de trois Porkass et vaincu Na'f le Charcutier. Tu as découvert ce qu'était devenue une Bworkette, tenté de raisonner Ver'Trüd et ses alliées, et mis la main sur un Gobelin possédé : Gob'Li'Terr le Ravagé."
+    "texte": "Une prêtresse des Douze s'inquiétait : beaucoup de ses disciples avaient disparu, et les Ravageurs en seraient responsables. Ton enquête chez les Bworks, les Gobelins et les Porkass t'a mené sur Grobe, au port des Ravageurs. Tu y as retrouvé la trace de trois Porkass et vaincu Na'f le Charcutier. Tu as découvert ce qu'était devenue une Bworkette, tenté de raisonner Ver'Trüd et ses alliées, et mis la main sur un Gobelin possédé : Gob'Li'Terr le Ravagé.",
+    "groupe": "L'Atoll des Possédés"
    },
    {
     "nom": "Le chant du Pandamonium",
@@ -701,7 +790,8 @@
    {
     "nom": "Le début de la fin",
     "niv": "200",
-    "texte": "Draconiros t'a conseillé de chercher une prophétie de Senga Egrab que tu n'aurais pas encore lue. Au temple des Éliotropes, tu as déchiffré une autre page translucide, puis le Protecteur t'a envoyé à Brâkmar. Après les gardes du Cœur Saignant, Djaul t'a fait lire l'Abecedarius de la bibliothèque. Jean-Sol Patre t'a mis sur la piste d'un démonologiste, Ilaster Kro'Li, que tu as protégé de chasseurs de démons. Il t'a donné le nom du démon, et tu l'as révélé à Draconiros."
+    "texte": "Draconiros t'a conseillé de chercher une prophétie de Senga Egrab que tu n'aurais pas encore lue. Au temple des Éliotropes, tu as déchiffré une autre page translucide, puis le Protecteur t'a envoyé à Brâkmar. Après les gardes du Cœur Saignant, Djaul t'a fait lire l'Abecedarius de la bibliothèque. Jean-Sol Patre t'a mis sur la piste d'un démonologiste, Ilaster Kro'Li, que tu as protégé de chasseurs de démons. Il t'a donné le nom du démon, et tu l'as révélé à Draconiros.",
+    "groupe": "Le nom du démon"
    }
   ]
  },
@@ -711,7 +801,8 @@
    {
     "nom": "Entretemps, une renaissance",
     "niv": "200",
-    "texte": "Quelqu'un avait besoin de toi, mais quand le temps s'emmêle et que la mort s'en mêle, difficile de s'y retrouver. L'esprit de Bakujikera t'a fait voyager jusqu'au sanctuaire du Dernier Espoir pour en apprendre plus sur Allisterine. Après avoir parlé à Entropix et à Fallanster, tu as emprunté un médaillon sur l'autel de la chapelle royale de Féca, en résistant aux coups du bélier divin, puis rencontré la déesse Féca. Aux Portes d'Onékros, tu as guidé Allisterine, neutralisé les Cavaliers avec Entropix, et donné le médaillon à Allisteria."
+    "texte": "Quelqu'un avait besoin de toi, mais quand le temps s'emmêle et que la mort s'en mêle, difficile de s'y retrouver. L'esprit de Bakujikera t'a fait voyager jusqu'au sanctuaire du Dernier Espoir pour en apprendre plus sur Allisterine. Après avoir parlé à Entropix et à Fallanster, tu as emprunté un médaillon sur l'autel de la chapelle royale de Féca, en résistant aux coups du bélier divin, puis rencontré la déesse Féca. Aux Portes d'Onékros, tu as guidé Allisterine, neutralisé les Cavaliers avec Entropix, et donné le médaillon à Allisteria.",
+    "groupe": "Allisterine et le Dernier Espoir"
    }
   ]
  },
@@ -721,7 +812,8 @@
    {
     "nom": "Au détour d'un rêve perdu",
     "niv": "200",
-    "texte": "Face à la menace d'une invasion démoniaque, Draconiros t'a suggéré de rencontrer d'abord celui qui avait guidé ta destinée. Un coffret mystérieux t'a mené dans les ruines des songes perdus, où tu as affronté une douleur avec l'aide des Onigori. De retour dans la caverne du réceptacle, puis au temple de Sacrieur, tu as cherché l'origine de cette douleur : il t'a fallu braver les flammes de la cime maudite, faire face au Dark Vlad et t'exposer au courroux de Médoroziam, avant de retourner voir Draconiros."
+    "texte": "Face à la menace d'une invasion démoniaque, Draconiros t'a suggéré de rencontrer d'abord celui qui avait guidé ta destinée. Un coffret mystérieux t'a mené dans les ruines des songes perdus, où tu as affronté une douleur avec l'aide des Onigori. De retour dans la caverne du réceptacle, puis au temple de Sacrieur, tu as cherché l'origine de cette douleur : il t'a fallu braver les flammes de la cime maudite, faire face au Dark Vlad et t'exposer au courroux de Médoroziam, avant de retourner voir Draconiros.",
+    "groupe": "Le héros et sa douleur"
    }
   ]
  },
@@ -731,7 +823,8 @@
    {
     "nom": "Pas de fumée sans feu",
     "niv": "150",
-    "texte": "Retour dans la forêt Maléfique, avec les trois ambres purifiés. Dans le dédale du Dark Vlad, tu as déjoué la surveillance de la gardienne du tumulus, révélé le sceau de Terrakourial et survécu à la morsure du feu de Vlad. Tu as placé les trois ambres sur le sceau. Mais des flammes froides le consumaient : au centre d'un pentagramme, tu as trouvé leur source, l'esprit boutefeu."
+    "texte": "Retour dans la forêt Maléfique, avec les trois ambres purifiés. Dans le dédale du Dark Vlad, tu as déjoué la surveillance de la gardienne du tumulus, révélé le sceau de Terrakourial et survécu à la morsure du feu de Vlad. Tu as placé les trois ambres sur le sceau. Mais des flammes froides le consumaient : au centre d'un pentagramme, tu as trouvé leur source, l'esprit boutefeu.",
+    "groupe": "Le sceau de Terrakourial et la Reine cornue"
    },
    {
     "nom": "Quand les esprits s'échauffent",
@@ -839,7 +932,8 @@
    {
     "nom": "C'est tout Simple",
     "niv": "90",
-    "texte": "Le fils de Saule avait échappé au massacre perpétré par les Arak-haï, mais il avait disparu depuis l'attaque. Tu as fouillé le Bois des Arak-haï, de la maison du magicien aux mines, jusqu'à suivre la piste d'Arbabra. Tu as vaincu les Arak-haï qui menaçaient l'enfant, Simple, et tu l'as escorté jusqu'au temple de Sadida, auprès d'Epuop Tik, avant de faire ton rapport au colonel Rumo."
+    "texte": "Le fils de Saule avait échappé au massacre perpétré par les Arak-haï, mais il avait disparu depuis l'attaque. Tu as fouillé le Bois des Arak-haï, de la maison du magicien aux mines, jusqu'à suivre la piste d'Arbabra. Tu as vaincu les Arak-haï qui menaçaient l'enfant, Simple, et tu l'as escorté jusqu'au temple de Sadida, auprès d'Epuop Tik, avant de faire ton rapport au colonel Rumo.",
+    "groupe": "Le Dofus Sylvestre"
    },
    {
     "nom": "Arak-haï en pagaille",
@@ -884,7 +978,8 @@
    {
     "nom": "Le silence est d'Aure",
     "niv": "200",
-    "texte": "Rathrosk voulait retrouver Aure, une phénix qu'il n'avait pas revue depuis très longtemps. Il t'a fallu apprendre leur histoire : un aigle céleste, un hibou archiviste, les deux tomes des Souvenirs d'entre les mondes, puis une légende du temple enutrof sur une Enutrof et une phénix. Une sorcière que tu connaissais bien t'a mené à Barda Yaga. Tu as découvert que des chasseurs d'étoiles traquaient l'oiseau de feu. Après un détour par Externam et Thanatena, tu t'es fait passer pour un fantôme. Puis tu as attiré la phénix près de la statue d'Astrub et vaincu les chasseurs avec Chazatot. Le dieu Enutrof a dissous leur confrérie, et tu as guidé Aure jusqu'à Rathrosk. Tu as assisté à leurs retrouvailles."
+    "texte": "Rathrosk voulait retrouver Aure, une phénix qu'il n'avait pas revue depuis très longtemps. Il t'a fallu apprendre leur histoire : un aigle céleste, un hibou archiviste, les deux tomes des Souvenirs d'entre les mondes, puis une légende du temple enutrof sur une Enutrof et une phénix. Une sorcière que tu connaissais bien t'a mené à Barda Yaga. Tu as découvert que des chasseurs d'étoiles traquaient l'oiseau de feu. Après un détour par Externam et Thanatena, tu t'es fait passer pour un fantôme. Puis tu as attiré la phénix près de la statue d'Astrub et vaincu les chasseurs avec Chazatot. Le dieu Enutrof a dissous leur confrérie, et tu as guidé Aure jusqu'à Rathrosk. Tu as assisté à leurs retrouvailles.",
+    "groupe": "Le Dofus Argenté Scintillant"
    }
   ]
  }

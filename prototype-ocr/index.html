@@ -33,6 +33,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .top b{font:700 19px var(--serif);font-variant:small-caps;margin-right:auto}
 .top b a{color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
 .egg{display:inline-block;width:16px;height:21px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:radial-gradient(circle at 36% 28%,#fffc 0 10%,transparent 24%),radial-gradient(circle at 40% 38%,#2cc4cc 40%,#0e6468 100%);box-shadow:0 0 10px #2cc4cc80}
+.egg.icon{background:center/contain no-repeat;border-radius:0;box-shadow:none;width:30px;height:30px;vertical-align:middle;filter:drop-shadow(0 0 6px #0008)}
 .top nav a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 10px;font-size:16px;font-weight:500;border-bottom:2px solid transparent}
 .top nav a:hover{color:var(--gold2)}.top nav a[aria-current]{color:var(--gold);border-bottom-color:var(--gold)}
 .top nav a.lx{color:#ffe3a3;background:#c9a24a2e;border:1px solid #d9b45a;border-radius:999px;min-height:34px;margin:5px 0 5px 8px;padding:0 16px;font-weight:600}.top nav a.lx:hover{background:#c9a24a4d;color:#fff}
@@ -173,7 +174,8 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
 </head>
 <body>
 <a class="skip" href="#app">Aller au contenu</a>
-<header class="top"><div class="wrap"><b><a href="./"><i class="egg" aria-hidden="true"></i> Voix des PNJ de Dofus</a></b>
+<header class="top"><div class="wrap"><b><a href="./"><i class="egg" aria-hidden="true"></i> Voix des PNJ de Dofus</a></b><script>/* Logo : l'image du Dofus Turquoise du jeu (DofusDB, comme sur le lore), l'œuf dessiné reste en secours */
+{const el=document.querySelector(".top .egg"),u="https://api.dofusdb.fr/img/items/23003.png",im=new Image();im.onload=()=>{el.classList.add("icon");el.style.backgroundImage='url("'+u+'")'};im.src=u}</script>
 <nav aria-label="Site"><a href="./" aria-current="page">Voix des PNJ</a><a href="#h-confiance">Sécurité</a><a class="lx" href="../Site_lore_Dofus_Sylvestre.html#accueil">Le lore du Dofus Sylvestre</a></nav></div></header>
 
 <section class="hero" aria-labelledby="titre"><div class="wrap">

@@ -294,7 +294,7 @@ figure.dg figcaption{font-size:15px;color:var(--mute);margin-top:10px;text-align
 .etapes button:disabled{opacity:.5;cursor:default}
 .cintro{font-size:1.08em;line-height:1.6;margin:0 0 14px}.cq{display:grid;gap:10px}
 .cq summary{cursor:pointer;padding:14px 16px;font-family:var(--serif);color:var(--gold2);font-size:1.08em;min-height:44px}.cq details>div{padding:0 16px 14px}.cq p{margin:.4em 0;line-height:1.6}
-.cl{font-size:.9em;color:var(--mute)}.cl a{color:var(--gold2)}
+.cl{font-size:.9em;color:var(--mute)}.cq summary .sp{margin-left:10px;font:600 .68em var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#f0b8a8;border:1px solid #f0b8a866;border-radius:999px;padding:2px 8px;vertical-align:middle;white-space:nowrap}.cl a{color:var(--gold2)}
 .retenir{margin-top:18px;padding:14px 18px;border-left:3px solid var(--gold)}.retenir h2{font-family:var(--serif);color:var(--gold2);font-size:1.15em;margin:0 0 6px}.retenir li{margin:.3em 0;line-height:1.5}.qwrap .srch{margin:8px 0 6px}#qlist{display:grid;gap:10px;margin-top:10px}
 .chaine summary{cursor:pointer;padding:12px 16px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.chaine summary b{font-family:var(--serif);color:var(--gold2)}.chaine summary span{font-size:.85em;color:var(--mute)}
 .chaine ol{list-style:none;margin:0;padding:0 12px 12px}.chaine li a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:8px 6px;border-radius:8px;color:var(--ink);text-decoration:none;min-height:44px}
@@ -745,13 +745,13 @@ function parcoursHtml(n){
 let carnetPret=false;
 function showCarnet(){
   const E=D.carnet||[],bar=document.getElementById("etapes"),box=document.getElementById("etape");
-  const lien=l=>{const c=flat.find(x=>x.n===(l[0]==="ch"?l[1]:+l[1].split("-")[1]));if(!c)return"";
+  const lien=l=>{if(l[0]==="page")return`<a href="#${l[1]}">${esc(l[2])}</a>`;const c=flat.find(x=>x.n===(l[0]==="ch"?l[1]:+l[1].split("-")[1]));if(!c)return"";
     return l[0]==="ch"?`<a href="#ch-${c.n}">Chapitre ${c.roman} : ${esc(l[2])}</a>`:`<a href="#ch-${c.n}" data-q="${l[1]}">${esc(l[2])}</a>`};
   const montrer=id=>{
     const e=E.find(x=>x.id===id&&!x.bientot)||E[0];try{localStorage.setItem("carnet",e.id)}catch(_){}
     bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===e.id));
     const i=E.indexOf(e),suite=E[i+1];
-    box.innerHTML=`<p class="cintro">${esc(e.intro)}</p><div class="cq">${e.questions.map((x,k)=>`<details class="card"${k?"":" open"}><summary>${esc(x.q)}</summary><div><p>${esc(x.r)}</p>${(x.liens||[]).length?`<p class="cl">Pour en savoir plus : ${x.liens.map(lien).filter(Boolean).join(" · ")}</p>`:""}</div></details>`).join("")}</div>`+
+    box.innerHTML=`<p class="cintro">${esc(e.intro)}</p><div class="cq">${e.questions.map((x,k)=>`<details class="card"${k||x.sp?"":" open"}><summary>${esc(x.q)}${x.sp?`<span class="sp">fin de branche</span>`:""}</summary><div><p>${esc(x.r)}</p>${(x.liens||[]).length?`<p class="cl">Pour en savoir plus : ${x.liens.map(lien).filter(Boolean).join(" · ")}</p>`:""}</div></details>`).join("")}</div>`+
       `<aside class="retenir card"><h2>Ce que tu sais maintenant</h2><ul>${e.retenir.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${suite?`<p class="cl">Étape suivante : <b>${esc(suite.titre)}</b>${suite.bientot?" (bientôt)":""}</p>`:""}</aside>`};
   if(!carnetPret){carnetPret=true;
     bar.innerHTML=E.map((e,i)=>`<button type="button" role="tab" data-id="${e.id}"${e.bientot?" disabled":""}><span class="qn">${i+1}</span><b>${esc(e.titre)}</b><small>${e.bientot?"Bientôt":esc(e.sous)}</small></button>`).join("");

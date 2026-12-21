@@ -10,32 +10,78 @@
     {
      "q": "D'où je viens, au juste ?",
      "r": "D'Incarnam, la terre céleste où naissent les héros. C'est là que ton personnage apprend les bases avant de descendre sur le Monde des Douze. Tu y reviendras plus tard, et pas seulement pour te promener.",
-     "liens": [["ch", 2, "Incarnam et le dragon qui la porte"]]
+     "liens": [
+      [
+       "ch",
+       2,
+       "Incarnam et le dragon qui la porte"
+      ]
+     ]
     },
     {
      "q": "Astrub, c'est quoi ?",
      "r": "Une ville bâtie par des mercenaires. Avec le temps, beaucoup sont devenus marchands et artisans, et c'est le Conseil d'Astrub, dirigé par Fallanster, qui défend leurs intérêts. Chaque classe y a un représentant, sauf les Roublards, qui en sont exclus. La conseillère Archie, à la Tour du Conseil, accueille les nouveaux venus.",
-     "liens": [["ch", 42, "Astrub, la cité des mercenaires"], ["q", "q-42-0", "Quête : Les principes d'Archie m'aident"]]
+     "liens": [
+      [
+       "ch",
+       42,
+       "Astrub, la cité des mercenaires"
+      ],
+      [
+       "q",
+       "q-42-0",
+       "Quête : Les principes d'Archie m'aident"
+      ]
+     ]
     },
     {
      "q": "C'est quoi, un Dofus ?",
      "r": "Dans la langue des dragons, « Dofus » veut dire « œuf de dragon ». Un dragon pond quand il aime, et offre son œuf à l'être aimé. Six de ces œufs, nés de très grands dragons, sont appelés les Dofus primordiaux : on dit que leur pulsation répand l'harmonie sur le monde.",
-     "liens": [["ch", 1, "Les dragons et la naissance des Dofus"]]
+     "liens": [
+      [
+       "ch",
+       1,
+       "Les dragons et la naissance des Dofus"
+      ]
+     ]
     },
     {
      "q": "Pourquoi tout le monde en veut ?",
      "r": "Parce qu'ils sont rares et très puissants, et que les réunir est le rêve de tout aventurier. À Astrub, c'est même devenu un commerce : ta première mission consiste à démasquer un trafiquant de faux Dofus. Archie, elle, t'a tout de suite reconnu : un apprenti héros en quête des Dofus.",
-     "liens": [["q", "q-42-1", "Quête : On marche sur des œufs"]]
+     "liens": [
+      [
+       "q",
+       "q-42-1",
+       "Quête : On marche sur des œufs"
+      ]
+     ]
     },
     {
      "q": "Qui est cet écureuil gris ?",
      "r": "Tu l'as libéré dans les mines, où les Sidoas l'obligeaient à souffler son feu dans leur machine. Sous ses airs d'écureuil, c'est un dragon : Rathrosk, le dragon gris. Les archives de la ville racontent qu'il a protégé Astrub pendant plusieurs guerres, il y a très longtemps, aux côtés du chevalier de l'automne. C'est aussi lui qui a créé le Dofus Argenté.",
-     "liens": [["q", "q-42-3", "Quête : Ça sent le gaz"], ["q", "q-42-8", "Quête : Légende d'automne"]]
+     "liens": [
+      [
+       "q",
+       "q-42-3",
+       "Quête : Ça sent le gaz"
+      ],
+      [
+       "q",
+       "q-42-8",
+       "Quête : Légende d'automne"
+      ]
+     ]
     },
     {
      "q": "Et ensuite, je vais où ?",
      "r": "Fallanster finit par te confier un message pour la Daimya de Pandala, l'île voisine. Il te parle aussi d'un lieu sacré de l'île, lié à la légende des six Dofus. C'est là que commence vraiment ta quête.",
-     "liens": [["q", "q-8-0", "Quête : Le réceptacle des Dofus"]]
+     "liens": [
+      [
+       "q",
+       "q-8-0",
+       "Quête : Le réceptacle des Dofus"
+      ]
+     ]
     }
    ],
    "retenir": [
@@ -44,12 +90,125 @@
     "Le petit écureuil gris que tu as libéré est un dragon, Rathrosk, ancien protecteur d'Astrub."
    ]
   },
-  {"id": "pandala", "titre": "Le réceptacle des Dofus", "sous": "Pandala, Surivitna, puis Mériana", "bientot": true},
-  {"id": "six", "titre": "La quête des six Dofus", "sous": "Émeraude, Ocre, Turquoise, Pourpre, Ébène, Ivoire", "bientot": true},
-  {"id": "feu", "titre": "Le Feu primordial", "sous": "Les six Dofus réunis", "bientot": true},
-  {"id": "elio", "titre": "L'Éliocalypse", "sous": "Les anomalies, la prophétie et les Cavaliers", "bientot": true},
-  {"id": "cauchemar", "titre": "Le Cauchemar et la Fratrie", "sous": "Les Ravageurs, les tours, l'Atoll", "bientot": true},
-  {"id": "prologue", "titre": "Le Prologue", "sous": "Le Dieu mort et la Reine cornue", "bientot": true},
-  {"id": "valonia", "titre": "Valonia et le Sylvestre", "sous": "La lance, le roi et l'arbre", "bientot": true}
+  {
+   "id": "pandala",
+   "titre": "Le réceptacle des Dofus",
+   "sous": "Pandala, les Lenalds, le Dark Vlad, puis Mériana",
+   "intro": "Fallanster t'a confié ta première vraie mission hors d'Astrub. Tu vas découvrir une idole étrange, des sages à grandes oreilles et un seigneur qui refuse de te parler. À la fin de cette étape, tu sais enfin ce que sont les six Dofus primordiaux, et qui va t'aider à les trouver.",
+   "questions": [
+    {
+     "q": "Pourquoi aller à Pandala ?",
+     "r": "Pour porter un message du Conseil d'Astrub à la Daimya Hikomi, qui dirige l'île : des fanatiques de Pandala, les Pandikazes, posent problème, et elle ne les aime pas plus que toi. Fallanster t'a aussi glissé qu'il existe sur l'île un lieu sacré lié à la légende des six Dofus.",
+     "liens": [
+      [
+       "q",
+       "q-8-0",
+       "Quête : Le réceptacle des Dofus"
+      ]
+     ]
+    },
+    {
+     "q": "C'est quoi, ce réceptacle ?",
+     "r": "Une idole en forme de dragon, avec six mains griffues, présente sur Pandala depuis toujours. Le Grandapan rêve d'y réunir les six Dofus ; le chaman Surivitna est chargé de juger les aventuriers qui s'y essaient. Personne ne sait ce qui arrivera le jour où les six œufs y seront posés. Une boisson du visionnaire t'en a donné un aperçu, sous la forme d'une vision qu'il a fallu combattre.",
+     "liens": [
+      [
+       "q",
+       "q-8-0",
+       "Quête : Le réceptacle des Dofus"
+      ]
+     ]
+    },
+    {
+     "q": "Pourquoi aller voir les Lenalds ?",
+     "r": "Parce que l'un de leurs sages, Ronald, est lié à un Dofus. Les Lenalds ne parlent qu'à ceux qui sont « folts et lusés » comme eux : il t'a fallu faire tes preuves, traverser la mer jusqu'à l'île des Wabbits et le sortir de leurs souterrains. En échange, il t'a parlé des six Dofus primordiaux.",
+     "liens": [
+      [
+       "q",
+       "q-8-1",
+       "Quête : Un sage parmi les sages"
+      ]
+     ]
+    },
+    {
+     "q": "Qui est le Dark Vlad ?",
+     "r": "Le seigneur de la forêt Maléfique, un Iop sombre que l'on dit redoutable. Tu as reçu la bénédiction des Douze avant d'y aller, et Lanseuft de Troille, le gardien de l'entrée, t'a laissé passer. Mais le Dark Vlad n'a pas voulu discuter : il a lâché ses monstres sur toi. Qui il est vraiment, tu le découvriras plus tard.",
+     "liens": [
+      [
+       "q",
+       "q-8-3",
+       "Quête : Voir le Dark Vlad et mourir… ou pas"
+      ]
+     ]
+    },
+    {
+     "q": "Qui est Mériana ?",
+     "r": "Une puissante magicienne qui vit dans les marécages. Ronald t'a envoyé vers elle, car elle sait comment retrouver les œufs des dragons primordiaux. C'est elle qui va te guider, Dofus après Dofus, pendant toute la suite de ta quête.",
+     "liens": [
+      [
+       "q",
+       "q-8-4",
+       "Quête : La magicienne des marécages"
+      ]
+     ]
+    },
+    {
+     "q": "Les six Dofus primordiaux, ce sont lesquels ?",
+     "r": "Six œufs nés de six grands dragons. Quatre viennent des dragons des éléments : l'Émeraude d'Aerafal (l'air), le Turquoise d'Aguabrial (l'eau), le Pourpre d'Ignemikhal (le feu) et l'Ocre de Terrakourial (la terre). Les deux autres viennent de dragons opposés : l'Ivoire de Dardondakal, un dragon blanc, et l'Ébène de Grougalorasalar, un dragon noir.",
+     "liens": [
+      [
+       "ch",
+       4,
+       "Les dragons des éléments"
+      ],
+      [
+       "ch",
+       3,
+       "Feu blanc et feu noir"
+      ]
+     ]
+    }
+   ],
+   "retenir": [
+    "À Pandala, une idole à six mains attend les six Dofus primordiaux, et personne ne sait ce qui arrivera quand ils seront réunis.",
+    "Le Dark Vlad, seigneur de la forêt Maléfique, t'a chassé sans un mot : il garde ses secrets pour plus tard.",
+    "Mériana, la magicienne des marécages, sera ton guide pour trouver les six Dofus."
+   ]
+  },
+  {
+   "id": "six",
+   "titre": "La quête des six Dofus",
+   "sous": "Émeraude, Ocre, Turquoise, Pourpre, Ébène, Ivoire",
+   "bientot": true
+  },
+  {
+   "id": "feu",
+   "titre": "Le Feu primordial",
+   "sous": "Les six Dofus réunis",
+   "bientot": true
+  },
+  {
+   "id": "elio",
+   "titre": "L'Éliocalypse",
+   "sous": "Les anomalies, la prophétie et les Cavaliers",
+   "bientot": true
+  },
+  {
+   "id": "cauchemar",
+   "titre": "Le Cauchemar et la Fratrie",
+   "sous": "Les Ravageurs, les tours, l'Atoll",
+   "bientot": true
+  },
+  {
+   "id": "prologue",
+   "titre": "Le Prologue",
+   "sous": "Le Dieu mort et la Reine cornue",
+   "bientot": true
+  },
+  {
+   "id": "valonia",
+   "titre": "Valonia et le Sylvestre",
+   "sous": "La lance, le roi et l'arbre",
+   "bientot": true
+  }
  ]
 }

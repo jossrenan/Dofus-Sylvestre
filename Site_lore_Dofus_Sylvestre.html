@@ -836,13 +836,13 @@ const FICHES={
   "Dardondakal":{q:"Dragon du feu blanc, gardien du Dofus Ivoire.",ch:3},
   "Grougalorasalar":{q:"Dragon du feu noir, lié au Dofus Ébène.",ch:3,img:[1789,"Grougalorasalar"]},
   "Rushu":{q:"Seigneur des démons.",ch:5},
-  "Djaul":{q:"Dieu démon, bras droit de Rushu.",ch:5},
+  "Djaul":{q:"Dieu démon, bras droit de Rushu.",ch:5,img:[1807,"Avatar de Djaul"]},
   "Helzbeth":{q:"La Mère des Ravageurs.",ch:5},
   "Reine cornue":{q:"Démone primordiale, sœur de Rushu et d'Helzbeth.",ch:9},
   "Médoroziam":{q:"Démon primordial, frère de Rushu.",ch:10,img:[650,"Dark Vlad"]},
   "Kabahal":{q:"Chaman lié aux Ravageurs.",ch:23,img:[2192,"Kabahal"]},
   "Le héros":{q:"Le personnage que vous incarnez dans les quêtes.",ch:26},
-  "Mériana":{q:"Sorcière des marécages, demi-dragonne, fille d'Enutrof.",ch:8},
+  "Mériana":{q:"Sorcière des marécages, demi-dragonne, fille d'Enutrof.",ch:8,img:[1794,"Mériana"]},
   "Allisterine":{q:"Membre du conseil du Dernier Espoir.",ch:25},
   "Entropix":{q:"Chronomorphe né d'un paradoxe.",ch:20,img:[2229,"Entropix"]},
   "Aure":{q:"Phénix, guide des âmes.",ch:32},
@@ -863,11 +863,11 @@ const FICHES={
   "Maître Corbac":{q:"Ancien Trépasseur.",ch:12,img:[177,"Maître Corbac"]},
   "Mage Ax":{q:"Alchimiste d'Astrub.",ch:22},
   "Septange":{q:"Veilleuse du Kontinuum.",ch:21,img:[1805,"Avatar de Septange"]},
-  "Écho":{q:"L'Explorancienne, chef de la Fratrie des Oubliés.",ch:21},
+  "Écho":{q:"L'Explorancienne, chef de la Fratrie des Oubliés.",ch:21,img:[1257,"Écho"]},
   "Arthodan":{q:"Roi de Valonia.",ch:29},
   "Les Forgelances d'Albuera":{t:"Les Forgelances",q:"Des guerriers liés au serment de transmettre la prophétie et de s'affranchir des Dieux.",ch:29},
   "Silvosse":{q:"Protecteur de Flovor.",ch:30,img:[2408,"Silvosse"]},
-  "Simple":{q:"Fils de Saule, jeune disciple sadida.",ch:30}};
+  "Simple":{q:"Fils de Saule, jeune disciple sadida.",ch:30,img:[2385,"Simple"]}};
 const ROMAN=n=>{let r="",v=[[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];for(const[a,b]of v)while(n>=a){r+=b;n-=a}return r};
 const foldTxt=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/['’]/g,"'").trim();
 // Texte d'un nom de la carte -> fiche : le nom commence par une clé ; sinon (« porte Incarnam »…) la fiche du parent.

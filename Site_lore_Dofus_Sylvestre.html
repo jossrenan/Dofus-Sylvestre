@@ -292,7 +292,7 @@ figure.dg figcaption{font-size:15px;color:var(--mute);margin-top:10px;text-align
 .etapes button small{grid-column:2;color:var(--mute);font-size:.8em}.etapes button .qn{grid-row:span 2;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--goldd);color:var(--gold);font-size:.8em}
 .etapes button[aria-selected=true]{border-color:var(--gold);background:#c9a24a1f}.etapes button[aria-selected=true] b{color:var(--gold2)}
 .etapes button:disabled{opacity:.5;cursor:default}
-.cintro{font-size:1.08em;line-height:1.6;margin:0 0 14px}.cq{display:grid;gap:10px}
+.cintro{font-size:1.08em;line-height:1.6;margin:0 0 14px}.ctit{font-family:var(--serif);color:var(--gold);font-size:1.5em;margin:6px 0 8px;outline:none}.ctit span{display:block;font:600 .5em var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}.cq{display:grid;gap:10px}
 .cq summary{cursor:pointer;padding:14px 16px;font-family:var(--serif);color:var(--gold2);font-size:1.08em;min-height:44px}.cq details>div{padding:0 16px 14px}.cq p{margin:.4em 0;line-height:1.6}
 .cl{font-size:.9em;color:var(--mute)}.cq summary .sp{margin-left:10px;font:600 .68em var(--sans);text-transform:uppercase;letter-spacing:.04em;color:#f0b8a8;border:1px solid #f0b8a866;border-radius:999px;padding:2px 8px;vertical-align:middle;white-space:nowrap}.cl a{color:var(--gold2)}
 .retenir{margin-top:18px;padding:14px 18px;border-left:3px solid var(--gold)}.retenir h2{font-family:var(--serif);color:var(--gold2);font-size:1.15em;margin:0 0 6px}.retenir li{margin:.3em 0;line-height:1.5}.qwrap .srch{margin:8px 0 6px}#qlist{display:grid;gap:10px;margin-top:10px}
@@ -752,11 +752,14 @@ function showCarnet(){
     const e=E.find(x=>x.id===id&&!x.bientot)||E[0];try{localStorage.setItem("carnet",e.id)}catch(_){}
     bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===e.id));
     const i=E.indexOf(e),suite=E[i+1];
-    box.innerHTML=`<p class="cintro">${esc(e.intro)}</p><div class="cq">${e.questions.map((x,k)=>`<details class="card"${k||x.sp?"":" open"}><summary>${esc(x.q)}${x.sp?`<span class="sp">fin de branche</span>`:""}</summary><div><p>${esc(x.r)}</p>${(x.liens||[]).length?`<p class="cl">Pour en savoir plus : ${x.liens.map(lien).filter(Boolean).join(" · ")}</p>`:""}</div></details>`).join("")}</div>`+
+    box.innerHTML=`<h2 class="ctit" id="ctit" tabindex="-1"><span>Étape ${i+1}</span>${esc(e.titre)}</h2><p class="cintro">${esc(e.intro)}</p><div class="cq">${e.questions.map((x,k)=>`<details class="card"${k||x.sp?"":" open"}><summary>${esc(x.q)}${x.sp?`<span class="sp">fin de branche</span>`:""}</summary><div><p>${esc(x.r)}</p>${(x.liens||[]).length?`<p class="cl">Pour en savoir plus : ${x.liens.map(lien).filter(Boolean).join(" · ")}</p>`:""}</div></details>`).join("")}</div>`+
       `<aside class="retenir card"><h2>Ce que tu sais maintenant</h2><ul>${e.retenir.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${suite?`<p class="cl">Étape suivante : <b>${esc(suite.titre)}</b>${suite.bientot?" (bientôt)":""}</p>`:""}</aside>`};
   if(!carnetPret){carnetPret=true;
     bar.innerHTML=E.map((e,i)=>`<button type="button" role="tab" data-id="${e.id}"${e.bientot?" disabled":""}><span class="qn">${i+1}</span><b>${esc(e.titre)}</b><small>${e.bientot?"Bientôt":esc(e.sous)}</small></button>`).join("");
-    bar.addEventListener("click",ev=>{const b=ev.target.closest("button:not([disabled])");if(b)montrer(b.dataset.id)});
+    bar.addEventListener("click",ev=>{const b=ev.target.closest("button:not([disabled])");if(!b)return;montrer(b.dataset.id);
+      // on descend jusqu'aux questions de l'étape choisie (sous l'en-tête collant)
+      const t=document.getElementById("ctit"),h=document.querySelector(".top").offsetHeight;
+      window.scrollTo({top:t.getBoundingClientRect().top+scrollY-h-12,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});t.focus({preventScroll:true})});
     box.addEventListener("click",ev=>{const a=ev.target.closest("a[data-q]");if(a)ouvrirQuete(a.dataset.q)})}
   let m=null;try{m=localStorage.getItem("carnet")}catch(_){}
   montrer(m);

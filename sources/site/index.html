@@ -723,7 +723,7 @@ function addArt(n,read){const list=ART[n];if(!list)return;
 function parcoursHtml(n){
   const p=D.parcours&&D.parcours[n];if(!p)return"";
   const q=p.quetes.map((x,i)=>(x.groupe?`<li class="grp"><h3>${esc(x.groupe)}</h3></li>`:"")+`<li id="q-${n}-${i}"><h3><span class="qn">${i+1}</span>${esc(x.nom)} <small>niv. ${esc(x.niv)}</small></h3><p>${esc(x.texte)}</p></li>`).join("");
-  return `<details class="parcours"><summary><b>Le parcours détaillé, quête par quête</b><span>${p.quetes.length} quêtes · facultatif, contient des spoilers</span></summary><p class="pi">${esc(p.intro)}</p><ol>${q}</ol><p class="ps">Récit écrit d'après les objectifs des quêtes du jeu (données DofusDB). Les textes du jeu appartiennent à Ankama.</p></details>`;
+  return `<details class="parcours"><summary><b>Le parcours détaillé, quête par quête</b><span>${p.quetes.length} quêtes · facultatif, contient des spoilers</span></summary><p class="pi">${esc(p.intro)}</p><ol>${q}</ol><p class="ps"><a href="#quetes">Toutes les suites de quêtes, dans l'ordre du jeu</a> · Récit écrit d'après les objectifs des quêtes du jeu (données DofusDB). Les textes du jeu appartiennent à Ankama.</p></details>`;
 }
 // Page « Quêtes » : toutes les suites de quêtes du parcours, avec une recherche.
 let quetesPret=false;
@@ -742,7 +742,7 @@ function showQuetes(){
   const ordre=D.ordre_quetes||[],rang=c=>{const i=ordre.indexOf(c.nom);return i<0?999:i};
   chaines.sort((a,b)=>rang(a)-rang(b));
   const list=document.getElementById("qlist"),inp=document.getElementById("qq"),cnt=document.getElementById("qcount");
-  list.innerHTML=chaines.map((ch,i)=>`<details class="chaine card" data-i="${i}"><summary><b>${esc(ch.nom)}</b><span>Chapitre ${ch.c.roman} · ${ch.qs.length} quête${ch.qs.length>1?"s":""} · niv. ${esc(ch.qs[0].q.niv.split(" ")[0])} à ${esc(ch.qs[ch.qs.length-1].q.niv.split(" ").pop())}</span></summary><ol>${ch.qs.map((x,j)=>`<li data-j="${j}"><a href="#ch-${ch.c.n}" data-q="${x.id}"><span class="qn">${j+1}</span><b>${esc(x.q.nom)}</b> <small>niv. ${esc(x.q.niv)}</small></a></li>`).join("")}</ol></details>`).join("");
+  list.innerHTML=chaines.map((ch,i)=>`<details class="chaine card" data-i="${i}"><summary><b>${esc(ch.nom)}</b><span>Chapitre ${ch.c.roman} · ${ch.qs.length} quête${ch.qs.length>1?"s":""} · ${(()=>{const l=ch.qs.flatMap(x=>(x.q.niv.match(/\d+/g)||[]).map(Number)),a=Math.min(...l),b=Math.max(...l);return a===b?"niv. "+a:"niv. "+a+" à "+b})()}</span></summary><ol>${ch.qs.map((x,j)=>`<li data-j="${j}"><a href="#ch-${ch.c.n}" data-q="${x.id}"><span class="qn">${j+1}</span><b>${esc(x.q.nom)}</b> <small>niv. ${esc(x.q.niv)}</small></a></li>`).join("")}</ol></details>`).join("");
   chaines.forEach(ch=>ch.t=norm(ch.nom+" "+ch.c.title));
   list.addEventListener("click",e=>{const a=e.target.closest("a[data-q]");if(a)ouvrirQuete(a.dataset.q)});
   const total=chaines.reduce((s,c)=>s+c.qs.length,0);
@@ -874,16 +874,19 @@ function buildSearch(){
   const plain=flat.map(c=>{tmp.innerHTML=c.html.replace(/<[^>]+>/g," ");const t=(c.title+" "+tmp.textContent).replace(/\s+/g," ");return {c,t,n:norm1(t)}});
   const lier=(q,res)=>{
   // Quêtes du parcours détaillé : on les trouve par leur nom ou par un PNJ, un lieu cité dans le récit.
-  const quests=[];Object.entries(D.parcours||{}).forEach(([n,p])=>{const c=flat.find(x=>x.n===+n);if(c)p.quetes.forEach((x,k)=>{const t=x.nom+" · "+x.texte;quests.push({c,k,nom:x.nom,t,n:norm1(t)})})});
-  res.addEventListener("click",e=>{const a=e.target.closest("a[data-q]");if(!a)return;const id=a.dataset.q;
+  const quests=[],suites={};Object.entries(D.parcours||{}).forEach(([n,p])=>{const c=flat.find(x=>x.n===+n);let g=c&&c.title;if(c)p.quetes.forEach((x,k)=>{if(x.groupe)g=x.groupe;const t=x.nom+" · "+x.texte;quests.push({c,k,g,nom:x.nom,t,n:norm1(t)});(suites[g]=suites[g]||{g,c,nb:0,n:norm(g)}).nb++})});
+  res.addEventListener("click",e=>{const s=e.target.closest("a[data-suite]");if(s){const v=s.dataset.suite;setTimeout(()=>{const i=document.getElementById("qq");i.value=v;i.dispatchEvent(new Event("input"))},80);return}
+    const a=e.target.closest("a[data-q]");if(!a)return;const id=a.dataset.q;
     ouvrirQuete(id)});
   q.addEventListener("input",()=>{
     const v=norm(q.value.trim());if(v.length<3){res.innerHTML="";return}
     const hits=plain.map(p=>{const i=p.n.indexOf(v);return i<0?null:{p,i}}).filter(Boolean);
     const qh=quests.map(x=>{const i=x.n.indexOf(v);return i<0?null:{x,i}}).filter(Boolean).sort((a,b)=>(a.i<a.x.nom.length?0:1)-(b.i<b.x.nom.length?0:1));
-    const qhtml=qh.slice(0,8).map(({x,i})=>{const a=Math.max(0,i-60),s=x.t.slice(a,i+v.length+80),j=i-a;
-      return `<a href="#ch-${x.c.n}" data-q="q-${x.c.n}-${x.k}"><b>Quête</b> ${esc(x.nom)}<small>Parcours détaillé, chapitre ${x.c.roman} · …${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+v.length))}</mark>${esc(s.slice(j+v.length))}…</small></a>`}).join("")+(qh.length>8?`<p class="note">${qh.length-8} autres quêtes contiennent ce mot.</p>`:"");
-    if(!hits.length&&qh.length){res.innerHTML=qhtml;return}
+    let qhtml=qh.slice(0,8).map(({x,i})=>{const a=Math.max(0,i-60),s=x.t.slice(a,i+v.length+80),j=i-a;
+      return `<a href="#ch-${x.c.n}" data-q="q-${x.c.n}-${x.k}"><b>Quête</b> ${esc(x.nom)}<small>${esc(x.g)}, chapitre ${x.c.roman} · …${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+v.length))}</mark>${esc(s.slice(j+v.length))}…</small></a>`}).join("")+(qh.length>8?`<p class="note">${qh.length-8} autres quêtes contiennent ce mot.</p>`:"");
+    const sh=Object.values(suites).filter(x=>x.n.includes(v)).map(x=>`<a href="#quetes" data-suite="${esc(x.g)}"><b>Suite de quêtes</b> ${esc(x.g)}<small>${x.nb} quête${x.nb>1?"s":""}, chapitre ${x.c.roman} · voir toute la suite, dans l'ordre</small></a>`).join("");
+    qhtml=sh+qhtml;
+    if(!hits.length&&qh.length+sh.length){res.innerHTML=qhtml;return}
     res.innerHTML=qhtml+(hits.length?hits.slice(0,12).map(({p,i})=>{const a=Math.max(0,i-70),s=p.t.slice(a,i+v.length+90);
       const j=i-a;return `<a href="#ch-${p.c.n}"><b>${p.c.roman}.</b> ${esc(p.c.title)}<small>…${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+v.length))}</mark>${esc(s.slice(j+v.length))}…</small></a>`}).join("")+(hits.length>12?`<p class="note">${hits.length-12} autres chapitres contiennent ce mot.</p>`:"")
       :`<p class="note">Aucun chapitre ne contient « ${esc(q.value)} ».</p>`);

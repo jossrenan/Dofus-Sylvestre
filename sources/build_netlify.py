@@ -8,6 +8,8 @@ Les images du jeu ne sont pas copiées : la page en ligne les lit chez DofusDB.
 Lancer après sources/build_site.py.
 """
 
+import re
+import json
 import shutil
 import time
 from pathlib import Path
@@ -68,6 +70,12 @@ def main():
     site = site.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
     site = site.replace('href="prototype-ocr/"', 'href="../"')
     (OUT / "lore" / "index.html").write_text(with_sw(with_date(site), "../"), encoding="utf-8", newline="\n")
+    # Fiches des personnages (carte du lore) pour la page des voix : qui parle, sans spoiler.
+    m = re.search(r"const FICHES=(\{.*?\}\});", site, re.S)
+    fiches = json.loads(re.sub(r'([{,]\s*)(q|t|ch|img|fan):', r'\1"\2":', m.group(1)))
+    for k in ("Le héros", "Médoroziam"):   # le héros n'est pas un PNJ ; l'image de Médoroziam dévoile le Dark Vlad
+        fiches.pop(k, None)
+    (OUT / "fiches.json").write_text(json.dumps(fiches, ensure_ascii=False), encoding="utf-8", newline="\n")
     # Anciennes adresses (favoris, liens partagés) : redirigées vers l'accueil.
     (OUT / "_redirects").write_text("/prototype-ocr/*  /:splat  301\n", encoding="utf-8", newline="\n")
     # GitHub Pages n'a pas de redirections : une petite page renvoie vers l'accueil.

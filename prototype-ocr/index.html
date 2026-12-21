@@ -164,6 +164,9 @@ a{text-underline-offset:.18em}
 .card > p.intro{color:var(--mute);margin-top:-.2em}
 .prog{margin:.7em 0 .2em}
 .prog-top{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
+.npc-fiche{display:flex;gap:12px;align-items:center;margin:6px 0 10px;padding:10px 12px;border:1px solid #c9a24a45;border-radius:12px;background:#151c26}
+.npc-fiche[hidden]{display:none}.npc-fiche img{width:56px;height:56px;object-fit:contain;flex:none}
+.npc-fiche div{display:flex;flex-direction:column;gap:2px;font-size:14.5px}.npc-fiche b{color:var(--gold2)}.npc-fiche a{font-size:13.5px}
 .prog-top #dlgWho{color:var(--gold2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prog-top #dlgPos{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 .prog .bar{height:7px;border-radius:99px;background:#ffffff17;overflow:hidden}
@@ -195,6 +198,7 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
       <label class="opt"><input type="checkbox" id="tts" checked> Lire à voix haute</label>
     </div>
     <p id="npcInfo" class="stats" aria-live="polite"></p>
+    <div id="npcFiche" class="npc-fiche" hidden></div>
     <div id="dlgProg" class="prog" hidden>
       <div class="prog-top"><span id="dlgWho"></span><span id="dlgPos"></span></div>
       <div class="bar" role="progressbar" aria-label="Avancement du dialogue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
@@ -214,7 +218,7 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
 <section class="etapes" aria-labelledby="h-etapes"><div class="wrap">
   <h2 id="h-etapes">Comment faire</h2>
   <ol class="stepper">
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><b>Téléchargez les voix</b>, une seule fois : bouton « Télécharger les voix » juste en dessous (77 Mo).</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><b>Téléchargez les voix</b> une seule fois, avec le bouton « Télécharger les voix » plus bas (77 Mo).</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg><b>Lancez Dofus</b> et connectez-vous à votre personnage.</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg><b>Cliquez sur « Surveiller la fenêtre Dofus »</b> choisissez la fenêtre du jeu, puis <strong>Partager</strong>. La page ne voit que cette fenêtre, jamais votre écran entier.</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 10.5h7"/></svg><b>Parlez à un PNJ.</b> La bulle est lue à voix haute, avec une voix propre au personnage.</li>
@@ -892,6 +896,7 @@ async function tick() {
         if (speaker && info?.pnj) applyGameProfile(speaker, info.pnj);
         $("npcInfo").textContent = (speaker ? `Personnage : ${speaker}` : "Personnage non reconnu : voix tirée au hasard.") +
           (info?.message ? " · texte exact du jeu." : "");
+        showFiche(name);
       }
       if (speakDialogue(text, false, speaker)) {
         keepCapture(frame, z, data.text, speaker);
@@ -1925,6 +1930,7 @@ $("overlayOn").addEventListener("click", openOverlay);
 // à poser où l'on veut sur le jeu : qui parle, la phrase lue, la file, et les boutons Pause, Passer, Vider.
 let overlay = null;
 const OVERLAY_CSS = `
+  #fiche{padding:0 10px;color:#e8c97a;font-size:12px;font-style:italic}#fiche:empty{display:none}
   body{margin:0;font:13px/1.35 Inter,system-ui,sans-serif;background:#15110b;color:#f3e7cf;display:flex;flex-direction:column;height:100vh}
   header{display:flex;gap:6px;align-items:center;padding:6px 8px;background:#221a10;border-bottom:1px solid #4a3a20}
   #who{font-weight:700;color:#f6d27a;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1949,13 +1955,38 @@ async function openOverlay() {
   d.title = "Voix des PNJ";
   const st = d.createElement("style"); st.textContent = OVERLAY_CSS; d.head.append(st);
   d.body.innerHTML = `<header><span id="who">—</span><span id="state"></span></header><div id="bar"><i></i></div>
-    <div id="txt" aria-live="polite"></div>
+    <div id="fiche"></div><div id="txt" aria-live="polite"></div>
     <footer><button id="p" type="button">Pause</button><button id="s" type="button">Passer</button><button id="c" type="button">Vider (0)</button></footer>`;
   d.getElementById("p").onclick = togglePause;
   d.getElementById("s").onclick = stopCurrent;
   d.getElementById("c").onclick = clearQueue;
   overlay.addEventListener("pagehide", () => { overlay = null; });
   overlayUpdate();
+}
+
+// Fiche du PNJ : quand un personnage du lore parle, qui il est en une phrase, sans spoiler, et un lien vers son chapitre.
+// Fiches tirées de la carte des personnages du lore (fiches.json, écrit à la construction du site).
+let FICHES_PNJ = null, ficheCourante = "";
+fetch("./fiches.json").then(r => r.ok ? r.json() : {}).then(j => { FICHES_PNJ = j; }).catch(() => { FICHES_PNJ = {}; });
+const plier = t => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, "'").trim();
+function ficheDe(nom) {
+  if (!FICHES_PNJ || !nom) return null;
+  const n = plier(nom);
+  for (const [k, f] of Object.entries(FICHES_PNJ)) { const c = plier(f.t || k); if (n === c || n === plier(k)) return { nom: f.t || k, ...f }; }
+  return null;
+}
+function showFiche(nom) {
+  const f = ficheDe(nom), box = $("npcFiche");
+  ficheCourante = f ? f.nom : "";
+  if (!f) { box.hidden = true; overlayFiche(); return; }
+  box.innerHTML = (f.img ? `<img src="https://api.dofusdb.fr/img/monsters/${f.img[0]}.png" alt="" loading="lazy" onerror="this.remove()">` : "") +
+    `<div><b>${f.nom}</b><span>${f.q}</span><a href="lore/#ch-${f.ch}" target="_blank" rel="noopener">Son histoire dans le lore</a></div>`;
+  box.hidden = false; overlayFiche(f);
+}
+function overlayFiche(f) {
+  if (!overlay || overlay.closed) return;
+  const el = overlay.document.getElementById("fiche");
+  if (el) el.textContent = f ? f.q : "";
 }
 function overlayUpdate() {
   if (!overlay || overlay.closed) return;

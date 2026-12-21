@@ -286,7 +286,16 @@ figure.dg figcaption{font-size:15px;color:var(--mute);margin-top:10px;text-align
 .pn a small{display:block;color:var(--teal);font-size:14px;font-weight:600}.pn a b{font-family:var(--serif);color:var(--gold)}
 .pn .nx{text-align:end}.pn .empty{visibility:hidden}
 .mtoc{display:none}
-.qwrap{max-width:860px;margin:0 auto}.qwrap .srch{margin:8px 0 6px}#qlist{display:grid;gap:10px;margin-top:10px}
+.qwrap{max-width:860px;margin:0 auto}
+.etapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:14px 0 18px}
+.etapes button{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;text-align:left;padding:10px 12px;min-height:56px;border-radius:12px;border:1px solid #3a4558;background:#0f141b;color:var(--ink);font:inherit;cursor:pointer}
+.etapes button small{grid-column:2;color:var(--mute);font-size:.8em}.etapes button .qn{grid-row:span 2;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--goldd);color:var(--gold);font-size:.8em}
+.etapes button[aria-selected=true]{border-color:var(--gold);background:#c9a24a1f}.etapes button[aria-selected=true] b{color:var(--gold2)}
+.etapes button:disabled{opacity:.5;cursor:default}
+.cintro{font-size:1.08em;line-height:1.6;margin:0 0 14px}.cq{display:grid;gap:10px}
+.cq summary{cursor:pointer;padding:14px 16px;font-family:var(--serif);color:var(--gold2);font-size:1.08em;min-height:44px}.cq details>div{padding:0 16px 14px}.cq p{margin:.4em 0;line-height:1.6}
+.cl{font-size:.9em;color:var(--mute)}.cl a{color:var(--gold2)}
+.retenir{margin-top:18px;padding:14px 18px;border-left:3px solid var(--gold)}.retenir h2{font-family:var(--serif);color:var(--gold2);font-size:1.15em;margin:0 0 6px}.retenir li{margin:.3em 0;line-height:1.5}.qwrap .srch{margin:8px 0 6px}#qlist{display:grid;gap:10px;margin-top:10px}
 .chaine summary{cursor:pointer;padding:12px 16px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.chaine summary b{font-family:var(--serif);color:var(--gold2)}.chaine summary span{font-size:.85em;color:var(--mute)}
 .chaine ol{list-style:none;margin:0;padding:0 12px 12px}.chaine li a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:8px 6px;border-radius:8px;color:var(--ink);text-decoration:none;min-height:44px}
 .chaine li a:hover,.chaine li a:focus-visible{background:var(--slate2)}.chaine li a small{color:var(--mute)}.chaine li.hit a b{color:var(--gold)}
@@ -339,7 +348,7 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 
 <a class="skip" href="#app">Aller au contenu</a>
 <header class="top"><div class="wrap"><a class="brand" href="#accueil" aria-label="Le chemin du Dofus Sylvestre, accueil"><i class="egg" data-dofus="sylv" style="--c:#7fd14f" aria-hidden="true"></i><b>Le chemin du Dofus Sylvestre</b></a>
-<nav><a href="#accueil" data-v="accueil">Accueil</a><a href="#carte" data-v="carte">Carte</a><a href="#frise" data-v="frise">Frise</a><a href="#personnages" data-v="personnages">Personnages</a><a href="#quetes" data-v="quetes">Quêtes</a><a href="#ch-2" data-v="ch">Chapitres</a><a class="vx" href="../../prototype-ocr/" data-voix>Voix des PNJ</a></nav><button class="gbtn" id="gbtn" type="button" aria-expanded="false" aria-controls="gsearch" title="Rechercher (touche /)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Rechercher</span></button></div><div id="bar"></div><div class="gsearch" id="gsearch" hidden><div class="gin"><label class="srch"><span class="sr">Rechercher dans le lore</span><input id="gq" type="search" placeholder="Une quête, un PNJ, un lieu, un Dofus…" autocomplete="off"></label><div id="gres" class="res" aria-live="polite"></div></div></div></header>
+<nav><a href="#accueil" data-v="accueil">Accueil</a><a href="#carnet" data-v="carnet">Carnet de route</a><a href="#carte" data-v="carte">Carte</a><a href="#frise" data-v="frise">Frise</a><a href="#personnages" data-v="personnages">Personnages</a><a href="#quetes" data-v="quetes">Quêtes</a><a href="#ch-2" data-v="ch">Chapitres</a><a class="vx" href="../../prototype-ocr/" data-voix>Voix des PNJ</a></nav><button class="gbtn" id="gbtn" type="button" aria-expanded="false" aria-controls="gsearch" title="Rechercher (touche /)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Rechercher</span></button></div><div id="bar"></div><div class="gsearch" id="gsearch" hidden><div class="gin"><label class="srch"><span class="sr">Rechercher dans le lore</span><input id="gq" type="search" placeholder="Une quête, un PNJ, un lieu, un Dofus…" autocomplete="off"></label><div id="gres" class="res" aria-live="polite"></div></div></div></header>
 
 <main id="app">
 <section id="v-accueil" class="view">
@@ -383,6 +392,7 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 <ul class="list">
 <li><a href="#frise"><i class="shield"></i><span><b>La frise du Krosmoz</b><small>22 événements, de l'aube du Krosmoz à l'ère de Waven</small></span></a></li>
 <li><a href="#carte"><i class="shield"></i><span><b>La carte du Monde des Douze</b><small>18 lieux du récit sur la vraie carte du jeu</small></span></a></li>
+<li><a href="#carnet"><i class="shield"></i><span><b>Le carnet de route</b><small>Tu débutes ? Choisis où tu en es : les réponses aux questions que tu te poses, sans spoiler</small></span></a></li>
 <li><a href="#quetes"><i class="shield"></i><span><b>Les quêtes, une par une</b><small>Retrouver une quête ou une suite de quêtes, et ce que le héros y a fait</small></span></a></li>
 <li><a href="#personnages"><i class="shield"></i><span><b>Les personnages</b><small>Une cinquantaine de noms rangés par famille</small></span></a></li>
 <li><a href="../../prototype-ocr/" data-voix><i class="shield"></i><span><b>Les voix des PNJ</b><small>En jeu, les bulles de dialogue lues à voix haute, une voix par personnage</small></span></a></li>
@@ -418,6 +428,12 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 <div class="sechead"><p class="kick">Les 42 chapitres</p><h2 class="title">Le sommaire complet</h2></div><div class="parts" id="parts"></div></div></div>
 </section>
 
+<section id="v-carnet" class="view" hidden><div class="band"><div class="qwrap">
+<header class="banner"><div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><p class="kick">Pour accompagner ta partie</p><h1 class="title">Le carnet de route</h1>
+<p class="meta">Choisis où tu en es dans le jeu : tu trouveras les questions que tu te poses à ce moment-là, avec des réponses courtes. Rien n'est dévoilé au-delà de ton étape.</p></header>
+<div class="etapes" id="etapes" role="tablist" aria-label="Où en es-tu dans le jeu ?"></div>
+<div id="etape"></div>
+</div></div></section>
 <section id="v-quetes" class="view" hidden><div class="band"><div class="qwrap">
 <header class="banner"><div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><p class="kick">Parcours détaillé</p><h1 class="title">Les quêtes, une par une</h1>
 <p class="meta">Les quêtes de l'aventure principale, rangées par suite de quêtes, dans l'ordre où le jeu les débloque. Cherchez une quête, un PNJ ou un lieu, puis touchez une quête pour lire ce que le héros y a fait. Attention, spoilers.</p></header>
@@ -725,6 +741,25 @@ function parcoursHtml(n){
   const q=p.quetes.map((x,i)=>(x.groupe?`<li class="grp"><h3>${esc(x.groupe)}</h3></li>`:"")+`<li id="q-${n}-${i}"><h3><span class="qn">${i+1}</span>${esc(x.nom)} <small>niv. ${esc(x.niv)}</small></h3><p>${esc(x.texte)}</p></li>`).join("");
   return `<details class="parcours"><summary><b>Le parcours détaillé, quête par quête</b><span>${p.quetes.length} quêtes · facultatif, contient des spoilers</span></summary><p class="pi">${esc(p.intro)}</p><ol>${q}</ol><p class="ps"><a href="#quetes">Toutes les suites de quêtes, dans l'ordre du jeu</a> · Récit écrit d'après les objectifs des quêtes du jeu (données DofusDB). Les textes du jeu appartiennent à Ankama.</p></details>`;
 }
+// Carnet de route : le lore à l'étape où en est le joueur, en questions courtes et repliées.
+let carnetPret=false;
+function showCarnet(){
+  const E=D.carnet||[],bar=document.getElementById("etapes"),box=document.getElementById("etape");
+  const lien=l=>{const c=flat.find(x=>x.n===(l[0]==="ch"?l[1]:+l[1].split("-")[1]));if(!c)return"";
+    return l[0]==="ch"?`<a href="#ch-${c.n}">Chapitre ${c.roman} : ${esc(l[2])}</a>`:`<a href="#ch-${c.n}" data-q="${l[1]}">${esc(l[2])}</a>`};
+  const montrer=id=>{
+    const e=E.find(x=>x.id===id&&!x.bientot)||E[0];try{localStorage.setItem("carnet",e.id)}catch(_){}
+    bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===e.id));
+    const i=E.indexOf(e),suite=E[i+1];
+    box.innerHTML=`<p class="cintro">${esc(e.intro)}</p><div class="cq">${e.questions.map((x,k)=>`<details class="card"${k?"":" open"}><summary>${esc(x.q)}</summary><div><p>${esc(x.r)}</p>${(x.liens||[]).length?`<p class="cl">Pour en savoir plus : ${x.liens.map(lien).filter(Boolean).join(" · ")}</p>`:""}</div></details>`).join("")}</div>`+
+      `<aside class="retenir card"><h2>Ce que tu sais maintenant</h2><ul>${e.retenir.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${suite?`<p class="cl">Étape suivante : <b>${esc(suite.titre)}</b>${suite.bientot?" (bientôt)":""}</p>`:""}</aside>`};
+  if(!carnetPret){carnetPret=true;
+    bar.innerHTML=E.map((e,i)=>`<button type="button" role="tab" data-id="${e.id}"${e.bientot?" disabled":""}><span class="qn">${i+1}</span><b>${esc(e.titre)}</b><small>${e.bientot?"Bientôt":esc(e.sous)}</small></button>`).join("");
+    bar.addEventListener("click",ev=>{const b=ev.target.closest("button:not([disabled])");if(b)montrer(b.dataset.id)});
+    box.addEventListener("click",ev=>{const a=ev.target.closest("a[data-q]");if(a)ouvrirQuete(a.dataset.q)})}
+  let m=null;try{m=localStorage.getItem("carnet")}catch(_){}
+  montrer(m);
+}
 // Page « Quêtes » : toutes les suites de quêtes du parcours, avec une recherche.
 let quetesPret=false;
 function ouvrirQuete(id){setTimeout(()=>{const d=document.querySelector(".parcours"),li=document.getElementById(id);if(d&&li){d.open=true;li.classList.add("vu");li.scrollIntoView({block:"start"})}},60)}
@@ -990,7 +1025,7 @@ async function showPersos(){
 
 function route(v){
   const h=v||location.hash.slice(1)||"accueil";
-  let view=h.startsWith("ch-")?"ch":(["frise","personnages","quetes"].includes(h)?h:"accueil");
+  let view=h.startsWith("ch-")?"ch":(["frise","personnages","quetes","carnet"].includes(h)?h:"accueil");
   document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+view);
   document.querySelectorAll(".top a[data-v]").forEach(a=>a.toggleAttribute("aria-current",a.dataset.v===(h==="carte"?"carte":view)));
   {const cur=document.querySelector(".top nav a[aria-current]"),nav=cur&&cur.parentElement;   // mobile : l'onglet actif reste visible
@@ -998,6 +1033,7 @@ function route(v){
   if(view!=="ch")document.getElementById("bar").style.width="0";
   if(view==="personnages"){window.scrollTo(0,0);showPersos()}
   if(view==="quetes")showQuetes();
+  if(view==="carnet")showCarnet();
   if(view==="ch")showChapter(parseInt(h.slice(3),10));
   else if(h==="carte"){document.getElementById("carte-band").scrollIntoView();if(pendingPlace){window.pickPlace(pendingPlace);pendingPlace=null}}
   else window.scrollTo(0,0);

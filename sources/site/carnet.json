@@ -1,0 +1,55 @@
+{
+ "_note": "Carnet de route : le lore raconté à l'étape où en est le joueur, sous forme de questions courtes. Rien n'est dévoilé au-delà de l'étape choisie. Textes réécrits, jamais recopiés d'Ankama.",
+ "etapes": [
+  {
+   "id": "astrub",
+   "titre": "J'arrive à Astrub",
+   "sous": "Tes premiers pas, les premières quêtes de la ville",
+   "intro": "Tu viens de quitter Incarnam et tu découvres Astrub. On te parle déjà de Dofus, de dragons et d'un drôle d'écureuil. Voici les réponses aux questions que tu te poses sans doute, sans rien dévoiler de la suite.",
+   "questions": [
+    {
+     "q": "D'où je viens, au juste ?",
+     "r": "D'Incarnam, la terre céleste où naissent les héros. C'est là que ton personnage apprend les bases avant de descendre sur le Monde des Douze. Tu y reviendras plus tard, et pas seulement pour te promener.",
+     "liens": [["ch", 2, "Incarnam et le dragon qui la porte"]]
+    },
+    {
+     "q": "Astrub, c'est quoi ?",
+     "r": "Une ville bâtie par des mercenaires. Avec le temps, beaucoup sont devenus marchands et artisans, et c'est le Conseil d'Astrub, dirigé par Fallanster, qui défend leurs intérêts. Chaque classe y a un représentant, sauf les Roublards, qui en sont exclus. La conseillère Archie, à la Tour du Conseil, accueille les nouveaux venus.",
+     "liens": [["ch", 42, "Astrub, la cité des mercenaires"], ["q", "q-42-0", "Quête : Les principes d'Archie m'aident"]]
+    },
+    {
+     "q": "C'est quoi, un Dofus ?",
+     "r": "Dans la langue des dragons, « Dofus » veut dire « œuf de dragon ». Un dragon pond quand il aime, et offre son œuf à l'être aimé. Six de ces œufs, nés de très grands dragons, sont appelés les Dofus primordiaux : on dit que leur pulsation répand l'harmonie sur le monde.",
+     "liens": [["ch", 1, "Les dragons et la naissance des Dofus"]]
+    },
+    {
+     "q": "Pourquoi tout le monde en veut ?",
+     "r": "Parce qu'ils sont rares et très puissants, et que les réunir est le rêve de tout aventurier. À Astrub, c'est même devenu un commerce : ta première mission consiste à démasquer un trafiquant de faux Dofus. Archie, elle, t'a tout de suite reconnu : un apprenti héros en quête des Dofus.",
+     "liens": [["q", "q-42-1", "Quête : On marche sur des œufs"]]
+    },
+    {
+     "q": "Qui est cet écureuil gris ?",
+     "r": "Tu l'as libéré dans les mines, où les Sidoas l'obligeaient à souffler son feu dans leur machine. Sous ses airs d'écureuil, c'est un dragon : Rathrosk, le dragon gris. Les archives de la ville racontent qu'il a protégé Astrub pendant plusieurs guerres, il y a très longtemps, aux côtés du chevalier de l'automne. C'est aussi lui qui a créé le Dofus Argenté.",
+     "liens": [["q", "q-42-3", "Quête : Ça sent le gaz"], ["q", "q-42-8", "Quête : Légende d'automne"]]
+    },
+    {
+     "q": "Et ensuite, je vais où ?",
+     "r": "Fallanster finit par te confier un message pour la Daimya de Pandala, l'île voisine. Il te parle aussi d'un lieu sacré de l'île, lié à la légende des six Dofus. C'est là que commence vraiment ta quête.",
+     "liens": [["q", "q-8-0", "Quête : Le réceptacle des Dofus"]]
+    }
+   ],
+   "retenir": [
+    "Tu es un jeune héros, né à Incarnam, arrivé à Astrub, la cité des mercenaires.",
+    "Les Dofus sont des œufs de dragon ; les six primordiaux sont les plus précieux, et tout le monde les cherche.",
+    "Le petit écureuil gris que tu as libéré est un dragon, Rathrosk, ancien protecteur d'Astrub."
+   ]
+  },
+  {"id": "pandala", "titre": "Le réceptacle des Dofus", "sous": "Pandala, Surivitna, puis Mériana", "bientot": true},
+  {"id": "six", "titre": "La quête des six Dofus", "sous": "Émeraude, Ocre, Turquoise, Pourpre, Ébène, Ivoire", "bientot": true},
+  {"id": "feu", "titre": "Le Feu primordial", "sous": "Les six Dofus réunis", "bientot": true},
+  {"id": "elio", "titre": "L'Éliocalypse", "sous": "Les anomalies, la prophétie et les Cavaliers", "bientot": true},
+  {"id": "cauchemar", "titre": "Le Cauchemar et la Fratrie", "sous": "Les Ravageurs, les tours, l'Atoll", "bientot": true},
+  {"id": "prologue", "titre": "Le Prologue", "sous": "Le Dieu mort et la Reine cornue", "bientot": true},
+  {"id": "valonia", "titre": "Valonia et le Sylvestre", "sous": "La lance, le roi et l'arbre", "bientot": true}
+ ]
+}

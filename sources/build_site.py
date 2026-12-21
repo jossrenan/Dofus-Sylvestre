@@ -14,6 +14,8 @@ content = json.loads((ROOT / "sources/site/content.json").read_text(encoding="ut
 parcours = json.loads((ROOT / "sources/site/parcours.json").read_text(encoding="utf-8"))
 content["parcours"] = {k: v for k, v in parcours.items() if not k.startswith("_") and k != "ordre"}
 content["ordre_quetes"] = parcours.get("ordre", [])
+# Carnet de route : le lore à l'étape où en est le joueur
+content["carnet"] = json.loads((ROOT / "sources/site/carnet.json").read_text(encoding="utf-8"))["etapes"]
 
 FETCH = 'fetch("content.json").then(r=>r.json()).then(d=>{'
 assert page.count(FETCH) == 1, "chargement du contenu introuvable dans la page"

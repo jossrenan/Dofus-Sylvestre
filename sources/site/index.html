@@ -317,6 +317,7 @@ figure.dg figcaption{font-size:15px;color:var(--mute);margin-top:10px;text-align
 .fiche{margin-top:18px;padding:clamp(16px,2.2vw,24px)}
 .fiche-tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-bottom:10px}
 .fiche-tete h2{margin:0;font-size:20px}
+.fiche-ou{margin-top:10px;font-size:.93em;line-height:1.55}.fiche-ou p{margin:.45em 0}.fiche-ou b{color:var(--gold2);font-weight:600}.fiche-ou a{color:var(--ink)}
 .fiche-choix{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:15px}
 .fiche-choix select{min-height:44px;max-width:62vw;background:#11161e;color:var(--ink);border:1px solid #c9a24a70;border-radius:10px;padding:6px 10px;font:inherit}
 .fiche-corps{display:flex;gap:18px;align-items:center}
@@ -348,7 +349,7 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 
 <a class="skip" href="#app">Aller au contenu</a>
 <header class="top"><div class="wrap"><a class="brand" href="#accueil" aria-label="Le chemin du Dofus Sylvestre, accueil"><i class="egg" data-dofus="sylv" style="--c:#7fd14f" aria-hidden="true"></i><b>Le chemin du Dofus Sylvestre</b></a>
-<nav><a href="#accueil" data-v="accueil">Accueil</a><a href="#carnet" data-v="carnet">Carnet de route</a><a href="#carte" data-v="carte">Carte</a><a href="#frise" data-v="frise">Frise</a><a href="#personnages" data-v="personnages">Personnages</a><a href="#quetes" data-v="quetes">Quêtes</a><a href="#ch-2" data-v="ch">Chapitres</a><a class="vx" href="../../prototype-ocr/" data-voix>Voix des PNJ</a></nav><button class="gbtn" id="gbtn" type="button" aria-expanded="false" aria-controls="gsearch" title="Rechercher (touche /)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Rechercher</span></button></div><div id="bar"></div><div class="gsearch" id="gsearch" hidden><div class="gin"><label class="srch"><span class="sr">Rechercher dans le lore</span><input id="gq" type="search" placeholder="Une quête, un PNJ, un lieu, un Dofus…" autocomplete="off"></label><div id="gres" class="res" aria-live="polite"></div></div></div></header>
+<nav><a href="#accueil" data-v="accueil">Accueil</a><a href="#carnet" data-v="carnet">Carnet de route</a><a href="#personnages" data-v="personnages">Personnages</a><a href="#quetes" data-v="quetes">Quêtes</a><a href="#ch-2" data-v="ch">Chapitres</a><a class="vx" href="../../prototype-ocr/" data-voix>Voix des PNJ</a></nav><button class="gbtn" id="gbtn" type="button" aria-expanded="false" aria-controls="gsearch" title="Rechercher (touche /)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Rechercher</span></button></div><div id="bar"></div><div class="gsearch" id="gsearch" hidden><div class="gin"><label class="srch"><span class="sr">Rechercher dans le lore</span><input id="gq" type="search" placeholder="Une quête, un PNJ, un lieu, un Dofus…" autocomplete="off"></label><div id="gres" class="res" aria-live="polite"></div></div></div></header>
 
 <main id="app">
 <section id="v-accueil" class="view">
@@ -452,7 +453,7 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 
 <section id="v-personnages" class="view" hidden><div class="band"><div class="mmwrap">
 <header class="banner"><div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><p class="kick">Généalogies et alliances</p><h1 class="title">La carte des personnages</h1>
-<p class="meta">Touchez un nom pour déplier ou replier sa branche ; les numéros mènent au chapitre. Faites glisser et pincez pour vous déplacer.</p></header>
+<p class="meta">Touchez un nom : sa fiche s'affiche juste en dessous, et sa branche se déplie. Faites glisser et pincez pour vous déplacer.</p></header>
 <div class="mmbox card"><svg id="mm" aria-label="Carte mentale des personnages"></svg><div class="zoom" role="group" aria-label="Zoom de la carte des personnages"><button id="mmin" aria-label="Zoomer">+</button><button id="mmout" aria-label="Dézoomer">−</button><button id="mmfit" aria-label="Tout afficher">⤢</button></div></div>
 <p id="mmerr" class="note" hidden>La carte n'a pas pu se charger. Vérifiez la connexion puis rechargez la page.</p>
 <section class="fiche card" aria-labelledby="fiche-titre">
@@ -996,12 +997,31 @@ const foldTxt=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
 // Texte d'un nom de la carte -> fiche : le nom commence par une clé ; sinon (« porte Incarnam »…) la fiche du parent.
 function ficheKey(txt){const t=foldTxt(txt.replace(/\(.*?\)/g,""));let best="";
   for(const k in FICHES){const f=foldTxt(k);if((t===f||t.startsWith(f+",")||t.startsWith(f+" ")||t.startsWith(f))&&k.length>best.length)best=k}return best}
+const FICHE_CH={};
+// Où retrouver ce personnage : chapitres (carte), questions du carnet de route (sans « fin de branche »), quêtes du parcours.
+function ficheRenvois(k,nom){
+  const n=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const mot=n(nom.replace(/^(les?|la|l') ?/i,"").split(/[,(]/)[0].trim());if(mot.length<3)return"";
+  const re=new RegExp("(^|[^a-z])"+mot.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^a-z]|$)");
+  const chs=[...new Set([FICHES[k].ch,...(FICHE_CH[k]||[])])].map(c=>flat.find(x=>x.n===c)).filter(Boolean).sort((a,b)=>flat.indexOf(a)-flat.indexOf(b));
+  const cq=[];(D.carnet||[]).forEach((e,i)=>(e.questions||[]).forEach(q=>{if(!q.sp&&re.test(n(q.q+" "+q.r)))cq.push({e,i,q})}));
+  const qs=[];const ordre=D.ordre_quetes||[];Object.entries(D.parcours||{}).forEach(([c,p])=>{let g="";p.quetes.forEach((q,j)=>{if(q.groupe)g=q.groupe;if(re.test(n(q.nom+" "+q.texte)))qs.push({id:`q-${c}-${j}`,c,nom:q.nom,r:ordre.indexOf(g),j})})});
+  qs.sort((a,b)=>a.r-b.r||a.j-b.j);
+  let h="";
+  if(chs.length)h+=`<p><b>Dans les chapitres :</b> ${chs.map(c=>`<a href="#ch-${c.n}">${c.roman}. ${esc(c.title)}</a>`).join(" · ")}</p>`;
+  if(cq.length)h+=`<p><b>Dans le carnet de route :</b> ${cq.slice(0,3).map(x=>`<a href="#carnet" data-etape="${x.e.id}">Étape ${x.i+1} : ${esc(x.q.q)}</a>`).join(" · ")}</p>`;
+  if(qs.length)h+=`<p><b>Dans les quêtes</b> (${qs.length}) : ${qs.slice(0,5).map(x=>`<a href="#ch-${x.c}" data-q="${x.id}">${esc(x.nom)}</a>`).join(" · ")}${qs.length>5?" …":""}</p>`;
+  return h?`<div class="fiche-ou">${h}</div>`:"";
+}
 function showFiche(k){const f=FICHES[k],box=document.getElementById("fiche");if(!f)return;
   const nom=f.t||k,sel=document.getElementById("fiche-sel");if(sel.value!==k)sel.value=k;
   box.innerHTML=`<div class="fiche-corps"><div class="fiche-img">${f.img?`<img src="https://api.dofusdb.fr/img/monsters/${f.img[0]}.png" crossorigin="anonymous" alt="${esc(f.img[1])}, tel qu'il apparaît en jeu">`:`<b aria-hidden="true">${esc(nom.replace(/^(les?|la) /i,"")[0])}</b>`}</div>
     <div><h3>${esc(nom)}</h3><p>${f.fan?'<span class="fan">fan</span> ':""}${esc(f.q)}</p>
-    <small><a href="#ch-${f.ch}">À lire : chapitre ${ROMAN(f.ch)}</a>${f.img?" · image du jeu © Ankama, via DofusDB":""}</small></div></div>`;
+    ${ficheRenvois(k,nom)}${f.img?`<small>Image du jeu © Ankama, via DofusDB</small>`:""}</div></div>`;
   const im=box.querySelector("img");if(im){im.addEventListener("load",()=>frameSprite(im),{once:true});im.addEventListener("error",()=>{im.replaceWith(Object.assign(document.createElement("b"),{textContent:nom[0]}))})}}
+document.getElementById("fiche").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;
+  if(a.dataset.q)ouvrirQuete(a.dataset.q);
+  if(a.dataset.etape){try{localStorage.setItem("carnet",a.dataset.etape)}catch(_){}carnetPret&&setTimeout(()=>document.querySelector(`#etapes button[data-id="${a.dataset.etape}"]`)?.click(),80)}});
 {const sel=document.getElementById("fiche-sel");
  Object.keys(FICHES).sort((a,b)=>(FICHES[a].t||a).localeCompare(FICHES[b].t||b,"fr")).forEach(k=>sel.add(new Option(FICHES[k].t||k,k)));
  sel.addEventListener("change",()=>{if(sel.value)showFiche(sel.value)});
@@ -1010,16 +1030,19 @@ function showFiche(k){const f=FICHES[k],box=document.getElementById("fiche");if(
  const lines=document.getElementById("mmsrc").textContent.split("\n"),parent=[];const byTxt=new Map();
  for(const l of lines){const m=l.match(/^(\s*)- (.*)$/);if(!m){if(/^#/.test(l))parent.length=0;continue}
    const lvl=m[1].length/2,txt=m[2].replace(/\[([^\]]*)\]\([^)]*\)/g,"$1").replace(/&#x27;/g,"'");parent.length=lvl;
-   const k=ficheKey(txt)||parent.slice().reverse().find(Boolean)||"";parent[lvl]=k;byTxt.set(foldTxt(txt.replace(/\(.*?\)/g,"")),k)}
+   const k=ficheKey(txt)||parent.slice().reverse().find(Boolean)||"";parent[lvl]=k;byTxt.set(foldTxt(txt.replace(/\(.*?\)/g,"")),k);
+   if(k){const cs=[...m[2].matchAll(/#ch-(\d+)/g)].map(x=>+x[1]);(FICHE_CH[k]=FICHE_CH[k]||new Set());cs.forEach(c=>FICHE_CH[k].add(c))}}
  document.getElementById("mm").addEventListener("click",e=>{if(e.target.closest("a"))return;const g=e.target.closest("g.markmap-node");if(!g)return;
-   const txt=g.querySelector("foreignObject")?.textContent||"";const k=byTxt.get(foldTxt(txt.replace(/\(.*?\)/g,"")));if(k)showFiche(k)});}
+   const txt=g.querySelector("foreignObject")?.textContent||"";const k=byTxt.get(foldTxt(txt.replace(/\(.*?\)/g,"")));
+   if(k){showFiche(k);const fb=document.querySelector(".fiche");const r=fb.getBoundingClientRect();
+     if(r.top>innerHeight-120||r.bottom<0)window.scrollTo({top:r.top+scrollY-document.querySelector(".top").offsetHeight-12,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}});}
 async function showPersos(){
   if(mm){mm.fit();return}
   try{
     if(!window.d3)await loadJs("https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js");
     if(!window.markmap?.Markmap)await loadJs("https://cdn.jsdelivr.net/npm/markmap-view@0.18.12/dist/browser/index.js");
     if(!window.markmap?.Transformer)await loadJs("https://cdn.jsdelivr.net/npm/markmap-lib@0.18.12/dist/browser/index.iife.js");
-    const md=document.getElementById("mmsrc").textContent;
+    const md=document.getElementById("mmsrc").textContent.replace(/\s*\((?:\[[IVXL]+\]\(#ch-\d+\)(?:,\s*)?)+\)/g,"");
     const {root}=new markmap.Transformer().transform(md);
     mm=markmap.Markmap.create("#mm",{autoFit:true,initialExpandLevel:3,duration:matchMedia("(prefers-reduced-motion:reduce)").matches?0:400},root);
     document.getElementById("mmin").onclick=()=>mm.rescale(1.25);document.getElementById("mmout").onclick=()=>mm.rescale(0.8);document.getElementById("mmfit").onclick=()=>mm.fit();
@@ -1030,7 +1053,7 @@ function route(v){
   const h=v||location.hash.slice(1)||"accueil";
   let view=h.startsWith("ch-")?"ch":(["frise","personnages","quetes","carnet"].includes(h)?h:"accueil");
   document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+view);
-  document.querySelectorAll(".top a[data-v]").forEach(a=>a.toggleAttribute("aria-current",a.dataset.v===(h==="carte"?"carte":view)));
+  document.querySelectorAll(".top a[data-v]").forEach(a=>a.toggleAttribute("aria-current",a.dataset.v===(view==="frise"?"accueil":view)));
   {const cur=document.querySelector(".top nav a[aria-current]"),nav=cur&&cur.parentElement;   // mobile : l'onglet actif reste visible
    if(nav&&nav.scrollWidth>nav.clientWidth){const c=cur.getBoundingClientRect(),n=nav.getBoundingClientRect();nav.scrollLeft+=c.left-n.left-(n.width-c.width)/2}}
   if(view!=="ch")document.getElementById("bar").style.width="0";

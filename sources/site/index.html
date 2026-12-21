@@ -918,6 +918,10 @@ const Lecteur=(()=>{
     const a=e.target.closest("#lecteur a[data-auto]");if(a)prochain=+a.getAttribute("href").slice(4);
   });
   document.addEventListener("change",e=>{if(e.target.matches("#lecteur .lt-vit")&&audio)audio.playbackRate=+e.target.value});
+  // Voix téléchargées entre-temps sur la page des voix (autre onglet) : au retour sur cet onglet, la lecture démarre seule.
+  async function revoir(){const b=bar();if(!b||b.hidden||b.querySelector(".lt-dl").hidden||!window.VoixSite)return;
+    if(await VoixSite.present()){const d=b.dataset.depuis;demarrer(d&&d!=="0"?document.getElementById(d):null,b.dataset.portee||"ch")}}
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)revoir()});addEventListener("focus",revoir);
   return{chapitre(n,next){const auto=prochain===n;prochain=null;arreter();cur=n;segs=[];portee="ch";pPrete="";suivant=next||null;
       if(NOLIRE.has(n))return;
       document.querySelectorAll("#read h2").forEach(h=>{if(h.closest("table,.tw"))return;const bt=document.createElement("button");bt.type="button";bt.className="h2play";bt.dataset.lire=h.id;

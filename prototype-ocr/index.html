@@ -1487,13 +1487,15 @@ async function webSession(key) {
 }
 // Texte -> numéros de sons. Le module est créé une fois et réutilisé (~15 ms par phrase).
 // Numéros recalculés avec la table du modèle (elle varie d'un modèle à l'autre) : ^, chaque son suivi de _, $.
+// Prononciation : « les Dix » (les dieux) se dit « disse », pas « di » comme le nombre devant un mot.
+const prononcer = t => t.replace(/\b(les|des|aux|Les|Des|Aux) Dix\b(?!-)/g, "$1 Disse");
 async function webPhonemize(text, config) {
   if (!webPhon) webPhon = await createPiperPhonemize({
     print: d => { webPhon.out = d; }, printErr: () => {},
     locateFile: u => u.endsWith(".wasm") ? WEB_PHON + ".wasm" : u.endsWith(".data") ? WEB_PHON + ".data" : u,
   });
   webPhon.out = null;
-  webPhon.callMain(["-l", config.espeak.voice, "--input", JSON.stringify([{ text }]), "--espeak_data", "/espeak-ng-data"]);
+  webPhon.callMain(["-l", config.espeak.voice, "--input", JSON.stringify([{ text: prononcer(text) }]), "--espeak_data", "/espeak-ng-data"]);
   if (!webPhon.out) throw new Error("découpage en sons impossible");
   const j = JSON.parse(webPhon.out), ph = j.phonemes && [].concat(...j.phonemes), map = config.phoneme_id_map;
   if (!ph || !map) return j.phoneme_ids;

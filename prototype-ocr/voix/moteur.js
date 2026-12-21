@@ -51,11 +51,13 @@
     return loading.catch(e => { loading = null; throw e; });
   }
 
+  // Prononciation : « les Dix » (les dieux) se dit « disse », pas « di » comme le nombre devant un mot.
+  const prononcer = t => t.replace(/\b(les|des|aux|Les|Des|Aux) Dix\b(?!-)/g, "$1 Disse");
   async function ids(text) {
     if (!phon) phon = await createPiperPhonemize({ print: d => { phon.out = d; }, printErr: () => {},
       locateFile: u => u.endsWith(".wasm") ? PHON + ".wasm" : u.endsWith(".data") ? PHON + ".data" : u });
     phon.out = null;
-    phon.callMain(["-l", config.espeak.voice, "--input", JSON.stringify([{ text }]), "--espeak_data", "/espeak-ng-data"]);
+    phon.callMain(["-l", config.espeak.voice, "--input", JSON.stringify([{ text: prononcer(text) }]), "--espeak_data", "/espeak-ng-data"]);
     if (!phon.out) throw new Error("découpage en sons impossible");
     const j = JSON.parse(phon.out), ph = j.phonemes && [].concat(...j.phonemes), map = config.phoneme_id_map;
     const id = c => map[c] || [], out = [...id("^"), ...id("_")];

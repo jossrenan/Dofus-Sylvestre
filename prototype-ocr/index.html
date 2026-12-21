@@ -160,6 +160,12 @@ a{text-underline-offset:.18em}
 .hero p.req{color:var(--mute);font-size:15px;margin:.6em 0 0}
 .live .vitesse{margin-top:.8em}
 .card > p.intro{color:var(--mute);margin-top:-.2em}
+.prog{margin:.7em 0 .2em}
+.prog-top{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
+.prog-top #dlgWho{color:var(--gold2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog-top #dlgPos{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.prog .bar{height:7px;border-radius:99px;background:#ffffff17;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));transform-origin:left;transform:scaleX(0);transition:transform 200ms linear}
 [hidden]{display:none!important}   /* les boutons ont un display propre : sans ça, « hidden » ne les cache pas */
 code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,monospace}
 </style>
@@ -186,6 +192,10 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
       <label class="opt"><input type="checkbox" id="tts" checked> Lire à voix haute</label>
     </div>
     <p id="npcInfo" class="stats" aria-live="polite"></p>
+    <div id="dlgProg" class="prog" hidden>
+      <div class="prog-top"><span id="dlgWho"></span><span id="dlgPos"></span></div>
+      <div class="bar" role="progressbar" aria-label="Avancement du dialogue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    </div>
     <p id="status" class="stats" aria-live="polite">Prêt. Ouvrez Dofus, puis cliquez sur « Surveiller la fenêtre Dofus » et choisissez la fenêtre du jeu.</p>
     <div class="row">
       <button id="pause" type="button">Pause</button>
@@ -1145,6 +1155,16 @@ function quickStart(item) {
   return m ? [{ ...item, text: m[1] }, { ...item, text: m[2] }] : [item];
 }
 
+// Une bulle = un dialogue : chaque phrase sait sa place (n sur of) et la part du texte déjà lue avant elle,
+// pour la barre d'avancement (pondérée par la longueur des phrases, pas seulement leur nombre).
+let dlgSeq = 0;
+function asDialogue(items) {
+  const id = ++dlgSeq, total = items.reduce((t, it) => t + it.text.length, 0) || 1;
+  let before = 0;
+  items.forEach((it, i) => { Object.assign(it, { dlg: id, n: i + 1, of: items.length, before, total }); before += it.text.length; });
+  return items;
+}
+
 function speakDialogue(text, force, speaker = null) {
   if (!text) return false;
   if (!force && alreadyRead(text)) return false;
@@ -1153,7 +1173,7 @@ function speakDialogue(text, force, speaker = null) {
     const withNarr = $("narr").value === "voice";
     const items = toSentences(text).filter(it => !it.narr || withNarr);
     if (items.length) items.splice(0, 1, ...quickStart(items[0]));
-    queue.push(...items.map(it => ({ ...it, text: forSpeech(it.text), speaker })).filter(it => it.text));
+    queue.push(...asDialogue(items.map(it => ({ ...it, text: forSpeech(it.text), speaker })).filter(it => it.text)));
     speakNext();
   }
   return true;
@@ -1884,6 +1904,7 @@ function speakBrowser(item) {
   const v = (item.voiceNav && frenchVoices().find(x => x.name === item.voiceNav)) || currentVoice(item.narr, item.speaker);
   if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "fr-FR"; }
   u.rate = parseFloat($("rate").value);
+  u.onboundary = e => { item.said = e.charIndex / (item.text.length || 1); };   // avancement dans la phrase
   const next = () => { speaking = false; currentItem = null; speakNext(); };
   u.onend = next; u.onerror = next;
   speech.speak(u);
@@ -1927,10 +1948,10 @@ $("demo").addEventListener("click", () => {
   const pick = sexe => { const pool = voicePool(kind, sexe); return pool[Math.floor(Math.random() * pool.length)] || ""; };
   const lignes = [["F", "Te voilà enfin, aventurier. Approche : j'ai une mission pour toi."],
                   ["M", "Une mission ? Méfie-toi, les marécages ne pardonnent pas aux imprudents."]];
-  for (const [sexe, text] of lignes) {
+  queue.push(...asDialogue(lignes.map(([sexe, text]) => {
     const v = pick(sexe);
-    queue.push(kind === "local" ? { text, narr: false, voice: v } : { text, narr: false, voiceNav: v });
-  }
+    return kind === "local" ? { text, narr: false, voice: v, speaker: "Exemple" } : { text, narr: false, voiceNav: v, speaker: "Exemple" };
+  })));
   speakNext();
 });
 $("narrVoice").addEventListener("change", () => localStorage.setItem("voixNarrateur", $("narrVoice").value));
@@ -1950,6 +1971,8 @@ const OVERLAY_CSS = `
   header{display:flex;gap:6px;align-items:center;padding:6px 8px;background:#221a10;border-bottom:1px solid #4a3a20}
   #who{font-weight:700;color:#f6d27a;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #state{font-size:11px;color:#bba98a}
+  #bar{height:4px;background:#ffffff14;visibility:hidden}
+  #bar i{display:block;height:100%;background:linear-gradient(90deg,#4fd6c8,#e9b949);transform-origin:left;transform:scaleX(0);transition:transform 150ms linear}
   #txt{flex:1;padding:6px 8px;overflow:auto;color:#e9dcc2}
   footer{display:flex;gap:6px;padding:6px 8px;border-top:1px solid #4a3a20}
   button{flex:1;padding:6px 4px;border:1px solid #6b5430;border-radius:6px;background:#2e2414;color:#f3e7cf;font:inherit;cursor:pointer}
@@ -1967,7 +1990,7 @@ async function openOverlay() {
   const d = overlay.document;
   d.title = "Voix des PNJ";
   const st = d.createElement("style"); st.textContent = OVERLAY_CSS; d.head.append(st);
-  d.body.innerHTML = `<header><span id="who">—</span><span id="state"></span></header>
+  d.body.innerHTML = `<header><span id="who">—</span><span id="state"></span></header><div id="bar"><i></i></div>
     <div id="txt" aria-live="polite"></div>
     <footer><button id="p" type="button">Pause</button><button id="s" type="button">Passer</button><button id="c" type="button">Vider (0)</button></footer>`;
   d.getElementById("p").onclick = togglePause;
@@ -1987,7 +2010,35 @@ function overlayUpdate() {
   d.getElementById("c").textContent = `Vider (${queue.length})`;
 }
 $("stopVoice").addEventListener("click", clearQueue);
-updateQueueInfo();                                             // au départ : Pause, Passer et Vider grisés
+updateQueueInfo();
+
+// Barre d'avancement du dialogue en cours : « Phrase 2 sur 5 », et la part déjà lue.
+let progLast = "";
+function renderProgress() {
+  const it = currentItem, box = $("dlgProg");
+  if (!it || !it.of) {
+    if (!box.hidden) { box.hidden = true; progLast = ""; }
+    if (overlay && !overlay.closed) { const b = overlay.document.getElementById("bar"); if (b) b.style.visibility = "hidden"; }
+    return;
+  }
+  const a = currentAudio, inPhrase = a && a.duration ? a.currentTime / a.duration : (it.said || 0);
+  const part = Math.min(1, (it.before + Math.min(1, inPhrase) * it.text.length) / it.total);
+  const pos = it.of > 1 ? `phrase ${it.n} sur ${it.of}` : "une phrase";
+  const who = it.narr ? "Narrateur" : it.speaker || "PNJ", key = `${who}|${pos}|${part.toFixed(3)}|${paused}`;
+  if (key === progLast) return;
+  progLast = key; box.hidden = false;
+  $("dlgWho").textContent = who;
+  $("dlgPos").textContent = (paused ? "en pause, " : "") + pos;
+  const bar = box.querySelector(".bar");
+  bar.setAttribute("aria-valuenow", Math.round(part * 100));
+  bar.firstElementChild.style.transform = `scaleX(${part})`;
+  if (overlay && !overlay.closed) {
+    const d = overlay.document, b = d.getElementById("bar");
+    if (b) { b.style.visibility = "visible"; b.firstElementChild.style.transform = `scaleX(${part})`; }
+    const st = d.getElementById("state"); if (st && it.of > 1) st.textContent = `${paused ? "en pause" : "lecture"} · ${it.n}/${it.of}`;
+  }
+}
+setInterval(renderProgress, 150);                                             // au départ : Pause, Passer et Vider grisés
 
 // ---------- Raccourcis clavier ----------
 // Une page ne reçoit les touches que si elle est au premier plan : pendant le jeu, c'est Dofus qui les a.

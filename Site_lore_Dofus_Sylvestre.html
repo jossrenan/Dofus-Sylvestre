@@ -284,6 +284,21 @@ figure.dg figcaption{font-size:15px;color:var(--mute);margin-top:10px;text-align
 @media(max-width:900px){.chap{grid-template-columns:minmax(0,1fr)}.toc{display:none}.mtoc{display:block;margin:0 0 1.4em;border:1px solid #3a4558;border-radius:12px;padding:4px 14px;background:#121821}
  .mtoc summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-family:var(--serif);color:var(--gold)}.mtoc button{display:block;background:none;border:0;color:var(--ink);font:16px var(--sans);padding:8px 0;min-height:42px;text-align:start;cursor:pointer}}
 
+/* Fiche du personnage, sous la carte */
+.fiche{margin-top:18px;padding:clamp(16px,2.2vw,24px)}
+.fiche-tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-bottom:10px}
+.fiche-tete h2{margin:0;font-size:20px}
+.fiche-choix{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:15px}
+.fiche-choix select{min-height:44px;max-width:62vw;background:#11161e;color:var(--ink);border:1px solid #c9a24a70;border-radius:10px;padding:6px 10px;font:inherit}
+.fiche-corps{display:flex;gap:18px;align-items:center}
+.fiche-img{flex:none;width:128px;height:128px;border-radius:50%;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(circle at 50% 40%,#2a3242,#141a23 70%);border:1px solid #c9a24a66}
+.fiche-img img{width:118px;height:118px;object-fit:contain;filter:drop-shadow(0 6px 6px #000b)}
+.fiche-img b{font:700 44px var(--serif);color:var(--gold)}
+.fiche-corps h3{margin:0 0 4px;font-size:21px;color:var(--gold)}
+.fiche-corps p{margin:0 0 8px;max-width:65ch}
+.fiche-corps small{color:var(--mute)}
+@media (max-width:560px){.fiche-corps{flex-direction:column;align-items:flex-start}.fiche-img{width:104px;height:104px}.fiche-img img{width:96px;height:96px}}
 /* Carte des personnages */
 .mmwrap{max-width:1240px;margin:0 auto}.mmbox{position:relative;height:min(78vh,760px);padding:0;overflow:hidden}
 #mm{width:100%;height:100%;display:block;--markmap-font:500 16px/20px Inter,"Segoe UI",sans-serif;--markmap-text-color:#eee8da;color:#eee8da}
@@ -396,6 +411,12 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 <p class="meta">Touchez un nom pour déplier ou replier sa branche ; les numéros mènent au chapitre. Faites glisser et pincez pour vous déplacer.</p></header>
 <div class="mmbox card"><svg id="mm" aria-label="Carte mentale des personnages"></svg><div class="zoom" role="group" aria-label="Zoom de la carte des personnages"><button id="mmin" aria-label="Zoomer">+</button><button id="mmout" aria-label="Dézoomer">−</button><button id="mmfit" aria-label="Tout afficher">⤢</button></div></div>
 <p id="mmerr" class="note" hidden>La carte n'a pas pu se charger. Vérifiez la connexion puis rechargez la page.</p>
+<section class="fiche card" aria-labelledby="fiche-titre">
+  <div class="fiche-tete"><h2 id="fiche-titre">Fiche du personnage</h2>
+    <label class="fiche-choix">Choisir <select id="fiche-sel"><option value="">un personnage…</option></select></label></div>
+  <div id="fiche" aria-live="polite"><p class="note">Touchez un personnage sur la carte pour afficher sa fiche.</p></div>
+</section>
+
 <script type="text/markdown" id="mmsrc"># Les personnages du Dofus Sylvestre
 
 ## Les dragons
@@ -800,6 +821,75 @@ function buildSearch(){
 
 let mm=null;
 const loadJs=src=>new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
+// Fiches des personnages de la carte : « qui il est » (galerie, chapitre XXXIV, ou texte des chapitres), sans dévoiler leur rôle.
+// img = identifiant d'image DofusDB déjà utilisé dans les chapitres ; ch = chapitre que la carte lui associe ; fan = source fan.
+const FICHES={
+  "Grand Dragon":{q:"Divinité associée au Feu noir ; il aurait créé le Krosmoz avec la Grande Déesse Eliatrope.",ch:1,fan:1},
+  "Prysmaradoth":{q:"Dragon arc-en-ciel qui porte Incarnam.",ch:2,img:[1080,"Reflet de Prysmaradoth"]},
+  "Draconiros":{q:"Maître des rêves, fils de Prysmaradoth.",ch:16},
+  "Thanatena":{q:"La Mort, reine des morts.",ch:7},
+  "Rathrosk":{q:"Petit-fils du Grand Dragon, surnommé « la Main Grise ».",ch:31,img:[1745,"Rathrosk"]},
+  "Spiritia":{q:"Le dragon dont viennent quatre des six dragons des Dofus primordiaux.",ch:4},
+  "les quatre élémentaires":{t:"Les dragons élémentaires",q:"Aerafal, Aguabrial, Ignemikhal et Terrakourial, nés de Spiritia.",ch:4},
+  "Terrakourial":{q:"Dragon de la Terre, créateur de l'Ocre.",ch:27},
+  "Feu blanc et feu noir":{q:"Les deux lignées de dragons : Hélioboros, le feu blanc, associé à la magie blanche et à la vertu, et Ouronigride, le feu noir.",ch:3},
+  "Dardondakal":{q:"Dragon du feu blanc, gardien du Dofus Ivoire.",ch:3},
+  "Grougalorasalar":{q:"Dragon du feu noir, lié au Dofus Ébène.",ch:3,img:[1789,"Grougalorasalar"]},
+  "Rushu":{q:"Seigneur des démons.",ch:5},
+  "Djaul":{q:"Dieu démon, bras droit de Rushu.",ch:5},
+  "Helzbeth":{q:"La Mère des Ravageurs.",ch:5},
+  "Reine cornue":{q:"Démone primordiale, sœur de Rushu et d'Helzbeth.",ch:9},
+  "Médoroziam":{q:"Démon primordial, frère de Rushu.",ch:10,img:[650,"Dark Vlad"]},
+  "Kabahal":{q:"Chaman lié aux Ravageurs.",ch:23,img:[2192,"Kabahal"]},
+  "Le héros":{q:"Le personnage que vous incarnez dans les quêtes.",ch:26},
+  "Mériana":{q:"Sorcière des marécages, demi-dragonne, fille d'Enutrof.",ch:8},
+  "Allisterine":{q:"Membre du conseil du Dernier Espoir.",ch:25},
+  "Entropix":{q:"Chronomorphe né d'un paradoxe.",ch:20,img:[2229,"Entropix"]},
+  "Aure":{q:"Phénix, guide des âmes.",ch:32},
+  "Guerre":{q:"L'un des quatre Cavaliers de l'Éliocalypse.",ch:18,img:[1985,"Guerre"]},
+  "Misère":{q:"L'un des quatre Cavaliers de l'Éliocalypse.",ch:16,img:[1966,"Misère"]},
+  "Servitude":{q:"L'un des quatre Cavaliers de l'Éliocalypse.",ch:21,img:[1958,"Servitude"]},
+  "Corruption":{q:"L'un des quatre Cavaliers de l'Éliocalypse.",ch:18,img:[1996,"Corruption"]},
+  "Sigrid":{t:"Sigrid d'Astirite",q:"Le chevalier de l'Automne.",ch:18},
+  "Mazaithe et Cozaithe":{q:"Deux sœurs liées à l'histoire de Misère.",ch:16},
+  "la boîte à douze faces":{t:"La boîte à douze faces",q:"Un objet créé par Xélor, que Servitude convoite.",ch:21},
+  "Kernuros":{q:"Petit dieu du Renouveau.",ch:18},
+  "Xélor":{q:"Dieu qui a créé la boîte à douze faces et qui dirige Septange et les Veilleurs.",ch:6},
+  "Crâ et Sram":{q:"Deux Dieux, juges de la Reine cornue.",ch:9},
+  "Sadida et Eniripsa":{q:"Deux Dieux, liés à la Sylve céleste.",ch:30},
+  "Enutrof":{q:"Dieu, père de Mériana.",ch:6},
+  "Otomaï":{q:"Alchimiste de l'arbre Hakam.",ch:9},
+  "Goultard":{q:"Demi-dieu, fils de Iop.",ch:10},
+  "Maître Corbac":{q:"Ancien Trépasseur.",ch:12,img:[177,"Maître Corbac"]},
+  "Mage Ax":{q:"Alchimiste d'Astrub.",ch:22},
+  "Septange":{q:"Veilleuse du Kontinuum.",ch:21,img:[1805,"Avatar de Septange"]},
+  "Écho":{q:"L'Explorancienne, chef de la Fratrie des Oubliés.",ch:21},
+  "Arthodan":{q:"Roi de Valonia.",ch:29},
+  "Les Forgelances d'Albuera":{t:"Les Forgelances",q:"Des guerriers liés au serment de transmettre la prophétie et de s'affranchir des Dieux.",ch:29},
+  "Silvosse":{q:"Protecteur de Flovor.",ch:30,img:[2408,"Silvosse"]},
+  "Simple":{q:"Fils de Saule, jeune disciple sadida.",ch:30}};
+const ROMAN=n=>{let r="",v=[[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];for(const[a,b]of v)while(n>=a){r+=b;n-=a}return r};
+const foldTxt=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/['’]/g,"'").trim();
+// Texte d'un nom de la carte -> fiche : le nom commence par une clé ; sinon (« porte Incarnam »…) la fiche du parent.
+function ficheKey(txt){const t=foldTxt(txt.replace(/\(.*?\)/g,""));let best="";
+  for(const k in FICHES){const f=foldTxt(k);if((t===f||t.startsWith(f+",")||t.startsWith(f+" ")||t.startsWith(f))&&k.length>best.length)best=k}return best}
+function showFiche(k){const f=FICHES[k],box=document.getElementById("fiche");if(!f)return;
+  const nom=f.t||k,sel=document.getElementById("fiche-sel");if(sel.value!==k)sel.value=k;
+  box.innerHTML=`<div class="fiche-corps"><div class="fiche-img">${f.img?`<img src="https://api.dofusdb.fr/img/monsters/${f.img[0]}.png" crossorigin="anonymous" alt="${esc(f.img[1])}, tel qu'il apparaît en jeu">`:`<b aria-hidden="true">${esc(nom.replace(/^(les?|la) /i,"")[0])}</b>`}</div>
+    <div><h3>${esc(nom)}</h3><p>${f.fan?'<span class="fan">fan</span> ':""}${esc(f.q)}</p>
+    <small><a href="#ch-${f.ch}">À lire : chapitre ${ROMAN(f.ch)}</a>${f.img?" · image du jeu © Ankama, via DofusDB":""}</small></div></div>`;
+  const im=box.querySelector("img");if(im){im.addEventListener("load",()=>frameSprite(im),{once:true});im.addEventListener("error",()=>{im.replaceWith(Object.assign(document.createElement("b"),{textContent:nom[0]}))})}}
+{const sel=document.getElementById("fiche-sel");
+ Object.keys(FICHES).sort((a,b)=>(FICHES[a].t||a).localeCompare(FICHES[b].t||b,"fr")).forEach(k=>sel.add(new Option(FICHES[k].t||k,k)));
+ sel.addEventListener("change",()=>{if(sel.value)showFiche(sel.value)});
+ // Clic sur un nom : la fiche s'affiche (la branche se déplie toujours) ; les numéros de chapitre restent des liens.
+ // Un libellé sans fiche propre (« porte Incarnam ») prend celle de son parent dans le texte de la carte.
+ const lines=document.getElementById("mmsrc").textContent.split("\n"),parent=[];const byTxt=new Map();
+ for(const l of lines){const m=l.match(/^(\s*)- (.*)$/);if(!m){if(/^#/.test(l))parent.length=0;continue}
+   const lvl=m[1].length/2,txt=m[2].replace(/\[([^\]]*)\]\([^)]*\)/g,"$1").replace(/&#x27;/g,"'");parent.length=lvl;
+   const k=ficheKey(txt)||parent.slice().reverse().find(Boolean)||"";parent[lvl]=k;byTxt.set(foldTxt(txt.replace(/\(.*?\)/g,"")),k)}
+ document.getElementById("mm").addEventListener("click",e=>{if(e.target.closest("a"))return;const g=e.target.closest("g.markmap-node");if(!g)return;
+   const txt=g.querySelector("foreignObject")?.textContent||"";const k=byTxt.get(foldTxt(txt.replace(/\(.*?\)/g,"")));if(k)showFiche(k)});}
 async function showPersos(){
   if(mm){mm.fit();return}
   try{

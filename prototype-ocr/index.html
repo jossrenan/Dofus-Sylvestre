@@ -214,7 +214,7 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
 <section class="etapes" aria-labelledby="h-etapes"><div class="wrap">
   <h2 id="h-etapes">Comment faire</h2>
   <ol class="stepper">
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><b>Choisissez vos voix</b> (facultatif) : celles de l'ordinateur marchent tout de suite, des voix plus naturelles juste en dessous.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><b>Téléchargez les voix</b>, une seule fois : bouton « Télécharger les voix » juste en dessous (77 Mo).</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg><b>Lancez Dofus</b> et connectez-vous à votre personnage.</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg><b>Cliquez sur « Surveiller la fenêtre Dofus »</b> choisissez la fenêtre du jeu, puis <strong>Partager</strong>. La page ne voit que cette fenêtre, jamais votre écran entier.</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 10.5h7"/></svg><b>Parlez à un PNJ.</b> La bulle est lue à voix haute, avec une voix propre au personnage.</li>
@@ -237,59 +237,34 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
   <details><summary>Le texte lu est-il exactement celui du jeu ?</summary>
     <p>Oui. La page repère la bulle, puis retrouve la réplique exacte dans les données du jeu (DofusDB), et remplace « #1 » par le nom de votre personnage.</p></details>
   <details><summary>Pourquoi deux PNJ ont-ils parfois la même voix ?</summary>
-    <p>Il y a plus de PNJ que de voix. Avec les voix dans le navigateur, les PNJ d'un même sexe se partagent quelques voix ; l'installation complète en propose davantage.</p></details>
+    <p>Il y a bien plus de PNJ que de voix. Le site a 11 voix, chacune en plusieurs hauteurs : les PNJ d'un même sexe se partagent ces voix, mais un PNJ garde toujours la même d'une rencontre à l'autre.</p></details>
   <details><summary>Comment retirer les voix téléchargées ?</summary>
-    <p>Bouton « Supprimer les voix téléchargées », dans « Des voix plus naturelles » : tout est effacé du navigateur.</p></details>
+    <p>Bouton « Supprimer les voix téléchargées », dans « Les voix » : tout est effacé du navigateur.</p></details>
+  <details><summary>Et sans télécharger les voix ?</summary>
+    <p>« Écouter un exemple » utilise les voix de votre ordinateur, juste pour se faire une idée. Pour jouer, téléchargez les voix du site : elles sont bien plus naturelles, et une fois téléchargées, la page n'utilise plus qu'elles.</p></details>
+  <details><summary>D'où viennent les voix ?</summary>
+    <p>Elles ont été entraînées pour ce site, à partir de voix sous licence libre : des lecteurs français du jeu de données CML-TTS, une voix des dons de voix de Kyutai et une voix VCTK. Aucune voix réelle n'a été copiée sans accord. Détails et crédits dans « Sécurité ».</p></details>
 </section>
 
 <section class="card full" aria-labelledby="h-choix">
-  <h2 id="h-choix">Des voix plus naturelles</h2>
-  <p class="intro">La page lit déjà avec les voix de votre ordinateur, sans rien faire. Pour des voix plus naturelles, deux options. <strong>Pour commencer : « Sans installation ».</strong></p>
+  <h2 id="h-choix">Les voix</h2>
   <div class="choix">
     <div class="opt-card">
-      <h3>Sans installation</h3>
+      <h3>Télécharger les voix du site</h3>
       <p>Les voix sont fabriquées dans cette page : rien n'est installé sur l'ordinateur.</p>
       <ul class="facts">
-        <li>17 voix françaises claires (8 femmes, 9 hommes), dont Estelle, entraînée pour ce site</li>
-        <li>Un seul téléchargement, d'environ 330 Mo, gardé ensuite par le navigateur</li>
-        <li>« Passer la phrase » au clavier seulement quand cette page a le focus</li>
+        <li>11 voix françaises (6 hommes, 5 femmes), chacune en plusieurs hauteurs, entraînées pour ce site</li>
+        <li>Un seul téléchargement de 77 Mo, gardé ensuite par le navigateur</li>
+        <li>Une fois téléchargées, ce sont les seules voix utilisées</li>
       </ul>
       <p class="stats">Rien n'est téléchargé tant que vous n'avez pas cliqué.</p>
-      <div class="row"><button id="webOn" type="button" class="solid">Activer les voix dans le navigateur</button>
+      <div class="row"><button id="webOn" type="button" class="solid">Télécharger les voix</button>
         <button id="webCancel" type="button" hidden>Annuler le téléchargement</button>
         <button id="webDelete" type="button" hidden>Supprimer les voix téléchargées</button></div>
       <progress id="webBar" max="100" value="0" hidden></progress>
       <p id="webInfo" class="stats" aria-live="polite"></p>
+      <p class="stats" id="fullHosted" hidden></p>
     </div>
-    <div class="opt-card">
-      <h3>Installation complète</h3>
-      <p>26 voix claires (5 françaises, 21 à léger accent étranger, dont les plus naturelles) et des touches qui marchent pendant le jeu. Windows 10 ou 11.</p>
-      <ol class="steps small">
-        <li><a href="https://github.com/jossrenan/Dofus-Sylvestre/archive/refs/heads/main.zip">Téléchargez le projet</a> (zip, environ 1 Mo), puis décompressez-le : clic droit, « Extraire tout ».</li>
-        <li>Double-cliquez sur <strong>Installer.bat</strong> : 10 à 20 minutes, environ 880 Mo à télécharger, sans droits administrateur.</li>
-        <li>Ensuite, ouvrez cette page avec <strong>Lancer_le_site.bat</strong> : les voix sont détectées toutes seules.</li>
-      </ol>
-      <div class="row"><a class="btn" href="https://github.com/jossrenan/Dofus-Sylvestre/blob/main/INSTALLATION.md" target="_blank" rel="noopener">Guide d'installation pas à pas (GitHub)</a></div>
-      <p class="stats" id="fullHosted" hidden>Vous êtes sur la version en ligne : après l'installation, utilisez la page ouverte par Lancer_le_site.bat (adresse localhost), c'est elle qui parle aux voix installées.</p>
-    </div>
-  </div>
-  <div class="cmp">
-    <h3>Ce que change le téléchargement</h3>
-    <div class="cmp-wrap" role="region" aria-label="Comparaison des trois façons d'avoir les voix" tabindex="0">
-    <table>
-      <thead><tr><th scope="col"><span class="visually-hidden">Critère</span></th><th scope="col">Voix du système</th><th scope="col">Voix dans le navigateur</th><th scope="col" class="best">Installation complète</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Ce qu'il faut</th><td>Rien, c'est le réglage de départ</td><td>Cliquer sur « Activer les voix dans le navigateur »</td><td class="best">Installer.bat (Windows 10 ou 11)</td></tr>
-        <tr><th scope="row">Téléchargement</th><td>Aucun</td><td>Environ 330 Mo, une seule fois</td><td class="best">Environ 880 Mo, une seule fois</td></tr>
-        <tr><th scope="row">Voix</th><td>2 à 4 voix françaises de Windows ou du navigateur</td><td>17 voix : Siwis, Jessica, Pierre, Gilles et Tom en grave, normale et aiguë, et Estelle, entraînée pour ce site</td><td class="best">26 voix : 5 françaises, 21 à léger accent</td></tr>
-        <tr><th scope="row">Rendu</th><td>Assez robotique (plus naturel sous Edge)</td><td>Net et clair</td><td class="best">Le plus naturel</td></tr>
-        <tr><th scope="row">Une voix par PNJ</th><td>Beaucoup de PNJ partagent la même voix</td><td>Les PNJ d'un même sexe se partagent 2 voix</td><td class="best">Grande variété : chaque PNJ a plus de chances d'avoir la sienne</td></tr>
-        <tr><th scope="row">Touches pendant le jeu</th><td>Non : boutons de la page</td><td>Non : boutons de la page</td><td class="best">Oui : passer la phrase, vider la file</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <div class="cmp-cards" id="cmpCards"></div>
-    <p class="stats note">Dans les trois cas, la page repère les bulles de la même façon, retrouve le texte exact du jeu et remplace « #1 » par le nom de votre personnage.</p>
   </div>
 </section>
 
@@ -300,10 +275,10 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
     <summary>Voir le détail des garanties</summary>
   <ul class="facts garanties">
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><b>Aucun programme n'est installé.</b> « Sans installation » télécharge uniquement des fichiers de voix (.onnx) : ce sont des tableaux de nombres, pas des programmes. Ils sont lus dans cet onglet par onnxruntime-web (bibliothèque de Microsoft, licence MIT), dans l'espace isolé du navigateur : la page ne peut ni lire vos fichiers ni voir vos autres fenêtres.</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><b>Chaque fichier est vérifié.</b> Après le téléchargement, la page calcule son empreinte SHA-256 et la compare à celle publiée ci-dessous. Si elle diffère, le fichier est rejeté. Vous pouvez comparer ces empreintes avec celles affichées par Hugging Face pour chaque fichier.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><b>Chaque fichier est vérifié.</b> Après le téléchargement, la page calcule son empreinte SHA-256 et la compare à celle publiée ci-dessous. Si elle diffère, le fichier est rejeté. Les fichiers et leurs empreintes sont publics, dans le dépôt GitHub du projet.</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Vos images restent chez vous.</b> La fenêtre Dofus est lue sur votre ordinateur. Seul le nom du PNJ est envoyé à DofusDB (base de données publique du jeu) pour retrouver le texte exact de la réplique. Pour le vérifier : touche F12, onglet « Réseau ».</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg><b>Vous gardez la main.</b> Rien n'est téléchargé avant votre clic. Le bouton « Supprimer les voix téléchargées » efface tout du navigateur.</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><b>Le code est public.</b> Toute la page et la façon dont Estelle a été entraînée sont lisibles sur <a href="https://github.com/jossrenan/Dofus-Sylvestre" target="_blank" rel="noopener">GitHub</a>.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><b>Le code est public.</b> Toute la page et la façon dont les voix ont été entraînées sont lisibles sur <a href="https://github.com/jossrenan/Dofus-Sylvestre" target="_blank" rel="noopener">GitHub</a>.</li>
   </ul>
   </details>
   <details class="tools">
@@ -312,6 +287,7 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
       <thead><tr><th scope="col">Voix</th><th scope="col">Provenance</th><th scope="col">Taille</th><th scope="col">Licence</th><th scope="col">Empreinte SHA-256 du modèle</th></tr></thead>
       <tbody></tbody></table></div>
     <p class="stats">S'y ajoutent les bibliothèques onnxruntime-web 1.22.0 et piper-phonemize (jsDelivr, versions fixes), et les polices de Google Fonts.</p>
+    <p class="stats"><b>Crédits des voix</b> (CC BY 4.0) : modèle de départ SIWIS (Piper, rhasspy) ; lecteurs du jeu de données CML-TTS (via kyutai/tts-voices) ; voix VCTK (Centre for Speech Technology Research, université d'Édimbourg) ; voix Javert (dons de voix Kyutai, CC0) ; voix lues par Pocket TTS (Kyutai, CC BY 4.0). Modèle entraîné par le projet Dofus Sylvestre.</p>
   </details>
 </section>
 
@@ -1414,35 +1390,20 @@ function togglePause() {
 }
 
 // ---------- Voix dans le navigateur (Piper en WebAssembly, sans installation) ----------
-// Activées seulement à la demande (bouton en haut de la page) : 5 modèles (~330 Mo), téléchargés une fois
-// puis gardés par le navigateur. Découpage en sons : piper-phonemize (espeak-ng) ; calcul : onnxruntime-web.
-// Voix retenues : celles que la page utilise vraiment (claires, bien notées), fiches tirées du serveur local.
-const WEB_VOICES = {"piper-siwis":{"sexe":"F","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.948,"qualite_auto":3.49,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (SIWIS)"},"piper-jessica":{"sexe":"F","sexe_sur":true,"registre":"aigu","age":"adulte","clarte":0.957,"qualite_auto":2.58,"langue":"français","moteur":"piper","licence":"CC BY-SA 4.0 (UPMC)"},"piper-pierre":{"sexe":"M","sexe_sur":true,"registre":"moyen","age":"adulte","clarte":0.914,"qualite_auto":2.57,"langue":"français","moteur":"piper","licence":"CC BY-SA 4.0 (UPMC)"},"piper-gilles":{"sexe":"M","sexe_sur":true,"registre":"grave","age":"âgé","clarte":0.819,"qualite_auto":3.04,"langue":"français","moteur":"piper","licence":"CC0"},"piper-tom":{"sexe":"M","sexe_sur":true,"registre":"moyen","hauteur":133,"clarte":0.933,"langue":"français","moteur":"piper","licence":"Piper : MIT ; enregistrements : AGPLv3"},"sylvestre-estelle":{"sexe":"F","sexe_sur":true,"registre":"aigu","age":"jeune","clarte":0.832,"qualite_auto":3.1,"langue":"français","moteur":"piper","licence":"CC BY 4.0 (voix entraînée par le projet : SIWIS, Kyutai)"}};
-// Clarté (Whisper) des variantes grave et aiguë, mesurée à ×0,88 et ×1,12 par tts-server/clarte_navigateur.py
-// (la page utilise ×0,9 et ×1,1, moins marqué). Toutes passent le seuil ; MLS 1840 (0,781) a été écarté.
-const WEB_CLARTE_SHIFT = {
-  "piper-siwis": { grave: 0.937, aigu: 0.957 }, "piper-jessica": { grave: 0.967, aigu: 0.885 },
-  "piper-pierre": { grave: 0.935, aigu: 0.887 }, "piper-gilles": { grave: 0.892, aigu: 0.895 },
-  "piper-tom": { grave: 0.931, aigu: 0.953 },
-  "sylvestre-estelle": { grave: 0.819 } };     // voix maison : moyenne de 3 mesures ; aiguë (0,767) écartée
-const WEB_HF = "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/";
-const webUrl = p => p.startsWith("./") ? new URL(p, location.href).href : WEB_HF + p;
-const WEB_MODELS = { siwis: "siwis/medium/fr_FR-siwis-medium", upmc: "upmc/medium/fr_FR-upmc-medium",
-                     gilles: "gilles/low/fr_FR-gilles-low", tom: "tom/medium/fr_FR-tom-medium",
-                     estelle: "./voix/fr_FR-sylvestre_estelle-medium" };   // hébergée avec la page
-// Empreintes SHA-256 publiées de chaque fichier (Hugging Face les affiche pour ses modèles ; pour Estelle,
-// celle du fichier du dépôt GitHub). Un fichier téléchargé dont l'empreinte diffère est rejeté, pas gardé.
+// Activées seulement à la demande (bouton en haut de la page) : un seul modèle (~77 Mo, 11 voix), hébergé avec la page,
+// téléchargé une fois puis gardé par le navigateur. Découpage en sons : piper-phonemize (espeak-ng) ; calcul : onnxruntime-web.
+// Modèle de groupe entraîné par le projet (entrainement-voix/, 60 époques) ; fiches : sexe estimé (notes_auto.py),
+// hauteur mesurée sur le modèle, clarté Whisper (tts-server/clarte_navigateur.py, 21/12/2026).
+const WEB_VOICES = {"groupe-javert": {"sexe": "M", "sexe_sur": true, "registre": "grave", "age": "âgé", "clarte": 0.836, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; voix Javert, dons de voix Kyutai, CC0)"}, "groupe-charles": {"sexe": "M", "sexe_sur": true, "registre": "grave", "age": "adulte", "clarte": 0.77, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; voix VCTK, université d'Édimbourg)"}, "groupe-fr-35": {"sexe": "M", "sexe_sur": true, "registre": "grave", "age": "adulte", "clarte": 0.826, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-10": {"sexe": "M", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.831, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-11": {"sexe": "M", "sexe_sur": false, "registre": "aigu", "age": "adulte", "clarte": 0.875, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-20": {"sexe": "M", "sexe_sur": true, "registre": "aigu", "age": "adulte", "clarte": 0.802, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-29": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.875, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-23": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "jeune", "clarte": 0.802, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-26": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.879, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-32": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.912, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-21": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.783, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}};
+// Clarté des variantes grave et aiguë, mesurée à ×0,88 et ×1,12 (la page utilise ×0,9 et ×1,1, moins marqué).
+// Une voix ou une variante sous CLARTE_MIN (0,80) n'est pas proposée.
+const WEB_CLARTE_SHIFT = {"groupe-javert": {"grave": 0.791, "aigu": 0.757}, "groupe-charles": {"grave": 0.82, "aigu": 0.838}, "groupe-fr-35": {"grave": 0.783, "aigu": 0.848}, "groupe-fr-10": {"grave": 0.867, "aigu": 0.854}, "groupe-fr-11": {"grave": 0.875, "aigu": 0.848}, "groupe-fr-20": {"grave": 0.85, "aigu": 0.809}, "groupe-fr-29": {"grave": 0.901, "aigu": 0.839}, "groupe-fr-23": {"grave": 0.82, "aigu": 0.833}, "groupe-fr-26": {"grave": 0.879, "aigu": 0.833}, "groupe-fr-32": {"grave": 0.86, "aigu": 0.85}, "groupe-fr-21": {"grave": 0.844, "aigu": 0.89}};
+const webUrl = p => new URL(p, location.href).href;
+const WEB_MODELS = { groupe: "./voix/fr_FR-sylvestre_groupe-medium" };   // hébergé avec la page
+// Empreintes SHA-256 publiées (celles des fichiers du dépôt GitHub). Un fichier dont l'empreinte diffère est rejeté, pas gardé.
 const WEB_FILES = {
-  siwis:   { onnx: ["b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef", 63221984], json: "3b3efdbcdcae930c40d8255527170ec5c87bf05e510b67f53d75fd028df40f43",
-             voix: "Siwis", source: "Hugging Face, dépôt rhasspy/piper-voices", licence: "CC BY 4.0" },
-  upmc:    { onnx: ["5fb1f33170653efe62f5d209d7c89743c5402e24e6010cb0b66cd39ec836e315", 76753841], json: "ee6df9a4ee72b042c0f8dc666bf3045c8a0c126c71b7bc5e45d2c61bcbdf8954",
-             voix: "Jessica et Pierre", source: "Hugging Face, dépôt rhasspy/piper-voices", licence: "CC BY-SA 4.0" },
-  gilles:  { onnx: ["5cd711846720e261c2a176f6924c198a7424d0a75dd4b0a5357a5fb9cb739285", 63104526], json: "5a47cc0789e91267d17666bbec842dd92950669271a09023eb6970ee364cf88a",
-             voix: "Gilles", source: "Hugging Face, dépôt rhasspy/piper-voices", licence: "CC0" },
-  tom:     { onnx: ["bf65074ccdeeeeaa832e75edb1c0a513c01c9a972bdf085ff8a6e71ea234fd41", 63511038], json: "2f7f885ad5a0aad802e3cc24e4f57239febdcb142b4876de5d238094674361cc",
-             voix: "Tom", source: "Hugging Face, dépôt rhasspy/piper-voices", licence: "MIT ; enregistrements AGPLv3" },
-  estelle: { onnx: ["cd2620500a7982c73be2ae55afa472fe18a9ba67fcbaf08ea7ffe32637a8b9f2", 63516050], json: "af1b09369b2d2e816e2c60cb8c7c7b318f4e9b2d8ac288024141f9351ad76578",
-             voix: "Estelle", source: "ce site (fichier du dépôt GitHub du projet)", licence: "CC BY 4.0" } };
+  groupe: { onnx: ["4fd31b9ee331ac25055e725acac567baaadbc10ee3db9e886ab9952dc7e1a898", 77084774], json: "05909d32fb026a8e3f0b5597f3a8cb81abdc4bc2ac8d08cb2cd8def7c47af65d",
+            voix: "Les 11 voix du site", source: "ce site (fichier du dépôt GitHub du projet)", licence: "CC BY 4.0" } };
 const WEB_SHA = {};
 for (const [k, f] of Object.entries(WEB_FILES)) {
   WEB_SHA[webUrl(WEB_MODELS[k]) + ".onnx"] = f.onnx[0]; WEB_SHA[webUrl(WEB_MODELS[k]) + ".onnx.json"] = f.json;
@@ -1482,21 +1443,14 @@ for (const [base, f] of Object.entries({ ...WEB_VOICES })) {
     WEB_VOICES[`${base}~${k}`] = { ...f, clarte, variante: k, registre: (r < 1 ? REG_DOWN : REG_UP)[f.registre || "moyen"] };
   }
 }
-function webModelOf(v) {
-  v = webBase(v)[0];
-  if (v === "piper-siwis") return ["siwis", null];
-  if (v === "piper-gilles") return ["gilles", null];
-  if (v === "piper-tom") return ["tom", null];
-  if (v === "sylvestre-estelle") return ["estelle", null];
-  if (v.startsWith("piper-mls-")) return ["mls", v.slice(10)];
-  return ["upmc", v.slice(6)];                       // piper-jessica, piper-pierre
-}
+function webModelOf(v) { return ["groupe", webBase(v)[0].replace(/^groupe-/, "")]; }
 function loadScript(src) {
   return new Promise((ok, ko) => { const el = document.createElement("script"); el.src = src; el.onload = ok;
     el.onerror = () => ko(new Error("chargement impossible (connexion ?)")); document.head.append(el); });
 }
 let webAbort = null;          // arrête le téléchargement en cours (bouton « Annuler »)
-const WEB_CACHE = "piper-voix-v1";
+const WEB_CACHE = "piper-voix-v2";
+try { caches.delete("piper-voix-v1"); } catch (e) {}   // anciennes voix (Hugging Face, ~330 Mo) : place rendue
 async function webBytes(url, onProgress) {
   let cache = null;
   try { cache = await caches.open(WEB_CACHE); } catch (e) {}
@@ -1551,7 +1505,7 @@ function pcmToWav(pcm, sr) {
 }
 async function synthWeb(text, voice) {
   if (!webReady) await enableWeb();
-  if (!WEB_VOICES[voice]) voice = "piper-siwis";
+  if (!WEB_VOICES[voice]) voice = "groupe-fr-32";
   const [key, spk] = webModelOf(voice), r = webBase(voice)[1];
   const { config: c, session } = await webSession(key);
   const ids = await webPhonemize(text, c);
@@ -1564,7 +1518,7 @@ async function synthWeb(text, voice) {
   const out = await session.run(feeds);
   return pcmToWav(out.output.data, Math.round(c.audio.sample_rate * r));
 }
-// Active les voix dans le navigateur : bibliothèques, puis les 4 modèles (barre de progression).
+// Active les voix dans le navigateur : bibliothèques, puis le modèle (barre de progression).
 function webProgress(t, pct) {
   $("webInfo").textContent = t;
   $("webBar").hidden = pct == null; if (pct != null) $("webBar").value = pct;
@@ -1583,14 +1537,14 @@ async function enableWeb() {
       const path = WEB_MODELS[keys[i]];
       await webBytes(webUrl(path) + ".onnx.json");
       await webBytes(webUrl(path) + ".onnx", (got, total) => webProgress(
-        `Téléchargement des voix : modèle ${i + 1} sur ${keys.length} (${(got / 1e6).toFixed(0)}${total ? " / " + (total / 1e6).toFixed(0) : ""} Mo)`,
+        `Téléchargement des voix (${(got / 1e6).toFixed(0)}${total ? " / " + (total / 1e6).toFixed(0) : ""} Mo)`,
         ((i + (total ? got / total : 0.5)) / keys.length) * 100));
     }
-    await webSession("siwis");                       // première voix prête tout de suite
+    await webSession("groupe");                      // voix prêtes tout de suite
     webReady = true;
     try { localStorage.setItem("voixNavigateur", "oui"); } catch (e) {}
-    webProgress(`Voix prêtes dans le navigateur : ${Object.keys(WEB_VOICES).length} voix. Elles restent enregistrées pour les prochaines fois.`, null);
-    $("webOn").textContent = "Utiliser les voix dans le navigateur";
+    webProgress("Voix prêtes : 11 voix, chacune en plusieurs hauteurs. Elles restent enregistrées pour les prochaines fois.", null);
+    $("webOn").textContent = "Voix téléchargées";
   })();
   try { await webLoading; }
   catch (e) {
@@ -1621,7 +1575,7 @@ async function deleteWeb() {
   for (const s of webSessions.values()) s.then(x => x.session.release && x.session.release()).catch(() => {});
   webSessions.clear(); webReady = false; webLoading = null;
   try { localStorage.removeItem("voixNavigateur"); } catch (e) {}
-  $("webOn").textContent = "Activer les voix dans le navigateur";
+  $("webOn").textContent = "Télécharger les voix";
   webProgress("Voix supprimées de ce navigateur.", null);
   await webStored(); refreshVoices(); engineStatus();
 }
@@ -1765,7 +1719,7 @@ async function checkPocket() {
 // Voix du moteur choisi : serveur local, ou Piper dans le navigateur une fois activé.
 function refreshVoices() {
   const eng = $("engine").value;
-  const [list, info] = eng === "web" ? (webReady ? [Object.keys(WEB_VOICES), WEB_VOICES] : [null, {}])
+  const [list, info] = eng === "web" ? (webReady || webLoading ? [Object.keys(WEB_VOICES), WEB_VOICES] : [null, {}])   // en chargement : on attend le modèle
     : eng === "pocket" && serverUp ? [serverVoices, serverInfo] : [null, {}];
   const changed = JSON.stringify(list) !== JSON.stringify(pocketVoices);
   pocketVoices = list; voiceInfo = info;
@@ -1775,9 +1729,9 @@ function refreshVoices() {
 function engineStatus() {
   const eng = $("engine").value;
   $("engineInfo").textContent = eng === "web"
-    ? (webReady ? `Voix dans le navigateur prêtes (${Object.keys(WEB_VOICES).length} voix).`
+    ? (webReady ? `Voix du site prêtes (11 voix, ${Object.values(WEB_VOICES).filter(f => !(f.clarte < CLARTE_MIN)).length} avec les variantes de hauteur).`
        : webLoading ? "Préparation des voix dans le navigateur…"
-       : "Voix dans le navigateur pas encore activées : bouton « Activer les voix dans le navigateur » en haut de la page.")
+       : "Voix du site pas encore téléchargées : bouton « Télécharger les voix ».")
     : eng === "pocket" ? (serverUp ? `Serveur de voix connecté (${serverVoices.length} voix).`
        : "Serveur de voix non lancé : voix du navigateur utilisées. Lancez Lancer_le_site.bat (ou redémarrez la session Windows) ; la page le détecte seule.")
     : "";
@@ -1789,7 +1743,7 @@ function usePocket() {
 
 // Didascalies : voix narrateur du navigateur par défaut, ou une voix Pocket choisie dans la liste.
 function pocketFor(item) {
-  return usePocket() && (!item.narr || $("pocketNarr").value !== "browser");
+  return usePocket() && (!item.narr || $("pocketNarr").value !== "browser" || $("engine").value === "web");
 }
 
 function fillPocketVoices() {
@@ -1819,8 +1773,8 @@ function fillPocketVoices() {
       sel.append(og);
     }
   }
-  keep(main, localStorage.getItem("voixPocket"), pocketVoices.includes("estelle") ? "estelle" : "piper-siwis");
-  keep(narr, localStorage.getItem("voixPocketNarrateur"), "browser");
+  keep(main, localStorage.getItem("voixPocket"), pocketVoices.includes("estelle") ? "estelle" : "groupe-fr-32");
+  keep(narr, localStorage.getItem("voixPocketNarrateur"), $("engine").value === "web" ? "groupe-javert" : "browser");
 }
 $("pocketVoice").addEventListener("change", () => localStorage.setItem("voixPocket", $("pocketVoice").value));
 $("pocketNarr").addEventListener("change", () => localStorage.setItem("voixPocketNarrateur", $("pocketNarr").value));
@@ -1828,7 +1782,7 @@ let pendingItem = null;      // phrase en cours de génération
 
 function pocketAudio(item) {
   if (!item.audio) {
-    const voice = item.voice || (item.narr ? $("pocketNarr").value
+    const nv = $("pocketNarr").value, voice = item.voice || (item.narr ? (nv === "browser" && $("engine").value === "web" ? "groupe-javert" : nv)
       : (npcVoice(item.speaker, "local") || $("pocketVoice").value || "estelle"));
     item.audio = synthAny(item.text, voice);
     item.audio.catch(() => {});  // l'erreur est traitée au moment de la lecture
@@ -1860,9 +1814,10 @@ function playPocket(item) {
   }).catch(() => {
     pendingItem = null;
     if (item.cancelled) { speaking = false; speakNext(); return; }
-    if ($("engine").value === "web") {          // erreur ponctuelle : cette phrase passe par la voix Edge
-      $("engineInfo").textContent = "Une phrase n'a pas pu être fabriquée dans le navigateur : voix Edge utilisée.";
-      speakBrowser(item); return;
+    if ($("engine").value === "web") {          // erreur ponctuelle : un nouvel essai, puis la phrase est passée (jamais Edge)
+      if (!item.retried) { item.retried = true; item.audio = null; playPocket(item); return; }
+      $("engineInfo").textContent = "Une phrase n'a pas pu être lue : elle a été passée.";
+      currentItem = null; speaking = false; speakNext(); return;
     }
     // Serveur coupé en cours de route : cette phrase et les suivantes passent par le navigateur.
     serverUp = false; pocketVoices = null;

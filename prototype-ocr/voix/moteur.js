@@ -10,6 +10,7 @@
   };
   const CACHE = "piper-voix-v2";
   const ORT = new URL("../lib/ort/", document.currentScript.src).href;              // hébergées avec le site
+  const DICO = new URL("prononciation.js", document.currentScript.src).href;   // mots lus à l'anglaise, réécrits
   const PHON = new URL("../lib/piper/piper_phonemize", document.currentScript.src).href;
   let session = null, config = null, phon = null, loading = null;
 
@@ -43,7 +44,7 @@
   // Prépare le moteur ; télécharge le modèle s'il manque (onProgress(reçu, total) ; signal pour annuler).
   function prepare(onProgress, signal) {
     if (!loading) loading = (async () => {
-      await script(ORT + "ort.wasm.min.js"); await script(PHON + ".js");
+      await script(ORT + "ort.wasm.min.js"); await script(PHON + ".js"); if (!window.prononcer) await script(DICO);
       ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = 1;
       config = JSON.parse(new TextDecoder().decode(await bytes(BASE + ".onnx.json", null, signal)));
       session = await ort.InferenceSession.create(await bytes(BASE + ".onnx", onProgress, signal), { executionProviders: ["wasm"] });
@@ -51,8 +52,6 @@
     return loading.catch(e => { loading = null; throw e; });
   }
 
-  // Prononciation : « les Dix » (les dieux) se dit « disse », pas « di » comme le nombre devant un mot.
-  const prononcer = t => t.replace(/\b(les|des|aux|Les|Des|Aux) Dix\b(?!-)/g, "$1 Disse");
   async function ids(text) {
     if (!phon) phon = await createPiperPhonemize({ print: d => { phon.out = d; }, printErr: () => {},
       locateFile: u => u.endsWith(".wasm") ? PHON + ".wasm" : u.endsWith(".data") ? PHON + ".data" : u });

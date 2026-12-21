@@ -419,6 +419,7 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
 
 <script>if (location.protocol === "file:") document.getElementById("fileNotice").hidden = false;</script>
 <script src="lib/tess/tesseract.min.js"></script>
+<script src="voix/prononciation.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 let image = null;           // HTMLImageElement ou canvas source
@@ -1487,8 +1488,6 @@ async function webSession(key) {
 }
 // Texte -> numéros de sons. Le module est créé une fois et réutilisé (~15 ms par phrase).
 // Numéros recalculés avec la table du modèle (elle varie d'un modèle à l'autre) : ^, chaque son suivi de _, $.
-// Prononciation : « les Dix » (les dieux) se dit « disse », pas « di » comme le nombre devant un mot.
-const prononcer = t => t.replace(/\b(les|des|aux|Les|Des|Aux) Dix\b(?!-)/g, "$1 Disse");
 async function webPhonemize(text, config) {
   if (!webPhon) webPhon = await createPiperPhonemize({
     print: d => { webPhon.out = d; }, printErr: () => {},

@@ -85,6 +85,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.
 .hero h1{font-size:clamp(40px,6vw,70px);margin:.1em 0 .35em}
 .hero .lead-in{font-size:clamp(18px,1.6vw,20px);color:#e2dccd;max-width:34em}
 .legend{font-size:15.5px;color:var(--mute);max-width:40em}
+.ecoute{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:8px 18px;border-radius:999px;border:1px solid #d9b45a;background:#c9a24a2e;color:#ffe3a3;font:600 15px var(--sans);cursor:pointer}
+.ecoute svg,.h2play svg{width:16px;height:16px;fill:currentColor}.ecoute:hover{background:#c9a24a4a}
+.h2play{display:inline-grid;place-items:center;width:32px;height:32px;margin-left:10px;vertical-align:middle;border-radius:50%;border:1px solid #d9b45a8c;background:transparent;color:var(--gold);cursor:pointer}
+.h2play:hover{background:#c9a24a2e}
+#read .lu:not(.title){background:#e9b94914;box-shadow:-10px 0 0 #e9b94914,10px 0 0 #e9b94914;border-radius:6px}#read .lu{outline:1px solid #e9b94955;outline-offset:4px;border-radius:6px}
+.lecteur{position:fixed;left:50%;transform:translateX(-50%);bottom:52px;z-index:1001;width:min(720px,calc(100% - 20px));padding:10px 14px 12px;border-radius:14px;border:1px solid #d9b45a8c;background:#121821f2;box-shadow:0 10px 30px #0009;backdrop-filter:blur(6px)}
+.lecteur[hidden],.lecteur [hidden]{display:none}
+.lt-bar{height:4px;border-radius:4px;background:#ffffff1a;overflow:hidden;margin-bottom:8px}.lt-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.lt-msg{margin:0 0 6px;font-size:14px;color:var(--mute)}.lt-msg:empty{display:none}.lt-msg a{color:var(--gold2)}
+.lt-ctl,.lt-dl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lecteur button,.lecteur select{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid #d9b45a70;background:#1b2330;color:var(--ink);font:500 14px var(--sans);cursor:pointer}
+.lecteur .lt-pp,.lecteur .lt-get{background:var(--gold);color:#1b1206;border-color:var(--gold);font-weight:600}
+.lt-pos{color:var(--mute);font-size:13px;margin-left:auto}.lecteur label{color:var(--mute);font-size:14px;display:flex;align-items:center;gap:6px}
+@media(max-width:700px){.lecteur{bottom:8px}.lt-pos{margin-left:0}}
 .spoilbar{margin:0 0 18px;padding:10px 14px;border:1px solid #f0b8a866;border-left:4px solid #f0b8a8;border-radius:10px;background:#f0b8a812;font-size:.95em;line-height:1.5}
 .spoilbar b{font:600 .72em var(--sans);text-transform:uppercase;letter-spacing:.06em;color:#f0b8a8;margin-right:8px}
 #carte-band{scroll-margin-top:var(--toph,110px)}details.fold>summary{list-style:none;cursor:pointer}details.fold>summary::-webkit-details-marker{display:none}
@@ -806,6 +820,99 @@ function showQuetes(){
     cnt.textContent=v.length<2?`${chaines.length} suites de quêtes, ${total} quêtes.`:(nb?`${nb} quête${nb>1?"s":""} dans ${nc} suite${nc>1?"s":""}.`:`Aucune quête ne correspond à « ${inp.value} ».`)};
   inp.addEventListener("input",filtre);filtre();
 }
+
+// ---------- Lecture à voix haute des chapitres, avec les voix du site (même téléchargement que la page des voix) ----------
+// Lus : titre, intertitres, paragraphes, listes, points de vue. Jamais lus : marque « fan », images, légendes,
+// crédits, renvois de chapitre « (XVI) », tableaux. Pas de lecture sur les chapitres-annexes.
+const NOLIRE=new Set([34,35,36,37,38,41]);   // galerie, frise, chronologie, lexique, glossaire, sources : surtout des tableaux
+const Lecteur=(()=>{
+  const VOIX="fr-32",bar=()=>document.getElementById("lecteur");
+  let segs=[],i=0,audio=null,jouer=false,suivant=null,nCh=0,prochain=null,demande=0;
+  const cache=new Map();
+  const charger=()=>window.VoixSite?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement("script");s.src="../voix/moteur.js";s.onload=ok;s.onerror=()=>ko(new Error("moteur introuvable"));document.head.append(s)});
+  function texte(el){
+    const c=el.cloneNode(true);
+    c.querySelectorAll(".fan,img,figure,figcaption,svg,small,.visually-hidden,.qn,button").forEach(x=>x.remove());
+    c.querySelectorAll("a.cref").forEach(x=>x.replaceWith("\u0001"));
+    let t=c.textContent.replace(/\s+/g," ");
+    t=t.replace(/\(\s*(?:voir\s*)?(?:(?:au |aux |le |les )?chapitres?\s*)?(?:\u0001\s*(?:,|et)?\s*)+\)/g,"")
+       .replace(/,?\s*(?:voir\s+)?(?:(?:au |aux |le |les |du |des )?chapitres?\s*)?(?:\u0001\s*(?:,|et)?\s*)+/g,"")
+       .replace(/[^.]*©\s*Ankama[^.]*\.?/g,"").replace(/\s+([.,;:!?])/g,"$1").replace(/\s+/g," ").trim();
+    return t;
+  }
+  function decouper(t){const out=[];for(const ph of t.match(/[^.!?…]+[.!?…»"]*\s*/g)||[]){const x=ph.trim();if(!x)continue;
+    if(out.length&&(out[out.length-1].length+x.length<160))out[out.length-1]+=" "+x;else out.push(x)}return out}
+  function collecter(){
+    const read=document.getElementById("read"),list=[];
+    const h1=read.querySelector("h1.title");if(h1)list.push({el:h1,t:texte(h1)});
+    const ok=e=>!e.closest(".banner,.spoilbar,.mtoc,.places,.pn,table,.tw,figure,.seeview,.go")&&!(e.closest("details.parcours")&&!e.closest("details.parcours").open);
+    read.querySelectorAll("h2,p,li:not(:has(p)),.parcours h3").forEach(e=>{if(!ok(e)||e.matches(".ps,.pi")&&!e.closest("details.parcours[open]"))return;
+      if(e.matches("li")&&e.querySelector("h3"))return;const t=texte(e);if(t.length>1)list.push({el:e,t})});
+    return list.flatMap(x=>decouper(x.t).map(t=>({el:x.el,t})));
+  }
+  const fabrique=k=>{if(!segs[k])return null;if(!cache.has(k)){const pr=VoixSite.dire(segs[k].t,VOIX);pr.catch(()=>{});cache.set(k,pr)}return cache.get(k)};
+  function maj(){const b=bar();if(!b)return;b.querySelector(".lt-pos").textContent=segs.length?`${Math.min(i+1,segs.length)} / ${segs.length}`:"";
+    b.querySelector(".lt-bar i").style.width=segs.length?(i/segs.length*100)+"%":"0";
+    b.querySelector(".lt-pp").textContent=jouer?"Pause":"Reprendre";b.querySelector(".lt-pp").setAttribute("aria-pressed",String(!jouer))}
+  function surligner(){document.querySelectorAll("#read .lu").forEach(e=>e.classList.remove("lu"));const s=segs[i];if(!s)return;s.el.classList.add("lu");
+    const r=s.el.getBoundingClientRect(),h=document.querySelector(".top").offsetHeight;
+    if(r.top<h+10||r.bottom>innerHeight-130)window.scrollTo({top:r.top+scrollY-h-innerHeight*.25,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+  async function lire(){
+    const moi=++demande;
+    if(i>=segs.length){fin();return}
+    surligner();maj();
+    let blob;try{blob=await fabrique(i)}catch(e){try{cache.delete(i);blob=await fabrique(i)}catch(e2){i++;if(moi===demande&&jouer)lire();return}}
+    if(moi!==demande||!jouer)return;
+    fabrique(i+1);
+    const u=URL.createObjectURL(blob);audio=new Audio(u);audio.playbackRate=+bar().querySelector(".lt-vit").value;
+    audio.onended=()=>{URL.revokeObjectURL(u);audio=null;if(moi!==demande)return;i++;lire()};
+    audio.play().catch(()=>{jouer=false;maj()});
+  }
+  function fin(){jouer=false;document.querySelectorAll("#read .lu").forEach(e=>e.classList.remove("lu"));const b=bar();
+    b.querySelector(".lt-msg").innerHTML=suivant?`Chapitre terminé. <a href="#ch-${suivant.n}" data-auto="1">Écouter le chapitre suivant : ${suivant.roman}. ${esc(suivant.title)}</a>`:"Chapitre terminé.";
+    b.querySelector(".lt-bar i").style.width="100%";b.querySelector(".lt-pp").textContent="Réécouter";i=0}
+  function arreter(){demande++;jouer=false;if(audio){audio.pause();audio=null}document.querySelectorAll("#read .lu").forEach(e=>e.classList.remove("lu"));const b=bar();if(b)b.hidden=true}
+  async function demarrer(depuis){
+    const b=bar();b.hidden=false;b.querySelector(".lt-msg").textContent="";
+    try{await charger()}catch(e){b.querySelector(".lt-msg").textContent="Lecture impossible : la connexion semble coupée.";return}
+    if(!(await VoixSite.present())){b.querySelector(".lt-dl").hidden=false;b.querySelector(".lt-ctl").hidden=true;
+      b.querySelector(".lt-msg").textContent=`Pour écouter, télécharge les voix du site : ${Math.round(VoixSite.taille/1e6)} Mo, une seule fois. Ce sont les mêmes que sur la page Voix des PNJ : tu ne les téléchargeras jamais deux fois.`;
+      b.dataset.depuis=depuis;return}
+    b.querySelector(".lt-dl").hidden=true;b.querySelector(".lt-ctl").hidden=false;
+    if(!segs.length||nCh!==cur)prep();
+    i=Math.max(0,segs.findIndex(s=>s.el===depuis||depuis&&depuis.contains&&depuis.contains(s.el)));if(i<0)i=0;
+    b.querySelector(".lt-msg").textContent=segs.length?"Préparation de la voix…":"";
+    jouer=true;maj();try{await VoixSite.prepare()}catch(e){b.querySelector(".lt-msg").textContent="Les voix n'ont pas pu se charger : "+e.message;jouer=false;return}
+    b.querySelector(".lt-msg").textContent="";lire();
+  }
+  let cur=0;
+  function prep(){segs=collecter();cache.clear();nCh=cur;i=0}
+  async function telecharger(){const b=bar(),btn=b.querySelector(".lt-get");btn.disabled=true;
+    try{await charger();await VoixSite.prepare((g,t)=>{b.querySelector(".lt-msg").textContent=`Téléchargement des voix : ${Math.round(g/1e6)} / ${Math.round(t/1e6)} Mo`;b.querySelector(".lt-bar i").style.width=(g/t*100)+"%"});
+      const d=b.dataset.depuis;demarrer(d==="0"?null:document.getElementById(d))}
+    catch(e){b.querySelector(".lt-msg").textContent="Téléchargement impossible : "+e.message+". Réessaie."}finally{btn.disabled=false}}
+  document.addEventListener("click",e=>{
+    const go=e.target.closest(".ecoute,.h2play");if(go){const id=go.dataset.lire;demarrer(id==="0"?null:document.getElementById(id));return}
+    const b=e.target.closest("#lecteur button");if(b){
+      if(b.classList.contains("lt-pp")){if(jouer){jouer=false;demande++;if(audio)audio.pause();maj()}else if(audio&&audio.paused&&audio.currentTime>0){jouer=true;const moi=++demande;audio.onended=()=>{audio=null;if(moi!==demande)return;i++;lire()};audio.play();maj()}else{jouer=true;bar().querySelector(".lt-msg").textContent="";lire()}}
+      if(b.classList.contains("lt-stop"))arreter();
+      if(b.classList.contains("lt-get"))telecharger();
+      if(b.classList.contains("lt-no"))arreter();
+      if(b.classList.contains("lt-prev")){demande++;if(audio){audio.pause();audio=null}i=Math.max(0,i-1);if(jouer)lire();else{surligner();maj()}}
+      if(b.classList.contains("lt-next")){demande++;if(audio){audio.pause();audio=null}i=Math.min(segs.length-1,i+1);if(jouer)lire();else{surligner();maj()}}
+    }
+    const a=e.target.closest("#lecteur a[data-auto]");if(a)prochain=+a.getAttribute("href").slice(4);
+  });
+  document.addEventListener("change",e=>{if(e.target.matches("#lecteur .lt-vit")&&audio)audio.playbackRate=+e.target.value});
+  return{chapitre(n,next){const auto=prochain===n;prochain=null;arreter();cur=n;segs=[];suivant=next||null;
+      if(NOLIRE.has(n))return;
+      document.querySelectorAll("#read h2").forEach(h=>{if(h.closest("table,.tw"))return;const bt=document.createElement("button");bt.type="button";bt.className="h2play";bt.dataset.lire=h.id;
+        bt.setAttribute("aria-label","Écouter à partir de : "+h.textContent);bt.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';h.append(bt)});
+      if(auto)demarrer(null)},
+    arreter,get segments(){return segs.map(x=>x.t)}};
+})();
+window.Lecteur=Lecteur;   // pour les vérifications (console)
+
 const SPOIL={"8": "qui détient les Dofus Émeraude et Turquoise, et ce que cache le tumulus", "9": "ce que cache le tumulus de la forêt Maléfique", "10": "la vraie nature du Dark Vlad", "7": "ce que cache le tumulus de la forêt Maléfique", "14": "la fin de la quête des six Dofus", "17": "la fin de l'Éliocalypse", "19": "ce que cache le tumulus de la forêt Maléfique", "5": "ce que cache le tumulus de la forêt Maléfique", "24": "la grande révélation du Prologue sur le héros", "25": "la grande révélation du Prologue sur le héros", "26": "la grande révélation du Prologue sur le héros", "27": "la fin du Prologue", "30": "la fin de la quête du Dofus Sylvestre", "31": "ce que cache le tumulus de la forêt Maléfique", "6": "ce que cache le tumulus de la forêt Maléfique", "34": "plusieurs fins de branches, jusqu'au Dofus Sylvestre", "38": "plusieurs fins de branches, jusqu'au Dofus Sylvestre", "39": "plusieurs fins de branches, dont le Prologue"};
 function showChapter(n){
   const k=flat.findIndex(c=>c.n===n);if(k<0)return route("accueil");
@@ -820,7 +927,8 @@ function showChapter(n){
   const read=document.getElementById("read");
   read.innerHTML=`<header class="banner"><i class="egg big" data-dofus="${pdof(c.part)}" style="--c:${pcol(c.part)}" aria-hidden="true"></i><div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>`+
     `<p class="kick">${esc(c.part.label)} · ${esc(c.part.title)}</p><h1 class="title"><span class="visually-hidden">Chapitre ${c.roman} : </span>${esc(c.title)}</h1>`+
-    `<p class="meta">Chapitre <b>${c.roman}</b> · ${mins} min de lecture · ${k+1} sur ${flat.length}</p></header>`+
+    `<p class="meta">Chapitre <b>${c.roman}</b> · ${mins} min de lecture · ${k+1} sur ${flat.length}</p>`+
+    (NOLIRE.has(n)?"":`<button type="button" class="ecoute" data-lire="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Écouter le chapitre</button>`)+`</header>`+
     (SPOIL[n]?`<p class="spoilbar"><b>Spoiler</b> Ce chapitre dévoile ${esc(SPOIL[n])}. Si tu n'en es pas encore là, le <a href="#carnet">carnet de route</a> te donne l'essentiel sans rien gâcher.</p>`:"")+
     `<details class="mtoc"><summary>Dans ce chapitre</summary><div id="mtoc"></div></details>`+
     (places.length?`<div class="places" aria-label="Lieux de ce chapitre sur la carte">${places.map(m=>`<button data-place="${esc(m.name)}">${esc(m.name)}</button>`).join("")}</div>`:"")+body+parcoursHtml(n)+
@@ -829,7 +937,7 @@ function showChapter(n){
   const items=hs.map((h3,i)=>`<button data-s="${i}">${esc(h3.textContent)}</button>`).join("");
   document.getElementById("toc").innerHTML=`<b>Dans ce chapitre</b>${items||'<span class="meta">Un seul tenant.</span>'}<p class="meta">${mins} min de lecture · chapitre ${k+1} sur ${flat.length}</p><p class="meta"><a href="#accueil">Retour au sommaire</a></p>`;
   const m=document.getElementById("mtoc");if(m)m.innerHTML=items;if(!items&&m)m.closest("details").remove();
-  useIcons(read);addArt(n,read);
+  useIcons(read);addArt(n,read);Lecteur.chapitre(n,next);
   // Le sommaire latéral suit la lecture : la section en cours est soulignée.
   if(window.tocSpy)tocSpy.disconnect();
   const tb=[...document.querySelectorAll("#toc button")];
@@ -1067,6 +1175,7 @@ function route(v){
   const h=v||location.hash.slice(1)||"accueil";
   let view=h.startsWith("ch-")?"ch":(["frise","personnages","quetes","carnet"].includes(h)?h:"accueil");
   document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+view);
+  if(view!=="ch"&&typeof Lecteur!=="undefined")Lecteur.arreter();
   document.querySelectorAll(".top a[data-v]").forEach(a=>a.toggleAttribute("aria-current",a.dataset.v===(view==="frise"?"accueil":view)));
   {const cur=document.querySelector(".top nav a[aria-current]"),nav=cur&&cur.parentElement;   // mobile : l'onglet actif reste visible
    if(nav&&nav.scrollWidth>nav.clientWidth){const c=cur.getBoundingClientRect(),n=nav.getBoundingClientRect();nav.scrollLeft+=c.left-n.left-(n.width-c.width)/2}}
@@ -1130,6 +1239,14 @@ body{padding-bottom:52px}
  b.addEventListener("click",()=>{scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
    document.querySelector(".brand")?.focus({preventScroll:true})});}
 </script>
+<div id="lecteur" class="lecteur" role="region" aria-label="Lecture du chapitre" hidden>
+<div class="lt-bar" aria-hidden="true"><i></i></div>
+<p class="lt-msg" aria-live="polite"></p>
+<div class="lt-dl" hidden><button type="button" class="lt-get">Télécharger les voix et écouter</button><button type="button" class="lt-no">Pas maintenant</button></div>
+<div class="lt-ctl"><button type="button" class="lt-prev" aria-label="Phrase précédente">‹</button><button type="button" class="lt-pp">Pause</button><button type="button" class="lt-next" aria-label="Phrase suivante">›</button>
+<label>Vitesse <select class="lt-vit"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select></label>
+<span class="lt-pos"></span><button type="button" class="lt-stop">Arrêter</button></div>
+</div>
 <div class="contact-bar">💬 <span class="cb-long">Un souci ou une bulle non lue ? </span>Contacte-moi en jeu : <strong>/w Jojotora (Draconiros)</strong></div>
 </body>
 </html>

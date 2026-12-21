@@ -1,0 +1,86 @@
+// Moteur des voix du site, pour les pages autres que la page des voix (le lore : lecture des chapitres).
+// Mêmes fichiers, même stockage (Cache API « piper-voix-v2 », adresses absolues identiques) que la page
+// des voix : un modèle téléchargé sur l'une des deux pages sert à l'autre, jamais téléchargé deux fois.
+// Empreintes : les mêmes que WEB_FILES dans prototype-ocr/index.html (à changer ensemble à chaque nouveau modèle).
+(function () {
+  const BASE = new URL("fr_FR-sylvestre_groupe-medium", document.currentScript.src).href;
+  const FILES = {
+    [BASE + ".onnx"]: ["4fd31b9ee331ac25055e725acac567baaadbc10ee3db9e886ab9952dc7e1a898", 77084774],
+    [BASE + ".onnx.json"]: ["05909d32fb026a8e3f0b5597f3a8cb81abdc4bc2ac8d08cb2cd8def7c47af65d", 6700],
+  };
+  const CACHE = "piper-voix-v2";
+  const ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
+  const PHON = "https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize";
+  let session = null, config = null, phon = null, loading = null;
+
+  const hex = async b => [...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].map(x => x.toString(16).padStart(2, "0")).join("");
+  const script = src => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok;
+    s.onerror = () => ko(new Error("chargement impossible (connexion ?)")); document.head.append(s); });
+
+  async function bytes(url, onProgress, signal) {
+    let cache = null; try { cache = await caches.open(CACHE); } catch (e) {}
+    const hit = cache && await cache.match(url);
+    if (hit) return new Uint8Array(await hit.arrayBuffer());
+    const r = await fetch(url, { signal });
+    if (!r.ok) throw new Error("téléchargement refusé (HTTP " + r.status + ")");
+    const total = +r.headers.get("Content-Length") || FILES[url][1], rd = r.body.getReader(), parts = [];
+    let got = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onProgress && onProgress(got, total); }
+    const buf = new Uint8Array(got); let o = 0; for (const x of parts) { buf.set(x, o); o += x.length; }
+    if (crypto.subtle && await hex(buf) !== FILES[url][0]) throw new Error("fichier rejeté : son empreinte ne correspond pas");
+    if (cache) try { await cache.put(url, new Response(buf)); } catch (e) {}
+    try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+    try { localStorage.setItem("voixNavigateur", "oui"); } catch (e) {}   // la page des voix les rechargera seule
+    return buf;
+  }
+
+  // Les voix sont-elles déjà dans ce navigateur (téléchargées ici ou sur la page des voix) ?
+  async function present() {
+    try { const c = await caches.open(CACHE); return !!(await c.match(BASE + ".onnx")) && !!(await c.match(BASE + ".onnx.json")); }
+    catch (e) { return false; }
+  }
+
+  // Prépare le moteur ; télécharge le modèle s'il manque (onProgress(reçu, total) ; signal pour annuler).
+  function prepare(onProgress, signal) {
+    if (!loading) loading = (async () => {
+      await script(ORT + "ort.min.js"); await script(PHON + ".js");
+      ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = 1;
+      config = JSON.parse(new TextDecoder().decode(await bytes(BASE + ".onnx.json", null, signal)));
+      session = await ort.InferenceSession.create(await bytes(BASE + ".onnx", onProgress, signal), { executionProviders: ["wasm"] });
+    })();
+    return loading.catch(e => { loading = null; throw e; });
+  }
+
+  async function ids(text) {
+    if (!phon) phon = await createPiperPhonemize({ print: d => { phon.out = d; }, printErr: () => {},
+      locateFile: u => u.endsWith(".wasm") ? PHON + ".wasm" : u.endsWith(".data") ? PHON + ".data" : u });
+    phon.out = null;
+    phon.callMain(["-l", config.espeak.voice, "--input", JSON.stringify([{ text }]), "--espeak_data", "/espeak-ng-data"]);
+    if (!phon.out) throw new Error("découpage en sons impossible");
+    const j = JSON.parse(phon.out), ph = j.phonemes && [].concat(...j.phonemes), map = config.phoneme_id_map;
+    const id = c => map[c] || [], out = [...id("^"), ...id("_")];
+    for (const c of ph) { const x = map[c]; if (x) out.push(...x, ...id("_")); }
+    return out.concat(id("$"));
+  }
+
+  // Une phrase -> fichier WAV (Blob). voix : nom de la voix dans le modèle (ex. « fr-32 »).
+  async function dire(text, voix) {
+    await prepare();
+    const x = await ids(text);
+    const feeds = {
+      input: new ort.Tensor("int64", BigInt64Array.from(x.map(BigInt)), [1, x.length]),
+      input_lengths: new ort.Tensor("int64", BigInt64Array.from([BigInt(x.length)])),
+      scales: new ort.Tensor("float32", Float32Array.from([config.inference.noise_scale, config.inference.length_scale, config.inference.noise_w])),
+      sid: new ort.Tensor("int64", BigInt64Array.from([BigInt(config.speaker_id_map[voix] ?? 0)])),
+    };
+    const pcm = (await session.run(feeds)).output.data, sr = config.audio.sample_rate;
+    const b = new ArrayBuffer(44 + pcm.length * 2), v = new DataView(b), w = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+    w(0, "RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+    v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    w(36, "data"); v.setUint32(40, pcm.length * 2, true);
+    for (let i = 0; i < pcm.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 32767, true);
+    return new Blob([b], { type: "audio/wav" });
+  }
+
+  window.VoixSite = { present, prepare, dire, taille: FILES[BASE + ".onnx"][1] };
+})();

@@ -88,11 +88,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.
 .ecoute svg,.h2play svg{width:16px;height:16px;fill:currentColor}.ecoute:hover{background:#c9a24a4a}
 .h2play{display:inline-grid;place-items:center;width:32px;height:32px;margin-left:10px;vertical-align:middle;border-radius:50%;border:1px solid #d9b45a8c;background:transparent;color:var(--gold);cursor:pointer}
 .h2play:hover{background:#c9a24a2e}
+.qplay{display:inline-grid;place-items:center;width:28px;height:28px;margin-left:8px;vertical-align:middle;border-radius:50%;border:1px solid #d9b45a70;background:transparent;color:var(--gold);cursor:pointer}
+.qplay svg,.suiteplay svg{width:13px;height:13px;fill:currentColor}.qplay:hover,.suiteplay:hover{background:#c9a24a2e}
+.suiteplay{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-left:auto;padding:4px 12px;border-radius:999px;border:1px solid #d9b45a8c;background:transparent;color:var(--gold2);font:600 13.5px var(--sans);cursor:pointer}
+@media (pointer:coarse){.qplay{width:40px;height:40px}.suiteplay{min-height:40px}}
 #read .lu:not(.title){background:#e9b94914;box-shadow:-10px 0 0 #e9b94914,10px 0 0 #e9b94914;border-radius:6px}#read .lu{outline:1px solid #e9b94955;outline-offset:4px;border-radius:6px}
 .lecteur{position:fixed;left:50%;transform:translateX(-50%);bottom:52px;z-index:1001;width:min(720px,calc(100% - 20px));padding:10px 14px 12px;border-radius:14px;border:1px solid #d9b45a8c;background:#121821f2;box-shadow:0 10px 30px #0009;backdrop-filter:blur(6px)}
 .lecteur[hidden],.lecteur [hidden]{display:none}
 .lt-bar{height:4px;border-radius:4px;background:#ffffff1a;overflow:hidden;margin-bottom:8px}.lt-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
-.lt-msg{margin:0 0 6px;font-size:14px;color:var(--mute)}.lt-msg:empty{display:none}.lt-msg a{color:var(--gold2)}
+.lt-msg{margin:0 0 6px;font-size:14px;color:var(--mute)}.lt-msg:empty{display:none}.lt-msg a{color:var(--gold2)}.lt-qsuiv{background:none;border:0;padding:4px 0;color:var(--gold2);font:inherit;text-decoration:underline;cursor:pointer}
 .lt-ctl,.lt-dl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .lecteur button,.lecteur select{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid #d9b45a70;background:#1b2330;color:var(--ink);font:500 14px var(--sans);cursor:pointer}
 .lecteur .lt-pp,.lecteur .lt-get{background:var(--gold);color:#1b1206;border-color:var(--gold);font-weight:600}
@@ -764,8 +768,8 @@ function addArt(n,read){const list=ART[n];if(!list)return;
 // Parcours détaillé : l'aventure du héros quête par quête, replié par défaut (spoilers).
 function parcoursHtml(n){
   const p=D.parcours&&D.parcours[n];if(!p)return"";
-  const q=p.quetes.map((x,i)=>(x.groupe?`<li class="grp"><h3>${esc(x.groupe)}</h3></li>`:"")+`<li id="q-${n}-${i}"><h3><span class="qn">${i+1}</span>${esc(x.nom)} <small>niv. ${esc(x.niv)}</small></h3><p>${esc(x.texte)}</p></li>`).join("");
-  return `<details class="parcours"><summary><b>Le parcours détaillé, quête par quête</b><span>${p.quetes.length} quêtes · facultatif, contient des spoilers</span></summary><p class="pi">${esc(p.intro)}</p><ol>${q}</ol><p class="ps"><a href="#quetes">Toutes les suites de quêtes, dans l'ordre du jeu</a> · Récit écrit d'après les objectifs des quêtes du jeu (données DofusDB). Les textes du jeu appartiennent à Ankama.</p></details>`;
+  const q=p.quetes.map((x,i)=>(x.groupe?`<li class="grp"><h3>${esc(x.groupe)}</h3></li>`:"")+`<li id="q-${n}-${i}"><h3><span class="qn">${i+1}</span>${esc(x.nom)} <small>niv. ${esc(x.niv)}</small>${NOLIRE.has(n)?"":`<button type="button" class="qplay" data-quete="q-${n}-${i}" aria-label="Écouter la quête : ${esc(x.nom)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>`}</h3><p>${esc(x.texte)}</p></li>`).join("");
+  return `<details class="parcours"><summary><b>Le parcours détaillé, quête par quête</b><span>${p.quetes.length} quêtes · facultatif, contient des spoilers</span>${NOLIRE.has(n)?"":`<button type="button" class="suiteplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Écouter la suite</button>`}</summary><p class="pi">${esc(p.intro)}</p><ol>${q}</ol><p class="ps"><a href="#quetes">Toutes les suites de quêtes, dans l'ordre du jeu</a> · Récit écrit d'après les objectifs des quêtes du jeu (données DofusDB). Les textes du jeu appartiennent à Ankama.</p></details>`;
 }
 // Carnet de route : le lore à l'étape où en est le joueur, en questions courtes et repliées.
 let carnetPret=false;
@@ -826,7 +830,7 @@ function showQuetes(){
 const NOLIRE=new Set([34,35,36,37,38,41]);   // galerie, frise, chronologie, lexique, glossaire, sources : surtout des tableaux
 const Lecteur=(()=>{
   const VOIX="fr-32",bar=()=>document.getElementById("lecteur");
-  let segs=[],i=0,audio=null,jouer=false,suivant=null,nCh=0,prochain=null,demande=0;
+  let segs=[],i=0,audio=null,jouer=false,suivant=null,nCh=0,prochain=null,demande=0,portee="ch",pPrete="";
   const cache=new Map();
   const charger=()=>window.VoixSite?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement("script");s.src="../voix/moteur.js";s.onload=ok;s.onerror=()=>ko(new Error("moteur introuvable"));document.head.append(s)});
   function texte(el){
@@ -841,12 +845,17 @@ const Lecteur=(()=>{
   }
   function decouper(t){const out=[];for(const ph of t.match(/[^.!?…]+[.!?…»"]*\s*/g)||[]){const x=ph.trim();if(!x)continue;
     if(out.length&&(out[out.length-1].length+x.length<160))out[out.length-1]+=" "+x;else out.push(x)}return out}
+  // Portée : "ch" = le récit du chapitre (sans le parcours de quêtes), "suite" = tout le parcours, "q-N-k" = une seule quête.
   function collecter(){
     const read=document.getElementById("read"),list=[];
-    const h1=read.querySelector("h1.title");if(h1)list.push({el:h1,t:texte(h1)});
-    const ok=e=>!e.closest(".banner,.spoilbar,.mtoc,.places,.pn,table,.tw,figure,.seeview,.go")&&!(e.closest("details.parcours")&&!e.closest("details.parcours").open);
-    read.querySelectorAll("h2,p,li:not(:has(p)),.parcours h3").forEach(e=>{if(!ok(e)||e.matches(".ps,.pi")&&!e.closest("details.parcours[open]"))return;
-      if(e.matches("li")&&e.querySelector("h3"))return;const t=texte(e);if(t.length>1)list.push({el:e,t})});
+    if(portee==="ch"){
+      const h1=read.querySelector("h1.title");if(h1)list.push({el:h1,t:texte(h1)});
+      const ok=e=>!e.closest(".banner,.spoilbar,.mtoc,.places,.pn,table,.tw,figure,.seeview,.go,details.parcours");
+      read.querySelectorAll("h2,p,li:not(:has(p))").forEach(e=>{if(!ok(e))return;const t=texte(e);if(t.length>1)list.push({el:e,t})});
+    }else{
+      const racine=portee==="suite"?read.querySelector("details.parcours"):document.getElementById(portee);
+      if(racine)racine.querySelectorAll(".pi,li h3,li p").forEach(e=>{if(e.closest(".grp"))return;const t=texte(e);if(t.length>1)list.push({el:e,t})});
+    }
     return list.flatMap(x=>decouper(x.t).map(t=>({el:x.el,t})));
   }
   const fabrique=k=>{if(!segs[k])return null;if(!cache.has(k)){const pr=VoixSite.dire(segs[k].t,VOIX);pr.catch(()=>{});cache.set(k,pr)}return cache.get(k)};
@@ -867,31 +876,37 @@ const Lecteur=(()=>{
     audio.onended=()=>{URL.revokeObjectURL(u);audio=null;if(moi!==demande)return;i++;lire()};
     audio.play().catch(()=>{jouer=false;maj()});
   }
-  function fin(){jouer=false;document.querySelectorAll("#read .lu").forEach(e=>e.classList.remove("lu"));const b=bar();
-    b.querySelector(".lt-msg").innerHTML=suivant?`Chapitre terminé. <a href="#ch-${suivant.n}" data-auto="1">Écouter le chapitre suivant : ${suivant.roman}. ${esc(suivant.title)}</a>`:"Chapitre terminé.";
+  function fin(){jouer=false;document.querySelectorAll("#read .lu").forEach(e=>e.classList.remove("lu"));const b=bar(),m=b.querySelector(".lt-msg");
+    if(portee==="ch")m.innerHTML=suivant?`Chapitre terminé. <a href="#ch-${suivant.n}" data-auto="1">Écouter le chapitre suivant : ${suivant.roman}. ${esc(suivant.title)}</a>`:"Chapitre terminé.";
+    else if(portee==="suite")m.textContent="Suite de quêtes terminée.";
+    else{const li=document.getElementById(portee),nx=li&&li.nextElementSibling&&li.nextElementSibling.matches(".grp")?li.nextElementSibling.nextElementSibling:li&&li.nextElementSibling;
+      const nb=nx&&nx.querySelector(".qplay");m.innerHTML="Quête terminée."+(nb?` <button type="button" class="lt-qsuiv" data-quete="${nb.dataset.quete}">Quête suivante : ${esc(nb.getAttribute("aria-label").replace(/^Écouter la quête : /,""))}</button>`:"")}
     b.querySelector(".lt-bar i").style.width="100%";b.querySelector(".lt-pp").textContent="Réécouter";i=0}
   function arreter(){demande++;jouer=false;if(audio){audio.pause();audio=null}document.querySelectorAll("#read .lu").forEach(e=>e.classList.remove("lu"));const b=bar();if(b)b.hidden=true}
-  async function demarrer(depuis){
+  async function demarrer(depuis,quoi="ch"){
+    demande++;if(audio){audio.pause();audio=null}portee=quoi;
     const b=bar();b.hidden=false;b.querySelector(".lt-msg").textContent="";
     try{await charger()}catch(e){b.querySelector(".lt-msg").textContent="Lecture impossible : la connexion semble coupée.";return}
     if(!(await VoixSite.present())){b.querySelector(".lt-dl").hidden=false;b.querySelector(".lt-ctl").hidden=true;
       b.querySelector(".lt-msg").textContent=`Pour écouter, télécharge les voix du site : ${Math.round(VoixSite.taille/1e6)} Mo, une seule fois. Ce sont les mêmes que sur la page Voix des PNJ : tu ne les téléchargeras jamais deux fois.`;
-      b.dataset.depuis=depuis;return}
+      b.dataset.depuis=depuis&&depuis.id?depuis.id:"0";b.dataset.portee=quoi;return}
     b.querySelector(".lt-dl").hidden=true;b.querySelector(".lt-ctl").hidden=false;
-    if(!segs.length||nCh!==cur)prep();
+    if(!segs.length||nCh!==cur||pPrete!==portee)prep();
     i=Math.max(0,segs.findIndex(s=>s.el===depuis||depuis&&depuis.contains&&depuis.contains(s.el)));if(i<0)i=0;
     b.querySelector(".lt-msg").textContent=segs.length?"Préparation de la voix…":"";
     jouer=true;maj();try{await VoixSite.prepare()}catch(e){b.querySelector(".lt-msg").textContent="Les voix n'ont pas pu se charger : "+e.message;jouer=false;return}
     b.querySelector(".lt-msg").textContent="";lire();
   }
   let cur=0;
-  function prep(){segs=collecter();cache.clear();nCh=cur;i=0}
+  function prep(){segs=collecter();cache.clear();nCh=cur;pPrete=portee;i=0}
   async function telecharger(){const b=bar(),btn=b.querySelector(".lt-get");btn.disabled=true;
     try{await charger();await VoixSite.prepare((g,t)=>{b.querySelector(".lt-msg").textContent=`Téléchargement des voix : ${Math.round(g/1e6)} / ${Math.round(t/1e6)} Mo`;b.querySelector(".lt-bar i").style.width=(g/t*100)+"%"});
-      const d=b.dataset.depuis;demarrer(d==="0"?null:document.getElementById(d))}
+      const d=b.dataset.depuis;demarrer(d==="0"?null:document.getElementById(d),b.dataset.portee||"ch")}
     catch(e){b.querySelector(".lt-msg").textContent="Téléchargement impossible : "+e.message+". Réessaie."}finally{btn.disabled=false}}
   document.addEventListener("click",e=>{
     const go=e.target.closest(".ecoute,.h2play");if(go){const id=go.dataset.lire;demarrer(id==="0"?null:document.getElementById(id));return}
+    const sp=e.target.closest(".suiteplay");if(sp){e.preventDefault();const d=sp.closest("details");d.open=true;demarrer(null,"suite");return}
+    const qp=e.target.closest(".qplay,.lt-qsuiv");if(qp){const d=document.querySelector("#read details.parcours");if(d)d.open=true;demarrer(null,qp.dataset.quete);return}
     const b=e.target.closest("#lecteur button");if(b){
       if(b.classList.contains("lt-pp")){if(jouer){jouer=false;demande++;if(audio)audio.pause();maj()}else if(audio&&audio.paused&&audio.currentTime>0){jouer=true;const moi=++demande;audio.onended=()=>{audio=null;if(moi!==demande)return;i++;lire()};audio.play();maj()}else{jouer=true;bar().querySelector(".lt-msg").textContent="";lire()}}
       if(b.classList.contains("lt-stop"))arreter();
@@ -903,7 +918,7 @@ const Lecteur=(()=>{
     const a=e.target.closest("#lecteur a[data-auto]");if(a)prochain=+a.getAttribute("href").slice(4);
   });
   document.addEventListener("change",e=>{if(e.target.matches("#lecteur .lt-vit")&&audio)audio.playbackRate=+e.target.value});
-  return{chapitre(n,next){const auto=prochain===n;prochain=null;arreter();cur=n;segs=[];suivant=next||null;
+  return{chapitre(n,next){const auto=prochain===n;prochain=null;arreter();cur=n;segs=[];portee="ch";pPrete="";suivant=next||null;
       if(NOLIRE.has(n))return;
       document.querySelectorAll("#read h2").forEach(h=>{if(h.closest("table,.tw"))return;const bt=document.createElement("button");bt.type="button";bt.className="h2play";bt.dataset.lire=h.id;
         bt.setAttribute("aria-label","Écouter à partir de : "+h.textContent);bt.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';h.append(bt)});

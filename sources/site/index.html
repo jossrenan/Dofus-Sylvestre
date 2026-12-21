@@ -290,7 +290,7 @@ figure.dg figcaption{font-size:15px;color:var(--mute);margin-top:10px;text-align
 .parcours li{border-left:2px solid var(--goldd);padding:0 0 4px 18px;margin:0 0 6px 12px;position:relative}
 .parcours h3{font-size:1.02em;margin:0 0 .3em;line-height:1.4}.parcours h3 small{color:var(--mute);font-weight:400;font-size:.8em;margin-left:6px}
 .parcours .qn{position:absolute;left:-13px;top:1px;width:24px;height:24px;border-radius:50%;background:var(--slate2);border:1px solid var(--goldd);color:var(--gold);font-size:.75em;display:grid;place-items:center}
-.parcours li p{margin:0 0 .8em}.parcours .ps{margin:8px 18px 14px;font-size:.8em;color:var(--mute)}
+.parcours li p{margin:0 0 .8em}.parcours li.grp{border:0;margin:18px 0 10px;padding:0}.parcours li.grp h3{font-family:var(--serif);color:var(--gold);font-size:1.08em;letter-spacing:.02em}.parcours li:target{scroll-margin-top:90px}.parcours li.vu{scroll-margin-top:90px}.parcours .ps{margin:8px 18px 14px;font-size:.8em;color:var(--mute)}
 @media(max-width:900px){.chap{grid-template-columns:minmax(0,1fr)}.toc{display:none}.mtoc{display:block;margin:0 0 1.4em;border:1px solid #3a4558;border-radius:12px;padding:4px 14px;background:#121821}
  .mtoc summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-family:var(--serif);color:var(--gold)}.mtoc button{display:block;background:none;border:0;color:var(--ink);font:16px var(--sans);padding:8px 0;min-height:42px;text-align:start;cursor:pointer}}
 
@@ -704,7 +704,7 @@ function addArt(n,read){const list=ART[n];if(!list)return;
 // Parcours détaillé : l'aventure du héros quête par quête, replié par défaut (spoilers).
 function parcoursHtml(n){
   const p=D.parcours&&D.parcours[n];if(!p)return"";
-  const q=p.quetes.map((x,i)=>`<li><h3><span class="qn">${i+1}</span>${esc(x.nom)} <small>niv. ${esc(x.niv)}</small></h3><p>${esc(x.texte)}</p></li>`).join("");
+  const q=p.quetes.map((x,i)=>(x.groupe?`<li class="grp"><h3>${esc(x.groupe)}</h3></li>`:"")+`<li id="q-${n}-${i}"><h3><span class="qn">${i+1}</span>${esc(x.nom)} <small>niv. ${esc(x.niv)}</small></h3><p>${esc(x.texte)}</p></li>`).join("");
   return `<details class="parcours"><summary><b>Le parcours détaillé, quête par quête</b><span>${p.quetes.length} quêtes · facultatif, contient des spoilers</span></summary><p class="pi">${esc(p.intro)}</p><ol>${q}</ol><p class="ps">Récit écrit d'après les objectifs des quêtes du jeu (données DofusDB). Les textes du jeu appartiennent à Ankama.</p></details>`;
 }
 function showChapter(n){
@@ -825,12 +825,20 @@ function buildSearch(){
   const tmp=document.createElement("div");
   const plain=flat.map(c=>{tmp.innerHTML=c.html.replace(/<[^>]+>/g," ");const t=(c.title+" "+tmp.textContent).replace(/\s+/g," ");return {c,t,n:norm1(t)}});
   const q=document.getElementById("q"),res=document.getElementById("res");
+  // Quêtes du parcours détaillé : on les trouve par leur nom ou par un PNJ, un lieu cité dans le récit.
+  const quests=[];Object.entries(D.parcours||{}).forEach(([n,p])=>{const c=flat.find(x=>x.n===+n);if(c)p.quetes.forEach((x,k)=>{const t=x.nom+" · "+x.texte;quests.push({c,k,nom:x.nom,t,n:norm1(t)})})});
+  res.addEventListener("click",e=>{const a=e.target.closest("a[data-q]");if(!a)return;const id=a.dataset.q;
+    setTimeout(()=>{const d=document.querySelector(".parcours"),li=document.getElementById(id);if(d&&li){d.open=true;li.classList.add("vu");li.scrollIntoView({block:"start"})}},60)});
   q.addEventListener("input",()=>{
     const v=norm(q.value.trim());if(v.length<3){res.innerHTML="";return}
     const hits=plain.map(p=>{const i=p.n.indexOf(v);return i<0?null:{p,i}}).filter(Boolean);
-    res.innerHTML=hits.length?hits.slice(0,12).map(({p,i})=>{const a=Math.max(0,i-70),s=p.t.slice(a,i+v.length+90);
+    const qh=quests.map(x=>{const i=x.n.indexOf(v);return i<0?null:{x,i}}).filter(Boolean).sort((a,b)=>(a.i<a.x.nom.length?0:1)-(b.i<b.x.nom.length?0:1));
+    const qhtml=qh.slice(0,8).map(({x,i})=>{const a=Math.max(0,i-60),s=x.t.slice(a,i+v.length+80),j=i-a;
+      return `<a href="#ch-${x.c.n}" data-q="q-${x.c.n}-${x.k}"><b>Quête</b> ${esc(x.nom)}<small>Parcours détaillé, chapitre ${x.c.roman} · …${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+v.length))}</mark>${esc(s.slice(j+v.length))}…</small></a>`}).join("")+(qh.length>8?`<p class="note">${qh.length-8} autres quêtes contiennent ce mot.</p>`:"");
+    if(!hits.length&&qh.length){res.innerHTML=qhtml;return}
+    res.innerHTML=qhtml+(hits.length?hits.slice(0,12).map(({p,i})=>{const a=Math.max(0,i-70),s=p.t.slice(a,i+v.length+90);
       const j=i-a;return `<a href="#ch-${p.c.n}"><b>${p.c.roman}.</b> ${esc(p.c.title)}<small>…${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+v.length))}</mark>${esc(s.slice(j+v.length))}…</small></a>`}).join("")+(hits.length>12?`<p class="note">${hits.length-12} autres chapitres contiennent ce mot.</p>`:"")
-      :`<p class="note">Aucun chapitre ne contient « ${esc(q.value)} ».</p>`;
+      :`<p class="note">Aucun chapitre ne contient « ${esc(q.value)} ».</p>`);
   });
 }
 

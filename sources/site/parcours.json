@@ -1,90 +1,7 @@
 {
- "_note": "Parcours détaillé du héros, quête par quête (aventure principale). Écrit avec nos mots d'après les objectifs, résumés et répliques publiés par DofusDB (matière première : sources/parcours_quetes.py, en local). Clé = numéro du chapitre sous lequel le parcours s'affiche.",
- "3": {
-  "intro": "La quête du Dofus Vulbis : une anomalie temporelle, la dragonne Tylezia, la déesse crocuzkienne Oyukipoca, Terrakourial et un secret du dieu Osamodas.",
-  "quetes": [
-   {
-    "nom": "Amaknanomalie",
-    "niv": "200",
-    "texte": "L'Envoyée de Xélor t'a envoyé dans une nouvelle anomalie temporelle : un village incendié. Après avoir vaincu ses gardiens et le chef du village, tu en es ressorti avec un œuf couleur de rubis, le Dofus Vulbis, et des dragoeufs à tes trousses. Dans le Xélorium, la docteure Emiette Borgne t'a aidé à stabiliser son énergie avant que tu puisses le porter.",
-    "groupe": "Le Dofus Vulbis"
-   },
-   {
-    "nom": "La mère des Dragoeufs",
-    "niv": "200",
-    "texte": "Pour connaître l'origine du Dofus, tu es allé au temple d'Osamodas, en survivant à une embuscade de dragoeufs. Avec Zeurg et Dicton Karly, tu as déposé un parangon au pied de la statue du dieu, puis vaincu des assassins dragoeufs. Draegnerys t'a mis à l'épreuve dans son sanctuaire, avant de t'ouvrir le portail de Crocuzko. Dans l'antre de la Mort Rouge, tu as rencontré la dragonne Tylezia."
-   },
-   {
-    "nom": "Cauchemar infini",
-    "niv": "200",
-    "texte": "Une chagouar hantait les nuits de Tylezia. Draconiros, le Maître des rêves, t'a demandé de quoi la chercher, puis tu as retrouvé dans les Songes infinis l'esprit d'Oyukipoca. Avec son aide, tu as vaincu le cauchemar, puis tu as prié dans son temple oublié, avant de retourner voir Tylezia."
-   },
-   {
-    "nom": "La Nuit-qui-rugit",
-    "niv": "200",
-    "texte": "Il fallait convaincre la déesse Ixchelonia, qui règne sur les dieux crocuzkiens, de rendre à Oyukipoca sa place d'autrefois. Tu as prié Kinichinti et montré la puissance du Lézard-Soleil, puis jeté des anémones de sang dans le puits de Chaklaplok. Ensuite, tu as dompté des chagouars et converti un Crocuzkien pour les mener au temple. Oyukipoca s'est manifestée, et tu as assisté à ses retrouvailles avec Tylezia, avant de rencontrer le dieu Osamodas."
-   },
-   {
-    "nom": "Les raisons de la colère",
-    "niv": "200",
-    "texte": "Pour comprendre la colère de Terrakourial, il fallait lui parler, en rêve puisqu'il est mort. Dans son rêve, tu as tenté de l'apaiser, puis Draconiros t'a conseillé de réunir des offrandes : un souvenir de Maminala, une offrande d'Otomaï, gardien du Dofus Ocre, un morceau d'écorce de l'ancienne demeure du dragon, une offrande de sa fille et un souffle de sa mère. Sa colère apaisée, tu es retourné voir Tylezia."
-   },
-   {
-    "nom": "Le temps des secrets",
-    "niv": "200",
-    "texte": "Terrakourial cachait un secret. Avec l'Envoyée de Xélor, tu as cherché la date de la mort du fils de Tylezia, puis rejoint Martalo dans l'Horloge de Xélor, après avoir chassé des chronomorphes. Fraouctor, avec une corne brisée de Crocabulia et les binocles du Grand Chronomaître, t'a emmené dans le passé : tu as écouté une conversation entre Osamodas et le fils de Tylezia. De retour, tu as affronté l'invocation du dieu Osamodas."
-   }
-  ]
- },
  "8": {
-  "intro": "Les premières quêtes de l'aventure, dans l'ordre du jeu : Astrub, la cité des mercenaires, où tu as rencontré Rathrosk, le dragon gris qui a créé le Dofus Argenté (son portrait est au chapitre XXXI) ; puis la vision de Pandala, jusqu'à Mériana ; enfin deux branches de la quête des Dofus : le Dofus Ébène (l'épée Crocobur et le fils de Grougalorasalar) et le Dofus Turquoise (l'esprit de Furye). Les branches Émeraude, Ocre et Pourpre sont aux chapitres X, IX et XII.",
+  "intro": "Les premières quêtes de la quête des Dofus, dans l'ordre du jeu, de la vision de Pandala jusqu'à Mériana ; puis deux branches : le Dofus Ébène (l'épée Crocobur et le fils de Grougalorasalar) et le Dofus Turquoise (l'esprit de Furye). Les branches Ocre, Émeraude et Pourpre sont aux chapitres VII, VIII et X.",
   "quetes": [
-   {
-    "groupe": "Astrub et le Dofus Argenté",
-    "nom": "Les principes d'Archie m'aident",
-    "niv": "15",
-    "texte": "À ton arrivée dans Astrub, la conseillère Archie t'a reçu dans la Tour du Conseil, en critiquant ta tenue boueuse. Elle t'a expliqué que la cité est née des mercenaires, dont beaucoup sont devenus marchands et artisans, et que le Conseil défend leurs intérêts. Puis elle t'a reconnu pour ce que tu étais : un apprenti héros en quête des Dofus."
-   },
-   {
-    "nom": "On marche sur des œufs",
-    "niv": "15",
-    "texte": "Première mission : des trafiquants vendaient de faux Dofus. À la taverne, tu as fait parler les clients jusqu'à attirer un revendeur, qui t'a envoyé chez un certain Nowa. Tu l'as vaincu et livré au chef des mercenaires, Badufron."
-   },
-   {
-    "nom": "Conseil de classe",
-    "niv": "20",
-    "texte": "Archie t'a présenté au représentant de ta classe au Conseil d'Astrub. Tu as fait la tournée de tous les représentants des classes, ce qui t'a ouvert les portes de la ville et de ses petites missions."
-   },
-   {
-    "nom": "Ça sent le gaz",
-    "niv": "25",
-    "texte": "Tes succès ont attiré l'attention de Fallanster, le chef du Conseil. Depuis des années, des vapeurs toxiques empoisonnaient les mines sous la ville, et les Enutrofs en accusaient les Rats Strubiens. Il fallait quelqu'un de neutre pour aller parlementer dans les égouts. Ramane Hitoo, le chef des rats, t'a montré la vraie piste : de la fourrure de Sidoa trouvée dans les vieux conduits. Dans la mine, en espionnant les Gardoas, tu as découvert une machine alimentée par le souffle d'une créature enfermée. C'était Rathrosk, forcé de souffler son feu magique pour les Sidoas. Tu l'as libéré, il a pris la forme d'un écureuil, et tu l'as présenté à Fallanster, très perplexe devant cet écureuil."
-   },
-   {
-    "nom": "Balade en forêt",
-    "niv": "30",
-    "texte": "Un mercenaire avait trouvé dans la forêt d'Astrub une piste liée au trafic de faux Dofus. Tu y as vaincu des Pandawas. À ton retour, Fallanster était stupéfait : ton écureuil était un dragon. Une vieille légende parlait d'un dragon qui aurait veillé sur Astrub autrefois. Il t'a envoyé voir l'archiviste Aisling pour en savoir plus."
-   },
-   {
-    "nom": "L'histoire en mouvement",
-    "niv": "25",
-    "texte": "Pour Aisling, les archives de la cité des mercenaires parlaient d'un dragon gris qui avait sauvé la ville plusieurs fois, avant même la création des six Dofus. L'archiviste Oz Dralett t'a envoyé vers un manuscrit, que tu as sauvé de justesse de la destruction : il n'en restait qu'un livre calciné."
-   },
-   {
-    "nom": "Restauration rapide",
-    "niv": "30",
-    "texte": "Le Mage Ax a restauré le livre avec une écorce centenaire et du lailait de boufette, puis l'imprimeur Prim en a tiré un exemplaire. Le texte racontait des guerres antiques, antérieures aux Dofus. Aisling y a vu un lien avec la légende d'un écureuil gris."
-   },
-   {
-    "nom": "De vrais rats de bibliothèque",
-    "niv": "35",
-    "texte": "Un vieux parchemin sur Rathrosk avait disparu de la bibliothèque, volé par des rats. Tu es retourné dans les égouts le reprendre, avec l'aide de Ramane Hitoo, et tu l'as rapporté à Aisling."
-   },
-   {
-    "nom": "Légende d'automne",
-    "niv": "40",
-    "texte": "Aisling a traduit le parchemin : Rathrosk avait protégé la cité pendant plusieurs guerres, aux côtés d'un guerrier légendaire, le chevalier de l'automne. Rathrosk, qui avait du mal à s'en souvenir, sentait que son ami dormait sous la terre du cimetière d'Astrub. Avec l'aide du prêtre Nistracolamus, tu as préparé une urne et tu l'as enterrée près de sa tombe. Le chevalier s'est réveillé un instant. Il a parlé à Rathrosk d'une nécromancienne qui défiait une reine, et d'une épée de jade qui attendait son héritier. Rathrosk a promis de se battre encore s'il le fallait, puis le chevalier s'est rendormi."
-   },
    {
     "nom": "Le réceptacle des Dofus",
     "niv": "30",
@@ -201,7 +118,7 @@
   ]
  },
  "9": {
-  "intro": "La branche du Dofus Ocre : Otomaï, ses âmes de gardiens, l'enquête sur le mal enfermé dans la forêt Maléfique et la quête des trois ambres ; puis, dans la forêt, le chemin jusqu'au tumulus d'Hell Mina. La suite, devant le sceau de Terrakourial, est au chapitre XXVII.",
+  "intro": "La branche du Dofus Ocre : Otomaï, ses âmes de gardiens, l'enquête sur le mal enfermé dans la forêt Maléfique et la quête des trois ambres ; puis, dans la forêt, le chemin jusqu'au tumulus d'Hell Mina. La suite, devant le sceau de Terrakourial, est au chapitre XXVIII.",
   "quetes": [
    {
     "nom": "Le Dofus et l'alchimiste",
@@ -514,7 +431,7 @@
    {
     "nom": "Quand l'éveil n'est qu'un songe",
     "niv": "200",
-    "texte": "Pour conclure ta longue aventure sur Pandala, il te restait trois choses : sceller la promesse des esprits élémentaires de protéger l'île, faire comprendre aux Pandaliens que la division mène à la ruine, et donner aux Pandawas de quoi se protéger des événements funestes. Puis Draconiros t'a orienté vers la suite : les Ravageurs (chapitre XXIII)."
+    "texte": "Pour conclure ta longue aventure sur Pandala, il te restait trois choses : sceller la promesse des esprits élémentaires de protéger l'île, faire comprendre aux Pandaliens que la division mène à la ruine, et donner aux Pandawas de quoi se protéger des événements funestes. Puis Draconiros t'a orienté vers la suite : les Ravageurs (chapitre XXIV)."
    }
   ]
  },
@@ -576,6 +493,37 @@
     "nom": "La source de tous les maux",
     "niv": "50 à 200",
     "texte": "Joullier avait disparu dans le temps. Tu l'as retrouvé dans une jungle, sur le point d'être mangé par des Kannibouls, et il t'a fait des révélations. Avec le lieutenant Rynwi, tu as réparé le Chronoglob grâce à de l'Orichor enrichi de quatre dimensions. Dans le futur, les Veilleurs t'ont envoyé vers la source du pouvoir des Cavaliers, et tu as parlé aux Cavaliers eux-mêmes, avant de tout raconter à Martalo et à l'Envoyée de Xélor."
+   },
+   {
+    "nom": "Amaknanomalie",
+    "niv": "200",
+    "texte": "L'Envoyée de Xélor t'a envoyé dans une nouvelle anomalie temporelle : un village incendié. Après avoir vaincu ses gardiens et le chef du village, tu en es ressorti avec un œuf couleur de rubis, le Dofus Vulbis, et des dragoeufs à tes trousses. Dans le Xélorium, la docteure Emiette Borgne t'a aidé à stabiliser son énergie avant que tu puisses le porter.",
+    "groupe": "Le Dofus Vulbis"
+   },
+   {
+    "nom": "La mère des Dragoeufs",
+    "niv": "200",
+    "texte": "Pour connaître l'origine du Dofus, tu es allé au temple d'Osamodas, en survivant à une embuscade de dragoeufs. Avec Zeurg et Dicton Karly, tu as déposé un parangon au pied de la statue du dieu, puis vaincu des assassins dragoeufs. Draegnerys t'a mis à l'épreuve dans son sanctuaire, avant de t'ouvrir le portail de Crocuzko. Dans l'antre de la Mort Rouge, tu as rencontré la dragonne Tylezia."
+   },
+   {
+    "nom": "Cauchemar infini",
+    "niv": "200",
+    "texte": "Une chagouar hantait les nuits de Tylezia. Draconiros, le Maître des rêves, t'a demandé de quoi la chercher, puis tu as retrouvé dans les Songes infinis l'esprit d'Oyukipoca. Avec son aide, tu as vaincu le cauchemar, puis tu as prié dans son temple oublié, avant de retourner voir Tylezia."
+   },
+   {
+    "nom": "La Nuit-qui-rugit",
+    "niv": "200",
+    "texte": "Il fallait convaincre la déesse Ixchelonia, qui règne sur les dieux crocuzkiens, de rendre à Oyukipoca sa place d'autrefois. Tu as prié Kinichinti et montré la puissance du Lézard-Soleil, puis jeté des anémones de sang dans le puits de Chaklaplok. Ensuite, tu as dompté des chagouars et converti un Crocuzkien pour les mener au temple. Oyukipoca s'est manifestée, et tu as assisté à ses retrouvailles avec Tylezia, avant de rencontrer le dieu Osamodas."
+   },
+   {
+    "nom": "Les raisons de la colère",
+    "niv": "200",
+    "texte": "Pour comprendre la colère de Terrakourial, il fallait lui parler, en rêve puisqu'il est mort. Dans son rêve, tu as tenté de l'apaiser, puis Draconiros t'a conseillé de réunir des offrandes : un souvenir de Maminala, une offrande d'Otomaï, gardien du Dofus Ocre, un morceau d'écorce de l'ancienne demeure du dragon, une offrande de sa fille et un souffle de sa mère. Sa colère apaisée, tu es retourné voir Tylezia."
+   },
+   {
+    "nom": "Le temps des secrets",
+    "niv": "200",
+    "texte": "Terrakourial cachait un secret. Avec l'Envoyée de Xélor, tu as cherché la date de la mort du fils de Tylezia, puis rejoint Martalo dans l'Horloge de Xélor, après avoir chassé des chronomorphes. Fraouctor, avec une corne brisée de Crocabulia et les binocles du Grand Chronomaître, t'a emmené dans le passé : tu as écouté une conversation entre Osamodas et le fils de Tylezia. De retour, tu as affronté l'invocation du dieu Osamodas."
    }
   ]
  },
@@ -852,7 +800,7 @@
   ]
  },
  "24": {
-  "intro": "La quête qui, après l'Atoll des Possédés, met un nom sur le démon : elle prépare la révélation du chapitre XXVI.",
+  "intro": "La quête qui, après l'Atoll des Possédés, met un nom sur le démon : elle prépare la révélation du chapitre XXVII.",
   "quetes": [
    {
     "nom": "Le début de la fin",
@@ -1050,6 +998,58 @@
    }
   ]
  },
+ "42": {
+  "intro": "Les premières quêtes d'Astrub, dans l'ordre du jeu. Elles mènent à Rathrosk, le dragon gris qui a créé le Dofus Argenté ; aucune ne donne le Dofus Argenté lui-même.",
+  "quetes": [
+   {
+    "groupe": "Astrub et le Dofus Argenté",
+    "nom": "Les principes d'Archie m'aident",
+    "niv": "15",
+    "texte": "À ton arrivée dans Astrub, la conseillère Archie t'a reçu dans la Tour du Conseil, en critiquant ta tenue boueuse. Elle t'a expliqué que la cité est née des mercenaires, dont beaucoup sont devenus marchands et artisans, et que le Conseil défend leurs intérêts. Puis elle t'a reconnu pour ce que tu étais : un apprenti héros en quête des Dofus."
+   },
+   {
+    "nom": "On marche sur des œufs",
+    "niv": "15",
+    "texte": "Première mission : des trafiquants vendaient de faux Dofus. À la taverne, tu as fait parler les clients jusqu'à attirer un revendeur, qui t'a envoyé chez un certain Nowa. Tu l'as vaincu et livré au chef des mercenaires, Badufron."
+   },
+   {
+    "nom": "Conseil de classe",
+    "niv": "20",
+    "texte": "Archie t'a présenté au représentant de ta classe au Conseil d'Astrub. Tu as fait la tournée de tous les représentants des classes, ce qui t'a ouvert les portes de la ville et de ses petites missions."
+   },
+   {
+    "nom": "Ça sent le gaz",
+    "niv": "25",
+    "texte": "Tes succès ont attiré l'attention de Fallanster, le chef du Conseil. Depuis des années, des vapeurs toxiques empoisonnaient les mines sous la ville, et les Enutrofs en accusaient les Rats Strubiens. Il fallait quelqu'un de neutre pour aller parlementer dans les égouts. Ramane Hitoo, le chef des rats, t'a montré la vraie piste : de la fourrure de Sidoa trouvée dans les vieux conduits. Dans la mine, en espionnant les Gardoas, tu as découvert une machine alimentée par le souffle d'une créature enfermée. C'était Rathrosk, forcé de souffler son feu magique pour les Sidoas. Tu l'as libéré, il a pris la forme d'un écureuil, et tu l'as présenté à Fallanster, très perplexe devant cet écureuil."
+   },
+   {
+    "nom": "Balade en forêt",
+    "niv": "30",
+    "texte": "Un mercenaire avait trouvé dans la forêt d'Astrub une piste liée au trafic de faux Dofus. Tu y as vaincu des Pandawas. À ton retour, Fallanster était stupéfait : ton écureuil était un dragon. Une vieille légende parlait d'un dragon qui aurait veillé sur Astrub autrefois. Il t'a envoyé voir l'archiviste Aisling pour en savoir plus."
+   },
+   {
+    "nom": "L'histoire en mouvement",
+    "niv": "25",
+    "texte": "Pour Aisling, les archives de la cité des mercenaires parlaient d'un dragon gris qui avait sauvé la ville plusieurs fois, avant même la création des six Dofus. L'archiviste Oz Dralett t'a envoyé vers un manuscrit, que tu as sauvé de justesse de la destruction : il n'en restait qu'un livre calciné."
+   },
+   {
+    "nom": "Restauration rapide",
+    "niv": "30",
+    "texte": "Le Mage Ax a restauré le livre avec une écorce centenaire et du lailait de boufette, puis l'imprimeur Prim en a tiré un exemplaire. Le texte racontait des guerres antiques, antérieures aux Dofus. Aisling y a vu un lien avec la légende d'un écureuil gris."
+   },
+   {
+    "nom": "De vrais rats de bibliothèque",
+    "niv": "35",
+    "texte": "Un vieux parchemin sur Rathrosk avait disparu de la bibliothèque, volé par des rats. Tu es retourné dans les égouts le reprendre, avec l'aide de Ramane Hitoo, et tu l'as rapporté à Aisling."
+   },
+   {
+    "nom": "Légende d'automne",
+    "niv": "40",
+    "texte": "Aisling a traduit le parchemin : Rathrosk avait protégé la cité pendant plusieurs guerres, aux côtés d'un guerrier légendaire, le chevalier de l'automne. Rathrosk, qui avait du mal à s'en souvenir, sentait que son ami dormait sous la terre du cimetière d'Astrub. Avec l'aide du prêtre Nistracolamus, tu as préparé une urne et tu l'as enterrée près de sa tombe. Le chevalier s'est réveillé un instant. Il a parlé à Rathrosk d'une nécromancienne qui défiait une reine, et d'une épée de jade qui attendait son héritier. Rathrosk a promis de se battre encore s'il le fallait, puis le chevalier s'est rendormi."
+   }
+  ]
+ },
+ "_note": "Parcours détaillé du héros, quête par quête (aventure principale). Écrit avec nos mots d'après les objectifs, résumés et répliques publiés par DofusDB (matière première : sources/parcours_quetes.py, en local). Clé = numéro du chapitre sous lequel le parcours s'affiche.",
  "ordre": [
   "Astrub et le Dofus Argenté",
   "Le début de l'aventure",

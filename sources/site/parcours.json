@@ -760,6 +760,27 @@
     "nom": "Les cœurs livides",
     "niv": "200",
     "texte": "La Voix des Douze espérait détruire les cœurs livides, les artefacts qui avaient créé les Trépamorts. Avec les prêtres d'Ouginak, de Sram et de Iop, tu as confirmé leur lien avec les forces élémentaires et fait battre le cœur d'un craqueleur ancestral. Dans la tour de Solar, tu as vaincu Solar et Bethel Akarna, puis écouté battre le cœur des Calcinés. Le dieu Sram t'a mené à la tour de Bethel et au cœur des Submergés, et enfin à Raval le Terrible."
+   },
+   {
+    "groupe": "Les quêtes annexes des tours",
+    "nom": "Algue au rythme",
+    "niv": "200",
+    "texte": "Une algue microscopique, présente seulement dans les fonds marins près du berceau d'Alma, avait pris racine dans ton corps. Le médecin Albert Paisse voulait t'amputer d'un bras et d'une jambe ; tu as préféré chercher un remède. Avec le savant Zrid Rahys, qui voit la vieillesse comme une erreur de conception, tu as récolté les parasites des Submergés pour fabriquer des potions."
+   },
+   {
+    "nom": "Plantes contre Trépamorts",
+    "niv": "200",
+    "texte": "Hugues Lindien avait un projet fou : lever une armée de plantes contre les Trépamorts. Tu as réuni pour lui des matériaux, des cristaux et des pierres ardentes de Calcinés, installé quatre relais, puis capturé les âmes de plantes sauvages pour son expérience."
+   },
+   {
+    "nom": "Le héros de Plantes contre Trépamorts",
+    "niv": "200",
+    "texte": "Les résultats n'étaient pas à la hauteur, et Hugues a voulu continuer. Tu as rapporté des objets éthérés de la caserne du Jour sans fin et deux perles, l'une de feu noir, l'autre de feu blanc, puis repoussé un assaut de Calcinés."
+   },
+   {
+    "nom": "Battre le fer tant qu'il est chaud",
+    "niv": "200",
+    "texte": "Pour contenir l'avancée des Calcinés, le commandant Berklé avait abandonné les secteurs les moins importants et rationnait la nourriture. Tu as ravitaillé ses soldats, puis enquêté sur un minerai résiduel en suivant les traces de Yamamoto Kacapoté."
    }
   ]
  },
@@ -972,6 +993,57 @@
    }
   ]
  },
+ "31": {
+  "intro": "Les premières quêtes d'Astrub, la cité des mercenaires, mènent à Rathrosk, le dragon gris qui a créé le Dofus Argenté. Aucune de ces quêtes ne donne le Dofus Argenté lui-même : elles racontent qui est son créateur.",
+  "quetes": [
+   {
+    "groupe": "Astrub et le Dofus Argenté",
+    "nom": "Les principes d'Archie m'aident",
+    "niv": "15",
+    "texte": "À ton arrivée dans Astrub, la conseillère Archie t'a reçu dans la Tour du Conseil, en critiquant ta tenue boueuse. Elle t'a expliqué que la cité est née des mercenaires, dont beaucoup sont devenus marchands et artisans, et que le Conseil défend leurs intérêts. Puis elle t'a reconnu pour ce que tu étais : un apprenti héros en quête des Dofus."
+   },
+   {
+    "nom": "On marche sur des œufs",
+    "niv": "15",
+    "texte": "Première mission : des trafiquants vendaient de faux Dofus. À la taverne, tu as fait parler les clients jusqu'à attirer un revendeur, qui t'a envoyé chez un certain Nowa. Tu l'as vaincu et livré au chef des mercenaires, Badufron."
+   },
+   {
+    "nom": "Conseil de classe",
+    "niv": "20",
+    "texte": "Archie t'a présenté au représentant de ta classe au Conseil d'Astrub. Tu as fait la tournée de tous les représentants des classes, ce qui t'a ouvert les portes de la ville et de ses petites missions."
+   },
+   {
+    "nom": "Ça sent le gaz",
+    "niv": "25",
+    "texte": "Tes succès ont attiré l'attention de Fallanster, le chef du Conseil. Depuis des années, des vapeurs toxiques empoisonnaient les mines sous la ville, et les Enutrofs en accusaient les Rats Strubiens. Il fallait quelqu'un de neutre pour aller parlementer dans les égouts. Ramane Hitoo, le chef des rats, t'a montré la vraie piste : de la fourrure de Sidoa trouvée dans les vieux conduits. Dans la mine, en espionnant les Gardoas, tu as découvert une machine alimentée par le souffle d'une créature enfermée. C'était Rathrosk, forcé de souffler son feu magique pour les Sidoas. Tu l'as libéré, il a pris la forme d'un écureuil, et tu l'as présenté à Fallanster, très perplexe devant cet écureuil."
+   },
+   {
+    "nom": "Balade en forêt",
+    "niv": "30",
+    "texte": "Un mercenaire avait trouvé dans la forêt d'Astrub une piste liée au trafic de faux Dofus. Tu y as vaincu des Pandawas. À ton retour, Fallanster était stupéfait : ton écureuil était un dragon. Une vieille légende parlait d'un dragon qui aurait veillé sur Astrub autrefois. Il t'a envoyé voir l'archiviste Aisling pour en savoir plus."
+   },
+   {
+    "nom": "L'histoire en mouvement",
+    "niv": "25",
+    "texte": "Pour Aisling, les archives de la cité des mercenaires parlaient d'un dragon gris qui avait sauvé la ville plusieurs fois, avant même la création des six Dofus. L'archiviste Oz Dralett t'a envoyé vers un manuscrit, que tu as sauvé de justesse de la destruction : il n'en restait qu'un livre calciné."
+   },
+   {
+    "nom": "Restauration rapide",
+    "niv": "30",
+    "texte": "Le Mage Ax a restauré le livre avec une écorce centenaire et du lailait de boufette, puis l'imprimeur Prim en a tiré un exemplaire. Le texte racontait des guerres antiques, antérieures aux Dofus. Aisling y a vu un lien avec la légende d'un écureuil gris."
+   },
+   {
+    "nom": "De vrais rats de bibliothèque",
+    "niv": "35",
+    "texte": "Un vieux parchemin sur Rathrosk avait disparu de la bibliothèque, volé par des rats. Tu es retourné dans les égouts le reprendre, avec l'aide de Ramane Hitoo, et tu l'as rapporté à Aisling."
+   },
+   {
+    "nom": "Légende d'automne",
+    "niv": "40",
+    "texte": "Aisling a traduit le parchemin : Rathrosk avait protégé la cité pendant plusieurs guerres, aux côtés d'un guerrier légendaire, le chevalier de l'automne. Rathrosk, qui avait du mal à s'en souvenir, sentait que son ami dormait sous la terre du cimetière d'Astrub. Avec l'aide du prêtre Nistracolamus, tu as préparé une urne et tu l'as enterrée près de sa tombe. Le chevalier s'est réveillé un instant. Il a parlé à Rathrosk d'une nécromancienne qui défiait une reine, et d'une épée de jade qui attendait son héritier. Rathrosk a promis de se battre encore s'il le fallait, puis le chevalier s'est rendormi."
+   }
+  ]
+ },
  "32": {
   "intro": "La quête qui réunit Rathrosk et Aure, après la fin de la quête des Dofus.",
   "quetes": [
@@ -982,5 +1054,42 @@
     "groupe": "Le Dofus Argenté Scintillant"
    }
   ]
- }
+ },
+ "ordre": [
+  "Astrub et le Dofus Argenté",
+  "Le début de l'aventure",
+  "Le Dofus Ocre",
+  "Le Dofus Émeraude",
+  "La forêt Maléfique",
+  "Le Dofus Turquoise",
+  "Le Dofus Pourpre",
+  "Le Dofus Ébène",
+  "Ombre, Kalisthe et le sang des dragons",
+  "Le Dofus Ivoire",
+  "Le Feu primordial",
+  "Le Dofus Argenté Scintillant",
+  "L'Éliocalypse : les anomalies et la prophétie",
+  "Le Dofus Vulbis",
+  "La chute des Cavaliers et le Dofus cauchemardesque",
+  "Guerre",
+  "Servitude",
+  "Misère",
+  "Corruption",
+  "Pandala : le Domakuro et le Dorigami",
+  "Le Cauchemar des Ravageurs",
+  "L'Atoll des Possédés",
+  "Le nom du démon",
+  "Allisterine et le Dernier Espoir",
+  "Le héros et sa douleur",
+  "Le sceau de Terrakourial et la Reine cornue",
+  "Contre les Trépamorts",
+  "Les Submergés",
+  "Les Calcinés",
+  "Les cœurs livides",
+  "Les quêtes annexes des tours",
+  "Albuera",
+  "Ereboria",
+  "Les Lances du Serment",
+  "Le Dofus Sylvestre"
+ ]
 }

@@ -98,6 +98,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.
 .btn.teal{background:linear-gradient(180deg,#7fe9dd,#35b3a6);box-shadow:0 8px 24px #4fd6c840}
 .top nav a.vx{color:#bff3ed;background:#4fd6c81f;border:1px solid #4fd6c866;border-radius:999px;min-height:34px;margin:5px 0 5px 6px;padding:0 14px}
 .top nav a.vx:hover{background:#4fd6c833;color:#fff}
+.gbtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid #c9a24a66;background:transparent;color:var(--gold2);font:500 15px var(--sans);cursor:pointer}
+.gbtn:hover,.gbtn[aria-expanded=true]{background:#c9a24a22}
+.gsearch{border-top:1px solid #c9a24a30;padding:10px max(5vw,16px) 14px}.gsearch .gin{max-width:860px;margin:0 auto}
+.gsearch .res{max-height:min(60vh,520px);overflow:auto;margin-top:8px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){.gbtn span{display:none}.gbtn{padding:0 10px;min-width:44px;justify-content:center}.top .wrap{flex-wrap:nowrap}}
 .top nav a.vx[aria-current]{color:#fff;border-color:var(--teal)}
 .voixband{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,3vw,36px);align-items:center;
   padding:clamp(22px,3.5vw,36px);border-radius:22px;border:1px solid #4fd6c866;
@@ -334,7 +339,7 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 
 <a class="skip" href="#app">Aller au contenu</a>
 <header class="top"><div class="wrap"><a class="brand" href="#accueil" aria-label="Le chemin du Dofus Sylvestre, accueil"><i class="egg" data-dofus="sylv" style="--c:#7fd14f" aria-hidden="true"></i><b>Le chemin du Dofus Sylvestre</b></a>
-<nav><a href="#accueil" data-v="accueil">Accueil</a><a href="#carte" data-v="carte">Carte</a><a href="#frise" data-v="frise">Frise</a><a href="#personnages" data-v="personnages">Personnages</a><a href="#quetes" data-v="quetes">Quêtes</a><a href="#ch-1" data-v="ch">Chapitres</a><a class="vx" href="../../prototype-ocr/" data-voix>Voix des PNJ</a></nav></div><div id="bar"></div></header>
+<nav><a href="#accueil" data-v="accueil">Accueil</a><a href="#carte" data-v="carte">Carte</a><a href="#frise" data-v="frise">Frise</a><a href="#personnages" data-v="personnages">Personnages</a><a href="#quetes" data-v="quetes">Quêtes</a><a href="#ch-1" data-v="ch">Chapitres</a><a class="vx" href="../../prototype-ocr/" data-voix>Voix des PNJ</a></nav><button class="gbtn" id="gbtn" type="button" aria-expanded="false" aria-controls="gsearch" title="Rechercher (touche /)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Rechercher</span></button></div><div id="bar"></div><div class="gsearch" id="gsearch" hidden><div class="gin"><label class="srch"><span class="sr">Rechercher dans le lore</span><input id="gq" type="search" placeholder="Une quête, un PNJ, un lieu, un Dofus…" autocomplete="off"></label><div id="gres" class="res" aria-live="polite"></div></div></div></header>
 
 <main id="app">
 <section id="v-accueil" class="view">
@@ -415,7 +420,7 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 
 <section id="v-quetes" class="view" hidden><div class="band"><div class="qwrap">
 <header class="banner"><div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><p class="kick">Parcours détaillé</p><h1 class="title">Les quêtes, une par une</h1>
-<p class="meta">Les quêtes de l'aventure principale, rangées par suite de quêtes dans l'ordre du jeu. Cherchez une quête, un PNJ ou un lieu, puis touchez une quête pour lire ce que le héros y a fait. Attention, spoilers.</p></header>
+<p class="meta">Les quêtes de l'aventure principale, rangées par suite de quêtes, dans l'ordre où le jeu les débloque. Cherchez une quête, un PNJ ou un lieu, puis touchez une quête pour lire ce que le héros y a fait. Attention, spoilers.</p></header>
 <label class="srch"><span>Une quête, un PNJ, un lieu, un Dofus</span><input id="qq" type="search" placeholder="Ex. : Ultime réminiscence, Toungousa, Turquoise…" autocomplete="off"></label>
 <p class="meta" id="qcount" aria-live="polite"></p>
 <div id="qlist"></div>
@@ -734,6 +739,8 @@ function showQuetes(){
       chaines[chaines.length-1].qs.push({q,k,id:`q-${n}-${k}`,t:norm(q.nom+" "+q.texte),tn:norm(q.nom)});
     });
   });
+  const ordre=D.ordre_quetes||[],rang=c=>{const i=ordre.indexOf(c.nom);return i<0?999:i};
+  chaines.sort((a,b)=>rang(a)-rang(b));
   const list=document.getElementById("qlist"),inp=document.getElementById("qq"),cnt=document.getElementById("qcount");
   list.innerHTML=chaines.map((ch,i)=>`<details class="chaine card" data-i="${i}"><summary><b>${esc(ch.nom)}</b><span>Chapitre ${ch.c.roman} · ${ch.qs.length} quête${ch.qs.length>1?"s":""} · niv. ${esc(ch.qs[0].q.niv.split(" ")[0])} à ${esc(ch.qs[ch.qs.length-1].q.niv.split(" ").pop())}</span></summary><ol>${ch.qs.map((x,j)=>`<li data-j="${j}"><a href="#ch-${ch.c.n}" data-q="${x.id}"><span class="qn">${j+1}</span><b>${esc(x.q.nom)}</b> <small>niv. ${esc(x.q.niv)}</small></a></li>`).join("")}</ol></details>`).join("");
   chaines.forEach(ch=>ch.t=norm(ch.nom+" "+ch.c.title));
@@ -865,7 +872,7 @@ function buildSearch(){
   const norm1=t=>t.split("").map(ch=>{const n=norm(ch);return n.length===1?n:ch.toLowerCase()}).join("");
   const tmp=document.createElement("div");
   const plain=flat.map(c=>{tmp.innerHTML=c.html.replace(/<[^>]+>/g," ");const t=(c.title+" "+tmp.textContent).replace(/\s+/g," ");return {c,t,n:norm1(t)}});
-  const q=document.getElementById("q"),res=document.getElementById("res");
+  const lier=(q,res)=>{
   // Quêtes du parcours détaillé : on les trouve par leur nom ou par un PNJ, un lieu cité dans le récit.
   const quests=[];Object.entries(D.parcours||{}).forEach(([n,p])=>{const c=flat.find(x=>x.n===+n);if(c)p.quetes.forEach((x,k)=>{const t=x.nom+" · "+x.texte;quests.push({c,k,nom:x.nom,t,n:norm1(t)})})});
   res.addEventListener("click",e=>{const a=e.target.closest("a[data-q]");if(!a)return;const id=a.dataset.q;
@@ -881,6 +888,17 @@ function buildSearch(){
       const j=i-a;return `<a href="#ch-${p.c.n}"><b>${p.c.roman}.</b> ${esc(p.c.title)}<small>…${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+v.length))}</mark>${esc(s.slice(j+v.length))}…</small></a>`}).join("")+(hits.length>12?`<p class="note">${hits.length-12} autres chapitres contiennent ce mot.</p>`:"")
       :`<p class="note">Aucun chapitre ne contient « ${esc(q.value)} ».</p>`);
   });
+  };
+  lier(document.getElementById("q"),document.getElementById("res"));
+  // Recherche de l'en-tête, sur toutes les pages du lore
+  const gb=document.getElementById("gbtn"),gp=document.getElementById("gsearch"),gq=document.getElementById("gq"),gr=document.getElementById("gres");
+  lier(gq,gr);
+  const ouvrir=o=>{gp.hidden=!o;gb.setAttribute("aria-expanded",o);if(o)gq.focus();else{gq.value="";gr.innerHTML=""}};
+  gb.addEventListener("click",()=>ouvrir(gp.hidden));
+  gr.addEventListener("click",e=>{if(e.target.closest("a"))ouvrir(false)});
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&!gp.hidden){ouvrir(false);gb.focus()}
+    if(e.key==="/"&&!e.target.closest("input,textarea")){e.preventDefault();ouvrir(true)}});
 }
 
 let mm=null;

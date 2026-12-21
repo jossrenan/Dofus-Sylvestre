@@ -12,7 +12,8 @@ page = (ROOT / "sources/site/index.html").read_text(encoding="utf-8")
 content = json.loads((ROOT / "sources/site/content.json").read_text(encoding="utf-8"))
 # Parcours détaillé quête par quête (facultatif, sous certains chapitres)
 parcours = json.loads((ROOT / "sources/site/parcours.json").read_text(encoding="utf-8"))
-content["parcours"] = {k: v for k, v in parcours.items() if not k.startswith("_")}
+content["parcours"] = {k: v for k, v in parcours.items() if not k.startswith("_") and k != "ordre"}
+content["ordre_quetes"] = parcours.get("ordre", [])
 
 FETCH = 'fetch("content.json").then(r=>r.json()).then(d=>{'
 assert page.count(FETCH) == 1, "chargement du contenu introuvable dans la page"

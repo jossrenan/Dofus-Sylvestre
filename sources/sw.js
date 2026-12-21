@@ -1,5 +1,5 @@
 // Service worker du site en ligne : le site s'ouvre sans connexion après une première visite.
-// Pages du site : réseau d'abord (les mises à jour arrivent tout de suite), copie gardée en secours.
+// Pages du site : réseau d'abord, toujours revérifiées auprès du serveur (les mises à jour arrivent tout de suite), copie gardée en secours.
 // Bibliothèques (jsdelivr) et polices : copie gardée d'abord (adresses versionnées).
 // Les modèles de voix (.onnx) ne passent pas ici : la page les garde déjà dans son propre cache (piper-voix-v1).
 // Les appels à DofusDB et les images du jeu ne sont pas gardés (la fiche pnj.tsv suffit hors ligne).
@@ -26,7 +26,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   if (url.pathname.endsWith(".onnx") || url.pathname.endsWith(".onnx.json")) return;
   if (url.origin === self.location.origin) {
-    e.respondWith(fetch(req).then(r => {
+    e.respondWith(fetch(req, { cache: "no-cache" }).then(r => {   // revérifie toujours auprès du serveur : pas de vieille copie du navigateur
       if (r.ok) { const copy = r.clone(); caches.open(PAGES).then(c => c.put(req, copy)); }
       return r;
     }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || Response.error())));

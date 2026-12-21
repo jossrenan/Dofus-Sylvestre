@@ -155,6 +155,11 @@ a{text-underline-offset:.18em}
 .faq details p{margin:0 0 14px;max-width:75ch;color:var(--mute)}
 .sha-cell{display:flex;align-items:center;gap:8px}
 .copie{flex:none;min-height:36px;padding:4px 10px;font-size:14px}
+.hero .demo{margin-top:1.1em;align-items:center;gap:10px 14px}
+.hero .demo .btn .ico{width:18px;height:18px;margin-right:8px;fill:currentColor;stroke:none}
+.hero p.req{color:var(--mute);font-size:15px;margin:.6em 0 0}
+.live .vitesse{margin-top:.8em}
+.card > p.intro{color:var(--mute);margin-top:-.2em}
 [hidden]{display:none!important}   /* les boutons ont un display propre : sans ça, « hidden » ne les cache pas */
 code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,monospace}
 </style>
@@ -168,7 +173,10 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
   <div>
     <h1 id="titre">Voix des PNJ</h1>
     <p class="lead">Pendant que vous jouez, cette page lit les bulles de dialogue de Dofus à voix haute, avec une voix propre à chaque personnage.</p>
-    <p class="sure"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg>Tout se passe sur votre ordinateur : rien n'est envoyé en ligne.</p>
+    <div class="demo row"><button id="demo" type="button" class="btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>Écouter un exemple</button>
+      <span class="stats">Deux répliques lues comme en jeu, sans Dofus ni téléchargement.</span></div>
+    <p class="req">Gratuit, sans compte. Sur ordinateur, avec Chrome, Edge, Brave, Opera ou Firefox récent.</p>
+    <p class="sure"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg>Tout se passe sur votre ordinateur : l'image du jeu ne quitte jamais votre PC.</p>
     <p id="fileNotice" class="notice" hidden>Ouverte comme fichier, la page ne peut pas joindre le serveur de voix. Lancez <strong>Lancer_le_site.bat</strong> à la racine du projet : il ouvre le site à la bonne adresse.</p>
   </div>
   <div class="live" aria-labelledby="enjeu">
@@ -186,13 +194,14 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
       <button id="overlayOn" type="button" title="Petite fenêtre toujours au premier plan, à poser sur le jeu">Fenêtre flottante</button>
       <span id="queueInfo" class="stats" aria-live="polite"></span>
     </div>
+    <label class="opt vitesse">Vitesse de lecture <input type="range" id="rate" min="0.7" max="1.5" step="0.05" value="1"></label>
   </div>
 </div></section>
 
 <section class="etapes" aria-labelledby="h-etapes"><div class="wrap">
   <h2 id="h-etapes">Comment faire</h2>
   <ol class="stepper">
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><b>Choisissez comment avoir les voix</b> juste en dessous : sans installation, ou installation complète.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><b>Choisissez vos voix</b> (facultatif) : celles de l'ordinateur marchent tout de suite, des voix plus naturelles juste en dessous.</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg><b>Lancez Dofus</b> et connectez-vous à votre personnage.</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg><b>Cliquez sur « Surveiller la fenêtre Dofus »</b> choisissez la fenêtre du jeu, puis <strong>Partager</strong>. La page ne voit que cette fenêtre, jamais votre écran entier.</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 10.5h7"/></svg><b>Parlez à un PNJ.</b> La bulle est lue à voix haute, avec une voix propre au personnage.</li>
@@ -203,7 +212,8 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
 <main id="app"><div class="wrap grid">
 
 <section class="card full" aria-labelledby="h-choix">
-  <h2 id="h-choix">Deux façons d'avoir les voix</h2>
+  <h2 id="h-choix">Des voix plus naturelles</h2>
+  <p class="intro">La page lit déjà avec les voix de votre ordinateur, sans rien faire. Pour des voix plus naturelles, deux options. <strong>Pour commencer : « Sans installation ».</strong></p>
   <div class="choix">
     <div class="opt-card">
       <h3>Sans installation</h3>
@@ -252,32 +262,6 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
   </div>
 </section>
 
-<section class="card full" aria-labelledby="h-confiance">
-  <h2 id="h-confiance">Sécurité : ce que vous téléchargez, et comment le vérifier</h2>
-  <ul class="facts garanties">
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><b>Aucun programme n'est installé.</b> « Sans installation » télécharge uniquement des fichiers de voix (.onnx) : ce sont des tableaux de nombres, pas des programmes. Ils sont lus dans cet onglet par onnxruntime-web (bibliothèque de Microsoft, licence MIT), dans l'espace isolé du navigateur : la page ne peut ni lire vos fichiers ni voir vos autres fenêtres.</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><b>Chaque fichier est vérifié.</b> Après le téléchargement, la page calcule son empreinte SHA-256 et la compare à celle publiée ci-dessous. Si elle diffère, le fichier est rejeté. Vous pouvez comparer ces empreintes avec celles affichées par Hugging Face pour chaque fichier.</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Vos images restent chez vous.</b> La fenêtre Dofus est lue sur votre ordinateur. Seul le nom du PNJ est envoyé à DofusDB (base de données publique du jeu) pour retrouver le texte exact de la réplique. Pour le vérifier : touche F12, onglet « Réseau ».</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg><b>Vous gardez la main.</b> Rien n'est téléchargé avant votre clic. Le bouton « Supprimer les voix téléchargées » efface tout du navigateur.</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><b>Le code est public.</b> Toute la page et la façon dont Estelle a été entraînée sont lisibles sur <a href="https://github.com/jossrenan/Dofus-Sylvestre" target="_blank" rel="noopener">GitHub</a>.</li>
-  </ul>
-  <details class="tools">
-    <summary>Liste des fichiers téléchargés, avec leur empreinte SHA-256</summary>
-    <div class="cmp-wrap" role="region" aria-label="Fichiers de voix téléchargés" tabindex="0"><table id="fichiersVoix">
-      <thead><tr><th scope="col">Voix</th><th scope="col">Provenance</th><th scope="col">Taille</th><th scope="col">Licence</th><th scope="col">Empreinte SHA-256 du modèle</th></tr></thead>
-      <tbody></tbody></table></div>
-    <p class="stats">S'y ajoutent les bibliothèques onnxruntime-web 1.22.0 et piper-phonemize (jsDelivr, versions fixes), et les polices de Google Fonts.</p>
-  </details>
-</section>
-
-<section class="card full" aria-labelledby="h-rapide">
-  <h2 id="h-rapide">Voix</h2>
-  <div class="row">
-    <label class="opt">Vitesse de lecture <input type="range" id="rate" min="0.7" max="1.5" step="0.05" value="1"></label>
-    <button id="testVoice" type="button">Tester la voix</button>
-  </div>
-</section>
-
 <section class="card full faq" aria-labelledby="h-faq">
   <h2 id="h-faq">Questions fréquentes</h2>
   <details><summary>C'est gratuit ? Faut-il un compte ?</summary>
@@ -293,7 +277,29 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
   <details><summary>Pourquoi deux PNJ ont-ils parfois la même voix ?</summary>
     <p>Il y a plus de PNJ que de voix. Avec les voix dans le navigateur, les PNJ d'un même sexe se partagent quelques voix ; l'installation complète en propose davantage.</p></details>
   <details><summary>Comment retirer les voix téléchargées ?</summary>
-    <p>Bouton « Supprimer les voix téléchargées », dans « Deux façons d'avoir les voix » : tout est effacé du navigateur.</p></details>
+    <p>Bouton « Supprimer les voix téléchargées », dans « Des voix plus naturelles » : tout est effacé du navigateur.</p></details>
+</section>
+
+<section class="card full" aria-labelledby="h-confiance">
+  <h2 id="h-confiance">Sécurité : ce que vous téléchargez, et comment le vérifier</h2>
+  <p class="intro">Aucun programme installé, chaque fichier de voix vérifié, l'image du jeu lue sur votre PC : seul le nom du PNJ part vers DofusDB pour retrouver la réplique exacte.</p>
+  <details class="tools">
+    <summary>Voir le détail des garanties</summary>
+  <ul class="facts garanties">
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><b>Aucun programme n'est installé.</b> « Sans installation » télécharge uniquement des fichiers de voix (.onnx) : ce sont des tableaux de nombres, pas des programmes. Ils sont lus dans cet onglet par onnxruntime-web (bibliothèque de Microsoft, licence MIT), dans l'espace isolé du navigateur : la page ne peut ni lire vos fichiers ni voir vos autres fenêtres.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><b>Chaque fichier est vérifié.</b> Après le téléchargement, la page calcule son empreinte SHA-256 et la compare à celle publiée ci-dessous. Si elle diffère, le fichier est rejeté. Vous pouvez comparer ces empreintes avec celles affichées par Hugging Face pour chaque fichier.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Vos images restent chez vous.</b> La fenêtre Dofus est lue sur votre ordinateur. Seul le nom du PNJ est envoyé à DofusDB (base de données publique du jeu) pour retrouver le texte exact de la réplique. Pour le vérifier : touche F12, onglet « Réseau ».</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg><b>Vous gardez la main.</b> Rien n'est téléchargé avant votre clic. Le bouton « Supprimer les voix téléchargées » efface tout du navigateur.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><b>Le code est public.</b> Toute la page et la façon dont Estelle a été entraînée sont lisibles sur <a href="https://github.com/jossrenan/Dofus-Sylvestre" target="_blank" rel="noopener">GitHub</a>.</li>
+  </ul>
+  </details>
+  <details class="tools">
+    <summary>Liste des fichiers téléchargés, avec leur empreinte SHA-256</summary>
+    <div class="cmp-wrap" role="region" aria-label="Fichiers de voix téléchargés" tabindex="0"><table id="fichiersVoix">
+      <thead><tr><th scope="col">Voix</th><th scope="col">Provenance</th><th scope="col">Taille</th><th scope="col">Licence</th><th scope="col">Empreinte SHA-256 du modèle</th></tr></thead>
+      <tbody></tbody></table></div>
+    <p class="stats">S'y ajoutent les bibliothèques onnxruntime-web 1.22.0 et piper-phonemize (jsDelivr, versions fixes), et les polices de Google Fonts.</p>
+  </details>
 </section>
 
 <details class="card full adv" id="reglages">
@@ -812,7 +818,7 @@ async function startWatch() {
   stream = await captureDofus({ frameRate: 5 });
   video.srcObject = stream; await video.play();
   stream.getVideoTracks()[0].addEventListener("ended", stopWatch);
-  $("watch").textContent = "Arrêter la surveillance";
+  $("watch").textContent = "Arrêter la surveillance"; updateQueueInfo();
   // Minuteur dans un Web Worker : les navigateurs ralentissent fortement les minuteurs
   // d'un onglet en arrière-plan, pas ceux d'un worker. La surveillance continue pendant le jeu.
   const src = "setInterval(() => postMessage(0), 250);";   // 4 regards par seconde : la bulle est vue vite
@@ -827,7 +833,7 @@ function stopWatch() {
   if (stream) stream.getTracks().forEach(t => t.stop());
   stream = null; lastSig = null; stableCount = 0;
   $("watch").textContent = "Surveiller la fenêtre Dofus";
-  setStatus("Surveillance arrêtée.");
+  setStatus("Surveillance arrêtée."); updateQueueInfo();
 }
 
 function grabFrame() {
@@ -1370,6 +1376,8 @@ function updateQueueInfo() {
   $("queueInfo").textContent = paused ? `En pause, ${queue.length + (speaking ? 1 : 0)} phrase(s) en attente.`
     : speaking || queue.length ? `Lecture en cours, ${queue.length} phrase(s) en attente.` : "";
   $("pause").textContent = paused ? "Reprendre" : "Pause";
+  const actif = !!stream || speaking || queue.length > 0 || paused;
+  for (const id of ["pause", "skip", "stopVoice"]) $(id).disabled = !actif;
   overlayUpdate();
 }
 // Pause : la phrase en cours s'arrête où elle en est, les bulles suivantes s'ajoutent à la file.
@@ -1797,8 +1805,8 @@ let pendingItem = null;      // phrase en cours de génération
 
 function pocketAudio(item) {
   if (!item.audio) {
-    const voice = item.narr ? $("pocketNarr").value
-      : (npcVoice(item.speaker, "local") || $("pocketVoice").value || "estelle");
+    const voice = item.voice || (item.narr ? $("pocketNarr").value
+      : (npcVoice(item.speaker, "local") || $("pocketVoice").value || "estelle"));
     item.audio = synthAny(item.text, voice);
     item.audio.catch(() => {});  // l'erreur est traitée au moment de la lecture
   }
@@ -1873,7 +1881,7 @@ function speakNext() {
 function speakBrowser(item) {
   speaking = true;
   const u = new SpeechSynthesisUtterance(item.text);
-  const v = currentVoice(item.narr, item.speaker);
+  const v = (item.voiceNav && frenchVoices().find(x => x.name === item.voiceNav)) || currentVoice(item.narr, item.speaker);
   if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "fr-FR"; }
   u.rate = parseFloat($("rate").value);
   const next = () => { speaking = false; currentItem = null; speakNext(); };
@@ -1911,9 +1919,18 @@ speech.addEventListener("voiceschanged", fillVoices);
 $("voice").addEventListener("change", () => localStorage.setItem("voix", $("voice").value));
 $("rate").value = localStorage.getItem("vitesse") || "1";
 $("rate").addEventListener("change", () => localStorage.setItem("vitesse", $("rate").value));
-$("testVoice").addEventListener("click", () => {
-  queue.push({ text: "Rêve le monde, mortel. Ignore ce pâle reflet que l'on nomme réalité.", narr: false });
-  if ($("narr").value === "voice") queue.push({ text: "La voix de Draconiros résonne dans le rêve.", narr: true });
+// « Écouter un exemple » : deux répliques inventées pour la démo, une voix de femme puis une voix d'homme,
+// avec le moteur en place (voix de l'ordinateur tant que rien n'est téléchargé).
+$("demo").addEventListener("click", () => {
+  clearQueue();
+  const kind = usePocket() ? "local" : "browser";
+  const pick = sexe => { const pool = voicePool(kind, sexe); return pool[Math.floor(Math.random() * pool.length)] || ""; };
+  const lignes = [["F", "Te voilà enfin, aventurier. Approche : j'ai une mission pour toi."],
+                  ["M", "Une mission ? Méfie-toi, les marécages ne pardonnent pas aux imprudents."]];
+  for (const [sexe, text] of lignes) {
+    const v = pick(sexe);
+    queue.push(kind === "local" ? { text, narr: false, voice: v } : { text, narr: false, voiceNav: v });
+  }
   speakNext();
 });
 $("narrVoice").addEventListener("change", () => localStorage.setItem("voixNarrateur", $("narrVoice").value));
@@ -1970,6 +1987,7 @@ function overlayUpdate() {
   d.getElementById("c").textContent = `Vider (${queue.length})`;
 }
 $("stopVoice").addEventListener("click", clearQueue);
+updateQueueInfo();                                             // au départ : Pause, Passer et Vider grisés
 
 // ---------- Raccourcis clavier ----------
 // Une page ne reçoit les touches que si elle est au premier plan : pendant le jeu, c'est Dofus qui les a.

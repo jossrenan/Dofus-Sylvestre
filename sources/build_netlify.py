@@ -88,6 +88,7 @@ def main():
     sw = (ROOT / "sources" / "sw.js").read_text(encoding="utf-8").replace("__VERSION__", time.strftime("%Y%m%d%H%M%S"))
     (OUT / "sw.js").write_text(sw, encoding="utf-8", newline="\n")
     shutil.copytree(ROOT / "prototype-ocr" / "voix", OUT / "voix")  # voix entraînées par le projet
+    shutil.copytree(ROOT / "prototype-ocr" / "lib", OUT / "lib")    # bibliothèques et polices hébergées (aucun CDN)
     (OUT / "_headers").write_text(HEADERS, encoding="utf-8", newline="\n")
     n = sum(1 for p in OUT.rglob("*") if p.is_file())
     print(f"{n} fichiers dans {OUT}")

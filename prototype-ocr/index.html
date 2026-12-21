@@ -6,8 +6,7 @@
 <title>Voix des PNJ de Dofus</title>
 <meta name="description" content="Faites lire à voix haute les dialogues des PNJ de Dofus, chacun avec sa voix. Gratuit et sans compte, tout se passe sur votre ordinateur.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2317331f%27/%3E%3Cellipse cx=%2716%27 cy=%2717%27 rx=%279%27 ry=%2711%27 fill=%27%23e8a845%27/%3E%3Cpath d=%27M16 9c-4 4-4 10 0 15 4-5 4-11 0-15z%27 fill=%27%2317331f%27/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="lib/fonts/fonts.css">
 <style>
 /* Même DA que le site du lore : grimoire nocturne du Krosmoz (fond nuit étoilé, titres dorés en capitales,
    cartes ardoise à liseré doré, perles turquoise). Texte clair et contrasté, 17-18 px. */
@@ -164,9 +163,9 @@ a{text-underline-offset:.18em}
 .card > p.intro{color:var(--mute);margin-top:-.2em}
 .prog{margin:.7em 0 .2em}
 .prog-top{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
-.npc-fiche{display:flex;gap:12px;align-items:center;margin:6px 0 10px;padding:10px 12px;border:1px solid #c9a24a45;border-radius:12px;background:#151c26}
-.npc-fiche[hidden]{display:none}.npc-fiche img{width:56px;height:56px;object-fit:contain;flex:none}
-.npc-fiche div{display:flex;flex-direction:column;gap:2px;font-size:14.5px}.npc-fiche b{color:var(--gold2)}.npc-fiche a{font-size:13.5px}
+.npc-fiche{margin:-4px 0 8px}.npc-fiche[hidden]{display:none}
+.npc-fiche a{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border:1px solid #c9a24a70;border-radius:999px;font-size:13.5px;text-decoration:none;color:var(--gold2)}
+.npc-fiche a:hover{background:#c9a24a22}
 .prog-top #dlgWho{color:var(--gold2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prog-top #dlgPos{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 .prog .bar{height:7px;border-radius:99px;background:#ffffff17;overflow:hidden}
@@ -290,7 +289,7 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
     <div class="cmp-wrap" role="region" aria-label="Fichiers de voix téléchargés" tabindex="0"><table id="fichiersVoix">
       <thead><tr><th scope="col">Voix</th><th scope="col">Provenance</th><th scope="col">Taille</th><th scope="col">Licence</th><th scope="col">Empreinte SHA-256 du modèle</th></tr></thead>
       <tbody></tbody></table></div>
-    <p class="stats">S'y ajoutent les bibliothèques onnxruntime-web 1.22.0 et piper-phonemize (jsDelivr, versions fixes), et les polices de Google Fonts.</p>
+    <p class="stats">S'y ajoutent les bibliothèques onnxruntime-web 1.22.0, piper-phonemize et tesseract.js, et les polices Cinzel et Inter : toutes hébergées sur ce site (licences libres, détail dans lib/LISEZ-MOI.md du dépôt).</p>
     <p class="stats"><b>Crédits des voix</b> (CC BY 4.0) : modèle de départ SIWIS (Piper, rhasspy) ; lecteurs du jeu de données CML-TTS (via kyutai/tts-voices) ; voix VCTK (Centre for Speech Technology Research, université d'Édimbourg) ; voix Javert (dons de voix Kyutai, CC0) ; voix lues par Pocket TTS (Kyutai, CC BY 4.0). Modèle entraîné par le projet Dofus Sylvestre.</p>
   </details>
 </section>
@@ -419,7 +418,7 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
 <footer><div class="wrap">Projet de fan, non officiel. Dofus et ses personnages appartiennent à Ankama ; les textes exacts des dialogues viennent des données du jeu (DofusDB). <a href="../Site_lore_Dofus_Sylvestre.html#accueil">Retour au lore</a></div></footer>
 
 <script>if (location.protocol === "file:") document.getElementById("fileNotice").hidden = false;</script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="lib/tess/tesseract.min.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 let image = null;           // HTMLImageElement ou canvas source
@@ -510,10 +509,13 @@ function prepare(img, rect = sel) {
   return c;
 }
 
+// Lecture des bulles : tesseract.js et le français, hébergés avec la page (lib/tess/), rien chargé ailleurs.
+const TESS_OPTS = { workerPath: new URL("lib/tess/worker.min.js", location.href).href,
+  corePath: new URL("lib/tess/", location.href).href, langPath: new URL("lib/tess/", location.href).href };
 async function getWorker() {
   if (!worker) {
     setStatus("Chargement du moteur OCR et du modèle français (une fois)…");
-    worker = await Tesseract.createWorker("fra", 1, {
+    worker = await Tesseract.createWorker("fra", 1, { ...TESS_OPTS,
       logger: m => { if (m.status === "recognizing text") setStatus(`Lecture : ${Math.round(m.progress * 100)} %`); }
     });
   }
@@ -768,7 +770,7 @@ function nameMask(pix, W, r) {
 let nameWorker = null;
 async function getNameWorker() {
   if (!nameWorker) {
-    nameWorker = await Tesseract.createWorker("fra");
+    nameWorker = await Tesseract.createWorker("fra", 1, TESS_OPTS);
     await nameWorker.setParameters({ tessedit_pageseg_mode: "7" });
   }
   return nameWorker;
@@ -1429,8 +1431,8 @@ async function sha256Hex(buf) {
   const h = new Uint8Array(await crypto.subtle.digest("SHA-256", buf));
   return [...h].map(x => x.toString(16).padStart(2, "0")).join("");
 }
-const WEB_PHON = "https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize";
-const WEB_ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
+const WEB_PHON = new URL("lib/piper/piper_phonemize", location.href).href;   // bibliothèques hébergées avec la page (lib/)
+const WEB_ORT = new URL("lib/ort/", location.href).href;
 let webReady = false, webLoading = null, webPhon = null;
 const webSessions = new Map();
 
@@ -1533,7 +1535,7 @@ async function enableWeb() {
   if (!webLoading) webLoading = (async () => {
     webAbort = new AbortController(); $("webCancel").hidden = false; $("webDelete").hidden = true;
     webProgress("Chargement du moteur de voix…", 0);
-    await loadScript(WEB_ORT + "ort.min.js");
+    await loadScript(WEB_ORT + "ort.wasm.min.js");
     await loadScript(WEB_PHON + ".js");
     ort.env.wasm.wasmPaths = WEB_ORT;
     ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
@@ -1930,7 +1932,6 @@ $("overlayOn").addEventListener("click", openOverlay);
 // à poser où l'on veut sur le jeu : qui parle, la phrase lue, la file, et les boutons Pause, Passer, Vider.
 let overlay = null;
 const OVERLAY_CSS = `
-  #fiche{padding:0 10px;color:#e8c97a;font-size:12px;font-style:italic}#fiche:empty{display:none}
   body{margin:0;font:13px/1.35 Inter,system-ui,sans-serif;background:#15110b;color:#f3e7cf;display:flex;flex-direction:column;height:100vh}
   header{display:flex;gap:6px;align-items:center;padding:6px 8px;background:#221a10;border-bottom:1px solid #4a3a20}
   #who{font-weight:700;color:#f6d27a;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1955,7 +1956,7 @@ async function openOverlay() {
   d.title = "Voix des PNJ";
   const st = d.createElement("style"); st.textContent = OVERLAY_CSS; d.head.append(st);
   d.body.innerHTML = `<header><span id="who">—</span><span id="state"></span></header><div id="bar"><i></i></div>
-    <div id="fiche"></div><div id="txt" aria-live="polite"></div>
+    <div id="txt" aria-live="polite"></div>
     <footer><button id="p" type="button">Pause</button><button id="s" type="button">Passer</button><button id="c" type="button">Vider (0)</button></footer>`;
   d.getElementById("p").onclick = togglePause;
   d.getElementById("s").onclick = stopCurrent;
@@ -1964,7 +1965,7 @@ async function openOverlay() {
   overlayUpdate();
 }
 
-// Fiche du PNJ : quand un personnage du lore parle, qui il est en une phrase, sans spoiler, et un lien vers son chapitre.
+// Fiche du PNJ : quand un personnage du lore parle, un petit lien vers sa fiche (carte des personnages du lore), sans texte en plus.
 // Fiches tirées de la carte des personnages du lore (fiches.json, écrit à la construction du site).
 let FICHES_PNJ = null, ficheCourante = "";
 fetch("./fiches.json").then(r => r.ok ? r.json() : {}).then(j => { FICHES_PNJ = j; }).catch(() => { FICHES_PNJ = {}; });
@@ -1972,21 +1973,15 @@ const plier = t => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").to
 function ficheDe(nom) {
   if (!FICHES_PNJ || !nom) return null;
   const n = plier(nom);
-  for (const [k, f] of Object.entries(FICHES_PNJ)) { const c = plier(f.t || k); if (n === c || n === plier(k)) return { nom: f.t || k, ...f }; }
+  for (const [k, f] of Object.entries(FICHES_PNJ)) { const c = plier(f.t || k); if (n === c || n === plier(k)) return { nom: f.t || k, cle: k, ...f }; }
   return null;
 }
 function showFiche(nom) {
   const f = ficheDe(nom), box = $("npcFiche");
   ficheCourante = f ? f.nom : "";
-  if (!f) { box.hidden = true; overlayFiche(); return; }
-  box.innerHTML = (f.img ? `<img src="https://api.dofusdb.fr/img/monsters/${f.img[0]}.png" alt="" loading="lazy" onerror="this.remove()">` : "") +
-    `<div><b>${f.nom}</b><span>${f.q}</span><a href="lore/#ch-${f.ch}" target="_blank" rel="noopener">Son histoire dans le lore</a></div>`;
-  box.hidden = false; overlayFiche(f);
-}
-function overlayFiche(f) {
-  if (!overlay || overlay.closed) return;
-  const el = overlay.document.getElementById("fiche");
-  if (el) el.textContent = f ? f.q : "";
+  if (!f) { box.hidden = true; return; }
+  box.innerHTML = `<a href="lore/#fiche=${encodeURIComponent(f.cle)}" target="_blank" rel="noopener">Fiche de ${f.nom}</a>`;
+  box.hidden = false;
 }
 function overlayUpdate() {
   if (!overlay || overlay.closed) return;

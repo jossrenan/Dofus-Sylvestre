@@ -9,8 +9,8 @@
     [BASE + ".onnx.json"]: ["05909d32fb026a8e3f0b5597f3a8cb81abdc4bc2ac8d08cb2cd8def7c47af65d", 6700],
   };
   const CACHE = "piper-voix-v2";
-  const ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
-  const PHON = "https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize";
+  const ORT = new URL("../lib/ort/", document.currentScript.src).href;              // hébergées avec le site
+  const PHON = new URL("../lib/piper/piper_phonemize", document.currentScript.src).href;
   let session = null, config = null, phon = null, loading = null;
 
   const hex = async b => [...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].map(x => x.toString(16).padStart(2, "0")).join("");
@@ -43,7 +43,7 @@
   // Prépare le moteur ; télécharge le modèle s'il manque (onProgress(reçu, total) ; signal pour annuler).
   function prepare(onProgress, signal) {
     if (!loading) loading = (async () => {
-      await script(ORT + "ort.min.js"); await script(PHON + ".js");
+      await script(ORT + "ort.wasm.min.js"); await script(PHON + ".js");
       ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = 1;
       config = JSON.parse(new TextDecoder().decode(await bytes(BASE + ".onnx.json", null, signal)));
       session = await ort.InferenceSession.create(await bytes(BASE + ".onnx", onProgress, signal), { executionProviders: ["wasm"] });

@@ -1259,13 +1259,14 @@ function forSpeech(t) {
     })
     // lettres étirées : 3 fois ou plus -> 1 (« Deeeemandez », « Nooon ») ;
     // mots sans voyelle (« Hmmm », « Grrr », « Pfff ») -> 2
-    .replace(/\p{L}+/gu, w => /[aeiouyàâäéèêëîïôöùûüÿœæ]/i.test(w)
+    // (sauf les chiffres romains : « VIII » deviendrait « VI » ; prononcer() les lit ensuite)
+    .replace(/\p{L}+/gu, w => /^C{0,3}(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})$/.test(w) ? w : /[aeiouyàâäéèêëîïôöùûüÿœæ]/i.test(w)
       ? w.replace(/(\p{L})\1{2,}/gu, "$1") : w.replace(/(\p{L})\1{2,}/gu, "$1$1"))
     // bruits sans voyelle (sinon épelés lettre par lettre : « Grr » -> « G R R »)
     .replace(/(?<!\p{L})(?:([Gg])r{2,}|([Bb])r{2,}|([Pp])f{2,}|([Tt])s{2,}|([Zz])z{2,}|([Mm])m+h?)(?!\p{L})/gu, (m, g, b, p, t, z, mm) =>
       g ? g + "rreuh" : b ? b + "rreuh" : p ? p + "feuh" : t ? t + "sseuh" : z ? z + "zeuh" : mm === "M" ? "Hmm" : "hmm")
     // mots en capitales (cris) : sinon certaines voix les épellent
-    .replace(/(?<!\p{L})\p{Lu}{4,}(?!\p{L})/gu, w => w.toLowerCase())
+    .replace(/(?<!\p{L})\p{Lu}{4,}(?!\p{L})/gu, w => (/^C{0,3}(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})$/.test(w) ? w : w.toLowerCase()))   // « XVII » reste un chiffre romain
     // ponctuation répétée
     .replace(/\.{3,}/g, "…").replace(/([!?])[!?]+/g, (m, a) => (m.includes("?") ? "?" : a) + (m.includes("!") && m.includes("?") ? "!" : ""))
     // symboles que les voix lisent ou butent dessus

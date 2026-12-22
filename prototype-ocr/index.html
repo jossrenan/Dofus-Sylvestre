@@ -1249,10 +1249,10 @@ function forSpeech(t) {
     .replace(/(?<!\p{L})[x×](\d+)\b/gu, "fois $1")
     .replace(/\bniv\. ?/g, "niveau ").replace(/\bM\. (?=\p{Lu})/gu, "Monsieur ").replace(/\bMme (?=\p{Lu})/gu, "Madame ").replace(/\bMlle (?=\p{Lu})/gu, "Mademoiselle ")
     // chiffres romains : « XXe siècle » -> vingtième ; « Louis XIV » -> Louis quatorze
-    .replace(/\b([IVXLC]{2,7}|[IVX])(?:e|ème)\b/g, (m, r) => (romain(r) ? frOrdinal(romain(r)) : m))   // pas « Le », « Ce »
+    .replace(/\b([IVXLC]{2,7}|[IVX])(?:ème|e)(?![\p{L}\d])/gu, (m, r) => (romain(r) ? frOrdinal(romain(r)) : m))   // pas « Le », « Ce »
     .replace(/(?<=\p{Lu}\p{Ll}+ )([IVXLC]{2,7})\b/gu, (m, r) => (romain(r) ? frNumber(romain(r)) : m))
     .replace(/\b1(er|re)\b/g, (m, s) => (s === "er" ? "premier" : "première"))
-    .replace(/\b(\d+)(?:e|è|ème|eme)\b/g, (m, n) => frOrdinal(+n))
+    .replace(/\b(\d+)(?:ème|eme|e|è)(?![\p{L}\d])/gu, (m, n) => frOrdinal(+n))   // « 3ème » : « ème » avant « è » (sinon « troisièmeme »)
     .replace(/\b(\d+),(\d+)\b/g, (m, a, b) => frNumber(+a) + " virgule " + frNumber(+b))
     .replace(/\b\d{1,9}\b/g, m => frNumber(+m))
     // rires : « hahaha », « mouhahaha », « hihihi » -> « ha ha ha »

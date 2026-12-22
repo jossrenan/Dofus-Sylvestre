@@ -6,6 +6,7 @@
   const re = new RegExp("(^|[^\\p{L}])(" + Object.keys(MOTS).join("|") + ")(?![\\p{L}-])", "gu");
   window.prononcer = t => t
     .replace(/\b(les|des|aux|Les|Des|Aux) Dix\b(?!-)/g, "$1 Disse")   // les Dix (les dieux) : « disse », pas « di »
+    .replace(/\b([Ee]mpri)son/g, "$1zzon")   // emprisonner, emprisonné… : le modèle avale le « z », doublé il s'entend
     .replace(re, (m, a, w) => a + MOTS[w]);
 
   // Silences : certaines voix du modèle marquent plus d'une seconde de pause à une virgule (une virgule

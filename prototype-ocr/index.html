@@ -1240,6 +1240,10 @@ function forSpeech(t) {
     // nombres : « 100 000 » ou « 100.000 » -> 100000 ; 1er/1re ; décimales ; entiers
     .replace(/(\d)[\s  .](?=\d{3}\b)/g, "$1")
     .replace(/#\d+/g, " ")                                    // code du nom du joueur resté dans le texte
+    // années négatives du lore (« −211 à 789 ») : le signe moins était lu « maïnusse » (anglais) ou sauté (« -211 »)
+    .replace(/(?<![\p{L}\d])[−-](?=\d)/gu, "moins ")
+    // intervalles « An 24–26 » : « vingt-quatre à vingt-six » ; versions « 3.8 » : « trois point huit »
+    .replace(/(\d)\s*[–—]\s*(?=\d)/g, "$1 à ").replace(/\b(\d+)\.(\d{1,2})\b/g, "$1 point $2")
     // heures, multiplicateurs, abréviations courantes du jeu
     .replace(/\b(\d{1,2}) ?h ?(\d{2})\b/g, "$1 heures $2").replace(/\b(\d{1,2}) ?h\b/g, "$1 heures")
     .replace(/(?<!\p{L})[x×](\d+)\b/gu, "fois $1")

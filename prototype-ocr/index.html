@@ -1117,25 +1117,43 @@ function frOrdinal(n) {
   return w.replace(/e$/, "") + "ième";
 }
 
+// Chiffre romain -> nombre (0 si ce n'en est pas un bien formé).
+function romain(r) {
+  const v = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+  let n = 0;
+  for (let i = 0; i < r.length; i++) n += v[r[i]] < (v[r[i + 1]] || 0) ? -v[r[i]] : v[r[i]];
+  const back = [[100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].reduce((a, [k, s]) => { while (n - a.n >= k) { a.s += s; a.n += k; } return a; }, { s: "", n: 0 }).s;
+  return back === r ? n : 0;
+}
 function forSpeech(t) {
   return t
     // nombres : « 100 000 » ou « 100.000 » -> 100000 ; 1er/1re ; décimales ; entiers
     .replace(/(\d)[\s  .](?=\d{3}\b)/g, "$1")
     .replace(/#\d+/g, " ")                                    // code du nom du joueur resté dans le texte
+    // heures, multiplicateurs, abréviations courantes du jeu
+    .replace(/\b(\d{1,2}) ?h ?(\d{2})\b/g, "$1 heures $2").replace(/\b(\d{1,2}) ?h\b/g, "$1 heures")
+    .replace(/(?<!\p{L})[x×](\d+)\b/gu, "fois $1")
+    .replace(/\bniv\. ?/g, "niveau ").replace(/\bM\. (?=\p{Lu})/gu, "Monsieur ").replace(/\bMme (?=\p{Lu})/gu, "Madame ").replace(/\bMlle (?=\p{Lu})/gu, "Mademoiselle ")
+    // chiffres romains : « XXe siècle » -> vingtième ; « Louis XIV » -> Louis quatorze
+    .replace(/\b([IVXLC]{2,7}|[IVX])(?:e|ème)\b/g, (m, r) => (romain(r) ? frOrdinal(romain(r)) : m))   // pas « Le », « Ce »
+    .replace(/(?<=\p{Lu}\p{Ll}+ )([IVXLC]{2,7})\b/gu, (m, r) => (romain(r) ? frNumber(romain(r)) : m))
     .replace(/\b1(er|re)\b/g, (m, s) => (s === "er" ? "premier" : "première"))
     .replace(/\b(\d+)(?:e|è|ème|eme)\b/g, (m, n) => frOrdinal(+n))
     .replace(/\b(\d+),(\d+)\b/g, (m, a, b) => frNumber(+a) + " virgule " + frNumber(+b))
     .replace(/\b\d{1,9}\b/g, m => frNumber(+m))
     // rires : « hahaha », « mouhahaha », « hihihi » -> « ha ha ha »
-    .replace(/(?<!\p{L})(mou)?((?:h[aiéeo]){2,}|(?:[aiéo]h){2,}h?)(?!\p{L})/giu, (m, mou, r) => {
+    .replace(/(?<!\p{L})(mou(?:a|wa)?|mwa)?((?:h[aiéeo]){2,}|(?:[aiéo]h){2,}h?)(?!\p{L})/giu, (m, mou, r) => {
       const syl = /h([aiéeo])/i.exec(r) || /([aiéo])h/i.exec(r);
       const s = "h" + syl[1].toLowerCase();
-      return (mou ? "mou" : "") + [s, s, s].join(" ");
+      return (mou ? "mouha " : "") + [s, s, s].join(" ");
     })
     // lettres étirées : 3 fois ou plus -> 1 (« Deeeemandez », « Nooon ») ;
     // mots sans voyelle (« Hmmm », « Grrr », « Pfff ») -> 2
     .replace(/\p{L}+/gu, w => /[aeiouyàâäéèêëîïôöùûüÿœæ]/i.test(w)
       ? w.replace(/(\p{L})\1{2,}/gu, "$1") : w.replace(/(\p{L})\1{2,}/gu, "$1$1"))
+    // bruits sans voyelle (sinon épelés lettre par lettre : « Grr » -> « G R R »)
+    .replace(/(?<!\p{L})(?:([Gg])r{2,}|([Bb])r{2,}|([Pp])f{2,}|([Tt])s{2,}|([Zz])z{2,}|([Mm])m+h?)(?!\p{L})/gu, (m, g, b, p, t, z, mm) =>
+      g ? g + "rreuh" : b ? b + "rreuh" : p ? p + "feuh" : t ? t + "sseuh" : z ? z + "zeuh" : mm === "M" ? "Hmm" : "hmm")
     // mots en capitales (cris) : sinon certaines voix les épellent
     .replace(/(?<!\p{L})\p{Lu}{4,}(?!\p{L})/gu, w => w.toLowerCase())
     // ponctuation répétée

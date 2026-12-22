@@ -484,13 +484,13 @@ $("reset").addEventListener("click", () => {
   sel = null; localStorage.removeItem("zoneOCR"); drawView(); setStatus("Zone : toute l'image.");
 });
 
-// Préparation : recadrer la zone, agrandir x2, niveaux de gris, contraste
+// Préparation : recadrer la zone, agrandir, niveaux de gris, contraste
 // rect : fractions de l'image (par défaut la zone manuelle, ou toute l'image)
 function prepare(img, rect = sel) {
-  const scale = $("prep").checked ? 2 : 1;
   const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
   const sx = rect ? rect.x * iw : 0, sy = rect ? rect.y * ih : 0;
   const sw = rect ? rect.w * iw : iw, sh = rect ? rect.h * ih : ih;
+  const scale = $("prep").checked ? 2 : 1;
   const c = document.createElement("canvas");
   c.width = Math.round(sw * scale); c.height = Math.round(sh * scale);
   const g = c.getContext("2d");
@@ -506,6 +506,15 @@ function prepare(img, rect = sel) {
       p[i] = p[i + 1] = p[i + 2] = v;
     }
     g.putImageData(d, 0, 0);
+  }
+  // Bulle de taille normale : l'image préparée en ×2 est ramenée à ×1,5 (mesuré sur des captures :
+  // même texte, lu environ 16 % plus vite). Fenêtre de jeu petite : on garde ×2.
+  if ($("prep").checked && sw >= 450) {
+    const k = document.createElement("canvas");
+    k.width = Math.round(sw * 1.5); k.height = Math.round(sh * 1.5);
+    const kg = k.getContext("2d"); kg.imageSmoothingEnabled = true; kg.imageSmoothingQuality = "high";
+    kg.drawImage(c, 0, 0, k.width, k.height);
+    return k;
   }
   return c;
 }
@@ -861,6 +870,8 @@ function cleanText(raw) {
     .replace(/\n{3,}/g, "\n\n")
     // « des » en fin de ligne lu « de: » ou « de; » (le s coupé ressemble à deux points) : faux arrêt dans la phrase
     .replace(/\bde[:;](?=\s*\n?\s*\p{Ll})/gu, "des")
+    // traits parasites lus au bord de la bulle (« | tes exploits »)
+    .replace(/(^|\n)\s*[|‘'"();J]\s+(?=\p{L})/gu, "$1")
     .trim();
 }
 
@@ -876,7 +887,9 @@ async function tick() {
   }
   lastBubbleAt = Date.now();
   const sig = signature(frame, z);
-  if (sig !== lastSig) { lastSig = sig; stableCount = 0; return; }
+  // nouvelle bulle : on revérifie 40 ms plus tard au lieu d'attendre le prochain regard (150 ms)
+  // (seulement à l'apparition : une bulle qui bouge sans cesse ne fait pas tourner la boucle plus vite)
+  if (sig !== lastSig) { if (lastSig === null) setTimeout(tick, 40); lastSig = sig; stableCount = 0; return; }
   stableCount++;
   if (stableCount !== 1) return;          // une seule lecture par bulle stable
   // Une bulle de PNJ porte toujours son nom dans un bandeau parchemin. Les fenêtres sombres
@@ -1825,7 +1838,7 @@ function fillPocketVoices() {
     }
   }
   keep(main, localStorage.getItem("voixPocket"), pocketVoices.includes("estelle") ? "estelle" : "groupe-fr-32");
-  keep(narr, localStorage.getItem("voixPocketNarrateur"), $("engine").value === "web" ? "groupe-javert" : "browser");
+  keep(narr, localStorage.getItem("voixPocketNarrateur"), $("engine").value === "web" ? "groupe-fr-32" : "browser");
 }
 $("pocketVoice").addEventListener("change", () => localStorage.setItem("voixPocket", $("pocketVoice").value));
 $("pocketNarr").addEventListener("change", () => localStorage.setItem("voixPocketNarrateur", $("pocketNarr").value));
@@ -1833,7 +1846,7 @@ let pendingItem = null;      // phrase en cours de génération
 
 function pocketAudio(item) {
   if (!item.audio) {
-    const nv = $("pocketNarr").value, voice = item.voice || (item.narr ? (nv === "browser" && $("engine").value === "web" ? "groupe-javert" : nv)
+    const nv = $("pocketNarr").value, voice = item.voice || (item.narr ? (nv === "browser" && $("engine").value === "web" ? "groupe-fr-32" : nv)
       : (npcVoice(item.speaker, "local") || $("pocketVoice").value || "estelle"));
     item.audio = synthAny(item.text, voice);
     item.audio.catch(() => {});  // l'erreur est traitée au moment de la lecture

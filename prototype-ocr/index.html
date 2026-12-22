@@ -163,6 +163,7 @@ a{text-underline-offset:.18em}
 .card > p.intro{color:var(--mute);margin-top:-.2em}
 .prog{margin:.7em 0 .2em}
 .prog-top{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
+#chrono:empty{display:none}
 .npc-fiche{margin:-4px 0 8px}.npc-fiche[hidden]{display:none}
 .npc-fiche a{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border:1px solid #c9a24a70;border-radius:999px;font-size:13.5px;text-decoration:none;color:var(--gold2)}
 .npc-fiche a:hover{background:#c9a24a22}
@@ -195,6 +196,7 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
     <div class="acts row">
       <button id="watch" type="button" class="solid">Surveiller la fenêtre Dofus</button>
       <label class="opt"><input type="checkbox" id="tts" checked> Lire à voix haute</label>
+      <button id="missed" type="button" hidden title="Enregistre l'image du jeu sur votre ordinateur, pour améliorer le repérage des bulles">Bulle non repérée ?</button>
     </div>
     <p id="npcInfo" class="stats" aria-live="polite"></p>
     <div id="npcFiche" class="npc-fiche" hidden></div>
@@ -202,6 +204,7 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
       <div class="prog-top"><span id="dlgWho"></span><span id="dlgPos"></span></div>
       <div class="bar" role="progressbar" aria-label="Avancement du dialogue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
     </div>
+    <p id="chrono" class="stats"></p>
     <p id="status" class="stats" aria-live="polite">Prêt. Ouvrez Dofus, puis cliquez sur « Surveiller la fenêtre Dofus » et choisissez la fenêtre du jeu.</p>
     <div class="row">
       <button id="pause" type="button">Pause</button>
@@ -612,11 +615,21 @@ function scoreIt() {
 $("truth").addEventListener("input", scoreIt);
 
 // ---------- Surveillance automatique de la fenêtre Dofus ----------
-// 1) La fenêtre partagée reste ouverte ; une image est regardée toutes les 150 ms.
+// 1) La fenêtre partagée reste ouverte ; une image réduite est regardée toutes les 80 ms.
 // 2) La bulle de dialogue est repérée à sa couleur (bleu nuit), sans recadrage manuel.
 // 3) Le texte n'est lu qu'une fois la bulle stable (deux images identiques), puis ajouté à la liste.
 
 let stream = null, timer = null, lastSig = null, stableCount = 0, busy = false, lastText = "", lastBubbleAt = 0;
+// Chronomètre : moment où la bulle est vue, où son texte est lu, où la voix démarre.
+let chronoVu = 0, chronoEnCours = null;
+const sec = ms => (ms / 1000).toFixed(2).replace(".", ",") + " s";
+function chronoVoix(item) {
+  const c = item && item.chrono; if (!c) return;
+  item.chrono = null;
+  const t = performance.now();
+  $("chrono").textContent = `Bulle vue → voix : ${sec(t - c.vu)} (texte lu en ${sec(c.texte - c.vu)}, ` +
+    `personnage et texte exact ${sec(c.pret - c.texte)}, voix ${sec(t - c.pret)})`;
+}
 const video = document.createElement("video");
 video.muted = true; video.playsInline = true;
 
@@ -639,12 +652,15 @@ function replyRows(p, gw, x1, y1, x2, y2) {
   return n / ((x2 - x1 + 1) * (y2 - y1 + 1));
 }
 
+// frame : la vidéo de la fenêtre (lue directement en petit, sans copier l'image entière) ou une image.
+let detCanvas = null;
 function findDialogue(frame) {
-  const step = 4, W = frame.width, H = frame.height;
+  const step = 4, W = frame.videoWidth || frame.width, H = frame.videoHeight || frame.height;
   const gw = Math.floor(W / step), gh = Math.floor(H / step);
-  const small = document.createElement("canvas");
-  small.width = gw; small.height = gh;
-  const sctx = small.getContext("2d");
+  if (!detCanvas) detCanvas = document.createElement("canvas");
+  const small = detCanvas;
+  if (small.width !== gw || small.height !== gh) { small.width = gw; small.height = gh; }
+  const sctx = small.getContext("2d", { willReadFrequently: true });
   sctx.drawImage(frame, 0, 0, gw, gh);
   const p = sctx.getImageData(0, 0, gw, gh).data;
   const mask = new Uint8Array(gw * gh);
@@ -821,23 +837,25 @@ function cleanName(raw) {
 }
 
 // Empreinte grossière de la zone : sert à savoir si la bulle a changé.
+let sigCanvas = null;
 function signature(frame, z) {
-  const c = document.createElement("canvas"); c.width = 48; c.height = 12;
-  c.getContext("2d").drawImage(frame, z.x, z.y, z.w, z.h, 0, 0, 48, 12);
-  const d = c.getContext("2d").getImageData(0, 0, 48, 12).data;
+  if (!sigCanvas) { sigCanvas = document.createElement("canvas"); sigCanvas.width = 48; sigCanvas.height = 12; }
+  const g = sigCanvas.getContext("2d", { willReadFrequently: true });
+  g.drawImage(frame, z.x, z.y, z.w, z.h, 0, 0, 48, 12);
+  const d = g.getImageData(0, 0, 48, 12).data;
   let s = "";
   for (let i = 0; i < d.length; i += 4) s += Math.round((d[i] + d[i + 1] + d[i + 2]) / 3 / 32);
   return s;
 }
 
 async function startWatch() {
-  stream = await captureDofus({ frameRate: 10 });
+  stream = await captureDofus({ frameRate: 20 });
   video.srcObject = stream; await video.play();
   stream.getVideoTracks()[0].addEventListener("ended", stopWatch);
-  $("watch").textContent = "Arrêter la surveillance"; updateQueueInfo();
+  $("watch").textContent = "Arrêter la surveillance"; $("missed").hidden = false; updateQueueInfo();
   // Minuteur dans un Web Worker : les navigateurs ralentissent fortement les minuteurs
   // d'un onglet en arrière-plan, pas ceux d'un worker. La surveillance continue pendant le jeu.
-  const src = "setInterval(() => postMessage(0), 150);";   // ~7 regards par seconde : la bulle est vue vite
+  const src = "setInterval(() => postMessage(0), 80);";    // ~12 regards par seconde : un regard coûte peu (image réduite)
   timer = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
   timer.onmessage = tick;
   setStatus("Surveillance active : je cherche la bulle de dialogue.");
@@ -848,9 +866,23 @@ function stopWatch() {
   timer = null;
   if (stream) stream.getTracks().forEach(t => t.stop());
   stream = null; lastSig = null; stableCount = 0;
-  $("watch").textContent = "Surveiller la fenêtre Dofus";
+  $("watch").textContent = "Surveiller la fenêtre Dofus"; $("missed").hidden = true;
   setStatus("Surveillance arrêtée."); updateQueueInfo();
 }
+
+// Bulle ratée : l'image de la fenêtre est enregistrée sur l'ordinateur (dossier Téléchargements),
+// rien n'est envoyé. Elle sert à corriger le repérage.
+$("missed").addEventListener("click", () => {
+  const f = grabFrame(); if (!f) return;
+  const d = new Date(), z = n => String(n).padStart(2, "0");
+  f.toBlob(b => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(b);
+    a.download = `bulle-non-reperee-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.png`;
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    setStatus("Image enregistrée dans vos téléchargements (rien n'a été envoyé). Surveillance active.");
+  }, "image/png");
+});
 
 function grabFrame() {
   const W = video.videoWidth, H = video.videoHeight;
@@ -876,9 +908,8 @@ function cleanText(raw) {
 }
 
 async function tick() {
-  if (busy || video.readyState < 2) return;
-  const frame = grabFrame(); if (!frame) return;
-  const z = findDialogue(frame);
+  if (busy || video.readyState < 2 || !video.videoWidth) return;
+  const z = findDialogue(video);
   if (!z) {
     lastSig = null; stableCount = 0;
     // bulle fermée depuis plus d'une seconde (pas un simple raté de détection) : mémoire vidée
@@ -886,12 +917,16 @@ async function tick() {
     setStatus("Surveillance active : aucune bulle de dialogue détectée."); return;
   }
   lastBubbleAt = Date.now();
-  const sig = signature(frame, z);
-  // nouvelle bulle : on revérifie 40 ms plus tard au lieu d'attendre le prochain regard (150 ms)
+  const sig = signature(video, z);
+  // nouvelle bulle : on revérifie 40 ms plus tard au lieu d'attendre le prochain regard
   // (seulement à l'apparition : une bulle qui bouge sans cesse ne fait pas tourner la boucle plus vite)
-  if (sig !== lastSig) { if (lastSig === null) setTimeout(tick, 40); lastSig = sig; stableCount = 0; return; }
+  if (sig !== lastSig) {
+    if (lastSig === null) { chronoVu = performance.now(); setTimeout(tick, 40); }
+    lastSig = sig; stableCount = 0; return;
+  }
   stableCount++;
   if (stableCount !== 1) return;          // une seule lecture par bulle stable
+  const frame = grabFrame(); if (!frame) return;   // image entière, seulement pour lire la bulle
   // Une bulle de PNJ porte toujours son nom dans un bandeau parchemin. Les fenêtres sombres
   // sans bandeau (infobulle d'objet, de sort, de monstre…) ne sont pas des dialogues.
   const fpix = frame.getContext("2d").getImageData(0, 0, frame.width, frame.height).data;
@@ -910,6 +945,7 @@ async function tick() {
     const namePromise = $("perNpc").checked ? readNpcName(frame, z).catch(() => "") : Promise.resolve("");
     namePromise.then(prefetchNpc);   // répliques du PNJ demandées à DofusDB pendant la lecture du texte
     const { data } = await w.recognize(prepare(frame, rect));
+    const chronoTexte = performance.now();
     let text = cleanText(data.text);
     // sécurité : texte d'infobulle d'objet (poids, prix moyen) jamais lu
     if (/\bPOIDS\b|PRIX\s+MOYEN/.test(text)) text = "";
@@ -928,6 +964,7 @@ async function tick() {
           (info?.message ? " · texte exact du jeu." : "");
         showFiche(name);
       }
+      chronoEnCours = { vu: chronoVu, texte: chronoTexte, pret: performance.now() };
       if (speakDialogue(text, false, speaker)) {
         keepCapture(frame, z, data.text, speaker);
         // on garde les 40 derniers dialogues à l'écran (la page peut tourner des heures)
@@ -1205,7 +1242,9 @@ function speakDialogue(text, force, speaker = null) {
     const withNarr = $("narr").value === "voice";
     const items = toSentences(text).filter(it => !it.narr || withNarr);
     if (items.length) items.splice(0, 1, ...quickStart(items[0]));
-    queue.push(...asDialogue(items.map(it => ({ ...it, text: forSpeech(it.text), speaker })).filter(it => it.text)));
+    const nouv = asDialogue(items.map(it => ({ ...it, text: forSpeech(it.text), speaker })).filter(it => it.text));
+    if (nouv.length && chronoEnCours) { nouv[0].chrono = chronoEnCours; chronoEnCours = null; }
+    queue.push(...nouv);
     speakNext();
   }
   return true;
@@ -1873,6 +1912,7 @@ function playPocket(item) {
     currentAudio = a;
     const done = () => { URL.revokeObjectURL(url); currentAudio = null; currentItem = null; speaking = false; speakNext(); };
     a.onended = done; a.onerror = done;
+    a.onplaying = () => chronoVoix(item);
     if (paused) return;                            // « Reprendre » la lancera
     return a.play();
   }).catch(() => {
@@ -1929,6 +1969,7 @@ function speakBrowser(item) {
   u.onboundary = e => { item.said = e.charIndex / (item.text.length || 1); };   // avancement dans la phrase
   const next = () => { speaking = false; currentItem = null; speakNext(); };
   u.onend = next; u.onerror = next;
+  u.onstart = () => chronoVoix(item);
   speech.speak(u);
 }
 

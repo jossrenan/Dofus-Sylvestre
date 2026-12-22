@@ -1217,11 +1217,20 @@ function forSpeech(t) {
 // La voix locale met ~0,7 s + ~1,3 s par 100 caractères avant de parler : une longue première
 // phrase est coupée à sa première pause (virgule, deux-points…) pour qu'on l'entende plus tôt ;
 // la suite est préparée pendant la lecture du début.
+// La voix ne démarre qu'une fois la première phrase calculée (temps à peu près proportionnel à sa
+// longueur : ~0,75 s pour 20 caractères, ~1,5 s pour 45). La première phrase est donc coupée court :
+// à une virgule entre 12 et 55 caractères, sinon juste avant un petit mot de liaison (et, mais, qui…).
+// Le reste, s'il est long, est recoupé à une virgule pour être prêt avant la fin du premier morceau.
+const LIAISON = "et|mais|ou|car|donc|puis|qui|que|qu'|dont|où|quand|lorsque|parce|pour|avec|sans|dans|sur|sous|depuis|avant|après|alors|comme|si|à|au|aux|vers|chez|contre";   // pas « de » : « les valeurs | de Bonta » couperait un nom
 function quickStart(item) {
   const t = item.text;
-  if (t.length <= 70) return [item];
-  const m = /^(.{20,60}?[,;:—])\s+(\S.*)$/su.exec(t);
-  return m ? [{ ...item, text: m[1] }, { ...item, text: m[2] }] : [item];
+  if (t.length <= 45) return [item];
+  const m = /^(.{12,55}?[,;:—])\s+(\S.*)$/su.exec(t) ||
+            new RegExp(`^(.{18,45}?)\\s+(?=(?:${LIAISON})[\\s'’])(\\S.*)$`, "su").exec(t);
+  if (!m) return [item];
+  const out = [{ ...item, text: m[1] }];
+  const r = m[2], m2 = r.length > 90 && /^(.{20,90}?[,;:—])\s+(\S.*)$/su.exec(r);
+  return m2 ? out.concat({ ...item, text: m2[1] }, { ...item, text: m2[2] }) : out.concat({ ...item, text: r });
 }
 
 // Une bulle = un dialogue : chaque phrase sait sa place (n sur of) et la part du texte déjà lue avant elle,
@@ -1634,6 +1643,9 @@ async function enableWeb() {
     }
     await webSession("groupe");                      // voix prêtes tout de suite
     webReady = true;
+    // Chauffe : une phrase calculée sans être jouée. La toute première phrase d'un modèle est ~2 fois
+    // plus lente (mesuré : 1,5 s contre 0,8 s) ; ainsi la première bulle du jeu ne paie pas ce surcoût.
+    synthWeb("Bonjour, aventurier.", "groupe-fr-32").catch(() => {});
     try { localStorage.setItem("voixNavigateur", "oui"); } catch (e) {}
     webProgress("Voix prêtes : 11 voix, chacune en plusieurs hauteurs. Elles restent enregistrées pour les prochaines fois.", null);
     $("webOn").textContent = "Voix téléchargées";
@@ -1937,15 +1949,17 @@ function stopCurrent() {
   else speech.cancel();
 }
 
+// Prépare les deux phrases suivantes, l'une après l'autre : une suite longue est prête à temps
+// même quand la phrase en cours est courte (première phrase coupée court).
 function prefetchNext() {
-  const next = queue.find(it => pocketFor(it));
-  if (next) pocketAudio(next);
+  const [a, b] = queue.filter(it => pocketFor(it)).slice(0, 2);
+  if (a) { const p = pocketAudio(a); if (b) p.then(() => pocketAudio(b), () => {}); }
 }
 
 function speakNext() {
   updateQueueInfo();
   if (speaking || !queue.length || paused) {
-    if (speaking || paused) prefetchNext();          // préparer la phrase suivante pendant la lecture
+    if ((speaking || paused) && !pendingItem) prefetchNext();   // préparer la suite pendant la lecture (pas pendant le calcul de la phrase en cours)
     return;
   }
   const item = queue.shift();
@@ -1953,7 +1967,9 @@ function speakNext() {
   speaking = true;
   if (pocketFor(item)) {
     playPocket(item);
-    prefetchNext();
+    // la suite n'est préparée qu'une fois cette phrase calculée : calculées en même temps, elles se
+    // partageaient le processeur et la voix démarrait ~4 fois plus tard (mesuré : 2,3 s au lieu de 0,5 s)
+    pocketAudio(item).then(prefetchNext, prefetchNext);
   } else {
     speakBrowser(item);
   }

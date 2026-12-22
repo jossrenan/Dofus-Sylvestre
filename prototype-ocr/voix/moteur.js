@@ -12,7 +12,7 @@
   const ORT = new URL("../lib/ort/", document.currentScript.src).href;              // hébergées avec le site
   const DICO = new URL("prononciation.js", document.currentScript.src).href;   // mots lus à l'anglaise, réécrits
   const PHON = new URL("../lib/piper/piper_phonemize", document.currentScript.src).href;
-  let session = null, config = null, phon = null, loading = null;
+  let session = null, config = null, phon = null, loading = null, nonGarde = false;
 
   const hex = async b => [...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].map(x => x.toString(16).padStart(2, "0")).join("");
   const script = src => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok;
@@ -24,14 +24,20 @@
     if (hit) return new Uint8Array(await hit.arrayBuffer());
     const r = await fetch(url, { signal });
     if (!r.ok) throw new Error("téléchargement refusé (HTTP " + r.status + ")");
-    const total = +r.headers.get("Content-Length") || FILES[url][1], rd = r.body.getReader(), parts = [];
+    // Taille connue du fichier (décompressé) : GitHub Pages l'envoie compressé, et Content-Length donnait
+    // un total plus petit que ce qui arrive (« 77 / 71 Mo »).
+    const total = FILES[url][1], rd = r.body.getReader(), parts = [];
     let got = 0;
     for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onProgress && onProgress(got, total); }
     const buf = new Uint8Array(got); let o = 0; for (const x of parts) { buf.set(x, o); o += x.length; }
     if (crypto.subtle && await hex(buf) !== FILES[url][0]) throw new Error("fichier rejeté : son empreinte ne correspond pas");
-    if (cache) try { await cache.put(url, new Response(buf)); } catch (e) {}
+    // Gardées seulement si le navigateur a de la place (navigation privée, disque plein : refusé). Sinon les voix
+    // servent pour cette visite, mais ne sont pas marquées « téléchargées » : aucune page ne les retéléchargerait seule.
+    let garde = false;
+    if (cache) try { await cache.put(url, new Response(buf)); garde = true; } catch (e) {}
+    if (!garde) { nonGarde = true; return buf; }
     try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
-    try { localStorage.setItem("voixNavigateur", "oui"); } catch (e) {}   // la page des voix les rechargera seule
+    if (url.endsWith(".onnx")) try { localStorage.setItem("voixNavigateur", "oui"); } catch (e) {}   // la page des voix les rechargera seule
     return buf;
   }
 
@@ -84,5 +90,5 @@
     return new Blob([b], { type: "audio/wav" });
   }
 
-  window.VoixSite = { present, prepare, dire, taille: FILES[BASE + ".onnx"][1] };
+  window.VoixSite = { present, prepare, dire, taille: FILES[BASE + ".onnx"][1], nonGardees: () => nonGarde };
 })();

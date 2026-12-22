@@ -74,9 +74,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.
 .top nav a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 10px;font-size:16px;font-weight:500;border-bottom:2px solid transparent}
 .top nav a:hover{color:var(--gold2)}
 .top nav a[aria-current]{color:var(--gold);border-bottom-color:var(--gold)}
-@media(max-width:600px){.top .wrap{flex-wrap:nowrap;gap:4px;padding:2px 8px 2px 12px}.brand b{display:none}.brand{margin-right:0;flex:none}
-  .top nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}.top nav::-webkit-scrollbar{display:none}
-  .top nav{min-width:0}.top nav a{flex:none;padding:0 9px;white-space:nowrap;font-size:15.5px}.top nav a[data-v=accueil]{display:none}}
+.top nav .ct{display:none}
+/* Téléphone : le menu passe sur sa propre ligne, en libellés courts, pour que tout tienne (avant : bande coupée sans indice) */
+@media(max-width:600px){.top .wrap{gap:0 4px;padding:2px 8px 0 12px}.brand b{font-size:16px}
+  .top nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:space-between}.top nav::-webkit-scrollbar{display:none}
+  .top nav{min-width:0}.top nav a{flex:none;padding:0 6px;white-space:nowrap;font-size:15.5px}.top nav a[data-v=accueil]{display:none}
+  .top nav .lg{display:none}.top nav .ct{display:inline}.top nav a.vx{padding:0 11px;margin-left:2px}}
+@media(max-width:360px){.top nav a{padding:0 3px;font-size:14.5px}.top nav a.vx{padding:0 8px}}
 #bar{height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;transition:width .3s}
 
 /* Accueil : héros */
@@ -128,7 +132,8 @@ details.fold>summary:focus-visible .more{outline:2px solid var(--gold);outline-o
 .gbtn:hover,.gbtn[aria-expanded=true]{background:#c9a24a22}
 .gsearch{border-top:1px solid #c9a24a30;padding:10px max(5vw,16px) 14px}.gsearch .gin{max-width:860px;margin:0 auto}
 .gsearch .res{max-height:min(60vh,520px);overflow:auto;margin-top:8px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (max-width:640px){.gbtn span{display:none}.gbtn{padding:0 10px;min-width:44px;justify-content:center}.top .wrap{flex-wrap:nowrap}}
+@media (max-width:640px){.gbtn span{display:none}.gbtn{padding:0 10px;min-width:44px;justify-content:center}}
+@media (min-width:601px) and (max-width:640px){.top .wrap{flex-wrap:nowrap}}
 .top nav a.vx[aria-current]{color:#fff;border-color:var(--teal)}
 .voixband{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,3vw,36px);align-items:center;
   padding:clamp(22px,3.5vw,36px);border-radius:22px;border:1px solid #4fd6c866;
@@ -375,7 +380,7 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 
 <a class="skip" href="#app">Aller au contenu</a>
 <header class="top"><div class="wrap"><a class="brand" href="#accueil" aria-label="Le chemin du Dofus Sylvestre, accueil"><i class="egg" data-dofus="sylv" style="--c:#7fd14f" aria-hidden="true"></i><b>Le chemin du Dofus Sylvestre</b></a>
-<nav><a href="#accueil" data-v="accueil">Accueil</a><a href="#carnet" data-v="carnet">Carnet de route</a><a href="#personnages" data-v="personnages">Personnages</a><a href="#quetes" data-v="quetes">Quêtes</a><a href="#ch-2" data-v="ch">Chapitres</a><a class="vx" href="../../prototype-ocr/" data-voix>Voix des PNJ</a></nav><button class="gbtn" id="gbtn" type="button" aria-expanded="false" aria-controls="gsearch" title="Rechercher (touche /)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Rechercher</span></button></div><div id="bar"></div><div class="gsearch" id="gsearch" hidden><div class="gin"><label class="srch"><span class="sr">Rechercher dans le lore</span><input id="gq" type="search" placeholder="Une quête, un PNJ, un lieu, un Dofus…" autocomplete="off"></label><div id="gres" class="res" aria-live="polite"></div></div></div></header>
+<nav><a href="#accueil" data-v="accueil">Accueil</a><a href="#carnet" data-v="carnet"><span class="lg">Carnet de route</span><span class="ct">Carnet</span></a><a href="#personnages" data-v="personnages"><span class="lg">Personnages</span><span class="ct">Persos</span></a><a href="#quetes" data-v="quetes">Quêtes</a><a href="#sommaire" data-v="ch">Chapitres</a><a class="vx" href="../../prototype-ocr/" data-voix><span class="lg">Voix des PNJ</span><span class="ct">Voix</span></a></nav><button class="gbtn" id="gbtn" type="button" aria-expanded="false" aria-controls="gsearch" title="Rechercher (touche /)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Rechercher</span></button></div><div id="bar"></div><div class="gsearch" id="gsearch" hidden><div class="gin"><label class="srch"><span class="sr">Rechercher dans le lore</span><input id="gq" type="search" placeholder="Une quête, un PNJ, un lieu, un Dofus…" autocomplete="off"></label><div id="gres" class="res" aria-live="polite"></div></div></div></header>
 
 <main id="app">
 <section id="v-accueil" class="view">
@@ -405,7 +410,7 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 <ul>
 <li>Le texte exact du jeu, retrouvé d'après le nom du PNJ</li>
 <li>Une voix d'homme ou de femme selon le personnage, gardée d'une rencontre à l'autre</li>
-<li>Sans installation dans le navigateur, ou 26 voix avec l'installation complète</li>
+<li>11 voix françaises, un seul téléchargement (environ 85 Mo), rien à installer</li>
 </ul>
 </div>
 <div class="ctas"><a class="btn teal" href="../../prototype-ocr/" data-voix><b>Essayer les voix</b><span>Mode d'emploi en 4 étapes</span></a>
@@ -1059,13 +1064,16 @@ function buildSearch(){
     ouvrirQuete(id)});
   q.addEventListener("input",()=>{
     const v=norm(q.value.trim());if(v.length<3){res.innerHTML="";return}
-    const hits=plain.map(p=>{const i=p.n.indexOf(v);return i<0?null:{p,i}}).filter(Boolean);
+    const hits=plain.map(p=>{const i=p.n.indexOf(v);return i<0?null:{p,i}}).filter(Boolean).sort((a,b)=>(a.i<a.p.c.title.length?0:1)-(b.i<b.p.c.title.length?0:1));
     const qh=quests.map(x=>{const i=x.n.indexOf(v);return i<0?null:{x,i}}).filter(Boolean).sort((a,b)=>(a.i<a.x.nom.length?0:1)-(b.i<b.x.nom.length?0:1));
     let qhtml=qh.slice(0,8).map(({x,i})=>{const a=Math.max(0,i-60),s=x.t.slice(a,i+v.length+80),j=i-a;
       return `<a href="#ch-${x.c.n}" data-q="q-${x.c.n}-${x.k}"><b>Quête</b> ${esc(x.nom)}<small>${esc(x.g)}, chapitre ${x.c.roman} · …${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+v.length))}</mark>${esc(s.slice(j+v.length))}…</small></a>`}).join("")+(qh.length>8?`<p class="note">${qh.length-8} autres quêtes contiennent ce mot.</p>`:"");
     const sh=Object.values(suites).filter(x=>x.n.includes(v)).map(x=>`<a href="#quetes" data-suite="${esc(x.g)}"><b>Suite de quêtes</b> ${esc(x.g)}<small>${x.nb} quête${x.nb>1?"s":""}, chapitre ${x.c.roman} · voir toute la suite, dans l'ordre</small></a>`).join("");
-    qhtml=sh+qhtml;
-    if(!hits.length&&qh.length+sh.length){res.innerHTML=qhtml;return}
+    // Personnages (fiches de la carte) : par leur nom, en tête des résultats
+    const fh=Object.keys(FICHES).filter(k=>norm((FICHES[k].t||"")+" "+k).includes(v)).slice(0,5).map(k=>
+      `<a href="#fiche=${encodeURIComponent(k)}"><b>Personnage</b> ${esc(FICHES[k].t||k)}<small>${esc(FICHES[k].q)}</small></a>`).join("");
+    qhtml=fh+sh+qhtml;
+    if(!hits.length&&qh.length+sh.length+fh.length){res.innerHTML=qhtml;return}
     res.innerHTML=qhtml+(hits.length?hits.slice(0,12).map(({p,i})=>{const a=Math.max(0,i-70),s=p.t.slice(a,i+v.length+90);
       const j=i-a;return `<a href="#ch-${p.c.n}"><b>${p.c.roman}.</b> ${esc(p.c.title)}<small>…${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+v.length))}</mark>${esc(s.slice(j+v.length))}…</small></a>`}).join("")+(hits.length>12?`<p class="note">${hits.length-12} autres chapitres contiennent ce mot.</p>`:"")
       :`<p class="note">Aucun chapitre ne contient « ${esc(q.value)} ».</p>`);
@@ -1204,6 +1212,7 @@ function route(v){
   if(view==="quetes")showQuetes();
   if(view==="carnet")showCarnet();
   if(view==="ch")showChapter(parseInt(h.slice(3),10));
+  else if(h==="sommaire"){const f=document.getElementById("parts-fold");f.open=true;setTimeout(()=>window.scrollTo({top:f.getBoundingClientRect().top+scrollY-document.querySelector(".top").offsetHeight-12}),30)}
   else if(h==="carte"){document.getElementById("carte-fold").open=true;document.documentElement.style.setProperty("--toph",document.querySelector(".top").offsetHeight+8+"px");document.getElementById("carte-band").scrollIntoView();if(pendingPlace){window.pickPlace(pendingPlace);pendingPlace=null}}
   else window.scrollTo(0,0);
 }

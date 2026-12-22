@@ -46,6 +46,12 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .live h2{font-size:24px;margin-bottom:.3em}
 .live .acts{margin-top:10px}
 .notice{background:var(--gold);color:#1b1206;border-radius:10px;padding:10px 14px;margin-top:14px}
+.dl-slot{border:1px dashed #dcb75f99;border-radius:12px;padding:10px 12px;margin:8px 0 4px}
+.dl-slot .dl-titre{margin:0 0 8px}
+.dl-slot progress{width:100%}
+.choix-voix{border:1px solid #dcb75f99;border-radius:12px;padding:10px 12px;margin-top:10px}
+.choix-voix p{margin:0 0 8px}
+.pc-only{background:#2a1f0e;border:1px solid var(--gold);border-radius:10px;padding:10px 14px;margin:0 0 14px}
 main{padding:clamp(20px,3vw,40px) max(5vw,16px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px;align-items:start}
 .card.full{grid-column:1/-1}
@@ -183,6 +189,7 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
 
 <section class="hero" aria-labelledby="titre"><div class="wrap">
   <div>
+    <p id="pcOnly" class="pc-only" role="note" hidden></p>
     <h1 id="titre">Voix des PNJ</h1>
     <p class="lead">Pendant que vous jouez, cette page lit les bulles de dialogue de Dofus à voix haute, avec une voix propre à chaque personnage.</p>
     <div class="demo row"><button id="demo" type="button" class="btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>Écouter un exemple</button>
@@ -193,10 +200,16 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
   </div>
   <div class="live" aria-labelledby="enjeu">
     <h2 id="enjeu">En jeu</h2>
+    <div id="dlSlot" class="dl-slot" hidden><p class="dl-titre"><b>Étape 1 :</b> téléchargez les voix, une seule fois (environ 85 Mo). Le navigateur les garde ensuite.</p></div>
     <div class="acts row">
       <button id="watch" type="button" class="solid">Surveiller la fenêtre Dofus</button>
       <label class="opt"><input type="checkbox" id="tts" checked> Lire à voix haute</label>
       <button id="missed" type="button" hidden title="Enregistre l'image du jeu sur votre ordinateur, pour améliorer le repérage des bulles">Bulle non repérée ?</button>
+    </div>
+    <div id="noVoix" class="choix-voix" hidden>
+      <p>Les voix du site ne sont pas encore téléchargées.</p>
+      <div class="row"><button id="noVoixDl" type="button" class="solid">Télécharger les voix et surveiller</button>
+        <button id="noVoixPc" type="button">Surveiller avec les voix de l'ordinateur (démo)</button></div>
     </div>
     <p id="npcInfo" class="stats" aria-live="polite"></p>
     <div id="npcFiche" class="npc-fiche" hidden></div>
@@ -220,9 +233,9 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
 <section class="etapes" aria-labelledby="h-etapes"><div class="wrap">
   <h2 id="h-etapes">Comment faire</h2>
   <ol class="stepper">
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><b>Téléchargez les voix</b> une seule fois, avec le bouton « Télécharger les voix » plus bas (77 Mo).</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><b>Téléchargez les voix</b> une seule fois (environ 85 Mo), avec le bouton « Télécharger les voix ».</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg><b>Lancez Dofus</b> et connectez-vous à votre personnage.</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg><b>Cliquez sur « Surveiller la fenêtre Dofus »</b> choisissez la fenêtre du jeu, puis <strong>Partager</strong>. La page ne voit que cette fenêtre, jamais votre écran entier.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg><b>Cliquez sur « Surveiller la fenêtre Dofus »</b>, choisissez la fenêtre du jeu, puis <strong>Partager</strong>. La page ne voit que cette fenêtre, jamais votre écran entier.</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 10.5h7"/></svg><b>Parlez à un PNJ.</b> La bulle est lue à voix haute, avec une voix propre au personnage.</li>
   </ol>
   <p class="stats tip">Gardez cet onglet ouvert pendant que vous jouez. Astuce : « Fenêtre flottante » garde Pause, Passer et Vider au-dessus du jeu.</p>
@@ -248,6 +261,8 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
     <p>Bouton « Supprimer les voix téléchargées », dans « Les voix » : tout est effacé du navigateur.</p></details>
   <details><summary>Et sans télécharger les voix ?</summary>
     <p>« Écouter un exemple » utilise les voix de votre ordinateur, juste pour se faire une idée. Pour jouer, téléchargez les voix du site : elles sont bien plus naturelles, et une fois téléchargées, la page n'utilise plus qu'elles.</p></details>
+  <details><summary>Ça ne marche pas ? Une bulle n'est pas lue ?</summary>
+    <p>Écrivez-moi en jeu : <b>/w Jojotora</b> (serveur Draconiros). Dites ce qui se passe (navigateur, message affiché dans « En jeu ») ; pour une bulle non lue, le bouton « Bulle non repérée ? » enregistre l'image sur votre ordinateur, vous pourrez me la montrer.</p></details>
   <details><summary>D'où viennent les voix ?</summary>
     <p>Elles ont été entraînées pour ce site, à partir de voix sous licence libre : des lecteurs français du jeu de données CML-TTS, une voix des dons de voix de Kyutai et une voix VCTK. Aucune voix réelle n'a été copiée sans accord. Détails et crédits dans « Sécurité ».</p></details>
 </section>
@@ -260,11 +275,12 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
       <p>Les voix sont fabriquées dans cette page : rien n'est installé sur l'ordinateur.</p>
       <ul class="facts">
         <li>11 voix françaises (6 hommes, 5 femmes), chacune en plusieurs hauteurs, entraînées pour ce site</li>
-        <li>Un seul téléchargement de 77 Mo, gardé ensuite par le navigateur</li>
+        <li>Un seul téléchargement d'environ 85 Mo (les voix, 77 Mo, et le moteur qui les fait parler), gardé ensuite par le navigateur</li>
         <li>Une fois téléchargées, ce sont les seules voix utilisées</li>
       </ul>
       <p class="stats">Rien n'est téléchargé tant que vous n'avez pas cliqué.</p>
-      <div class="row"><button id="webOn" type="button" class="solid">Télécharger les voix</button>
+      <p id="dlMoved" class="stats" hidden>Le bouton « Télécharger les voix » est en haut de la page, dans <a href="#enjeu">« En jeu »</a>.</p>
+      <div id="dlRow" class="row"><button id="webOn" type="button" class="solid">Télécharger les voix</button>
         <button id="webCancel" type="button" hidden>Annuler le téléchargement</button>
         <button id="webDelete" type="button" hidden>Supprimer les voix téléchargées</button></div>
       <progress id="webBar" max="100" value="0" hidden></progress>
@@ -418,7 +434,7 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
 </details>
 
 </div></main>
-<footer><div class="wrap">Projet de fan, non officiel. Dofus et ses personnages appartiennent à Ankama ; les textes exacts des dialogues viennent des données du jeu (DofusDB). <a href="../Site_lore_Dofus_Sylvestre.html#accueil">Retour au lore</a></div></footer>
+<footer><div class="wrap">Projet de fan, non officiel. Dofus et ses personnages appartiennent à Ankama ; les textes exacts des dialogues viennent des données du jeu (DofusDB). <a href="../Site_lore_Dofus_Sylvestre.html#accueil">Retour au lore</a><br>Un souci ou une bulle non lue ? Écrivez-moi en jeu : <b>/w Jojotora</b> (Draconiros).</div></footer>
 
 <script>if (location.protocol === "file:") document.getElementById("fileNotice").hidden = false;</script>
 <script src="lib/tess/tesseract.min.js"></script>
@@ -1581,6 +1597,7 @@ function loadScript(src) {
     el.onerror = () => ko(new Error("chargement impossible (connexion ?)")); document.head.append(el); });
 }
 let webAbort = null;          // arrête le téléchargement en cours (bouton « Annuler »)
+let webNonGarde = false;      // le navigateur n'a pas pu garder les voix (navigation privée, disque plein)
 const WEB_CACHE = "piper-voix-v2";
 try { caches.delete("piper-voix-v1"); } catch (e) {}   // anciennes voix (Hugging Face, ~330 Mo) : place rendue
 async function webBytes(url, onProgress) {
@@ -1597,8 +1614,12 @@ async function webBytes(url, onProgress) {
   const want = WEB_SHA[url];
   if (want && crypto.subtle && await sha256Hex(buf) !== want)       // fichier abîmé ou modifié : refusé, pas gardé
     throw new Error("le fichier reçu ne correspond pas à son empreinte publiée, il a été rejeté (" + url.split("/").pop() + ")");
-  if (cache) try { await cache.put(url, new Response(buf)); } catch (e) {}
-  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}   // garder les voix même si la place manque
+  // Navigation privée ou disque plein : le navigateur refuse de garder le fichier. Les voix servent pour cette
+  // visite, mais ne sont pas marquées « téléchargées » (sinon la page les retéléchargerait seule à chaque visite).
+  let garde = false;
+  if (cache) try { await cache.put(url, new Response(buf)); garde = true; } catch (e) {}
+  if (!garde) webNonGarde = true;
+  else try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}   // garder les voix même si la place manque
   return buf;
 }
 async function webSession(key) {
@@ -1674,24 +1695,33 @@ async function enableWeb() {
     for (let i = 0; i < keys.length; i++) {
       const path = WEB_MODELS[keys[i]];
       await webBytes(webUrl(path) + ".onnx.json");
-      await webBytes(webUrl(path) + ".onnx", (got, total) => webProgress(
-        `Téléchargement des voix (${(got / 1e6).toFixed(0)}${total ? " / " + (total / 1e6).toFixed(0) : ""} Mo)`,
-        ((i + (total ? got / total : 0.5)) / keys.length) * 100));
+      // Total : taille connue du modèle. GitHub Pages l'envoie compressé, et Content-Length (71 Mo) était plus
+      // petit que ce qui arrive une fois décompressé (77 Mo) : le compteur affichait « 77 / 71 Mo ».
+      const total = WEB_FILES[keys[i]].onnx[1];
+      await webBytes(webUrl(path) + ".onnx", got => webProgress(
+        `Téléchargement des voix (${Math.min(got, total) / 1e6 | 0} / ${Math.round(total / 1e6)} Mo)`,
+        ((i + Math.min(1, got / total)) / keys.length) * 100));
+      webProgress("Vérification et préparation des voix…", ((i + 1) / keys.length) * 100);
     }
     await webSession("groupe");                      // voix prêtes tout de suite
     webReady = true;
     // Chauffe : une phrase calculée sans être jouée. La toute première phrase d'un modèle est ~2 fois
     // plus lente (mesuré : 1,5 s contre 0,8 s) ; ainsi la première bulle du jeu ne paie pas ce surcoût.
     synthWeb("Bonjour, aventurier.", "groupe-fr-32").catch(() => {});
-    try { localStorage.setItem("voixNavigateur", "oui"); } catch (e) {}
-    webProgress("Voix prêtes : 11 voix, chacune en plusieurs hauteurs. Elles restent enregistrées pour les prochaines fois.", null);
+    if (!webNonGarde) try { localStorage.setItem("voixNavigateur", "oui"); } catch (e) {}
+    webProgress(webNonGarde
+      ? "Voix prêtes pour cette visite. Le navigateur n'a pas pu les garder (navigation privée ou disque plein) : il faudra les télécharger de nouveau la prochaine fois."
+      : "Voix prêtes : 11 voix, chacune en plusieurs hauteurs. Elles restent enregistrées pour les prochaines fois.", null);
     $("webOn").textContent = "Voix téléchargées";
+    { const t = document.querySelector("#dlSlot .dl-titre"); if (t) t.innerHTML = "<b>Étape 1 faite :</b> les voix sont téléchargées. Étape suivante : ouvrez Dofus, puis « Surveiller la fenêtre Dofus »."; }
+    if (!stream) setStatus("Voix prêtes. Ouvrez Dofus, puis cliquez sur « Surveiller la fenêtre Dofus » et choisissez la fenêtre du jeu.");
   })();
   try { await webLoading; }
   catch (e) {
     webLoading = null;
-    webProgress(e.name === "AbortError" ? "Téléchargement annulé. Les modèles déjà téléchargés sont gardés : il reprendra là où il s'est arrêté."
-                                        : "Activation impossible : " + e.message + ". Réessayez.", null);
+    webProgress(e.name === "AbortError" ? "Téléchargement annulé : il recommencera depuis le début."
+      : /fetch|network|réseau|connexion/i.test(e.message) ? "Téléchargement interrompu : la connexion a été coupée. Réessayez."
+      : "Les voix n'ont pas pu être préparées : " + e.message + ". Réessayez.", null);
     throw e;
   }
   finally { webAbort = null; $("webCancel").hidden = true; webStored(); refreshVoices(); engineStatus(); }
@@ -2053,13 +2083,38 @@ $("engine").addEventListener("change", () => {
 $("webOn").addEventListener("click", async () => {
   $("webOn").disabled = true;
   try { await enableWeb(); $("engine").value = "web"; localStorage.setItem("moteur", "web"); refreshVoices(); engineStatus(); }
-  catch (e) {} finally { $("webOn").disabled = false; }
+  catch (e) {} finally { $("webOn").disabled = webReady; }
 });
 $("webCancel").addEventListener("click", () => webAbort && webAbort.abort());
 $("webDelete").addEventListener("click", deleteWeb);
-webStored();
-// Déjà activées lors d'une visite précédente : on les recharge (depuis le cache du navigateur).
-if ($("engine").value === "web" && localStorage.getItem("voixNavigateur") === "oui") enableWeb().catch(() => {});
+// Partage d'une fenêtre possible ? (absent sur téléphone, tablette et vieux navigateurs)
+const PEUT_PARTAGER = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
+const TACTILE = matchMedia("(pointer: coarse)").matches && !matchMedia("(pointer: fine)").matches;
+if (!PEUT_PARTAGER || TACTILE) {
+  $("pcOnly").innerHTML = "<b>Cet outil se lance sur un ordinateur</b>, à côté de Dofus : " +
+    (PEUT_PARTAGER ? "sur téléphone ou tablette, la page ne peut pas voir le jeu." : "ce navigateur ne peut pas partager une fenêtre.") +
+    " Vous pouvez écouter l'exemple ici, puis ouvrir cette page sur votre PC.";
+  $("pcOnly").hidden = false;
+}
+// Tant que les voix manquent, le téléchargement (étape 1) est mis dans « En jeu », au-dessus de « Surveiller ».
+function placerTelechargement(enHaut) {
+  const row = $("dlRow");
+  if (enHaut) { $("dlSlot").append(row, $("webBar"), $("webInfo")); $("dlSlot").hidden = false; $("dlMoved").hidden = false; }
+}
+(async () => {
+  let present = false;
+  try { const c = await caches.open(WEB_CACHE); present = !!(await c.match(webUrl(WEB_MODELS.groupe) + ".onnx")); } catch (e) {}
+  // Marquées « téléchargées » mais absentes (effacées par le navigateur, ancienne version) : on ne relance rien seul.
+  if (!present && localStorage.getItem("voixNavigateur") === "oui") try { localStorage.removeItem("voixNavigateur"); } catch (e) {}
+  const aTelecharger = HOSTED && !present && PEUT_PARTAGER && !TACTILE;
+  placerTelechargement(aTelecharger);
+  if (HOSTED && !present && !stream && !webLoading)
+    setStatus(PEUT_PARTAGER && !TACTILE ? "Étape 1 : téléchargez les voix ci-dessus. Ensuite, ouvrez Dofus et cliquez sur « Surveiller la fenêtre Dofus »."
+                                        : "Sur ordinateur : téléchargez les voix, ouvrez Dofus, puis cliquez sur « Surveiller la fenêtre Dofus ».");
+  webStored();
+  // Déjà téléchargées lors d'une visite précédente : on les recharge (depuis le cache du navigateur, sans réseau).
+  if ($("engine").value === "web" && present && localStorage.getItem("voixNavigateur") === "oui") enableWeb().catch(() => {});
+})();
 checkPocket();
 setInterval(() => { if (!speaking) checkPocket(); }, 15000);   // détecte un serveur lancé après la page
 
@@ -2396,13 +2451,35 @@ document.addEventListener("keydown", e => {
   else if (e.key === "ArrowLeft") { e.preventDefault(); atGo(-1); }
 });
 
+function surveiller(apres) {
+  $("noVoix").hidden = true;
+  if (!PEUT_PARTAGER) return setStatus("Ce navigateur ne peut pas partager une fenêtre : ouvrez cette page sur votre ordinateur, avec Chrome, Edge, Brave, Opera ou Firefox.");
+  startWatch().then(apres).catch(err => setStatus(
+    err.name === "NotAllowedError" ? "Partage annulé. Cliquez de nouveau sur « Surveiller la fenêtre Dofus » et choisissez la fenêtre du jeu."
+    : err.name === "Fenêtre requise" ? "Partage refusé : choisissez la fenêtre de Dofus, pas l'écran entier ni un onglet."
+    : `Partage non démarré (${err.message || err.name || "sans détail"}). Dans la boîte de partage, choisissez l'onglet « Fenêtre », puis la fenêtre de Dofus.`
+  ));
+}
 $("watch").addEventListener("click", () => {
   if (stream) return stopWatch();
-  startWatch().catch(err => setStatus(
-    `Partage non démarré (${err.name || "erreur"} : ${err.message || "sans détail"}). ` +
-    "Dans la boîte de partage, choisissez l'onglet « Fenêtre », puis la fenêtre de Dofus."
-  ));
+  // Voix du site pas téléchargées : on demande, plutôt que de lire en silence avec les voix de l'ordinateur.
+  if (HOSTED && $("engine").value === "web" && !webReady && !webLoading && PEUT_PARTAGER) {
+    $("noVoix").hidden = false; $("noVoixDl").focus(); return;
+  }
+  surveiller();
 });
+// Le partage est lancé tout de suite (il doit suivre le clic) ; les voix se téléchargent pendant ce temps,
+// et les bulles attendent qu'elles soient prêtes (jamais les voix de l'ordinateur).
+$("noVoixDl").addEventListener("click", () => {
+  surveiller(() => setStatus("Surveillance active. Téléchargement des voix en cours : les bulles seront lues dès qu'elles seront prêtes."));
+  $("webOn").disabled = true;
+  enableWeb().then(() => { $("engine").value = "web"; localStorage.setItem("moteur", "web"); }, () => {})
+    .finally(() => { $("webOn").disabled = webReady; refreshVoices(); engineStatus(); });
+  refreshVoices();
+});
+$("noVoixPc").addEventListener("click", () => surveiller(() => setStatus(
+  "Surveillance active, avec les voix de l'ordinateur (démo). Pour les vraies voix : « Télécharger les voix »."
+)));
 </script>
 <script>
 // Petits écrans : le tableau comparatif devient trois fiches (une par façon d'avoir les voix).

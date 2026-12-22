@@ -859,6 +859,8 @@ function cleanText(raw) {
     .filter(l => l === "" || /[A-Za-zÀ-ÿ]{3,}/.test(l))
     .join("\n")
     .replace(/\n{3,}/g, "\n\n")
+    // « des » en fin de ligne lu « de: » ou « de; » (le s coupé ressemble à deux points) : faux arrêt dans la phrase
+    .replace(/\bde[:;](?=\s*\n?\s*\p{Ll})/gu, "des")
     .trim();
 }
 
@@ -1505,7 +1507,7 @@ async function webPhonemize(text, config) {
     locateFile: u => u.endsWith(".wasm") ? WEB_PHON + ".wasm" : u.endsWith(".data") ? WEB_PHON + ".data" : u,
   });
   webPhon.out = null;
-  webPhon.callMain(["-l", config.espeak.voice, "--input", JSON.stringify([{ text: prononcer(text) }]), "--espeak_data", "/espeak-ng-data"]);
+  webPhon.callMain(["-l", config.espeak.voice, "--input", JSON.stringify([{ text: (window.prononcer || (x => x))(text) }]), "--espeak_data", "/espeak-ng-data"]);
   if (!webPhon.out) throw new Error("découpage en sons impossible");
   const j = JSON.parse(webPhon.out), ph = j.phonemes && [].concat(...j.phonemes), map = config.phoneme_id_map;
   if (!ph || !map) return j.phoneme_ids;
@@ -1535,7 +1537,7 @@ async function synthWeb(text, voice) {
   };
   if (c.num_speakers > 1) feeds.sid = new ort.Tensor("int64", BigInt64Array.from([BigInt(c.speaker_id_map[spk] ?? 0)]));
   const out = await session.run(feeds);
-  return pcmToWav(out.output.data, Math.round(c.audio.sample_rate * r));
+  return pcmToWav((window.resserrer || (x => x))(out.output.data, c.audio.sample_rate), Math.round(c.audio.sample_rate * r));
 }
 // Active les voix dans le navigateur : bibliothèques, puis le modèle (barre de progression).
 function webProgress(t, pct) {

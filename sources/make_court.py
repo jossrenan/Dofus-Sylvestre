@@ -25,7 +25,7 @@ NOTE = ParagraphStyle("N", fontName="Serif-Italic", fontSize=8.5, leading=11.5, 
 S = []
 S += [Spacer(1, 4*cm), Paragraph("Le chemin du Dofus Sylvestre", T),
       Paragraph("Le récit, d'une traite", ST), Spacer(1, 1.5*cm),
-      Paragraph("Version courte du livret de lore. Les détails, les sources, les points de vue et ce qui relève des fans "
+      Paragraph("Version courte du lore de lore. Les détails, les sources, les points de vue et ce qui relève des fans "
                 "sont dans la version complète.", NOTE), PageBreak()]
 
 chapters = [

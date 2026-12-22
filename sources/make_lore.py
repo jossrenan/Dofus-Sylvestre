@@ -80,7 +80,7 @@ def dims_table():
 # ---------------- Couverture ----------------
 S += [Spacer(1, 4*cm), P("Le chemin du Dofus Sylvestre", TITLE), Spacer(1, 0.4*cm),
       P("L'histoire du Monde des Douze, des premiers dragons jusqu'au petit pin d'Albuera", SUB), Spacer(1, 1.5*cm)]
-S.append(P("Ce livret raconte uniquement le lore. Il est organisé en six parties, qui suivent l'ordre de l'histoire du monde, et non l'ordre dans lequel on fait les quêtes. "
+S.append(P("Ce lore raconte uniquement le lore. Il est organisé en six parties, qui suivent l'ordre de l'histoire du monde, et non l'ordre dans lequel on fait les quêtes. "
            "Les éléments officiels (quêtes, récits d'Ankama) sont présentés sans marque. Les éléments qui viennent de wikis ou "
            f"de chronologies de fans sont signalés par {FAN}.", NOTE))
 S.append(Spacer(1, 1*cm))
@@ -223,7 +223,7 @@ S.append(P(f"{FAN} Selon les récits des origines repris par les fans, Osamodas 
            "inerte, le Blanc et le Noir contractèrent l'espace et le temps : le monde naquit. Les Dix l'appelèrent le Monde des "
            "Dix, et les trois dragons y insufflèrent la magie."))
 S.append(tbl([
-    ["Lignée", "Premiers fils", "Dans ce livret"],
+    ["Lignée", "Premiers fils", "Dans ce lore"],
     ["Feu blanc (Hélioboros)", "Gresgaoulian, Croulakrakoss, Dardondakal ; lignée associée à la magie blanche et à la vertu", "Dardondakal, gardien du Dofus Ivoire (VIII)"],
     ["Feu noir (Ouronigride)", "Gargoylone, « Celui dont on tait le nom » ; Grougalorasalar autrefois rangé ici", "Grougalorasalar, Dofus Ébène (VIII)"],
     ["Élémentaire (Spiritia)", "Aerafal, Aguabrial, Ignemikhal, Terrakourial", "Quatre Dofus primordiaux (VIII, IV)"],
@@ -252,7 +252,7 @@ S.append(P(f"{FAN} Une autre tradition fait de Spiritia l'enfant de Prysmaradoth
            "de Prysmaradoth. Le wiki anglais note que cela supposerait des générations intermédiaires entre le Grand Dragon et "
            "les dragons d'Osamodas, sans que leur lien exact soit établi."))
 S.append(tbl([
-    ["Génération", "Dragons", "Dans ce livret"],
+    ["Génération", "Dragons", "Dans ce lore"],
     ["1", "Le Grand Dragon (avec la Grande Déesse)", "I"],
     ["2", "Prysmaradoth, Thanatena", "VII, II"],
     ["3", "Spiritia (si elle est bien fille de Prysmaradoth), Rathrosk, Draconiros", "XXX, II, IV"],
@@ -281,7 +281,7 @@ def demon_tree():
     return d
 
 S.append(P("V. La famille démoniaque", PART))
-S.append(P("Trois figures de ce livret, Helzbeth, la Reine cornue et Médoroziam, appartiennent à une même fratrie : celle de Rushu, "
+S.append(P("Trois figures de ce lore, Helzbeth, la Reine cornue et Médoroziam, appartiennent à une même fratrie : celle de Rushu, "
            "le seigneur des démons. Le jeu le dit lui-même : Terrakourial met en garde le héros contre Médoroziam, qui verra mal "
            "qu'on ait empêché la libération de sa sœur, la Reine cornue."))
 S.append(demon_tree())
@@ -329,7 +329,7 @@ S.append(PageBreak())
 
 # ---------------- VII (ancien XXI) Thanatena ----------------
 S.append(P("VII. Thanatena et Externam", PART))
-S.append(P("La Mort traverse tout ce livret : mère de Rathrosk, juge de la Reine cornue, reine du Hall des Valeureux, convoitée par "
+S.append(P("La Mort traverse tout ce lore : mère de Rathrosk, juge de la Reine cornue, reine du Hall des Valeureux, convoitée par "
            "les Cavaliers. Ce chapitre rassemble ce que l'on sait d'elle."))
 S.append(P("La création d'Externam", H2))
 S.append(P(f"{FAN} Selon les sites de fans, Thanatena est la fille du Grand Dragon. À la demande des trois Nordes, elle crée Externam "
@@ -347,7 +347,7 @@ S.extend(B([
     "naissance aux Forgelances.",
 ]))
 S.append(P("La Mort et ses lois", H2))
-S.append(P("Les lois de Thanatena expliquent plusieurs destins du livret. La Reine cornue a été condamnée pour en avoir enfreint la "
+S.append(P("Les lois de Thanatena expliquent plusieurs destins du lore. La Reine cornue a été condamnée pour en avoir enfreint la "
            "plupart. Sigrid, le chevalier de l'Automne, a refusé la réincarnation pour garder ses souvenirs. Et l'âme qui a fini "
            "son cycle part dans le Néant : c'est pourquoi Terrakourial refuse de libérer la Reine cornue, et lui offre son rêve "
            "à la place."))
@@ -438,7 +438,7 @@ S.append(PageBreak())
 
 # ---------------- X (ancien XXIII) Goultard ----------------
 S.append(P("X. Goultard, Médoroziam et le Dark Vlad", PART))
-S.append(P("Goultard apparaît dans le livret comme le guerrier immortel qui reporte de dix à quinze ans son duel contre Guerre. Son "
+S.append(P("Goultard apparaît dans le lore comme le guerrier immortel qui reporte de dix à quinze ans son duel contre Guerre. Son "
            "histoire relie pourtant trois fils : la fratrie de Rushu, la Forêt Maléfique et la Reine cornue."))
 S.append(P("Le demi-dieu", H2))
 S.append(P(f"{FAN} Selon les récits d'Ankama repris par les fans (court métrage et manga), Goultard est né de la Iop Cabotine et du "
@@ -467,22 +467,22 @@ S.append(P("Trois personnalités pour supporter l'éternité", H2))
 S.append(P(f"{FAN} Le manga donne aussi à Goultard trois personnalités dans le même corps : Goultard, Vald et le Dark Vlad. Les "
            "deux personnalités de substitution n'ont pas conscience d'être Goultard et n'ont donc pas à porter le souvenir des "
            "êtres chers disparus. C'est ainsi que l'immortel rend l'éternité supportable."))
-S.append(P("Les sorcières du livret", H2))
-S.append(P("Trois groupes de sorcières traversent ce livret : les Sœurs Sombres de Goultard ; les trois sorcières du Gamakna liées au "
+S.append(P("Les sorcières du lore", H2))
+S.append(P("Trois groupes de sorcières traversent ce lore : les Sœurs Sombres de Goultard ; les trois sorcières du Gamakna liées au "
            f"Dofus Ébène ; et Barda Yaga, mère de Mériana. {FAN} Le wiki de fans ajoute que Mériana faisait partie des Gardiennes "
            "d'Amakna, des sorcières veillant sur le Monde des Douze.", NOTE))
 S.append(PageBreak())
 
 # ---------------- XII (ancien XXXI) Corbac ----------------
 S.append(P("XII. Le Maître Corbac, ancien Trépasseur", PART))
-S.append(P("Le Maître Corbac apparaît dans deux arcs éloignés du livret : la quête du Dofus Pourpre et l'Éliocalypse. Le fil qui les "
+S.append(P("Le Maître Corbac apparaît dans deux arcs éloignés du lore : la quête du Dofus Pourpre et l'Éliocalypse. Le fil qui les "
            "relie est son passé de Trépasseur."))
 S.append(P("Le passeur devenu bibliothécaire", H2))
 S.append(P(f"{FAN} Selon les wikis de fans, le Maître Corbac était autrefois un Trépasseur, chargé de guider les âmes vers "
            "Externam. Il a abandonné cette mission pour se consacrer à sa bibliothèque, au nord de Cania, et a changé la plupart "
            "des membres de sa confrérie en corbacs, officiellement pour les protéger d'une folie grandissante. Il tirerait son "
            "pouvoir d'un Crâne de Cristal mystique créé par Thanatena : tant que le crâne reste intact, il est immortel."))
-S.append(P("Dans les quêtes du livret", H2))
+S.append(P("Dans les quêtes du lore", H2))
 S.extend(B([
     "<b>Le Dofus Pourpre.</b> Mériana confie au héros un Os enchanté du Maître Corbac, à pointer vers le trône de pierre du "
     "labyrinthe du Minotoror pour savoir comment obtenir le Dofus.",
@@ -689,7 +689,7 @@ S.append(P("Le Néant", H2))
 S.append(P(f"{FAN} Selon les wikis de fans, Externam, parfois appelé le Pays Gris, juge les âmes. Celle qui n'a pas accompli sa "
            "destinée est renvoyée vers Incarnam pour une nouvelle vie ; celle dont le cycle est terminé est bannie dans le Néant, "
            "un vide infini entre les univers. Certaines âmes refusent de quitter leur passé et deviennent des fantômes."))
-S.append(P("Ce Néant donne tout son poids à plusieurs scènes du livret. La Reine cornue vit sa dernière réincarnation : si "
+S.append(P("Ce Néant donne tout son poids à plusieurs scènes du lore. La Reine cornue vit sa dernière réincarnation : si "
            "Terrakourial la libérait, elle finirait dans le Néant. Sigrid, en refusant de se réincarner, a choisi l'errance plutôt "
            "que l'oubli. Et la malédiction de Valonia condamne ses morts à ne jamais atteindre Externam."))
 S.append(P("Les Fléaux", H2))
@@ -948,7 +948,7 @@ S.append(P("La route des âmes", H2))
 S.append(P(f"{FAN} Selon le wiki de fans, l'Akeranzu est la route des âmes de Pandala : un fleuve qui prend sa source sur le plan "
            "matériel et coule jusqu'à l'Éther, en traversant la mer de poussière, le rêve des morts et les songes oubliés. "
            "L'élixir des Trépasseurs permet de le voir ; Karon, le plus vieux des Trépasseurs, propose de le remonter."))
-S.append(P("Un fleuve au cœur du livret", H2))
+S.append(P("Un fleuve au cœur du lore", H2))
 S.extend(B([
     "Les Ravageurs quittent le Cauchemar en traversant l'Akeranzu, puis se laissent porter jusqu'à l'atoll des Possédés.",
     "La mer de poussière qu'il traverse est celle où la baleine de Grobe entend la voix d'Allisterine.",
@@ -1352,11 +1352,11 @@ S.append(PageBreak())
 # ---------------- XXXIX (ancien XV) Wakfu / Waven ----------------
 S.append(P("XXXIX. De Dofus à Wakfu et Waven", PART))
 S.append(P("L'histoire du Sylvestre ne s'arrête pas avec le dernier dialogue. L'univers d'Ankama, le Krosmoz, se poursuit dans "
-           "d'autres jeux et séries, et plusieurs fils de ce livret y trouvent leur suite. Toute la chronologie ci-dessous vient de "
+           "d'autres jeux et séries, et plusieurs fils de ce lore y trouvent leur suite. Toute la chronologie ci-dessous vient de "
            f"wikis et sites de fans {FAN}."))
 S.append(tbl([
-    ["Année", "Événement", "Lien avec ce livret"],
-    ["−211 à 789", "Âge des Dofus", "Toutes les quêtes du livret s'y déroulent."],
+    ["Année", "Événement", "Lien avec ce lore"],
+    ["−211 à 789", "Âge des Dofus", "Toutes les quêtes du lore s'y déroulent."],
     ["789", "Ogrest réunit les six Dofus primordiaux, affronte les dieux et pleure au sommet du mont Zinit : le Chaos d'Ogrest commence.", "Les six Dofus du chapitre VIII passent entre ses mains."],
     ["969", "Début de l'Ère du Wakfu vue par le jeu Wakfu", "Le monde est noyé par les larmes d'Ogrest."],
     ["990", "Apparition de la Grande Déesse Eliatrope (Wakfu, saison 4)", "Elle est l'autre parent du Krosmoz (chapitre I)."],
@@ -1374,7 +1374,7 @@ S.extend(B([
     "<b>Le Grand Dragon et la Grande Déesse.</b> Le couple fondateur du chapitre I reparaît dans la série Wakfu.",
 ]))
 S.append(P("Les dates exactes restent discutées entre sites de fans : l'un place Waven en 1000, l'autre la Grande Vague en 1000 et "
-           "Waven en 1010. Ce livret retient la seconde version.", NOTE))
+           "Waven en 1010. Ce lore retient la seconde version.", NOTE))
 S.append(PageBreak())
 
 # ---------------- XL (ancien XL) ----------------

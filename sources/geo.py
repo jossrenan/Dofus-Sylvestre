@@ -22,7 +22,7 @@ LANDS = [
     ("Île de Moon", "#7FB06A", [(31, 9), (37, 8), (39, 13), (35, 17), (31, 15)]),
 ]
 
-# nom, x, y, renvois (numérotation du livret), légende, ancrage (start/end), décalage vertical
+# nom, x, y, renvois (numérotation du lore), légende, ancrage (start/end), décalage vertical
 MARKERS = [
     ("Astrub", 5, -18, "XXX", "Rathrosk, protecteur de la cité", "end", 0),
     ("Château d'Amakna", 3, -5, "XXIX", "Silvosse tue Simple", "start", 10),

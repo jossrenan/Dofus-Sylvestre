@@ -1,5 +1,9 @@
 """Fabrique le dossier du site en ligne : site-netlify/ (exclu de git). Publié sur GitHub Pages par
-.github/workflows/pages.yml (Netlify n'est plus utilisé ; _headers et _redirects ne servent qu'à Netlify).
+.github/workflows/pages.yml. Netlify n'est plus utilisé : GitHub Pages ignore _headers et _redirects (syntaxe Netlify,
+gardés sans effet). Ce que ces fichiers faisaient est donc refait dans les pages elles-mêmes : <meta name="robots">
+(pas d'indexation), <meta name="referrer" content="no-referrer"> (aucune adresse envoyée aux sites tiers), une page de
+redirection pour /prototype-ocr/ et 404.html (page d'erreur en français). Les en-têtes de sécurité (nosniff, DENY) ne
+peuvent pas être posés sur GitHub Pages.
 
 Contenu : la page « Voix des PNJ » en page d'accueil (index.html), ses fiches personnages.json et pnj.tsv et ses voix
 maison (voix/), le site du lore sous lore/, _redirects (anciennes adresses /prototype-ocr/ vers l'accueil),
@@ -28,6 +32,22 @@ HEADERS = """/*
 
 /sw.js
   Cache-Control: no-cache
+"""
+
+# Remplace _headers (Referrer-Policy) sur GitHub Pages, qui n'applique pas ce fichier.
+META_PAGE = '<meta name="robots" content="noindex, nofollow">\n<meta name="referrer" content="no-referrer">\n<meta name="viewport"'
+
+PAGE_404 = """<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0e1218">
+<title>Page introuvable - Voix des PNJ de Dofus</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e1218;color:#eee8da;font:18px/1.6 system-ui,sans-serif;padding:24px}
+main{max-width:34em}h1{color:#e9b949;font-size:30px;margin:0 0 .4em}a{color:#f7dc8f;font-weight:600}li{margin:.5em 0}</style></head>
+<body><main><h1>Page introuvable</h1>
+<p>Cette adresse n'existe pas (ou plus). Tu peux repartir d'ici :</p>
+<ul><li><a href="/Dofus-Sylvestre/">Les voix des PNJ de Dofus</a> : le jeu lu à voix haute, avec une voix par personnage</li>
+<li><a href="/Dofus-Sylvestre/lore/">Le lore du Dofus Sylvestre</a> : l'histoire racontée comme un livre</li></ul>
+</main></body></html>
 """
 
 # Inscription du service worker, ajoutée aux deux pages en ligne seulement (pas en local).
@@ -61,13 +81,13 @@ def main():
     # Accueil : la page des voix (l'outil principal du site). Ses liens vers le lore passent à lore/.
     page = (ROOT / "prototype-ocr" / "index.html").read_text(encoding="utf-8")
     page = page.replace("../Site_lore_Dofus_Sylvestre.html", "lore/")
-    page = page.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
+    page = page.replace('<meta name="viewport"', META_PAGE, 1)
     (OUT / "index.html").write_text(with_sw(with_date(page), "./"), encoding="utf-8", newline="\n")
     for f in ("personnages.json", "pnj.tsv"):           # pnj.tsv : fiche de tous les PNJ (tts-server/fiche_pnj.py)
         shutil.copy2(ROOT / "prototype-ocr" / f, OUT / f)
     # Le lore, sous lore/ : ses liens vers la page des voix pointent vers l'accueil.
     site = (ROOT / "Site_lore_Dofus_Sylvestre.html").read_text(encoding="utf-8")
-    site = site.replace('<meta name="viewport"', '<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"', 1)
+    site = site.replace('<meta name="viewport"', META_PAGE, 1)
     site = site.replace('href="prototype-ocr/"', 'href="../"')
     (OUT / "lore" / "index.html").write_text(with_sw(with_date(site), "../"), encoding="utf-8", newline="\n")
     # Fiches des personnages (carte du lore) pour la page des voix : qui parle, sans spoiler.
@@ -81,9 +101,10 @@ def main():
     # GitHub Pages n'a pas de redirections : une petite page renvoie vers l'accueil.
     (OUT / "prototype-ocr").mkdir()
     (OUT / "prototype-ocr" / "index.html").write_text(
-        '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">'
+        '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">'
         '<meta http-equiv="refresh" content="0; url=../"><title>Voix des PNJ de Dofus</title></head>'
-        '<body><a href="../">La page des voix a déménagé : cliquez ici.</a></body></html>\n', encoding="utf-8", newline="\n")
+        '<body><a href="../">La page des voix a déménagé : clique ici.</a></body></html>\n', encoding="utf-8", newline="\n")
+    (OUT / "404.html").write_text(PAGE_404, encoding="utf-8", newline="\n")   # GitHub Pages sert 404.html pour toute adresse inconnue
     (OUT / ".nojekyll").write_text("", encoding="utf-8")   # GitHub Pages : servir les fichiers tels quels
     sw = (ROOT / "sources" / "sw.js").read_text(encoding="utf-8").replace("__VERSION__", time.strftime("%Y%m%d%H%M%S"))
     (OUT / "sw.js").write_text(sw, encoding="utf-8", newline="\n")

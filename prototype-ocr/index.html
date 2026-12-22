@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voix des PNJ de Dofus</title>
-<meta name="description" content="Faites lire à voix haute les dialogues des PNJ de Dofus, chacun avec sa voix. Gratuit et sans compte, tout se passe sur votre ordinateur.">
+<meta name="description" content="Fais lire à voix haute les dialogues des PNJ de Dofus, chacun avec sa voix. Gratuit et sans compte, tout se passe sur ton ordinateur.">
+<meta name="theme-color" content="#0e1218">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Voix des PNJ de Dofus">
+<meta property="og:description" content="Pendant que tu joues, cette page lit à voix haute les bulles de dialogue de Dofus, avec une voix propre à chaque personnage. Gratuit, sans compte.">
+<meta property="og:image" content="https://api.dofusdb.fr/img/items/23003.png">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2317331f%27/%3E%3Cellipse cx=%2716%27 cy=%2717%27 rx=%279%27 ry=%2711%27 fill=%27%23e8a845%27/%3E%3Cpath d=%27M16 9c-4 4-4 10 0 15 4-5 4-11 0-15z%27 fill=%27%2317331f%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="lib/fonts/fonts.css">
 <style>
@@ -30,12 +37,12 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .top{position:sticky;top:0;z-index:5;background:#0c1016e6;backdrop-filter:blur(8px);border-bottom:1px solid #c9a24a40}
 .top .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:6px max(5vw,16px)}
 .top b{font:700 19px var(--serif);font-variant:small-caps;margin-right:auto}
-.top b a{color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.top b a{color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
 .egg{display:inline-block;width:16px;height:21px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:radial-gradient(circle at 36% 28%,#fffc 0 10%,transparent 24%),radial-gradient(circle at 40% 38%,#2cc4cc 40%,#0e6468 100%);box-shadow:0 0 10px #2cc4cc80}
 .egg.icon{background:center/contain no-repeat;border-radius:0;box-shadow:none;width:30px;height:30px;vertical-align:middle;filter:drop-shadow(0 0 6px #0008)}
 .top nav a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 10px;font-size:16px;font-weight:500;border-bottom:2px solid transparent}
 .top nav a:hover{color:var(--gold2)}.top nav a[aria-current]{color:var(--gold);border-bottom-color:var(--gold)}
-.top nav a.lx{color:#ffe3a3;background:#c9a24a2e;border:1px solid #d9b45a;border-radius:999px;min-height:34px;margin:5px 0 5px 8px;padding:0 16px;font-weight:600}.top nav a.lx:hover{background:#c9a24a4d;color:#fff}
+.top nav a.lx{color:#ffe3a3;background:#c9a24a2e;border:1px solid #d9b45a;border-radius:999px;min-height:44px;margin:0 0 0 8px;padding:0 16px;font-weight:600}.top nav a.lx:hover{background:#c9a24a4d;color:#fff}
 .hero{padding:clamp(24px,4vw,52px) max(5vw,16px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
 .hero h1{font-size:clamp(38px,5.5vw,62px)}
@@ -52,7 +59,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .choix-voix{border:1px solid #dcb75f99;border-radius:12px;padding:10px 12px;margin-top:10px}
 .choix-voix p{margin:0 0 8px}
 .pc-only{background:#2a1f0e;border:1px solid var(--gold);border-radius:10px;padding:10px 14px;margin:0 0 14px}
-main{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+main{display:block}.main-grid{padding:clamp(20px,3vw,40px) max(5vw,16px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px;align-items:start}
 .card.full{grid-column:1/-1}
 .choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:8px}
@@ -95,6 +102,7 @@ button.solid:hover{filter:brightness(1.07);color:#1b1206}
 select,input:not([type]),input[type=text],textarea{font:16px var(--sans);color:var(--ink);background:#0f141b;border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-height:42px}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--gold);vertical-align:-3px}
 input[type=range]{accent-color:var(--gold);vertical-align:middle}
+::placeholder{color:#9aa6b6;opacity:1}   /* gris par défaut : 4,0:1 sur #0f141b ; ici plus de 7:1 */
 textarea{width:100%;min-height:110px;line-height:1.55;padding:.6rem}
 label.opt{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:16px}
 label.opt:has(>input[type=checkbox]){flex-wrap:nowrap;align-items:flex-start;gap:10px}label.opt>input[type=checkbox]{flex:none;margin-top:4px}
@@ -109,7 +117,7 @@ kbd{font:14px/1 ui-monospace,monospace;border:1px solid var(--line);border-botto
 #atelier[open] > summary::after{content:"Fermer"}
 #atCard{background:#121821;border:1px solid var(--line);border-color:#4fd6c866;border-radius:12px;padding:12px 16px}
 #atName{font:700 22px var(--serif);font-variant:small-caps;color:var(--gold)}
-#atButtons{gap:8px}
+#atButtons{gap:8px}.grp{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px}
 #atButtons span{color:var(--mute);margin-left:8px}
 #atButtons button{min-width:44px;padding:0 12px}
 #atButtons button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1b1206}
@@ -118,7 +126,9 @@ details.tools > summary{cursor:pointer;color:var(--teal);font-weight:600;min-hei
 footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-size:15px;padding:22px max(5vw,16px)}
 footer a{color:var(--gold2)}
 @media (max-width:800px){.hero .wrap{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}button:active,.btn:active{transform:none!important}}
+/* Téléphone : l'en-tête sur deux lignes (142 px sur 812) mangeait 17 % de l'écran ; il défile avec la page. Liens de 44 px minimum. */
+@media (max-width:600px){.top{position:static}.top .wrap{gap:0 8px}.top nav{display:flex;flex-wrap:wrap;gap:0 2px}.top nav a.lx{margin:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}button:active,.btn:active{transform:none!important}}
 #fichiersVoix td:nth-child(3){white-space:nowrap}
 /* Refonte 20/12 (règles ui-ux-pro-max : une action principale, hiérarchie, longueur de ligne, états animés 150-200 ms). */
 :root{--dur:170ms;--ease:ease;--ease-out:cubic-bezier(.23,1,.32,1);--ombre:0 14px 40px #0007,inset 0 1px 0 #ffffff0d}
@@ -177,34 +187,37 @@ a{text-underline-offset:.18em}
 .prog-top #dlgPos{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 .prog .bar{height:7px;border-radius:99px;background:#ffffff17;overflow:hidden}
 .prog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));transform-origin:left;transform:scaleX(0);transition:transform 200ms linear}
+/* Titres et sections atteints par un lien interne : ils ne passent pas sous l'en-tête collant. */
+[id]{scroll-margin-top:84px}
 [hidden]{display:none!important}   /* les boutons ont un display propre : sans ça, « hidden » ne les cache pas */
+#demoNow{margin:.2em 0 0}.tech{color:var(--mute);font-size:.93em}
 code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,monospace}
 </style>
 </head>
 <body>
 <a class="skip" href="#app">Aller au contenu</a>
-<header class="top"><div class="wrap"><b><a href="./"><i class="egg" aria-hidden="true"></i> Voix des PNJ de Dofus</a></b><script>/* Logo : l'image du Dofus Turquoise du jeu (DofusDB, comme sur le lore), l'œuf dessiné reste en secours */
-{const el=document.querySelector(".top .egg"),u="https://api.dofusdb.fr/img/items/23003.png",im=new Image();im.onload=()=>{el.classList.add("icon");el.style.backgroundImage='url("'+u+'")'};im.src=u}</script>
-<nav aria-label="Site"><a href="./" aria-current="page">Voix des PNJ</a><a href="#h-confiance">Sécurité</a><a class="lx" href="../Site_lore_Dofus_Sylvestre.html#accueil">Le lore du Dofus Sylvestre</a></nav></div></header>
+<header class="top"><div class="wrap"><b><a href="./"><i class="egg" aria-hidden="true"></i> Voix des PNJ de Dofus</a></b><nav aria-label="Site"><a href="./" aria-current="page">Voix des PNJ</a><a href="#h-confiance">Sécurité</a><a class="lx" href="../Site_lore_Dofus_Sylvestre.html#accueil">Le lore du Dofus Sylvestre</a></nav></div></header>
 
+<main id="app">
 <section class="hero" aria-labelledby="titre"><div class="wrap">
   <div>
     <p id="pcOnly" class="pc-only" role="note" hidden></p>
     <h1 id="titre">Voix des PNJ</h1>
-    <p class="lead">Pendant que vous jouez, cette page lit les bulles de dialogue de Dofus à voix haute, avec une voix propre à chaque personnage.</p>
+    <p class="lead">Pendant que tu joues, cette page lit les bulles de dialogue de Dofus à voix haute, avec une voix propre à chaque personnage.</p>
     <div class="demo row"><button id="demo" type="button" class="btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>Écouter un exemple</button>
       <span class="stats">Deux répliques lues comme en jeu, sans Dofus ni téléchargement.</span></div>
+    <p id="demoNow" class="stats" aria-live="polite" hidden></p>
     <p class="req">Gratuit, sans compte. Sur ordinateur, avec Chrome, Edge, Brave, Opera ou Firefox récent.</p>
-    <p class="sure"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg>Tout se passe sur votre ordinateur : l'image du jeu ne quitte jamais votre PC.</p>
-    <p id="fileNotice" class="notice" hidden>Ouverte comme fichier, la page ne peut pas joindre le serveur de voix. Lancez <strong>Lancer_le_site.bat</strong> à la racine du projet : il ouvre le site à la bonne adresse.</p>
+    <p class="sure"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg>Tout se passe sur ton ordinateur : l'image du jeu ne quitte jamais ton PC.</p>
+    <p id="fileNotice" class="notice" hidden>Ouverte comme fichier, la page ne peut pas joindre le serveur de voix. Lance <strong>Lancer_le_site.bat</strong> à la racine du projet : il ouvre le site à la bonne adresse.</p>
   </div>
   <div class="live" aria-labelledby="enjeu">
     <h2 id="enjeu">En jeu</h2>
-    <div id="dlSlot" class="dl-slot" hidden><p class="dl-titre"><b>Étape 1 :</b> téléchargez les voix, une seule fois (environ 85 Mo). Le navigateur les garde ensuite.</p></div>
+    <div id="dlSlot" class="dl-slot" hidden><p class="dl-titre"><b>Étape 1 :</b> télécharge les voix, une seule fois (environ 85 Mo). Le navigateur les garde ensuite.</p></div>
     <div class="acts row">
       <button id="watch" type="button" class="solid">Surveiller la fenêtre Dofus</button>
       <label class="opt"><input type="checkbox" id="tts" checked> Lire à voix haute</label>
-      <button id="missed" type="button" hidden title="Enregistre l'image du jeu sur votre ordinateur, pour améliorer le repérage des bulles">Bulle non repérée ?</button>
+      <button id="missed" type="button" hidden title="Enregistre l'image du jeu sur ton ordinateur, pour améliorer le repérage des bulles">Bulle non repérée ?</button>
     </div>
     <div id="noVoix" class="choix-voix" hidden>
       <p>Les voix du site ne sont pas encore téléchargées.</p>
@@ -218,12 +231,12 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
       <div class="bar" role="progressbar" aria-label="Avancement du dialogue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
     </div>
     <p id="chrono" class="stats"></p>
-    <p id="status" class="stats" aria-live="polite">Prêt. Ouvrez Dofus, puis cliquez sur « Surveiller la fenêtre Dofus » et choisissez la fenêtre du jeu.</p>
+    <p id="status" class="stats" aria-live="polite">Prêt. Ouvre Dofus, puis clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu.</p>
     <div class="row">
       <button id="pause" type="button">Pause</button>
       <button id="skip" type="button">Passer la phrase</button>
       <button id="stopVoice" type="button">Vider la file</button>
-      <button id="overlayOn" type="button" title="Petite fenêtre toujours au premier plan, à poser sur le jeu">Fenêtre flottante</button>
+      <button id="overlayOn" type="button" title="Petite fenêtre toujours au premier plan, à poser sur le jeu (Chrome, Edge, Brave ou Opera sur ordinateur)">Fenêtre flottante</button>
       <span id="queueInfo" class="stats" aria-live="polite"></span>
     </div>
     <label class="opt vitesse">Vitesse de lecture <input type="range" id="rate" min="0.7" max="1.5" step="0.05" value="1"></label>
@@ -233,38 +246,40 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
 <section class="etapes" aria-labelledby="h-etapes"><div class="wrap">
   <h2 id="h-etapes">Comment faire</h2>
   <ol class="stepper">
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><b>Téléchargez les voix</b> une seule fois (environ 85 Mo), avec le bouton « Télécharger les voix ».</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg><b>Lancez Dofus</b> et connectez-vous à votre personnage.</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg><b>Cliquez sur « Surveiller la fenêtre Dofus »</b>, choisissez la fenêtre du jeu, puis <strong>Partager</strong>. La page ne voit que cette fenêtre, jamais votre écran entier.</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 10.5h7"/></svg><b>Parlez à un PNJ.</b> La bulle est lue à voix haute, avec une voix propre au personnage.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><b>Télécharge les voix.</b> Une seule fois (environ 85 Mo), avec le bouton « Télécharger les voix ».</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg><b>Lance Dofus.</b> Connecte-toi à ton personnage et laisse la fenêtre du jeu visible, sans la réduire.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg><b>Clique sur « Surveiller la fenêtre Dofus ».</b> Choisis la fenêtre du jeu, puis <strong>Partager</strong>. La page ne voit que cette fenêtre, jamais ton écran entier.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 10.5h7"/></svg><b>Parle à un PNJ.</b> La bulle est lue à voix haute, avec une voix propre au personnage.</li>
   </ol>
-  <p class="stats tip">Gardez cet onglet ouvert pendant que vous jouez. Astuce : « Fenêtre flottante » garde Pause, Passer et Vider au-dessus du jeu.</p>
+  <p class="stats tip">Pendant que tu joues, garde cet onglet ouvert et la fenêtre de Dofus visible (non réduite) : sinon la page ne voit plus les bulles. Astuce : « Fenêtre flottante » (Chrome, Edge, Brave ou Opera) garde Pause, Passer et Vider au-dessus du jeu.</p>
 </div></section>
 
-<main id="app"><div class="wrap grid">
+<div class="main-grid"><div class="wrap grid">
 
 <section class="card full faq" aria-labelledby="h-faq">
   <h2 id="h-faq">Questions fréquentes</h2>
-  <details><summary>C'est gratuit ? Faut-il un compte ?</summary>
+  <details><summary>C'est gratuit ? Faut-il un compte ?</summary>
     <p>Gratuit et sans compte. C'est un projet de fan, non officiel.</p></details>
-  <details><summary>La page touche-t-elle au jeu ?</summary>
-    <p>Non. Elle regarde seulement l'image de la fenêtre que vous partagez, comme un partage d'écran en visio. Elle ne modifie ni le jeu ni ses fichiers et ne lui envoie rien.</p></details>
-  <details><summary>Pourquoi partager la fenêtre de Dofus ?</summary>
-    <p>C'est ce qui permet à la page de voir les bulles de dialogue. Elle ne voit que cette fenêtre, jamais votre écran entier, et l'image est lue sur votre ordinateur. Seul le nom du PNJ est envoyé à DofusDB, pour retrouver le texte exact de la réplique.</p></details>
-  <details><summary>Quel navigateur utiliser ?</summary>
-    <p>Un navigateur récent sur ordinateur : Chrome, Edge, Brave, Opera ou Firefox. Gardez l'onglet ouvert pendant que vous jouez.</p></details>
-  <details><summary>Le texte lu est-il exactement celui du jeu ?</summary>
-    <p>Oui. La page repère la bulle, puis retrouve la réplique exacte dans les données du jeu (DofusDB), et remplace « #1 » par le nom de votre personnage.</p></details>
-  <details><summary>Pourquoi deux PNJ ont-ils parfois la même voix ?</summary>
-    <p>Il y a bien plus de PNJ que de voix. Le site a 11 voix, chacune en plusieurs hauteurs : les PNJ d'un même sexe se partagent ces voix, mais un PNJ garde toujours la même d'une rencontre à l'autre.</p></details>
-  <details><summary>Comment retirer les voix téléchargées ?</summary>
-    <p>Bouton « Supprimer les voix téléchargées », dans « Les voix » : tout est effacé du navigateur.</p></details>
-  <details><summary>Et sans télécharger les voix ?</summary>
-    <p>« Écouter un exemple » utilise les voix de votre ordinateur, juste pour se faire une idée. Pour jouer, téléchargez les voix du site : elles sont bien plus naturelles, et une fois téléchargées, la page n'utilise plus qu'elles.</p></details>
-  <details><summary>Ça ne marche pas ? Une bulle n'est pas lue ?</summary>
-    <p>Écrivez-moi en jeu : <b>/w Jojotora</b> (serveur Draconiros). Dites ce qui se passe (navigateur, message affiché dans « En jeu ») ; pour une bulle non lue, le bouton « Bulle non repérée ? » enregistre l'image sur votre ordinateur, vous pourrez me la montrer.</p></details>
-  <details><summary>D'où viennent les voix ?</summary>
-    <p>Elles ont été entraînées pour ce site, à partir de voix sous licence libre : des lecteurs français du jeu de données CML-TTS, une voix des dons de voix de Kyutai et une voix VCTK. Aucune voix réelle n'a été copiée sans accord. Détails et crédits dans « Sécurité ».</p></details>
+  <details><summary>La page touche-t-elle au jeu ?</summary>
+    <p>Non. Elle regarde seulement l'image de la fenêtre que tu partages, comme un partage d'écran en visio. Elle ne modifie ni le jeu ni ses fichiers et ne lui envoie rien.</p></details>
+  <details><summary>Pourquoi partager la fenêtre de Dofus ?</summary>
+    <p>C'est ce qui permet à la page de voir les bulles de dialogue. Elle ne voit que cette fenêtre, jamais ton écran entier, et l'image est lue sur ton ordinateur. Rien n'est envoyé sur Internet tant que tu ne lances pas la surveillance ; ensuite, seul le nom du PNJ est envoyé à DofusDB, pour retrouver le texte exact de la réplique.</p></details>
+  <details><summary>Quel navigateur utiliser ?</summary>
+    <p>Un navigateur récent sur ordinateur : Chrome, Edge, Brave, Opera ou Firefox. La « Fenêtre flottante » n'existe que sur Chrome, Edge, Brave et Opera.</p></details>
+  <details><summary>Que faut-il laisser ouvert pendant que je joue ?</summary>
+    <p>Cet onglet, et la fenêtre de Dofus bien visible (pas réduite dans la barre des tâches) : la page ne peut lire que ce qu'elle voit. Les voix (environ 85 Mo) ne se téléchargent qu'une fois.</p></details>
+  <details><summary>Le texte lu est-il exactement celui du jeu ?</summary>
+    <p>Le plus souvent, oui : la page repère la bulle, puis retrouve la réplique exacte dans les données du jeu (DofusDB) et remplace « #1 » par le nom de ton personnage. Quand DofusDB ne répond pas ou ne connaît pas la réplique, la page lit le texte qu'elle a déchiffré dans l'image, qui peut contenir de petites erreurs.</p></details>
+  <details><summary>Pourquoi deux PNJ ont-ils parfois la même voix ?</summary>
+    <p>Il y a bien plus de PNJ que de voix. Le site a 11 voix, chacune en plusieurs hauteurs : les PNJ d'un même sexe se partagent ces voix, mais un PNJ garde toujours la même d'une rencontre à l'autre.</p></details>
+  <details><summary>Comment retirer les voix téléchargées ?</summary>
+    <p>Bouton « Supprimer les voix téléchargées », dans « Les voix » : tout est effacé du navigateur.</p></details>
+  <details><summary>Et sans télécharger les voix ?</summary>
+    <p>« Écouter un exemple » utilise les voix de ton ordinateur, juste pour se faire une idée. Pour jouer, télécharge les voix du site : elles sont bien plus naturelles, et une fois téléchargées, la page n'utilise plus qu'elles.</p></details>
+  <details><summary>Ça ne marche pas ? Une bulle n'est pas lue ?</summary>
+    <p>Écris-moi en jeu : <b>/w Jojotora</b> (serveur Draconiros). Dis ce qui se passe (navigateur, message affiché dans « En jeu ») ; pour une bulle non lue, le bouton « Bulle non repérée ? » enregistre l'image sur ton ordinateur, tu pourras me la montrer.</p></details>
+  <details><summary>D'où viennent les voix ?</summary>
+    <p>Elles ont été entraînées pour ce site, à partir d'enregistrements de voix sous licence libre (lecteurs français de livres audio, dons de voix, voix de recherche). Aucune voix réelle n'a été copiée sans accord. Détails et crédits dans « Sécurité » (jeux de données CML-TTS, Kyutai et VCTK).</p></details>
 </section>
 
 <section class="card full" aria-labelledby="h-choix">
@@ -272,86 +287,92 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
   <div class="choix">
     <div class="opt-card">
       <h3>Télécharger les voix du site</h3>
-      <p>Les voix sont fabriquées dans cette page : rien n'est installé sur l'ordinateur.</p>
+      <p>Les voix sont fabriquées dans cette page : rien n'est installé sur l'ordinateur.</p>
       <ul class="facts">
         <li>11 voix françaises (6 hommes, 5 femmes), chacune en plusieurs hauteurs, entraînées pour ce site</li>
         <li>Un seul téléchargement d'environ 85 Mo (les voix, 77 Mo, et le moteur qui les fait parler), gardé ensuite par le navigateur</li>
         <li>Une fois téléchargées, ce sont les seules voix utilisées</li>
       </ul>
-      <p class="stats">Rien n'est téléchargé tant que vous n'avez pas cliqué.</p>
-      <p id="dlMoved" class="stats" hidden>Le bouton « Télécharger les voix » est en haut de la page, dans <a href="#enjeu">« En jeu »</a>.</p>
+      <p class="stats">Rien n'est téléchargé tant que tu n'as pas cliqué.</p>
+      <p id="dlMoved" class="stats" hidden>Le bouton « Télécharger les voix » est en haut de la page, dans <a href="#enjeu">« En jeu »</a>.</p>
       <div id="dlRow" class="row"><button id="webOn" type="button" class="solid">Télécharger les voix</button>
         <button id="webCancel" type="button" hidden>Annuler le téléchargement</button>
         <button id="webDelete" type="button" hidden>Supprimer les voix téléchargées</button></div>
-      <progress id="webBar" max="100" value="0" hidden></progress>
-      <p id="webInfo" class="stats" aria-live="polite"></p>
+      <progress id="webBar" max="100" value="0" aria-label="Avancement du téléchargement des voix" hidden></progress>
+      <p id="webInfo" class="stats"></p>
+      <p id="webWarn" class="notice" role="status" hidden></p>
+      <p id="webLive" class="visually-hidden" role="status" aria-live="polite"></p>
       <p class="stats" id="fullHosted" hidden></p>
     </div>
   </div>
 </section>
 
 <section class="card full" aria-labelledby="h-confiance">
-  <h2 id="h-confiance">Sécurité : ce que vous téléchargez, et comment le vérifier</h2>
-  <p class="intro">Aucun programme installé, chaque fichier de voix vérifié, l'image du jeu lue sur votre PC : seul le nom du PNJ part vers DofusDB pour retrouver la réplique exacte.</p>
+  <h2 id="h-confiance">Sécurité : ce que tu télécharges, et comment le vérifier</h2>
+  <p class="intro"><b>En clair :</b> la page ne met aucun programme sur ton ordinateur, elle ne télécharge que des fichiers de voix, et elle ne regarde que la fenêtre que tu partages. Aucun programme installé, chaque fichier de voix vérifié, l'image du jeu lue sur ton PC : seul le nom du PNJ part vers DofusDB pour retrouver la réplique exacte.</p>
   <details class="tools">
     <summary>Voir le détail des garanties</summary>
   <ul class="facts garanties">
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><b>Aucun programme n'est installé.</b> « Sans installation » télécharge uniquement des fichiers de voix (.onnx) : ce sont des tableaux de nombres, pas des programmes. Ils sont lus dans cet onglet par onnxruntime-web (bibliothèque de Microsoft, licence MIT), dans l'espace isolé du navigateur : la page ne peut ni lire vos fichiers ni voir vos autres fenêtres.</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><b>Chaque fichier est vérifié.</b> Après le téléchargement, la page calcule son empreinte SHA-256 et la compare à celle publiée ci-dessous. Si elle diffère, le fichier est rejeté. Les fichiers et leurs empreintes sont publics, dans le dépôt GitHub du projet.</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Vos images restent chez vous.</b> La fenêtre Dofus est lue sur votre ordinateur. Seul le nom du PNJ est envoyé à DofusDB (base de données publique du jeu) pour retrouver le texte exact de la réplique. Pour le vérifier : touche F12, onglet « Réseau ».</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg><b>Vous gardez la main.</b> Rien n'est téléchargé avant votre clic. Le bouton « Supprimer les voix téléchargées » efface tout du navigateur.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><b>Aucun programme n'est installé.</b> Seuls des fichiers de voix sont téléchargés : ce sont des tableaux de nombres, pas des programmes. Ils sont utilisés dans cet onglet, dans une zone protégée du navigateur : la page ne peut ni lire tes fichiers ni voir tes autres fenêtres. <span class="tech">Détail technique : fichiers .onnx lus par onnxruntime-web, une bibliothèque de Microsoft sous licence MIT.</span></li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><b>Chaque fichier est vérifié.</b> Après le téléchargement, la page calcule son empreinte (une sorte de code-barres unique du fichier, appelée SHA-256) et la compare à celle publiée ci-dessous. Si elle diffère, le fichier est rejeté. Les fichiers et leurs empreintes sont publics, dans le dépôt GitHub du projet.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Tes images restent chez toi.</b> La fenêtre Dofus est lue sur ton ordinateur. Seul le nom du PNJ est envoyé à DofusDB (base de données publique du jeu) pour retrouver le texte exact de la réplique. Pour le vérifier, si tu es curieux : les outils du navigateur (touche F12, onglet « Réseau ») listent tout ce qui est envoyé.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg><b>Tu gardes la main.</b> Rien n'est téléchargé avant ton clic. Le bouton « Supprimer les voix téléchargées » efface tout du navigateur.</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><b>Le code est public.</b> Toute la page et la façon dont les voix ont été entraînées sont lisibles sur <a href="https://github.com/jossrenan/Dofus-Sylvestre" target="_blank" rel="noopener">GitHub</a>.</li>
   </ul>
   </details>
   <details class="tools">
-    <summary>Liste des fichiers téléchargés, avec leur empreinte SHA-256</summary>
+    <summary>Liste des fichiers téléchargés, avec leur empreinte (SHA-256)</summary>
     <div class="cmp-wrap" role="region" aria-label="Fichiers de voix téléchargés" tabindex="0"><table id="fichiersVoix">
       <thead><tr><th scope="col">Voix</th><th scope="col">Provenance</th><th scope="col">Taille</th><th scope="col">Licence</th><th scope="col">Empreinte SHA-256 du modèle</th></tr></thead>
       <tbody></tbody></table></div>
-    <p class="stats">S'y ajoutent les bibliothèques onnxruntime-web 1.22.0, piper-phonemize et tesseract.js, et les polices Cinzel et Inter : toutes hébergées sur ce site (licences libres, détail dans lib/LISEZ-MOI.md du dépôt).</p>
-    <p class="stats"><b>Crédits des voix</b> (CC BY 4.0) : modèle de départ SIWIS (Piper, rhasspy) ; lecteurs du jeu de données CML-TTS (via kyutai/tts-voices) ; voix VCTK (Centre for Speech Technology Research, université d'Édimbourg) ; voix Javert (dons de voix Kyutai, CC0) ; voix lues par Pocket TTS (Kyutai, CC BY 4.0). Modèle entraîné par le projet Dofus Sylvestre.</p>
+    <p class="stats">S'y ajoutent trois bibliothèques de fonctionnement (faire parler les voix, passer du texte aux sons, lire l'image : onnxruntime-web 1.22.0, piper-phonemize et tesseract.js) et les polices Cinzel et Inter : toutes hébergées sur ce site (licences libres, détail dans lib/LISEZ-MOI.md du dépôt).</p>
+    <p class="stats"><b>Crédits des voix</b> (CC BY 4.0) : modèle de départ SIWIS (Piper, rhasspy) ; lecteurs du jeu de données CML-TTS (via kyutai/tts-voices) ; voix VCTK (Centre for Speech Technology Research, université d'Édimbourg) ; voix Javert (dons de voix Kyutai, CC0) ; voix de départ du serveur local (Pocket TTS, Kyutai, CC BY 4.0). Modèle entraîné par le projet Dofus Sylvestre.</p>
   </details>
 </section>
 
-<details class="card full adv" id="reglages">
-  <summary><h2>Réglages avancés</h2><span class="stats">moteur, voix, raccourcis, atelier d'écoute, lecture de l'écran</span></summary>
+<section class="card full" aria-labelledby="h-reglages">
+<h2 id="h-reglages" style="margin-bottom:.2em">Réglages avancés</h2>
+<details class="adv" id="reglages">
+  <summary><span class="stats">choix des voix, raccourcis, atelier d'écoute, lecture de l'écran</span></summary>
 <section class="sub" aria-labelledby="h-voix">
-  <h3 id="h-voix">Moteur et voix</h3>
-  <p>Le serveur local donne les voix les plus naturelles ; la voix du navigateur sert de secours.</p>
+  <h3 id="h-voix">Choix des voix</h3>
+  <p id="engineHelp">Le serveur local donne les voix les plus naturelles ; la voix de l'ordinateur sert de secours.</p>
+  <p class="stats" id="voixHelp">Chaque personnage garde toujours la même voix, choisie parmi celles du site. Chaque voix existe aussi en version un peu plus grave et un peu plus aiguë : c'est ce qui permet de distinguer deux personnages du même sexe.</p>
   <div class="row">
-    <label class="opt">Moteur
+    <label class="opt">Source des voix
       <select id="engine">
-        <option value="pocket">Serveur local (Pocket TTS + Piper)</option>
-        <option value="web">Voix dans le navigateur (Piper, sans installation)</option>
-        <option value="browser">Voix du navigateur (Edge)</option>
+        <option value="pocket">Serveur local (voix les plus naturelles)</option>
+        <option value="web">Voix du site (sans installation)</option>
+        <option value="browser">Voix de l'ordinateur (démo)</option>
       </select>
     </label>
     <span id="engineInfo" class="stats" aria-live="polite"></span>
   </div>
   <div class="row" id="pocketRow">
-    <label class="opt">Voix par défaut des personnages <select id="pocketVoice"></select></label>
-    <label class="opt">Voix du narrateur
-      <select id="pocketNarr"><option value="browser">Voix du navigateur</option></select>
+    <label class="opt">Voix commune à tous les personnages <select id="pocketVoice" aria-describedby="aideVoixCommune"></select></label>
+    <span id="aideVoixCommune" class="stats">Utilisée seulement si « Une voix différente pour chaque personnage » est décoché.</span>
+    <label class="opt">Voix du narrateur (lit les actions entre étoiles)
+      <select id="pocketNarr"><option value="browser">Voix par défaut</option></select>
     </label>
   </div>
-  <div class="row">
-    <label class="opt">Voix du navigateur <select id="voice"></select></label>
+  <div class="row" id="browserRow">
+    <label class="opt">Voix de l'ordinateur, pour la démo <select id="voice"></select></label>
   </div>
   <div class="row">
-    <label class="opt">Didascalies (*…*)
-      <select id="narr"><option value="skip">Ne pas lire</option><option value="voice">Voix du narrateur</option></select>
+    <label class="opt">Actions entre étoiles, comme *sourit*
+      <select id="narr"><option value="skip">Ne pas les lire</option><option value="voice">Les lire avec la voix du narrateur</option></select>
     </label>
-    <label class="opt">Narrateur (navigateur) <select id="narrVoice"></select></label>
+    <label class="opt" id="narrVoiceLbl">Narrateur de l'ordinateur, pour la démo <select id="narrVoice"></select></label>
   </div>
   <div class="row">
-    <label class="opt"><input type="checkbox" id="perNpc" checked> Une voix par personnage (choisie d'après le lore et les données du jeu)</label>
-    <label class="opt"><input type="checkbox" id="accents"> Accepter les voix à léger accent étranger (plus claires et plus variées)</label>
+    <label class="opt"><input type="checkbox" id="perNpc" checked> Une voix différente pour chaque personnage (choisie d'après son histoire et ses caractéristiques dans le jeu)</label>
+    <label class="opt"><input type="checkbox" id="accents"> Accepter aussi les voix à léger accent étranger (plus de choix)</label>
   </div>
 </section>
 
 <section class="sub" aria-labelledby="h-keys">
   <h3 id="h-keys">Raccourcis clavier</h3>
-  <p>Ils marchent aussi quand le jeu a le focus, grâce au serveur local.</p>
+  <p id="keysHelp">Ils marchent aussi quand le jeu a le focus, grâce au serveur local.</p>
   <div class="row">
     <label class="opt">Passer la phrase <button type="button" id="keySkip" data-action="skip">Choisir…</button></label>
     <label class="opt">Vider la file <button type="button" id="keyClear" data-action="clear">Choisir…</button></label>
@@ -367,11 +388,12 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
 </section>
 
 <section class="sub" aria-labelledby="h-atelier">
+<h3 id="h-atelier">Atelier d'écoute des voix</h3>
 <details id="atelier">
-  <summary><h3 id="h-atelier">Atelier d'écoute des voix</h3> <span id="atProgress" class="stats"></span></summary>
-  <p class="stats">Écoutez chaque voix et notez-la : la page s'en sert pour choisir la voix des personnages
-    (une voix exclue ou notée 1 ou 2 n'est plus attribuée ; les mieux notées passent d'abord). Facultatif : les voix sont déjà notées automatiquement, vos notes passent avant.
-    Clavier : <kbd>Espace</kbd> écouter · <kbd>1</kbd> à <kbd>5</kbd> qualité · <kbd>F</kbd> femme · <kbd>H</kbd> homme ·
+  <summary><span id="atProgress" class="stats">Écouter et noter les voix</span></summary>
+  <p class="stats">Écoute chaque voix et note-la : la page s'en sert pour choisir la voix des personnages
+    (une voix exclue ou notée 1 ou 2 n'est plus attribuée ; les mieux notées passent d'abord). Facultatif : les voix sont déjà notées automatiquement, tes notes passent avant.
+    Clavier : <kbd>Espace</kbd> écouter · <kbd>1</kbd> à <kbd>5</kbd> qualité · <kbd>F</kbd> femme · <kbd>H</kbd> homme ·
     <kbd>J</kbd> jeune · <kbd>A</kbd> adulte · <kbd>V</kbd> âgé · <kbd>X</kbd> exclure · <kbd>←</kbd> <kbd>→</kbd> voix précédente ou suivante.</p>
   <div class="row">
     <label class="opt">Voix à afficher
@@ -395,12 +417,12 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
     <button type="button" id="atPrev">← Précédente</button>
     <button type="button" id="atPlay" class="solid">Écouter</button>
     <button type="button" id="atNextBtn">Suivante →</button>
-    <span>Qualité</span>
-    <button type="button" data-note="qualite" data-val="1">1</button><button type="button" data-note="qualite" data-val="2">2</button><button type="button" data-note="qualite" data-val="3">3</button><button type="button" data-note="qualite" data-val="4">4</button><button type="button" data-note="qualite" data-val="5">5</button>
-    <span>Sexe</span>
-    <button type="button" data-note="sexe" data-val="F">Femme</button><button type="button" data-note="sexe" data-val="M">Homme</button>
-    <span>Âge</span>
-    <button type="button" data-note="age" data-val="jeune">Jeune</button><button type="button" data-note="age" data-val="adulte">Adulte</button><button type="button" data-note="age" data-val="âgé">Âgé</button>
+    <div class="grp" role="group" aria-label="Qualité de la voix"><span>Qualité</span>
+    <button type="button" data-note="qualite" data-val="1" title="1 : mauvaise">1</button><button type="button" data-note="qualite" data-val="2">2</button><button type="button" data-note="qualite" data-val="3">3</button><button type="button" data-note="qualite" data-val="4">4</button><button type="button" data-note="qualite" data-val="5" title="5 : excellente">5</button></div>
+    <div class="grp" role="group" aria-label="Sexe de la voix"><span>Sexe</span>
+    <button type="button" data-note="sexe" data-val="F">Femme</button><button type="button" data-note="sexe" data-val="M">Homme</button></div>
+    <div class="grp" role="group" aria-label="Âge de la voix"><span>Âge</span>
+    <button type="button" data-note="age" data-val="jeune">Jeune</button><button type="button" data-note="age" data-val="adulte">Adulte</button><button type="button" data-note="age" data-val="âgé">Âgé</button></div>
     <button type="button" data-note="exclue" data-val="toggle">Exclure</button>
   </div>
 </details>
@@ -408,33 +430,34 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
 
 <section class="sub" aria-labelledby="h-lecture">
   <h3 id="h-lecture">Lecture de l'écran</h3>
-  <p>La page repère la bulle de dialogue dans la fenêtre du jeu et lit son texte avec Tesseract.js, en français, dans le navigateur.</p>
-  <canvas id="view" aria-label="Image : glissez la souris pour délimiter la bulle de dialogue" hidden></canvas>
-  <p class="hint">Glissez la souris sur l'image pour délimiter la bulle de dialogue. La zone est mémorisée dans ce navigateur et réutilisée pour les captures suivantes.</p>
+  <p>La page repère la bulle de dialogue dans la fenêtre du jeu et lit son texte grâce à une reconnaissance de texte intégrée à la page (Tesseract.js), en français, dans le navigateur.</p>
+  <canvas id="view" aria-label="Image : glisse la souris pour délimiter la bulle de dialogue" hidden></canvas>
+  <p class="hint">Glisse la souris sur l'image pour délimiter la bulle de dialogue. La zone est mémorisée dans ce navigateur et réutilisée pour les captures suivantes.</p>
   <span class="label">Texte lu</span>
-  <textarea id="out" spellcheck="false" placeholder="Le texte lu apparaîtra ici."></textarea>
+  <textarea id="out" aria-label="Texte lu dans l'image" spellcheck="false" placeholder="Le texte lu apparaîtra ici."></textarea>
   <details class="tools">
-    <summary>Outils de test : image fixe, réglages de lecture, mesure d'erreur</summary>
+    <summary>Outils de test : image fixe, réglages de lecture, mesure d'erreur</summary>
     <div class="row">
       <input type="file" id="file" accept="image/*" aria-label="Charger une capture de bulle">
       <button id="screen" type="button">Capturer une fenêtre</button>
       <button id="run" type="button" disabled>Lire le texte</button>
-      <button id="reset" type="button">Zone : toute l'image</button>
+      <button id="reset" type="button">Zone : toute l'image</button>
     </div>
     <div class="row">
       <label class="opt"><input type="checkbox" id="prep" checked> Préparer l'image (×2, niveaux de gris, contraste)</label>
       <label class="opt"><input type="checkbox" id="invert"> Inverser (texte clair sur fond sombre)</label>
     </div>
     <span class="label">Texte attendu (pour mesurer l'erreur)</span>
-    <textarea id="truth" spellcheck="false" placeholder="Collez ici le texte exact du dialogue."></textarea>
+    <textarea id="truth" aria-label="Texte attendu" spellcheck="false" placeholder="Colle ici le texte exact du dialogue."></textarea>
     <p class="stats" id="score"></p>
   </details>
 </section>
 
 </details>
+</section>
 
-</div></main>
-<footer><div class="wrap">Projet de fan, non officiel. Dofus et ses personnages appartiennent à Ankama ; les textes exacts des dialogues viennent des données du jeu (DofusDB). <a href="../Site_lore_Dofus_Sylvestre.html#accueil">Retour au lore</a><br>Un souci ou une bulle non lue ? Écrivez-moi en jeu : <b>/w Jojotora</b> (Draconiros).</div></footer>
+</div></div></main>
+<footer><div class="wrap">Projet de fan, non officiel. Dofus et ses personnages appartiennent à Ankama ; les textes exacts des dialogues viennent des données du jeu (DofusDB). <a href="../Site_lore_Dofus_Sylvestre.html#accueil">Retour au lore</a><br>Un souci ou une bulle non lue ? Écris-moi en jeu : <b>/w Jojotora</b> (Draconiros).</div></footer>
 
 <script>if (location.protocol === "file:") document.getElementById("fileNotice").hidden = false;</script>
 <script src="lib/tess/tesseract.min.js"></script>
@@ -444,6 +467,15 @@ const $ = id => document.getElementById(id);
 let image = null;           // HTMLImageElement ou canvas source
 let worker = null;
 
+// Erreurs du téléchargement ou des modèles : jamais le message brut du navigateur (« Failed to fetch »…), mais une phrase claire.
+function erreurClaire(e) {
+  const m = String((e && (e.message || e.name)) || e || "");
+  try { console.warn(e); } catch (x) {}
+  if ((e && e.name === "QuotaExceededError") || /quota|storage|espace|disque|disk/i.test(m)) return "il n'y a plus assez de place dans ce navigateur";
+  if (/empreinte|abîm|rejet|sha|corrompu|corrupt/i.test(m)) return "un fichier reçu est abîmé, il a été refusé";
+  if (/fetch|network|réseau|connexion|load failed|timeout|HTTP|refusé|abort/i.test(m)) return "la connexion a été coupée";
+  return "un problème inattendu est survenu";
+}
 function setStatus(t) { $("status").textContent = t; if (typeof overlayUpdate === "function") overlayUpdate(); }
 
 function loadImage(src) {
@@ -459,7 +491,7 @@ function setImage(img) {
   image = img;
   $("run").disabled = false;
   drawView();
-  setStatus("Image chargée. Délimitez la bulle si besoin, puis cliquez sur « Lire le texte ».");
+  setStatus("Image chargée. Délimite la bulle si besoin, puis clique sur « Lire le texte ».");
 }
 
 function drawView() {
@@ -572,7 +604,7 @@ async function captureDofus(video = {}) {
   const t = s.getVideoTracks()[0], surface = t.getSettings ? t.getSettings().displaySurface : null;
   if (surface && surface !== "window") {
     s.getTracks().forEach(x => x.stop());
-    const e = new Error("choisissez la fenêtre de Dofus, pas l'écran entier ni un onglet"); e.name = "Fenêtre requise"; throw e;
+    const e = new Error("choisis la fenêtre de Dofus, pas l'écran entier ni un onglet"); e.name = "Fenêtre requise"; throw e;
   }
   return s;
 }
@@ -588,7 +620,7 @@ $("screen").addEventListener("click", async () => {
     c.getContext("2d").drawImage(video, 0, 0);
     stream.getTracks().forEach(t => t.stop());
     setImage(await loadImage(c.toDataURL("image/png")));
-    setStatus("Capture prise. Recadrez-la hors de la bulle si besoin, puis lisez.");
+    setStatus("Capture prise. Recadre-la hors de la bulle si besoin, puis lis.");
   } catch (err) { setStatus(err.name === "Fenêtre requise" ? "Capture refusée : " + err.message + "." : "Capture annulée ou refusée."); }
 });
 
@@ -604,7 +636,7 @@ $("run").addEventListener("click", async () => {
     const secs = ((performance.now() - t0) / 1000).toFixed(1);
     setStatus(`Terminé en ${secs} s, confiance moyenne ${Math.round(data.confidence)} %.`);
   } catch (err) {
-    setStatus("Erreur pendant la lecture : " + err.message);
+    setStatus("Erreur pendant la lecture : " + erreurClaire(err) + ".");
   }
   $("run").disabled = false;
   scoreIt();
@@ -640,7 +672,10 @@ let stream = null, timer = null, lastSig = null, stableCount = 0, busy = false, 
 // Chronomètre : moment où la bulle est vue, où son texte est lu, où la voix démarre.
 let chronoVu = 0, chronoEnCours = null;
 const sec = ms => (ms / 1000).toFixed(2).replace(".", ",") + " s";
+// « Écouter un exemple » : la réplique en cours et sa voix s'affichent sous le bouton, puis disparaissent.
+function demoAffiche(t) { const d = $("demoNow"); d.textContent = t || ""; d.hidden = !t; }
 function chronoVoix(item) {
+  if (item && item.demo) demoAffiche(item.demo);
   const c = item && item.chrono; if (!c) return;
   item.chrono = null;
   const t = performance.now();
@@ -905,7 +940,7 @@ $("missed").addEventListener("click", () => {
     a.href = URL.createObjectURL(b);
     a.download = `bulle-non-reperee-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.png`;
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    setStatus("Image enregistrée dans vos téléchargements (rien n'a été envoyé). Surveillance active.");
+    setStatus("Image enregistrée dans tes téléchargements (rien n'a été envoyé). Surveillance active.");
   }, "image/png");
 });
 
@@ -1003,7 +1038,7 @@ async function tick() {
       }
     }
   } catch (err) {
-    setStatus("Erreur de lecture : " + err.message);
+    setStatus("Erreur de lecture : " + erreurClaire(err) + ".");
   } finally { busy = false; }
 }
 
@@ -1030,7 +1065,7 @@ $("export").addEventListener("click", () => {
   a.href = URL.createObjectURL(blob);
   a.download = `bulles-dofus-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}.json`;
   a.click();
-  setStatus(`${captures.length} bulle(s) exportée(s). Rangez le fichier dans prototype-ocr/test/captures/.`);
+  setStatus(`${captures.length} bulle(s) exportée(s). Range le fichier dans prototype-ocr/test/captures/.`);
 });
 
 // ---------- Lecture à voix haute (Web Speech API) ----------
@@ -1675,14 +1710,31 @@ async function synthWeb(text, voice, item = null) {
   return pcmToWav(pcm, Math.round(c.audio.sample_rate * r));
 }
 // Active les voix dans le navigateur : bibliothèques, puis le modèle (barre de progression).
+// Le texte visible ne change que si le nombre de Mo entier change ; la lecture d'écran n'annonce que le début, chaque quart,
+// et les messages (sinon ~80 annonces pendant le téléchargement).
+let webQuart = -1;
 function webProgress(t, pct) {
-  $("webInfo").textContent = t;
+  if ($("webInfo").textContent !== t) $("webInfo").textContent = t;
   $("webBar").hidden = pct == null; if (pct != null) $("webBar").value = pct;
+  if (pct == null) { webQuart = -1; $("webLive").textContent = t; return; }
+  const q = Math.min(4, Math.floor(pct / 25));
+  if (q !== webQuart) { webQuart = q; $("webLive").textContent = q ? `Téléchargement des voix : ${q * 25} %` : t; }
+}
+// Place libre dans le navigateur : on prévient (sans bloquer) s'il en reste peu pour les ~85 Mo.
+async function verifierPlace() {
+  const w = $("webWarn"); w.hidden = true;
+  try {
+    const e = navigator.storage && navigator.storage.estimate && await navigator.storage.estimate();
+    if (e && e.quota && e.quota - (e.usage || 0) < 200e6) {
+      w.textContent = "Il reste peu de place dans ce navigateur : le téléchargement risque d'échouer."; w.hidden = false;
+    }
+  } catch (x) {}
 }
 async function enableWeb() {
   if (webReady) return;
   if (!webLoading) webLoading = (async () => {
     webAbort = new AbortController(); $("webCancel").hidden = false; $("webDelete").hidden = true;
+    await verifierPlace();
     webProgress("Chargement du moteur de voix…", 0);
     await loadScript(WEB_ORT + "ort.wasm.min.js");
     await loadScript(WEB_PHON + ".js");
@@ -1713,15 +1765,14 @@ async function enableWeb() {
       ? "Voix prêtes pour cette visite. Le navigateur n'a pas pu les garder (navigation privée ou disque plein) : il faudra les télécharger de nouveau la prochaine fois."
       : "Voix prêtes : 11 voix, chacune en plusieurs hauteurs. Elles restent enregistrées pour les prochaines fois.", null);
     $("webOn").textContent = "Voix téléchargées";
-    { const t = document.querySelector("#dlSlot .dl-titre"); if (t) t.innerHTML = "<b>Étape 1 faite :</b> les voix sont téléchargées. Étape suivante : ouvrez Dofus, puis « Surveiller la fenêtre Dofus »."; }
-    if (!stream) setStatus("Voix prêtes. Ouvrez Dofus, puis cliquez sur « Surveiller la fenêtre Dofus » et choisissez la fenêtre du jeu.");
+    { const t = document.querySelector("#dlSlot .dl-titre"); if (t) t.innerHTML = "<b>Étape 1 faite :</b> les voix sont téléchargées. Étape suivante : ouvre Dofus, puis « Surveiller la fenêtre Dofus »."; }
+    if (!stream) setStatus("Voix prêtes. Ouvre Dofus, puis clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu.");
   })();
   try { await webLoading; }
   catch (e) {
     webLoading = null;
     webProgress(e.name === "AbortError" ? "Téléchargement annulé : il recommencera depuis le début."
-      : /fetch|network|réseau|connexion/i.test(e.message) ? "Téléchargement interrompu : la connexion a été coupée. Réessayez."
-      : "Les voix n'ont pas pu être préparées : " + e.message + ". Réessayez.", null);
+      : "Les voix n'ont pas pu être téléchargées : " + erreurClaire(e) + ". Réessaie.", null);
     throw e;
   }
   finally { webAbort = null; $("webCancel").hidden = true; webStored(); refreshVoices(); engineStatus(); }
@@ -1921,13 +1972,21 @@ function refreshVoices() {
 }
 
 function engineStatus() {
+  // Voix du site téléchargées : l'ordinateur (Edge) ne sert plus, même si ce choix était gardé d'une visite précédente.
+  const bo = $("engine").querySelector('option[value="browser"]');
+  if (HOSTED && webReady) {
+    bo.disabled = true;
+    if ($("engine").value === "browser") { $("engine").value = "web"; try { localStorage.setItem("moteur", "web"); } catch (e) {} refreshVoices(); }
+  } else bo.disabled = false;
+  $("browserRow").hidden = $("narrVoiceLbl").hidden = HOSTED && webReady;   // plus d'Edge une fois les voix du site téléchargées
   const eng = $("engine").value;
   $("engineInfo").textContent = eng === "web"
     ? (webReady ? `Voix du site prêtes (11 voix, ${Object.values(WEB_VOICES).filter(f => !(f.clarte < CLARTE_MIN)).length} avec les variantes de hauteur).`
        : webLoading ? "Préparation des voix dans le navigateur…"
        : "Voix du site pas encore téléchargées : bouton « Télécharger les voix ».")
+    : eng === "browser" ? "Démonstration seulement : les voix de ton ordinateur sont moins naturelles et identiques pour tous les personnages. Dès que les voix du site sont téléchargées, seules elles servent."
     : eng === "pocket" ? (serverUp ? `Serveur de voix connecté (${serverVoices.length} voix).`
-       : "Serveur de voix non lancé : voix du navigateur utilisées. Lancez Lancer_le_site.bat (ou redémarrez la session Windows) ; la page le détecte seule.")
+       : "Serveur de voix non lancé : voix du navigateur utilisées. Lance Lancer_le_site.bat (ou redémarre la session Windows) ; la page le détecte seule.")
     : "";
 }
 
@@ -1946,7 +2005,7 @@ function fillPocketVoices() {
     sel.value = opts.includes(saved) ? saved : fallback;
   };
   const main = $("pocketVoice"), narr = $("pocketNarr");
-  main.innerHTML = ""; narr.innerHTML = '<option value="browser">Voix du navigateur</option>';
+  main.innerHTML = ""; narr.innerHTML = '<option value="browser">Voix par défaut</option>';
   // Groupes par moteur et par sexe ; chaque voix affiche son registre et sa langue d'origine.
   const SEXE = { F: "femmes", M: "hommes" };
   const groups = new Map();
@@ -1954,11 +2013,12 @@ function fillPocketVoices() {
   for (const v of pocketVoices) {
     const f = voiceInfo[v] || {};
     if (!usableVoice(v) && !saved.includes(v)) continue;   // voix peu claires cachées (l'atelier les montre toutes)
-    const g = `${f.moteur === "piper" ? "Piper" : "Pocket"} · ${SEXE[f.sexe] || "non classées"}`;
+    const g = `${f.moteur === "piper" ? "Voix du site" : "Voix du serveur local"} · ${SEXE[f.sexe] || "non classées"}`;
     if (!groups.has(g)) groups.set(g, []);
     const bits = [f.registre, f.langue && f.langue !== "français" ? `accent ${f.langue}` : "",
                   f.sexe && !f.sexe_sur ? "sexe à confirmer" : ""].filter(Boolean);
-    groups.get(g).push([bits.length ? `${v} (${bits.join(", ")})` : v, v]);
+    const nom = v.replace(/^groupe-/, "").replace(/~grave$/, " (plus grave)").replace(/~aigu$/, " (plus aiguë)");
+    groups.get(g).push([bits.length ? `${nom} (${bits.join(", ")})` : nom, v]);
   }
   for (const sel of [main, narr]) {
     for (const [g, items] of [...groups].sort()) {
@@ -2037,6 +2097,7 @@ function prefetchNext() {
 
 function speakNext() {
   updateQueueInfo();
+  if (!speaking && !queue.length && !paused) demoAffiche("");
   if (speaking || !queue.length || paused) {
     if ((speaking || paused) && !pendingItem) prefetchNext();   // préparer la suite pendant la lecture (pas pendant le calcul de la phrase en cours)
     return;
@@ -2071,8 +2132,11 @@ function speakBrowser(item) {
 $("engine").value = localStorage.getItem("moteur") || (HOSTED ? "web" : "pocket");
 if (HOSTED) {
   if ($("engine").value === "pocket") $("engine").value = "web";
-  $("engine").querySelector('option[value="pocket"]').disabled = true;
+  $("engine").querySelector('option[value="pocket"]').remove();   // pas de serveur local sur le site en ligne : l'option disparaît
+  $("engineHelp").hidden = true;
+  $("keysHelp").textContent = "Ils marchent seulement quand cet onglet est au premier plan : quand Dofus est devant, utilise la fenêtre flottante (Chrome, Edge, Brave ou Opera).";
   $("fullHosted").hidden = false;
+  if (localStorage.getItem("voixNavigateur") === "oui" && $("engine").value === "browser") $("engine").value = "web";   // voix déjà téléchargées : on n'utilise qu'elles
 }
 $("engine").addEventListener("change", () => {
   localStorage.setItem("moteur", $("engine").value);
@@ -2093,13 +2157,13 @@ const TACTILE = matchMedia("(pointer: coarse)").matches && !matchMedia("(pointer
 if (!PEUT_PARTAGER || TACTILE) {
   $("pcOnly").innerHTML = "<b>Cet outil se lance sur un ordinateur</b>, à côté de Dofus : " +
     (PEUT_PARTAGER ? "sur téléphone ou tablette, la page ne peut pas voir le jeu." : "ce navigateur ne peut pas partager une fenêtre.") +
-    " Vous pouvez écouter l'exemple ici, puis ouvrir cette page sur votre PC.";
+    " Tu peux écouter l'exemple ici, puis ouvrir cette page sur ton PC.";
   $("pcOnly").hidden = false;
 }
 // Tant que les voix manquent, le téléchargement (étape 1) est mis dans « En jeu », au-dessus de « Surveiller ».
 function placerTelechargement(enHaut) {
   const row = $("dlRow");
-  if (enHaut) { $("dlSlot").append(row, $("webBar"), $("webInfo")); $("dlSlot").hidden = false; $("dlMoved").hidden = false; }
+  if (enHaut) { $("dlSlot").append(row, $("webBar"), $("webInfo"), $("webWarn")); $("dlSlot").hidden = false; $("dlMoved").hidden = false; }
 }
 (async () => {
   let present = false;
@@ -2109,8 +2173,8 @@ function placerTelechargement(enHaut) {
   const aTelecharger = HOSTED && !present && PEUT_PARTAGER && !TACTILE;
   placerTelechargement(aTelecharger);
   if (HOSTED && !present && !stream && !webLoading)
-    setStatus(PEUT_PARTAGER && !TACTILE ? "Étape 1 : téléchargez les voix ci-dessus. Ensuite, ouvrez Dofus et cliquez sur « Surveiller la fenêtre Dofus »."
-                                        : "Sur ordinateur : téléchargez les voix, ouvrez Dofus, puis cliquez sur « Surveiller la fenêtre Dofus ».");
+    setStatus(PEUT_PARTAGER && !TACTILE ? "Étape 1 : télécharge les voix ci-dessus. Ensuite, ouvre Dofus et clique sur « Surveiller la fenêtre Dofus »."
+                                        : "Sur ordinateur : télécharge les voix, ouvre Dofus, puis clique sur « Surveiller la fenêtre Dofus ».");
   webStored();
   // Déjà téléchargées lors d'une visite précédente : on les recharge (depuis le cache du navigateur, sans réseau).
   if ($("engine").value === "web" && present && localStorage.getItem("voixNavigateur") === "oui") enableWeb().catch(() => {});
@@ -2131,22 +2195,23 @@ $("demo").addEventListener("click", () => {
   const pick = sexe => { const pool = voicePool(kind, sexe); return pool[Math.floor(Math.random() * pool.length)] || ""; };
   const lignes = [["F", "Te voilà enfin, aventurier. Approche : j'ai une mission pour toi."],
                   ["M", "Une mission ? Méfie-toi, les marécages ne pardonnent pas aux imprudents."]];
-  queue.push(...asDialogue(lignes.map(([sexe, text]) => {
-    const v = pick(sexe);
-    return kind === "local" ? { text, narr: false, voice: v, speaker: "Exemple" } : { text, narr: false, voiceNav: v, speaker: "Exemple" };
+  queue.push(...asDialogue(lignes.map(([sexe, text], i) => {
+    const v = pick(sexe), nom = (v || "voix par défaut").replace(/^groupe-/, "").replace(/~grave$/, " (plus grave)").replace(/~aigu$/, " (plus aiguë)");
+    const demo = `Réplique ${i + 1} sur 2, voix ${sexe === "F" ? "de femme" : "d'homme"} (${nom}) : « ${text} »`;
+    return kind === "local" ? { text, narr: false, voice: v, speaker: "Exemple", demo } : { text, narr: false, voiceNav: v, speaker: "Exemple", demo };
   })));
   speakNext();
 });
 $("narrVoice").addEventListener("change", () => localStorage.setItem("voixNarrateur", $("narrVoice").value));
 $("narr").value = localStorage.getItem("didascalies") || "skip";
 $("narr").addEventListener("change", () => localStorage.setItem("didascalies", $("narr").value));
-function clearQueue() { queue.length = 0; stopCurrent(); updateQueueInfo(); }
+function clearQueue() { queue.length = 0; stopCurrent(); updateQueueInfo(); demoAffiche(""); }
 $("skip").addEventListener("click", stopCurrent);                 // passe à la phrase suivante
 $("pause").addEventListener("click", togglePause);
 $("overlayOn").addEventListener("click", openOverlay);
 
 // ---------- Fenêtre flottante ----------
-// Petite fenêtre toujours au premier plan (Document Picture-in-Picture : navigateurs Chromium ≥ 116 et Firefox ≥ 151, sur ordinateur),
+// Petite fenêtre toujours au premier plan (Document Picture-in-Picture : Chrome, Edge, Brave et Opera ≥ 116 sur ordinateur ; absent de Firefox et de Safari),
 // à poser où l'on veut sur le jeu : qui parle, la phrase lue, la file, et les boutons Pause, Passer, Vider.
 let overlay = null;
 const OVERLAY_CSS = `
@@ -2165,7 +2230,7 @@ const OVERLAY_CSS = `
 async function openOverlay() {
   if (overlay && !overlay.closed) { overlay.focus(); return; }
   if (!("documentPictureInPicture" in window)) {
-    $("queueInfo").textContent = "Fenêtre flottante : ce navigateur ne la permet pas (essayez Chrome, Edge, Brave ou Firefox à jour, sur ordinateur).";
+    $("queueInfo").textContent = "Fenêtre flottante : ce navigateur ne la permet pas (essaie Chrome, Edge, Brave ou Opera à jour, sur ordinateur).";
     return;
   }
   try { overlay = await documentPictureInPicture.requestWindow({ width: 340, height: 160 }); }
@@ -2205,7 +2270,7 @@ function overlayUpdate() {
   if (!overlay || overlay.closed) return;
   const d = overlay.document, it = currentItem;
   d.getElementById("who").textContent = it ? (it.narr ? "Narrateur" : it.speaker || "PNJ") : (stream ? "En attente d'une bulle" : "Surveillance arrêtée");
-  d.getElementById("txt").textContent = it ? it.text : (stream ? "" : "Cliquez sur « Surveiller la fenêtre Dofus » dans la page.");
+  d.getElementById("txt").textContent = it ? it.text : (stream ? "" : "Clique sur « Surveiller la fenêtre Dofus » dans la page.");
   d.getElementById("state").textContent = paused ? "en pause" : speaking ? "lecture" : "";
   const p = d.getElementById("p");
   p.textContent = paused ? "Reprendre" : "Pause"; p.classList.toggle("on", paused);
@@ -2264,14 +2329,14 @@ function prettyCombo(c) {
 
 function renderKeys(msg) {
   for (const [a, id] of Object.entries(KEY_BUTTONS)) {
-    $(id).textContent = capturing === a ? "Appuyez sur une touche… (Échap : annuler)" : (keys[a] ? prettyCombo(keys[a]) : "Choisir…");
+    $(id).textContent = capturing === a ? "Appuie sur une touche… (Échap : annuler)" : (keys[a] ? prettyCombo(keys[a]) : "Choisir…");
   }
   if (msg !== undefined) { $("keysInfo").textContent = msg; return; }
   const set = Object.keys(keys).filter(a => keys[a]);
   if (!set.length) { $("keysInfo").textContent = ""; return; }
   const global = set.every(a => keysGlobal[a] === keys[a]);
   $("keysInfo").textContent = global ? "Actifs partout, même en jeu."
-    : !serverUp ? "Sans serveur local : touches actives seulement quand cette page a le focus."
+    : !serverUp ? (HOSTED ? "Touches actives seulement quand cet onglet est au premier plan (pas quand le jeu est devant)." : "Sans serveur local : touches actives seulement quand cette page a le focus.")
     : "Certaines touches ne marchent que quand cette page a le focus.";
 }
 
@@ -2348,7 +2413,7 @@ function atRefresh(keepName) {
   const done = all.filter(v => (voiceInfo[v] || {}).qualite || (voiceInfo[v] || {}).exclue).length;
   const unsure = all.filter(v => voiceInfo[v] && !voiceInfo[v].sexe_sur).length;
   $("atProgress").textContent = pocketVoices
-    ? `(${done}/${all.length} notées à l'écoute${unsure ? ` · ${unsure} au sexe à confirmer` : ""})` : "(serveur local non lancé)";
+    ? `(${done}/${all.length} notées à l'écoute${unsure ? ` · ${unsure} au sexe à confirmer` : ""})` : HOSTED ? "(télécharge d'abord les voix du site)" : "(serveur local non lancé)";
   atRender();
 }
 
@@ -2362,7 +2427,7 @@ function mine(i, k) {
 function atRender() {
   const v = atList[atIndex];
   if (!v) {
-    $("atName").textContent = pocketVoices ? "Aucune voix dans cette liste." : "Lancez le serveur local pour écouter les voix.";
+    $("atName").textContent = pocketVoices ? "Aucune voix dans cette liste." : (HOSTED ? "Télécharge d'abord les voix du site (bouton « Télécharger les voix »)." : "Lance le serveur local pour écouter les voix.");
     $("atFacts").textContent = "";
     for (const b of document.querySelectorAll("#atButtons button")) b.disabled = true;
     return;
@@ -2397,7 +2462,7 @@ async function atPlay() {
     atAudio = new Audio(URL.createObjectURL(blob));
     atAudio.playbackRate = parseFloat($("rate").value);
     atAudio.play();
-  } catch (e) { atCache.delete(key); $("atFacts").textContent = "Lecture impossible : " + e.message; }
+  } catch (e) { atCache.delete(key); $("atFacts").textContent = "Lecture impossible : " + erreurClaire(e) + "."; }
 }
 
 function atGo(step) {
@@ -2426,7 +2491,7 @@ async function atNote(k, val) {
     if (k === "qualite" && value && $("atNext").checked || filterDrops) {
       atRefresh(); if (!filterDrops) atGo(1); else { atRender(); if ($("atAuto").checked) atPlay(); }
     } else atRefresh(v);
-  } catch (e) { $("atFacts").textContent = "Note non enregistrée : " + e.message; }
+  } catch (e) { $("atFacts").textContent = "Note non enregistrée : " + erreurClaire(e) + "."; }
 }
 
 $("atPlay").addEventListener("click", atPlay);
@@ -2453,11 +2518,11 @@ document.addEventListener("keydown", e => {
 
 function surveiller(apres) {
   $("noVoix").hidden = true;
-  if (!PEUT_PARTAGER) return setStatus("Ce navigateur ne peut pas partager une fenêtre : ouvrez cette page sur votre ordinateur, avec Chrome, Edge, Brave, Opera ou Firefox.");
+  if (!PEUT_PARTAGER) return setStatus("Ce navigateur ne peut pas partager une fenêtre : ouvre cette page sur ton ordinateur, avec Chrome, Edge, Brave, Opera ou Firefox.");
   startWatch().then(apres).catch(err => setStatus(
-    err.name === "NotAllowedError" ? "Partage annulé. Cliquez de nouveau sur « Surveiller la fenêtre Dofus » et choisissez la fenêtre du jeu."
-    : err.name === "Fenêtre requise" ? "Partage refusé : choisissez la fenêtre de Dofus, pas l'écran entier ni un onglet."
-    : `Partage non démarré (${err.message || err.name || "sans détail"}). Dans la boîte de partage, choisissez l'onglet « Fenêtre », puis la fenêtre de Dofus.`
+    err.name === "NotAllowedError" ? "Partage annulé. Clique de nouveau sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu."
+    : err.name === "Fenêtre requise" ? "Partage refusé : choisis la fenêtre de Dofus, pas l'écran entier ni un onglet."
+    : `Partage non démarré. Dans la boîte de partage, choisis l'onglet « Fenêtre », puis la fenêtre de Dofus.`
   ));
 }
 $("watch").addEventListener("click", () => {

@@ -648,8 +648,9 @@ function findDialogue(frame) {
   for (let s = 0; s < gw * gh; s++) {
     if (!mask[s] || seen[s]) continue;
     const q = [s]; seen[s] = 1; let n = 0, x1 = gw, y1 = gh, x2 = 0, y2 = 0;
+    const cells = [];
     while (q.length) {
-      const k = q.pop(); n++;
+      const k = q.pop(); n++; cells.push(k);
       const x = k % gw, y = (k - x) / gw;
       if (x < x1) x1 = x; if (x > x2) x2 = x; if (y < y1) y1 = y; if (y > y2) y2 = y;
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
@@ -665,6 +666,16 @@ function findDialogue(frame) {
     // de la bulle font des trous : ~80 % de remplissage), large et assez haut, large et assez haut,
     // situé au-dessus du bas de l'écran (où se trouve le chat). Seuils relatifs à la taille
     // de l'image : une bulle d'une ligne dans une petite fenêtre ne fait que ~30 px de haut.
+    // Rognage : un décor sombre collé à la bulle ou sa pointe ajoutent des bandes fines qui
+    // agrandissent le rectangle ; on ne garde que les colonnes et lignes bien remplies.
+    if (n > 40) {
+      const cw = new Uint16Array(gw), rh = new Uint16Array(gh);
+      for (const k of cells) { cw[k % gw]++; rh[(k / gw) | 0]++; }
+      let mc = 0, mr = 0; for (let x = x1; x <= x2; x++) mc = Math.max(mc, cw[x]); for (let y = y1; y <= y2; y++) mr = Math.max(mr, rh[y]);
+      while (x1 < x2 && cw[x1] < mc * 0.5) x1++; while (x2 > x1 && cw[x2] < mc * 0.5) x2--;
+      while (y1 < y2 && rh[y1] < mr * 0.5) y1++; while (y2 > y1 && rh[y2] < mr * 0.5) y2--;
+      n = 0; for (const k of cells) { const x = k % gw, y = (k / gw) | 0; if (x >= x1 && x <= x2 && y >= y1 && y <= y2) n++; }
+    }
     const bw = x2 - x1 + 1, bh = y2 - y1 + 1;
     if (n / (bw * bh) >= 0.7 && bw >= gw * 0.13 && bh >= gh * 0.025 && y2 < gh * 0.8) {
       parts.push({ n, x1, y1, x2, y2, rows: replyRows(p, gw, x1, y1, x2, y2) });

@@ -603,7 +603,7 @@ function scoreIt() {
 $("truth").addEventListener("input", scoreIt);
 
 // ---------- Surveillance automatique de la fenêtre Dofus ----------
-// 1) La fenêtre partagée reste ouverte ; une image est lue toutes les 600 ms.
+// 1) La fenêtre partagée reste ouverte ; une image est regardée toutes les 150 ms.
 // 2) La bulle de dialogue est repérée à sa couleur (bleu nuit), sans recadrage manuel.
 // 3) Le texte n'est lu qu'une fois la bulle stable (deux images identiques), puis ajouté à la liste.
 
@@ -822,13 +822,13 @@ function signature(frame, z) {
 }
 
 async function startWatch() {
-  stream = await captureDofus({ frameRate: 5 });
+  stream = await captureDofus({ frameRate: 10 });
   video.srcObject = stream; await video.play();
   stream.getVideoTracks()[0].addEventListener("ended", stopWatch);
   $("watch").textContent = "Arrêter la surveillance"; updateQueueInfo();
   // Minuteur dans un Web Worker : les navigateurs ralentissent fortement les minuteurs
   // d'un onglet en arrière-plan, pas ceux d'un worker. La surveillance continue pendant le jeu.
-  const src = "setInterval(() => postMessage(0), 250);";   // 4 regards par seconde : la bulle est vue vite
+  const src = "setInterval(() => postMessage(0), 150);";   // ~7 regards par seconde : la bulle est vue vite
   timer = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
   timer.onmessage = tick;
   setStatus("Surveillance active : je cherche la bulle de dialogue.");
@@ -895,6 +895,7 @@ async function tick() {
     };
     // Texte et nom du PNJ sont lus en même temps (deux moteurs OCR séparés).
     const namePromise = $("perNpc").checked ? readNpcName(frame, z).catch(() => "") : Promise.resolve("");
+    namePromise.then(prefetchNpc);   // répliques du PNJ demandées à DofusDB pendant la lecture du texte
     const { data } = await w.recognize(prepare(frame, rect));
     let text = cleanText(data.text);
     // sécurité : texte d'infobulle d'objet (poids, prix moyen) jamais lu
@@ -1601,7 +1602,6 @@ async function deleteWeb() {
   await webStored(); refreshVoices(); engineStatus();
 }
 // Réplique et fiche du PNJ, demandées à DofusDB depuis la page (sans serveur local).
-const webNpcCache = new Map();
 const ACCENTS = { a: "aàâä", c: "cç", e: "eéèêë", i: "iîï", o: "oôö", u: "uùûü", y: "yÿ" };
 function nameRegex(name) {
   return [...name.normalize("NFD").replace(/[\u0300-\u036f]/g, "")].map(ch => {
@@ -1673,40 +1673,52 @@ function pnjProfile(row) {
            desaccord: detail.endsWith("!"), nature: [...nature].map(c => PNJ_NATURE[c]).filter(Boolean).join(" / "),
            taille: +taille || 100, age: { a: "âgé", j: "jeune" }[age] || null };
 }
-async function webLookupNpc(rawName, text) {
+// Répliques d'un PNJ sur DofusDB (deux requêtes), gardées en mémoire : une promesse par PNJ, lancée
+// dès que son nom est lu, pendant que le texte de la bulle est encore en lecture (gain : ~0,3 à 0,5 s).
+const webMsgCache = new Map();
+function npcMessages(nom) {
+  if (!webMsgCache.has(nom)) webMsgCache.set(nom, (async () => {
+    const q = new URLSearchParams({ "name.fr": nom, "$limit": "20" });
+    for (const f of ["id", "dialogMessages"]) q.append("$select[]", f);
+    const d = await (await fetch("https://api.dofusdb.fr/npcs?" + q, { signal: AbortSignal.timeout(3000) })).json();
+    const found = d.data && d.data.length ? d.data : null;
+    if (!found) return [];
+    const ids = [...new Set(found.flatMap(n => (n.dialogMessages || []).map(m => m && m[0]).filter(Number.isFinite)))].slice(0, 50);
+    if (!ids.length) return [];
+    const q2 = new URLSearchParams({ "$limit": "50" });
+    for (const i of ids) q2.append("id[$in][]", i);
+    return (await (await fetch("https://api.dofusdb.fr/npc-messages?" + q2, { signal: AbortSignal.timeout(3000) })).json()).data || [];
+  })().catch(e => { webMsgCache.delete(nom); throw e; }));
+  return webMsgCache.get(nom);
+}
+async function webNpcOf(rawName) {
   const name = rawName ? canonName(rawName) || rawName : "";
   if (!name) return null;
   await pnjLoad;
   const row = pnjFind(name) || (name !== rawName ? pnjFind(rawName) : null);
-  const pnj = row ? pnjProfile(row) : null;
+  return row ? pnjProfile(row) : null;
+}
+// Lancée dès que le nom est lu : prépare les répliques du PNJ (sans attendre).
+function prefetchNpc(rawName) {
+  if (serverUp) return;
+  webNpcOf(rawName).then(pnj => { if (pnj) npcMessages(pnj.nom).catch(() => {}); }).catch(() => {});
+}
+async function webLookupNpc(rawName, text) {
+  const pnj = await webNpcOf(rawName);
   if (!pnj) return null;
   // Texte exact de la réplique : demandé à DofusDB quand la connexion est là (corrige l'OCR) ;
   // sinon, ou s'il ne répond pas, on lit le texte de l'OCR.
   try {
-    let found = webNpcCache.get(pnj.nom);
-    if (found === undefined) {
-      const q = new URLSearchParams({ "name.fr": pnj.nom, "$limit": "20" });
-      for (const f of ["id", "dialogMessages"]) q.append("$select[]", f);
-      const d = await (await fetch("https://api.dofusdb.fr/npcs?" + q, { signal: AbortSignal.timeout(3000) })).json();
-      found = d.data && d.data.length ? d.data : null;
-      webNpcCache.set(pnj.nom, found);
-    }
-    if (!found) return { pnj, message: null };
+    const msgs = text ? await npcMessages(pnj.nom) : [];
     let message = null;
-    const ids = [...new Set(found.flatMap(n => (n.dialogMessages || []).map(m => m && m[0]).filter(Number.isFinite)))].slice(0, 50);
-    if (ids.length && text) {
-      const q = new URLSearchParams({ "$limit": "50" });
-      for (const i of ids) q.append("id[$in][]", i);
-      const msgs = (await (await fetch("https://api.dofusdb.fr/npc-messages?" + q, { signal: AbortSignal.timeout(3000) })).json()).data || [];
-      const a = normalize(text);
-      let best = "", score = 0;
-      for (const m of msgs) {
-        const t = (m.message?.fr || "").replace(/<[^>]+>/g, "").trim(), b = normalize(t);
-        const sc = 1 - lev(a, b) / Math.max(a.length, b.length, 1);
-        if (sc > score) { score = sc; best = t; }
-      }
-      if (best && score >= 0.6) message = { texte: fillPlayer(best, text) };
+    const a = normalize(text);
+    let best = "", score = 0;
+    for (const m of msgs) {
+      const t = (m.message?.fr || "").replace(/<[^>]+>/g, "").trim(), b = normalize(t);
+      const sc = 1 - lev(a, b) / Math.max(a.length, b.length, 1);
+      if (sc > score) { score = sc; best = t; }
     }
+    if (best && score >= 0.6) message = { texte: fillPlayer(best, text) };
     return { pnj, message };
   } catch (e) { return { pnj, message: null }; }
 }

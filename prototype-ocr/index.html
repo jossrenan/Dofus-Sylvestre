@@ -525,14 +525,15 @@ function prepare(img, rect = sel) {
 // Lecture des bulles : tesseract.js et le français, hébergés avec la page (lib/tess/), rien chargé ailleurs.
 const TESS_OPTS = { workerPath: new URL("lib/tess/worker.min.js", location.href).href,
   corePath: new URL("lib/tess/", location.href).href, langPath: new URL("lib/tess/", location.href).href };
+// Le moteur est créé une seule fois, même s'il est demandé deux fois en même temps (préchauffe + 1re bulle).
 async function getWorker() {
   if (!worker) {
     setStatus("Chargement du moteur OCR et du modèle français (une fois)…");
-    worker = await Tesseract.createWorker("fra", 1, { ...TESS_OPTS,
+    worker = Tesseract.createWorker("fra", 1, { ...TESS_OPTS,
       logger: m => { if (m.status === "recognizing text") setStatus(`Lecture : ${Math.round(m.progress * 100)} %`); }
     });
   }
-  return worker;
+  try { return await worker; } catch (e) { worker = null; throw e; }
 }
 
 $("file").addEventListener("change", async e => {
@@ -806,17 +807,24 @@ function nameMask(pix, W, r) {
 // Moteur OCR à part pour les noms : réglé sur « une seule ligne ».
 let nameWorker = null;
 async function getNameWorker() {
-  if (!nameWorker) {
-    nameWorker = await Tesseract.createWorker("fra", 1, TESS_OPTS);
-    await nameWorker.setParameters({ tessedit_pageseg_mode: "7" });
-  }
-  return nameWorker;
+  if (!nameWorker) nameWorker = Tesseract.createWorker("fra", 1, TESS_OPTS)
+    .then(w => w.setParameters({ tessedit_pageseg_mode: "7" }).then(() => w));
+  try { return await nameWorker; } catch (e) { nameWorker = null; throw e; }
+}
+// Préchauffe des deux moteurs au lancement de la surveillance : leur création et leur première lecture
+// coûtaient ~0,5 s à la première bulle de la session (mesuré : 440 ms + 110 ms).
+function warmOcr() {
+  const c = document.createElement("canvas"); c.width = 240; c.height = 40;
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, 240, 40);
+  g.fillStyle = "#000"; g.font = "22px serif"; g.fillText("Bonjour aventurier", 8, 28);
+  getWorker().then(w => w.recognize(c)).catch(() => {});
+  getNameWorker().then(w => w.recognize(c)).catch(() => {});
 }
 
 // Lit le nom du PNJ au-dessus de la bulle ; "" s'il n'y en a pas ou s'il est illisible.
-async function readNpcName(frame, z) {
+async function readNpcName(frame, z, pix = null) {
   const W = frame.width, H = frame.height;
-  const pix = frame.getContext("2d").getImageData(0, 0, W, H).data;
+  pix = pix || frame.getContext("2d").getImageData(0, 0, W, H).data;
   const r = locateNameBanner(pix, W, H, z);
   if (!r || r.w < 10 || r.h < 6) return "";
   const k = 3, src = document.createElement("canvas");
@@ -858,6 +866,7 @@ async function startWatch() {
   const src = "setInterval(() => postMessage(0), 80);";    // ~12 regards par seconde : un regard coûte peu (image réduite)
   timer = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
   timer.onmessage = tick;
+  warmOcr();
   setStatus("Surveillance active : je cherche la bulle de dialogue.");
 }
 
@@ -942,7 +951,7 @@ async function tick() {
       w: (z.w * 0.94) / frame.width, h: (z.h * 0.75) / frame.height
     };
     // Texte et nom du PNJ sont lus en même temps (deux moteurs OCR séparés).
-    const namePromise = $("perNpc").checked ? readNpcName(frame, z).catch(() => "") : Promise.resolve("");
+    const namePromise = $("perNpc").checked ? readNpcName(frame, z, fpix).catch(() => "") : Promise.resolve("");
     namePromise.then(prefetchNpc);   // répliques du PNJ demandées à DofusDB pendant la lecture du texte
     const { data } = await w.recognize(prepare(frame, rect));
     const chronoTexte = performance.now();
@@ -1219,18 +1228,40 @@ function forSpeech(t) {
 // la suite est préparée pendant la lecture du début.
 // La voix ne démarre qu'une fois la première phrase calculée (temps à peu près proportionnel à sa
 // longueur : ~0,75 s pour 20 caractères, ~1,5 s pour 45). La première phrase est donc coupée court :
-// à une virgule entre 12 et 55 caractères, sinon juste avant un petit mot de liaison (et, mais, qui…).
+// à une virgule entre 20 et 55 caractères (plus court, la suite n'est pas toujours prête à temps), sinon juste avant un petit mot de liaison (et, mais, qui…).
 // Le reste, s'il est long, est recoupé à une virgule pour être prêt avant la fin du premier morceau.
 const LIAISON = "et|mais|ou|car|donc|puis|qui|que|qu'|dont|où|quand|lorsque|parce|pour|avec|sans|dans|sur|sous|depuis|avant|après|alors|comme|si|à|au|aux|vers|chez|contre";   // pas « de » : « les valeurs | de Bonta » couperait un nom
 function quickStart(item) {
   const t = item.text;
   if (t.length <= 45) return [item];
-  const m = /^(.{12,55}?[,;:—])\s+(\S.*)$/su.exec(t) ||
+  const m = /^(.{20,55}?[,;:—])\s+(\S.*)$/su.exec(t) ||
             new RegExp(`^(.{18,45}?)\\s+(?=(?:${LIAISON})[\\s'’])(\\S.*)$`, "su").exec(t);
   if (!m) return [item];
-  const out = [{ ...item, text: m[1] }];
+  const k = /[,;:—]$/.test(m[1]) ? "v" : "l";         // coupure à une virgule, ou sans ponctuation (mot de liaison)
+  const out = [{ ...item, text: m[1], coupeFin: k }];
   const r = m[2], m2 = r.length > 90 && /^(.{20,90}?[,;:—])\s+(\S.*)$/su.exec(r);
-  return m2 ? out.concat({ ...item, text: m2[1] }, { ...item, text: m2[2] }) : out.concat({ ...item, text: r });
+  return m2 ? out.concat({ ...item, text: m2[1], coupeDebut: k, coupeFin: "v" }, { ...item, text: m2[2], coupeDebut: "v" })
+            : out.concat({ ...item, text: r, coupeDebut: k });
+}
+// Aux coupures d'une même phrase, les bords muets des deux morceaux (~0,2 s chacun, mesuré) s'additionnaient
+// en un blanc de ~0,5 s. On n'y garde que la pause d'une virgule dans une phrase entière (~0,25 s au total)
+// ou presque rien quand la coupure n'a pas de ponctuation. [fin du morceau, début du suivant] en ms.
+const BORDS = { v: [150, 60], l: [50, 20] };
+function rognerBords(pcm, sr, debutMs, finMs) {
+  const win = Math.round(sr * 0.01), n = Math.floor(pcm.length / win);
+  if (n < 3) return pcm;
+  const e = new Float32Array(n); let mx = 0;
+  for (let i = 0; i < n; i++) { let q = 0; for (let j = i * win; j < (i + 1) * win; j++) q += pcm[j] * pcm[j]; e[i] = Math.sqrt(q / win); if (e[i] > mx) mx = e[i]; }
+  let a = 0, b = n - 1; const seuil = mx * 0.03;
+  while (a < n && e[a] <= seuil) a++;
+  while (b > a && e[b] <= seuil) b--;
+  if (a >= b) return pcm;
+  const from = debutMs == null ? 0 : Math.max(0, a * win - Math.round(sr * debutMs / 1000));
+  const to = finMs == null ? pcm.length : Math.min(pcm.length, (b + 1) * win + Math.round(sr * finMs / 1000));
+  const out = pcm.slice(from, to), f = Math.min(Math.round(sr * 0.01), out.length >> 2);
+  if (finMs != null) for (let i = 0; i < f; i++) out[out.length - 1 - i] *= i / f;   // fondu de 10 ms : pas de clic
+  if (debutMs != null) for (let i = 0; i < f; i++) out[i] *= i / f;
+  return out;
 }
 
 // Une bulle = un dialogue : chaque phrase sait sa place (n sur of) et la part du texte déjà lue avant elle,
@@ -1604,7 +1635,7 @@ function pcmToWav(pcm, sr) {
   for (let i = 0; i < pcm.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 32767, true);
   return new Blob([b], { type: "audio/wav" });
 }
-async function synthWeb(text, voice) {
+async function synthWeb(text, voice, item = null) {
   if (!webReady) await enableWeb();
   if (!WEB_VOICES[voice]) voice = "groupe-fr-32";
   const [key, spk] = webModelOf(voice), r = webBase(voice)[1];
@@ -1617,7 +1648,10 @@ async function synthWeb(text, voice) {
   };
   if (c.num_speakers > 1) feeds.sid = new ort.Tensor("int64", BigInt64Array.from([BigInt(c.speaker_id_map[spk] ?? 0)]));
   const out = await session.run(feeds);
-  return pcmToWav((window.resserrer || (x => x))(out.output.data, c.audio.sample_rate), Math.round(c.audio.sample_rate * r));
+  let pcm = (window.resserrer || (x => x))(out.output.data, c.audio.sample_rate);
+  if (item && (item.coupeDebut || item.coupeFin))
+    pcm = rognerBords(pcm, c.audio.sample_rate, item.coupeDebut && BORDS[item.coupeDebut][1], item.coupeFin && BORDS[item.coupeFin][0]);
+  return pcmToWav(pcm, Math.round(c.audio.sample_rate * r));
 }
 // Active les voix dans le navigateur : bibliothèques, puis le modèle (barre de progression).
 function webProgress(t, pct) {
@@ -1633,6 +1667,9 @@ async function enableWeb() {
     await loadScript(WEB_PHON + ".js");
     ort.env.wasm.wasmPaths = WEB_ORT;
     ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
+    // Calcul des voix dans un fil à part : sinon il bloque la page pendant 0,3 à 3 s par phrase, ce qui
+    // retardait le départ du son (mesuré : son prêt à 0,28 s, entendu à 1,4 s) et le repérage des bulles.
+    ort.env.wasm.proxy = true;
     const keys = Object.keys(WEB_MODELS);
     for (let i = 0; i < keys.length; i++) {
       const path = WEB_MODELS[keys[i]];
@@ -1817,6 +1854,18 @@ let currentAudio = null;
 // Page en ligne (Netlify) : on n'interroge pas le serveur local (le navigateur demanderait
 // l'accès au réseau local, et le serveur refuse cette origine) ; voix dans le navigateur seulement.
 const HOSTED = !["localhost", "127.0.0.1", ""].includes(location.hostname);
+// Voix calculées sur plusieurs cœurs (~2,3 fois plus vite, mesuré) : la page doit être « isolée », ce que
+// règle le service worker du site (sw.js). À la première visite, la page n'est pas encore passée par lui :
+// dès qu'il est en place, elle se recharge une seule fois, si rien n'est en cours (sinon : à la visite suivante).
+if (HOSTED && "serviceWorker" in navigator && !self.crossOriginIsolated) {
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    try {
+      if (sessionStorage.getItem("isolationRecharge") || stream || speaking || queue.length || webAbort) return;
+      sessionStorage.setItem("isolationRecharge", "1");
+    } catch (e) { return; }
+    location.reload();
+  });
+}
 async function checkPocket() {
   if (HOSTED) { serverUp = false; serverVoices = null; refreshVoices(); engineStatus(); return; }
   try {
@@ -1899,15 +1948,15 @@ function pocketAudio(item) {
   if (!item.audio) {
     const nv = $("pocketNarr").value, voice = item.voice || (item.narr ? (nv === "browser" && $("engine").value === "web" ? "groupe-fr-32" : nv)
       : (npcVoice(item.speaker, "local") || $("pocketVoice").value || "estelle"));
-    item.audio = synthAny(item.text, voice);
+    item.audio = synthAny(item.text, voice, item);
     item.audio.catch(() => {});  // l'erreur est traitée au moment de la lecture
   }
   return item.audio;
 }
 
 // Une phrase en audio : Piper dans le navigateur, ou serveur local.
-function synthAny(text, voice) {
-  if ($("engine").value === "web") return synthWeb(text, voice);
+function synthAny(text, voice, item = null) {
+  if ($("engine").value === "web") return synthWeb(text, voice, item);
   return fetch(POCKET + "/tts", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, voice })
   }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.blob(); });

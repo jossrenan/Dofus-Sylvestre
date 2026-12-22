@@ -46,6 +46,7 @@
     if (!loading) loading = (async () => {
       await script(ORT + "ort.wasm.min.js"); await script(PHON + ".js"); if (!window.prononcer) await script(DICO);
       ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = 1;
+      ort.env.wasm.proxy = true;   // calcul dans un fil à part : la page ne se fige plus pendant chaque phrase
       config = JSON.parse(new TextDecoder().decode(await bytes(BASE + ".onnx.json", null, signal)));
       session = await ort.InferenceSession.create(await bytes(BASE + ".onnx", onProgress, signal), { executionProviders: ["wasm"] });
     })();

@@ -25,12 +25,23 @@ Reprendre l'entraînement depuis le modèle v1 (époque 61), pas repartir de zé
 Garde-fou : si, après ~30 époques sur le nouveau corpus, le banc d'écoute ne progresse pas sur les sons visés,
 repartir de siwis avec tout le nouveau corpus (même nombre de places, mêmes numéros).
 
-## Que des voix françaises
+## Remplacer Charles et Estelle (décidé le 23/12/2026)
 
-Remplacer Charles (anglophone, léger accent) par une voix CML française de la liste déjà mesurée
-(fr-30 0,967, fr-07, fr-08, fr-19, fr-24, fr-28, fr-15), en gardant son numéro de place et son sexe (homme) :
-la voix de ce numéro change, les PNJ qui l'avaient changent de voix, rien d'autre.
-Vérifier aussi que Javert et Estelle sont bien des voix françaises natives (sinon même traitement).
+Deux places du modèle v1 sont remplacées, en gardant leur numéro et leur sexe : la page ne change pas, seuls les
+PNJ qui avaient ces voix en changent.
+
+- **Charles** (homme, anglophone VCTK, léger accent) → **fr-07** : lecteur français CML, adulte, clarté 0,967,
+  qualité estimée 3,31, sexe sûr (1,0). Autre choix : **fr-19** (homme âgé, 0,967), utile pour varier les âges
+  (les 5 autres hommes sont tous adultes), mais qualité estimée plus basse (2,48).
+- **Estelle** (femme, voix Kyutai, la moins claire du modèle : écartée de la page, d'où « 11 voix ») → **fr-08** :
+  lectrice française CML, jeune, clarté 0,967, qualité 3,18. Son sexe est estimé avec moins de certitude (0,77) :
+  l'écouter avant de lancer. Autres choix : **fr-06** (femme adulte, 0,937, 2,87) ou **fr-04** (femme jeune, 0,946).
+- Avant la génération : écouter les candidates et candidats (Pocket TTS) et confirmer à l'oreille.
+- Équilibre après remplacement : 6 hommes, 6 femmes, 12 voix utilisables, toutes françaises natives
+  (Javert compris : don de voix Kyutai en français).
+- Fichier du modèle inchangé (~77 Mo, 16 places dont 12 utilisées).
+
+Sources des chiffres : tts-server/voix_auto.json (clarté mesurée par transcription, sexe et âge estimés).
 
 ## Le nouveau corpus (le cœur du travail)
 

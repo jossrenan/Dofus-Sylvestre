@@ -121,7 +121,7 @@ Pas fait ici :
    - réutiliser les enregistrements v1 contrôlés quand le texte est le même (~200 lignes par voix, 1/6 du travail) ;
    - arrêter une voix quand elle a 90 min gardées (silences retirés) : la réserve compense les rejets, sinon Estelle
      tomberait sous l'heure ;
-   - remplacer Charles par une voix CML française au même numéro (plan).
+   - remplacer Charles par fr-07 et Estelle par fr-08, aux mêmes numéros (docs/plan-voix-v2.md, à confirmer à l'oreille).
    Environ 2 000 phrases par voix : ~7 h par voix sur 3 processus, 3 à 4 jours pour 12 voix.
 3. **Entraînement** : reprise du modèle v1 (époque 61), ~40-60 époques, lots de 6.
 4. **Mesure** : banc d'écoute + nr5/nr6/nr7 sur le nouveau modèle, voix par voix ; remplacer v1 seulement si c'est

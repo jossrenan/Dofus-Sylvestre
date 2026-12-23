@@ -184,6 +184,28 @@ a{text-underline-offset:.18em}
 [hidden]{display:none!important}   /* les boutons ont un display propre : sans ça, « hidden » ne les cache pas */
 #demoNow{margin:.2em 0 0}.tech{color:var(--mute);font-size:.93em}
 code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,monospace}
+/* Signalements (relais des retours) : deux petites fenêtres de dialogue, cibles de 44 px. */
+dialog.signal{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:linear-gradient(180deg,#1e2734,#171e29);color:var(--ink);border:1.5px solid #dcb75f;border-radius:16px;padding:clamp(16px,2.2vw,24px);box-shadow:var(--ombre)}
+dialog.signal::backdrop{background:#000a}
+dialog.signal h2{font-size:24px;margin:0 0 .5em}
+dialog.signal fieldset{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:4px 12px 8px}
+dialog.signal legend{padding:0 6px;color:var(--gold2);font-weight:600}
+.choix-rep label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer}
+.choix-rep input{flex:none;width:18px;height:18px;margin-top:4px;accent-color:var(--gold)}
+dialog.signal .champ{display:grid;gap:4px;margin:0 0 12px}
+dialog.signal .champ input{width:100%;min-height:44px}
+dialog.signal textarea{min-height:88px}
+dialog.signal input[type=number]{font:16px var(--sans);color:var(--ink);background:#0f141b;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+dialog.signal .pos{display:flex;gap:12px}dialog.signal .pos .champ{width:8em;margin:0}
+dialog.signal label.opt{min-height:44px}
+dialog.signal .apercu{display:block;max-width:100%;max-height:220px;border:1px solid var(--line);border-radius:10px;margin-top:6px}
+dialog.signal .avert{color:var(--gold2);margin:.4em 0 0}
+dialog.signal .detail{margin:0 0 12px;padding:8px 12px;border-left:3px solid var(--line);overflow-wrap:anywhere}
+dialog.signal .detail b{color:var(--gold2);font-weight:600}
+dialog.signal [aria-invalid=true]{border-color:#e07a5f}
+dialog.signal .res:empty{display:none}
+dialog.signal .res{font-weight:600;color:var(--gold2)}
+.pot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}   /* pot de miel : invisible, jamais rempli par un humain */
 </style>
 </head>
 <body>
@@ -204,6 +226,7 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
     <div class="acts row">
       <button id="watch" type="button" class="solid">Surveiller la fenêtre Dofus</button>
       <button id="missed" type="button" hidden title="Enregistre l'image du jeu sur ton ordinateur, pour améliorer le repérage des bulles">Bulle non repérée ?</button>
+      <button id="missedSend" type="button" hidden>Envoyer le signalement</button>
     </div>
     <div id="noVoix" class="choix-voix" hidden>
       <p>Les voix du site ne sont pas encore téléchargées.</p>
@@ -223,12 +246,47 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
       <button id="skip" type="button">Passer la phrase</button>
       <button id="stopVoice" type="button">Vider la file</button>
       <button id="copyLast" type="button" title="Copie les 3 dernières répliques lues, leur PNJ et le texte envoyé à la voix : à m'envoyer si une prononciation sonne mal">Copier les répliques</button>
+      <button id="signal" type="button" hidden title="M'envoie une réplique mal prononcée">Signaler</button>
       <button id="overlayOn" type="button" title="Petite fenêtre toujours au premier plan, à poser sur le jeu (Chrome, Edge, Brave ou Opera sur ordinateur)">Fenêtre flottante</button>
     </div>
     <p id="queueInfo" class="stats" aria-live="polite"></p>
     <label class="opt vitesse">Vitesse de lecture <input type="range" id="rate" min="0.7" max="1.5" step="0.05" value="1"></label>
     <p class="req">Sur ordinateur. Garde cet onglet ouvert et la fenêtre de Dofus visible (non réduite).</p>
   </div>
+  <dialog id="dlgRep" class="signal" aria-labelledby="dlgRepTitre">
+    <form id="formRep" novalidate>
+      <h2 id="dlgRepTitre">Signaler une prononciation</h2>
+      <fieldset class="choix-rep"><legend>Quelle réplique ?</legend><div id="repChoix"></div></fieldset>
+      <div id="repDetail" class="detail stats"></div>
+      <label class="champ">Mot mal prononcé (facultatif) <input type="text" id="repMot" maxlength="80" autocomplete="off"></label>
+      <label class="champ">Commentaire (facultatif) <textarea id="repCom" maxlength="500"></textarea></label>
+      <div class="pot" aria-hidden="true"><label>Ne pas remplir <input type="text" id="repPiege" tabindex="-1" autocomplete="off"></label></div>
+      <p class="stats">Envoyé tel qu'affiché ci-dessus (la réplique peut contenir ton pseudo), dans un dépôt privé que je suis seul à lire.</p>
+      <p id="repRes" class="res" role="status" aria-live="polite"></p>
+      <div class="row"><button type="submit" class="solid" id="repEnv">Envoyer</button><button type="button" id="repAnn">Annuler</button></div>
+    </form>
+  </dialog>
+  <dialog id="dlgBul" class="signal" aria-labelledby="dlgBulTitre">
+    <form id="formBul" novalidate>
+      <h2 id="dlgBulTitre">Signaler une bulle non repérée</h2>
+      <label class="champ">Nom du PNJ <input type="text" id="bulPnj" maxlength="80" autocomplete="off"></label>
+      <fieldset><legend>Position sur la carte (facultatif)</legend>
+        <div class="pos"><label class="champ">X <input type="number" id="bulX" min="-200" max="200" step="1"></label>
+          <label class="champ">Y <input type="number" id="bulY" min="-200" max="200" step="1"></label></div>
+      </fieldset>
+      <label class="champ">Commentaire (facultatif) <textarea id="bulCom" maxlength="500"></textarea></label>
+      <label class="opt"><input type="checkbox" id="bulImg"> Joindre l'image du jeu</label>
+      <div id="bulApercu" hidden>
+        <p class="avert">L'image peut montrer ton pseudo et le chat (je suis seul à la voir).</p>
+        <img id="bulImgVue" class="apercu" alt="Image du jeu qui sera jointe">
+        <p id="bulImgTaille" class="stats"></p>
+      </div>
+      <div class="pot" aria-hidden="true"><label>Ne pas remplir <input type="text" id="bulPiege" tabindex="-1" autocomplete="off"></label></div>
+      <p class="stats">Envoyé dans un dépôt privé que je suis seul à lire.</p>
+      <p id="bulRes" class="res" role="status" aria-live="polite"></p>
+      <div class="row"><button type="submit" class="solid" id="bulEnv">Envoyer</button><button type="button" id="bulAnn">Annuler</button></div>
+    </form>
+  </dialog>
 </div></section>
 
 <div class="annexes"><div class="wrap">
@@ -245,7 +303,7 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
   <details><summary>La page touche-t-elle au jeu ?</summary>
     <p>Non. Elle regarde seulement l'image de la fenêtre que tu partages, comme un partage d'écran en visio. Elle ne modifie ni le jeu ni ses fichiers et ne lui envoie rien.</p></details>
   <details><summary>Pourquoi partager la fenêtre de Dofus ?</summary>
-    <p>C'est ce qui permet à la page de voir les bulles de dialogue. Elle ne voit que cette fenêtre, jamais ton écran entier, et l'image est lue sur ton ordinateur. Rien n'est envoyé sur Internet tant que tu ne lances pas la surveillance ; ensuite, seul le nom du PNJ est envoyé à DofusDB, pour retrouver le texte exact de la réplique.</p></details>
+    <p>C'est ce qui permet à la page de voir les bulles de dialogue. Elle ne voit que cette fenêtre, jamais ton écran entier, et l'image est lue sur ton ordinateur. Rien n'est envoyé sur Internet tant que tu ne lances pas la surveillance ; ensuite, seul le nom du PNJ est envoyé à DofusDB, pour retrouver le texte exact de la réplique<span class="siEnvoi" hidden> (plus ce que tu m'envoies toi-même avec « Signaler »)</span>.</p></details>
   <details><summary>Quel navigateur utiliser ?</summary>
     <p>Un navigateur récent sur ordinateur : Chrome, Edge, Brave, Opera ou Firefox. La « Fenêtre flottante » n'existe que sur Chrome, Edge, Brave et Opera.</p></details>
   <details><summary>Que faut-il laisser ouvert pendant que je joue ?</summary>
@@ -259,22 +317,23 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
   <details><summary>Et sans télécharger les voix ?</summary>
     <p>« Écouter un exemple » utilise les voix de ton ordinateur, juste pour se faire une idée. Pour jouer, télécharge les voix du site : elles sont bien plus naturelles, et une fois téléchargées, la page n'utilise plus qu'elles.</p></details>
   <details><summary>Ça ne marche pas ? Une bulle n'est pas lue ?</summary>
-    <p>Écris-moi en jeu : <b>/w Jojotora</b> (serveur Draconiros). Dis ce qui se passe (navigateur, message affiché en haut de la page) ; pour une bulle non lue, le bouton « Bulle non repérée ? » enregistre l'image sur ton ordinateur, tu pourras me la montrer. Pour un mot mal prononcé, clique sur « Copier les répliques » (ou « Copier » dans la fenêtre flottante) : les 3 dernières répliques lues sont copiées, la plus récente en bas. Colle-moi le texte et dis-moi laquelle et quel mot.</p></details>
+    <p>Écris-moi en jeu : <b>/w Jojotora</b> (serveur Draconiros). Dis ce qui se passe (navigateur, message affiché en haut de la page) ; pour une bulle non lue, le bouton « Bulle non repérée ? » enregistre l'image sur ton ordinateur, tu pourras me la montrer. Pour un mot mal prononcé, clique sur « Copier les répliques » (ou « Copier » dans la fenêtre flottante) : les 3 dernières répliques lues sont copiées, la plus récente en bas. Colle-moi le texte et dis-moi laquelle et quel mot.<span id="faqSignal" class="siEnvoi" hidden> Tu peux aussi me les envoyer avec « Signaler » ou « Envoyer le signalement » : ça arrive dans un dépôt privé que je suis seul à lire (l'image du jeu seulement si tu coches la case).</span></p></details>
   <details><summary>D'où viennent les voix ?</summary>
     <p>Elles ont été entraînées pour ce site, à partir d'enregistrements de voix sous licence libre (lecteurs français de livres audio, dons de voix, voix de recherche). Aucune voix réelle n'a été copiée sans accord. Détails et crédits dans « Sécurité » (jeux de données CML-TTS, Kyutai et VCTK).</p></details>
 </div>
 
 <section class="sub" aria-labelledby="h-confiance" id="securite">
   <h3 id="h-confiance">Sécurité</h3>
-  <p class="intro"><b>En clair :</b> la page ne met aucun programme sur ton ordinateur, elle ne télécharge que des fichiers de voix, et elle ne regarde que la fenêtre que tu partages. Aucun programme installé, chaque fichier de voix vérifié, l'image du jeu lue sur ton PC : seul le nom du PNJ part vers DofusDB pour retrouver la réplique exacte.</p>
+  <p class="intro"><b>En clair :</b> la page ne met aucun programme sur ton ordinateur, elle ne télécharge que des fichiers de voix, et elle ne regarde que la fenêtre que tu partages. Aucun programme installé, chaque fichier de voix vérifié, l'image du jeu lue sur ton PC : seul le nom du PNJ part vers DofusDB pour retrouver la réplique exacte<span class="siEnvoi" hidden>, plus ce que tu m'envoies toi-même avec « Signaler »</span>.</p>
   <details class="tools">
     <summary>Voir le détail des garanties</summary>
   <ul class="facts garanties">
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><b>Aucun programme n'est installé.</b> Seuls des fichiers de voix sont téléchargés : ce sont des tableaux de nombres, pas des programmes. Ils sont utilisés dans cet onglet, dans une zone protégée du navigateur : la page ne peut ni lire tes fichiers ni voir tes autres fenêtres. <span class="tech">Détail technique : fichiers .onnx lus par onnxruntime-web, une bibliothèque de Microsoft sous licence MIT.</span></li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><b>Chaque fichier est vérifié.</b> Après le téléchargement, la page calcule son empreinte (une sorte de code-barres unique du fichier, appelée SHA-256) et la compare à celle publiée ci-dessous. Si elle diffère, le fichier est rejeté. Les fichiers et leurs empreintes sont publics, dans le dépôt GitHub du projet.</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Tes images restent chez toi.</b> La fenêtre Dofus est lue sur ton ordinateur. Seul le nom du PNJ est envoyé à DofusDB (base de données publique du jeu) pour retrouver le texte exact de la réplique. Pour le vérifier, si tu es curieux : les outils du navigateur (touche F12, onglet « Réseau ») listent tout ce qui est envoyé.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Tes images restent chez toi.</b> La fenêtre Dofus est lue sur ton ordinateur. Seul le nom du PNJ est envoyé à DofusDB (base de données publique du jeu) pour retrouver le texte exact de la réplique<span class="siEnvoi" hidden> ; l'image ne part que si tu la joins toi-même à un signalement</span>. Pour le vérifier, si tu es curieux : les outils du navigateur (touche F12, onglet « Réseau ») listent tout ce qui est envoyé.</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg><b>Tu gardes la main.</b> Rien n'est téléchargé avant ton clic. Le bouton « Supprimer les voix téléchargées » efface tout du navigateur.</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19h16M7 15V9M12 15V5M17 15v-3"/></svg><b>Un seul compteur.</b> Quand un téléchargement des voix se termine, la page ajoute 1 à un compteur public (abacus.jasoncameron.dev), et le pied de page affiche le total quand tu le fais défiler jusqu'à lui. Ce service voit alors ton adresse IP, comme tout site visité ; il ne reçoit rien d'autre (ni image, ni texte, ni identifiant).</li>
+    <li id="garSignal" class="siEnvoi" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l11-10"/></svg><b>Tes signalements restent privés.</b> « Signaler » et « Envoyer le signalement » m'envoient ta remarque (réplique ou PNJ, position, mot, commentaire), et l'image du jeu seulement si tu coches la case. Elle arrive dans un dépôt privé que je suis seul à lire, par un petit relais (Cloudflare) qui ne garde ni ton adresse IP ni ton navigateur ; Cloudflare voit ton adresse IP, comme tout site visité.</li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><b>Le code est public.</b> Toute la page et la façon dont les voix ont été entraînées sont lisibles sur <a href="https://github.com/jossrenan/Dofus-Sylvestre" target="_blank" rel="noopener">GitHub</a>.</li>
   </ul>
   </details>
@@ -930,20 +989,25 @@ function stopWatch() {
   if (stream) stream.getTracks().forEach(t => t.stop());
   stream = null; lastSig = null; stableCount = 0;
   $("watch").textContent = "Surveiller la fenêtre Dofus"; $("missed").hidden = true; $("ctrlRow").hidden = true;
+  // Surveillance arrêtée : plus de signalement de bulle en attente (sauf s'il est en cours de saisie : voir « close »).
+  if (!$("dlgBul").open) { $("missedSend").hidden = true; imageRatee = imageJointe = null; }
   setStatus("Surveillance arrêtée."); updateQueueInfo();
 }
 
 // Bulle ratée : l'image de la fenêtre est enregistrée sur l'ordinateur (dossier Téléchargements),
-// rien n'est envoyé. Elle sert à corriger le repérage.
+// rien n'est envoyé. Elle sert à corriger le repérage. Avec le relais, « Envoyer le signalement » apparaît ensuite
+// (l'image n'est jointe que si le joueur coche la case).
+let imageRatee = null, imageJointe = null;   // image de la bulle ratée ; sa version réduite { url, octets, largeur, hauteur }
 $("missed").addEventListener("click", () => {
   const f = grabFrame(); if (!f) return;
+  if (ENVOI) { imageRatee = f; imageJointe = null; $("missedSend").hidden = false; }
   const d = new Date(), z = n => String(n).padStart(2, "0");
   f.toBlob(b => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(b);
     a.download = `bulle-non-reperee-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.png`;
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    setStatus("Image enregistrée dans tes téléchargements (rien n'a été envoyé). Surveillance active.");
+    setStatus("Image enregistrée dans tes téléchargements (rien n'a été envoyé)." + (ENVOI ? " Tu peux aussi « Envoyer le signalement »." : "") + " Surveillance active.");
   }, "image/png");
 });
 
@@ -1374,7 +1438,8 @@ function speakDialogue(text, force, speaker = null) {
     if (items.length) items.splice(0, 1, ...quickStart(items[0]));
     const nouv = asDialogue(items.map(it => ({ ...it, text: forSpeech(it.text), speaker })).filter(it => it.text));
     if (nouv.length && chronoEnCours) { nouv[0].chrono = chronoEnCours; chronoEnCours = null; }
-    if (nouv.length) dernieresRepliques.push({ bulle, pnj: speaker, lu: nouv.map(it => it.text).join(" ") }) > 3 && dernieresRepliques.shift();
+    // dlg : numéro du dialogue, pour retrouver la réplique en cours de lecture (« Signaler »)
+    if (nouv.length) dernieresRepliques.push({ bulle, pnj: speaker, lu: nouv.map(it => it.text).join(" "), dlg: nouv[0].dlg }) > 3 && dernieresRepliques.shift();
     queue.push(...nouv);
     speakNext();
   }
@@ -1982,6 +2047,10 @@ let currentAudio = null;
 // Page en ligne (Netlify) : on n'interroge pas le serveur local (le navigateur demanderait
 // l'accès au réseau local, et le serveur refuse cette origine) ; voix dans le navigateur seulement.
 const HOSTED = !["localhost", "127.0.0.1", ""].includes(location.hostname);
+// Relais des retours (« Signaler », « Envoyer le signalement ») : à remplir avec l'adresse du Worker (relais/LISEZ-MOI.md),
+// par exemple "https://retours-voix-pnj.xxx.workers.dev". Vide : les envois sont cachés et la page marche comme avant.
+const RELAIS = "";
+const ENVOI = HOSTED && RELAIS !== "";
 // Voix calculées sur plusieurs cœurs (~2,3 fois plus vite, mesuré) : la page doit être « isolée », ce que
 // règle le service worker du site (sw.js). À la première visite, la page n'est pas encore passée par lui :
 // dès qu'il est en place, elle se recharge une seule fois, si rien n'est en cours (sinon : à la visite suivante).
@@ -2258,6 +2327,179 @@ $("pause").addEventListener("click", togglePause);
 $("copyLast").addEventListener("click", e => copierReplique(window, e.currentTarget));
 $("overlayOn").addEventListener("click", openOverlay);
 
+// ---------- Signalements (relais des retours, relais/LISEZ-MOI.md) ----------
+// Une prononciation à corriger ou une bulle non repérée, envoyée sans compte : le relais (Cloudflare Worker)
+// l'ajoute à un fichier d'un dépôt GitHub privé, à part (jamais le dépôt public du site). Rien ne part sans clic sur « Envoyer », et l'image du jeu
+// seulement si la case est cochée. Sans relais (RELAIS vide, ou page en local) : tout reste caché.
+if (ENVOI) { $("signal").hidden = false; document.querySelectorAll(".siEnvoi").forEach(e => { e.hidden = false; }); }
+async function envoyerRelais(chemin, corps) {
+  try {
+    const r = await fetch(RELAIS.replace(/\/+$/, "") + chemin, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps),
+      credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store", signal: AbortSignal.timeout(30000)
+    });
+    const j = await r.json().catch(() => null);
+    if (j && j.ok) return "";
+    return (j && j.erreur) || `Envoi refusé (erreur ${r.status}). Réessaie plus tard.`;
+  } catch (e) {
+    return e && e.name === "TimeoutError" ? "Le relais ne répond pas : réessaie plus tard." : "Envoi impossible : vérifie ta connexion, puis réessaie.";
+  }
+}
+// La réplique que le joueur entend (il réagit à ce qu'il entend), sinon la dernière lue.
+function repliqueEnCours() {
+  const i = currentItem ? dernieresRepliques.findIndex(r => r.dlg === currentItem.dlg) : -1;
+  return i >= 0 ? i : dernieresRepliques.length - 1;
+}
+// Seule la réplique choisie part (pas les deux autres) ; « lu » : le texte vraiment envoyé à la voix.
+const pourEnvoi = r => ({ bulle: r.bulle.replace(/\s+/g, " ").trim().slice(0, 2000), pnj: r.pnj || "",
+  lu: (window.prononcer ? window.prononcer(r.lu) : r.lu).slice(0, 3000) });
+const court = t => { t = t.replace(/\s+/g, " ").trim(); return t.length > 140 ? t.slice(0, 139) + "…" : t; };
+// Fin d'envoi dans une fenêtre de dialogue : merci (le bouton Envoyer se grise, Annuler devient Fermer) ou l'erreur.
+function finEnvoi(res, env, ann, err) {
+  $(res).textContent = err || "Merci, c'est envoyé.";
+  $(env).disabled = !err;
+  if (!err) { $(ann).textContent = "Fermer"; $(ann).focus(); }
+}
+function preparerDialogue(res, env, ann) { $(res).textContent = ""; $(env).disabled = false; $(ann).textContent = "Annuler"; }
+
+// Prononciation : les 3 dernières répliques (la plus récente en haut), un mot et un commentaire facultatifs.
+let repChoisies = [];   // copie à l'ouverture : une nouvelle réplique pendant la saisie ne décale pas le choix
+function ouvrirSignalRep() {
+  if (!dernieresRepliques.length) { $("queueInfo").textContent = "Aucune réplique lue pour l'instant : rien à signaler."; return; }
+  repChoisies = dernieresRepliques.slice();
+  const sel = repliqueEnCours(), box = $("repChoix");
+  box.textContent = "";
+  for (let i = repChoisies.length - 1; i >= 0; i--) {
+    const r = repChoisies[i], lab = document.createElement("label"), inp = document.createElement("input"), txt = document.createElement("span");
+    inp.type = "radio"; inp.name = "rep"; inp.value = String(i); inp.checked = i === sel;
+    txt.textContent = `${r.pnj || "PNJ non reconnu"} : « ${court(r.bulle)} »`;
+    lab.append(inp, txt); box.append(lab);
+  }
+  montrerDetailRep();
+  $("repMot").value = $("repCom").value = $("repPiege").value = "";
+  preparerDialogue("repRes", "repEnv", "repAnn");
+  $("dlgRep").showModal();
+  box.querySelector("input:checked").focus();
+}
+// La réplique choisie, en entier et telle qu'elle partira (le joueur voit tout ce qui est envoyé).
+function montrerDetailRep() {
+  const coche = $("repChoix").querySelector("input:checked"), r = coche && repChoisies[Number(coche.value)], d = $("repDetail");
+  d.textContent = "";
+  if (!r) return;
+  const e = pourEnvoi(r);
+  for (const [cle, val] of [["PNJ", e.pnj || "—"], ["Bulle", e.bulle], ["Lu par la voix", e.lu || "—"]]) {
+    const l = document.createElement("div"), b = document.createElement("b");
+    b.textContent = cle + " : "; l.append(b, val); d.append(l);
+  }
+}
+$("repChoix").addEventListener("change", montrerDetailRep);
+$("signal").addEventListener("click", ouvrirSignalRep);
+$("repAnn").addEventListener("click", () => $("dlgRep").close());
+$("formRep").addEventListener("submit", async e => {
+  e.preventDefault();
+  const coche = $("repChoix").querySelector("input:checked"), r = coche && repChoisies[Number(coche.value)];
+  if (!r) { $("repRes").textContent = "Choisis une réplique."; return; }
+  $("repEnv").disabled = true; $("repRes").textContent = "Envoi…";
+  const err = await envoyerRelais("/replique", { repliques: [pourEnvoi(r)], choix: 0,
+    mot: $("repMot").value.trim(), commentaire: $("repCom").value.trim(), piege: $("repPiege").value });
+  finEnvoi("repRes", "repEnv", "repAnn", err);
+});
+
+// Fenêtre flottante : trop petite pour un formulaire, et la page ne peut pas passer devant le jeu toute seule.
+// Donc deux clics : « Signaler » retient la réplique en cours, « Envoyer ? » l'envoie (sans mot ni commentaire).
+// Un double clic ne vaut pas confirmation : le second clic n'est accepté qu'après 600 ms.
+const TITRE_SIGNAL_FENETRE = "M'envoie la réplique en cours (ou la dernière lue), dans un dépôt privé que je suis seul à lire : un clic, puis « Envoyer ? » pour confirmer";
+let signalFenetre = null, signalMinuteur = 0, signalArme = 0;
+async function signalerDepuisFenetre(b) {
+  const remettre = delai => { clearTimeout(signalMinuteur); signalMinuteur = setTimeout(() => {
+    b.textContent = "Signaler"; b.dataset.etat = ""; b.title = TITRE_SIGNAL_FENETRE;
+  }, delai); };
+  if (b.dataset.etat === "envoi") return;
+  if (b.dataset.etat !== "confirmer") {
+    if (!dernieresRepliques.length) { b.textContent = "Rien à signaler"; remettre(1500); return; }
+    signalFenetre = dernieresRepliques[repliqueEnCours()];
+    b.dataset.etat = "confirmer"; b.textContent = "Envoyer ?"; signalArme = Date.now();
+    b.title = `Envoyer « ${court(signalFenetre.bulle)} » ? (sinon, attends 5 secondes)`;
+    remettre(5000); return;
+  }
+  if (Date.now() - signalArme < 600) return;
+  clearTimeout(signalMinuteur);
+  b.dataset.etat = "envoi"; b.textContent = "Envoi…";
+  const err = await envoyerRelais("/replique", { repliques: [pourEnvoi(signalFenetre)], choix: 0, mot: "", commentaire: "", piege: "" });
+  b.textContent = err ? "Échec" : "Envoyé"; b.title = err || "Merci, c'est envoyé.";
+  $("queueInfo").textContent = err ? "Signalement non envoyé : " + err : "Signalement envoyé, merci.";
+  remettre(err ? 4000 : 2500);
+}
+
+// Bulle non repérée : PNJ, position, commentaire ; l'image du jeu seulement si la case est cochée, réduite avant
+// l'envoi (JPEG, 1280 px de large au plus, moins de 400 Ko) et montrée avant de partir.
+async function reduireImage(src) {
+  if (!src) return null;
+  let largeur = Math.min(1280, src.width);
+  for (let essai = 0; essai < 6 && largeur >= 200; essai++, largeur = Math.round(largeur * 0.75)) {
+    const hauteur = Math.round(src.height * largeur / src.width);
+    const c = document.createElement("canvas"); c.width = largeur; c.height = hauteur;
+    c.getContext("2d").drawImage(src, 0, 0, largeur, hauteur);
+    for (const q of [0.82, 0.7, 0.58]) {
+      const b = await new Promise(f => c.toBlob(f, "image/jpeg", q));
+      if (b && b.size <= 400 * 1024) {
+        const url = await new Promise(f => { const rd = new FileReader(); rd.onload = () => f(rd.result); rd.onerror = () => f(""); rd.readAsDataURL(b); });
+        return url ? { url, octets: b.size, largeur, hauteur } : null;
+      }
+    }
+  }
+  return null;
+}
+function ouvrirSignalBulle() {
+  for (const id of ["bulPnj", "bulX", "bulY", "bulCom", "bulPiege"]) $(id).value = "";
+  for (const id of ["bulX", "bulY"]) $(id).removeAttribute("aria-invalid");
+  $("bulImg").checked = false; $("bulApercu").hidden = true; $("bulImg").disabled = !imageRatee;
+  preparerDialogue("bulRes", "bulEnv", "bulAnn");
+  $("dlgBul").showModal();
+  $("bulPnj").focus();
+}
+$("missedSend").addEventListener("click", ouvrirSignalBulle);
+$("bulAnn").addEventListener("click", () => $("dlgBul").close());
+// Après un envoi réussi, « Envoyer le signalement » disparaît : le focus revient sur un bouton visible.
+$("dlgBul").addEventListener("close", () => {
+  if (!timer) { $("missedSend").hidden = true; imageRatee = imageJointe = null; }   // surveillance arrêtée entre-temps
+  if ($("missedSend").hidden) ($("missed").hidden ? $("watch") : $("missed")).focus();
+});
+// Pendant la réduction, « Envoyer » est grisé : l'image cochée part toujours avec le signalement.
+$("bulImg").addEventListener("change", async () => {
+  if (!$("bulImg").checked) { $("bulApercu").hidden = true; return; }
+  if (!imageJointe) {
+    $("bulEnv").disabled = true; $("bulRes").textContent = "Préparation de l'image…";
+    imageJointe = await reduireImage(imageRatee);
+    $("bulEnv").disabled = false; $("bulRes").textContent = "";
+  }
+  if (!imageJointe) { $("bulImg").checked = false; $("bulRes").textContent = "Image impossible à réduire : envoie sans elle."; return; }
+  if (!$("bulImg").checked) return;   // décochée pendant la réduction
+  $("bulImgVue").src = imageJointe.url;
+  $("bulImgTaille").textContent = `${imageJointe.largeur} × ${imageJointe.hauteur} px, ${Math.round(imageJointe.octets / 1024)} Ko.`;
+  $("bulApercu").hidden = false;
+});
+$("formBul").addEventListener("submit", async e => {
+  e.preventDefault();
+  const x = $("bulX").value.trim(), y = $("bulY").value.trim(), entier = v => /^-?\d{1,3}$/.test(v) && Math.abs(Number(v)) <= 200;
+  // Champ fautif marqué et focus dessus ; le message est lu par la ligne de résultat.
+  const refuser = (id, msg) => { $(id).setAttribute("aria-invalid", "true"); $(id).focus(); $("bulRes").textContent = msg; };
+  for (const id of ["bulX", "bulY"]) $(id).removeAttribute("aria-invalid");
+  if ((x === "") !== (y === "")) return refuser(x === "" ? "bulX" : "bulY", "Position : indique X et Y, ou laisse les deux vides.");
+  if (x && !entier(x)) return refuser("bulX", "Position : deux nombres entiers de -200 à 200.");
+  if (y && !entier(y)) return refuser("bulY", "Position : deux nombres entiers de -200 à 200.");
+  if ($("bulImg").checked && !imageJointe) { $("bulRes").textContent = "Image en préparation : réessaie dans un instant."; return; }
+  const corps = { pnj: $("bulPnj").value.trim(), position: x ? `${Number(x)},${Number(y)}` : "", commentaire: $("bulCom").value.trim(),
+    image: $("bulImg").checked && imageJointe ? imageJointe.url : "", piege: $("bulPiege").value };
+  if (!corps.pnj && !corps.position && !corps.commentaire && !corps.image) {
+    $("bulPnj").focus(); $("bulRes").textContent = "Indique au moins le PNJ, la position ou un commentaire."; return;
+  }
+  $("bulEnv").disabled = true; $("bulRes").textContent = "Envoi…";
+  const err = await envoyerRelais("/bulle", corps);
+  finEnvoi("bulRes", "bulEnv", "bulAnn", err);
+  if (!err) { $("missedSend").hidden = true; imageRatee = imageJointe = null; }
+});
+
 // ---------- Fenêtre flottante ----------
 // Petite fenêtre toujours au premier plan (Document Picture-in-Picture : Chrome, Edge, Brave et Opera ≥ 116 sur ordinateur ; absent de Firefox et de Safari),
 // à poser où l'on veut sur le jeu : qui parle, la phrase lue, la file, et les boutons Pause, Passer, Vider.
@@ -2281,16 +2523,18 @@ async function openOverlay() {
     $("queueInfo").textContent = "Fenêtre flottante : ce navigateur ne la permet pas (essaie Chrome, Edge, Brave ou Opera à jour, sur ordinateur).";
     return;
   }
-  try { overlay = await documentPictureInPicture.requestWindow({ width: 340, height: 160 }); }
+  try { overlay = await documentPictureInPicture.requestWindow({ width: ENVOI ? 400 : 340, height: 160 }); }
   catch (e) { $("queueInfo").textContent = "Fenêtre flottante refusée par le navigateur."; return; }
   const d = overlay.document;
   d.title = "Voix des PNJ";
   const st = d.createElement("style"); st.textContent = OVERLAY_CSS; d.head.append(st);
   d.body.innerHTML = `<header><span id="who">—</span><span id="state"></span></header><div id="bar"><i></i></div>
     <div id="txt" aria-live="polite"></div>
-    <footer><button id="p" type="button">Pause</button><button id="s" type="button">Passer</button><button id="c" type="button">Vider (0)</button><button id="k" type="button" title="Copier les 3 dernières répliques lues">Copier</button></footer>`;
+    <footer><button id="p" type="button">Pause</button><button id="s" type="button">Passer</button><button id="c" type="button">Vider (0)</button><button id="k" type="button" title="Copier les 3 dernières répliques lues">Copier</button>${ENVOI
+      ? '<button id="g" type="button">Signaler</button>' : ""}</footer>`;
   d.getElementById("p").onclick = togglePause;
   d.getElementById("k").onclick = e => copierReplique(overlay, e.currentTarget);
+  if (ENVOI) { const g = d.getElementById("g"); g.title = TITRE_SIGNAL_FENETRE; g.onclick = e => signalerDepuisFenetre(e.currentTarget); }
   d.getElementById("s").onclick = stopCurrent;
   d.getElementById("c").onclick = clearQueue;
   overlay.addEventListener("pagehide", () => { overlay = null; });

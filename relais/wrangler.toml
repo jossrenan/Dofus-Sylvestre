@@ -1,0 +1,24 @@
+# Réglages du relais des retours (Cloudflare Worker). Mode d'emploi : relais/LISEZ-MOI.md.
+# AUCUN secret ici : le jeton GitHub se donne à part (npx wrangler secret put GITHUB_TOKEN).
+name = "retours-voix-pnj"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[vars]
+# Dépôt PRIVÉ des retours (jamais le dépôt public du site).
+REPO = "jossrenan/Dofus-Sylvestre-retours"
+BRANCH = "main"
+ORIGINE = "https://jossrenan.github.io"
+# Facultatif : LIMITE_HEURE = "10" (envois par heure et par connexion), LIMITE_JOUR = "200" (envois par jour en
+# tout), LIMITE_IMAGES_JOUR = "30" (images par jour en tout)
+
+# Compteurs de la limite d'envois (obligatoire : sans lui, le relais refuse tout).
+# Remplace l'id par celui affiché par : npx wrangler kv namespace create LIMITES
+[[kv_namespaces]]
+binding = "LIMITES"
+id = "A_REMPLACER_PAR_L_ID_DE_L_ESPACE_KV"
+
+# Pas de journaux des appels chez Cloudflare (ils contiendraient l'adresse IP des joueurs).
+[observability]
+enabled = false

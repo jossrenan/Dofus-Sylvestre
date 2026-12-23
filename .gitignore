@@ -28,3 +28,8 @@ entrainement-voix/*.log
 # Parcours détaillé : matière première tirée de DofusDB (textes d'Ankama, jamais publiés)
 sources/_parcours/
 essais-narrateur/
+
+# Relais des retours : fichiers locaux de wrangler (dont ses secrets locaux), jamais dans le dépôt
+relais/.wrangler/
+relais/.dev.vars*
+relais/node_modules/

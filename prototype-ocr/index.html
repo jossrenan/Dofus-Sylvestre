@@ -222,6 +222,7 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
       <button id="pause" type="button">Pause</button>
       <button id="skip" type="button">Passer la phrase</button>
       <button id="stopVoice" type="button">Vider la file</button>
+      <button id="copyLast" type="button" title="Copie la dernière réplique lue, son PNJ et le texte envoyé à la voix : à m'envoyer si une prononciation sonne mal">Copier la réplique</button>
       <button id="overlayOn" type="button" title="Petite fenêtre toujours au premier plan, à poser sur le jeu (Chrome, Edge, Brave ou Opera sur ordinateur)">Fenêtre flottante</button>
     </div>
     <p id="queueInfo" class="stats" aria-live="polite"></p>
@@ -258,7 +259,7 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
   <details><summary>Et sans télécharger les voix ?</summary>
     <p>« Écouter un exemple » utilise les voix de ton ordinateur, juste pour se faire une idée. Pour jouer, télécharge les voix du site : elles sont bien plus naturelles, et une fois téléchargées, la page n'utilise plus qu'elles.</p></details>
   <details><summary>Ça ne marche pas ? Une bulle n'est pas lue ?</summary>
-    <p>Écris-moi en jeu : <b>/w Jojotora</b> (serveur Draconiros). Dis ce qui se passe (navigateur, message affiché en haut de la page) ; pour une bulle non lue, le bouton « Bulle non repérée ? » enregistre l'image sur ton ordinateur, tu pourras me la montrer.</p></details>
+    <p>Écris-moi en jeu : <b>/w Jojotora</b> (serveur Draconiros). Dis ce qui se passe (navigateur, message affiché en haut de la page) ; pour une bulle non lue, le bouton « Bulle non repérée ? » enregistre l'image sur ton ordinateur, tu pourras me la montrer. Pour un mot mal prononcé, clique sur « Copier la réplique » (ou « Copier » dans la fenêtre flottante) juste après l'avoir entendu, et colle-moi le texte.</p></details>
   <details><summary>D'où viennent les voix ?</summary>
     <p>Elles ont été entraînées pour ce site, à partir d'enregistrements de voix sous licence libre (lecteurs français de livres audio, dons de voix, voix de recherche). Aucune voix réelle n'a été copiée sans accord. Détails et crédits dans « Sécurité » (jeux de données CML-TTS, Kyutai et VCTK).</p></details>
 </div>
@@ -1332,16 +1333,46 @@ function asDialogue(items) {
   return items;
 }
 
+// « Copier la réplique » : la dernière bulle lue, son PNJ et le texte vraiment envoyé à la voix (après le dictionnaire),
+// à envoyer quand une prononciation sonne mal : on voit tout de suite si c'est le texte ou la voix qui se trompe.
+let derniereReplique = null;
+function texteReplique() {
+  const r = derniereReplique; if (!r) return "";
+  const lu = window.prononcer ? window.prononcer(r.lu) : r.lu;
+  return `Réplique : « ${r.bulle.replace(/\s+/g, " ").trim()} »\nPNJ : ${r.pnj || "non reconnu"}\nLu : « ${lu} »`;
+}
+async function copierReplique(win, bouton) {
+  const t = texteReplique(); if (!t) return;
+  let ok = false;
+  try { await win.navigator.clipboard.writeText(t); ok = true; } catch (e) {
+    try {   // presse-papiers refusé (fenêtre sans le focus) : ancienne méthode
+      const d = win.document, ta = d.createElement("textarea"); ta.value = t; d.body.append(ta); ta.select();
+      ok = d.execCommand("copy"); ta.remove();
+    } catch (e2) {}
+  }
+  const avant = bouton.textContent;
+  bouton.textContent = ok ? "Copiée" : "Copie impossible";
+  setTimeout(() => { bouton.textContent = avant; }, 1500);
+}
 function speakDialogue(text, force, speaker = null) {
   if (!text) return false;
   if (!force && alreadyRead(text)) return false;
   remember(text);
   if ($("tts").checked) {
     const withNarr = $("narr").value === "voice";
-    const items = toSentences(text).filter(it => !it.narr || withNarr);
+    // Le hoquet « *hips* » n'est pas une didascalie : c'est un son du personnage, lu « hic » par sa voix (sinon il était
+    // retiré avec la narration, ou lu par le narrateur).
+    const bulle = text;   // telle que le jeu l'affiche, pour « Copier la réplique »
+    text = text.replace(/\*\s*(hips|hic)\s*\*/giu, "$1");
+    // Narration ignorée : une didascalie au milieu d'une réplique (« moussaillon *hic* ! », « boisson *hic* pour… ») coupait
+    // la phrase en morceaux, dont un « ! » ou un « . » seul (muet, et l'intonation de la phrase était perdue). Elle est
+    // retirée avant le découpage. Jamais de morceau fait de ponctuation seule.
+    const items = toSentences(withNarr ? text : text.replace(/(?<=\p{L},?)[ \t]+\*[^*\n]+\*(?=[ \t]*[\p{Ll}.!?…,])/gu, ""))
+      .filter(it => (!it.narr || withNarr) && /[\p{L}\d]/u.test(it.text));
     if (items.length) items.splice(0, 1, ...quickStart(items[0]));
     const nouv = asDialogue(items.map(it => ({ ...it, text: forSpeech(it.text), speaker })).filter(it => it.text));
     if (nouv.length && chronoEnCours) { nouv[0].chrono = chronoEnCours; chronoEnCours = null; }
+    if (nouv.length) derniereReplique = { bulle, pnj: speaker, lu: nouv.map(it => it.text).join(" ") };
     queue.push(...nouv);
     speakNext();
   }
@@ -2222,6 +2253,7 @@ $("narr").addEventListener("change", () => localStorage.setItem("didascalies", $
 function clearQueue() { queue.length = 0; stopCurrent(); updateQueueInfo(); demoAffiche(""); }
 $("skip").addEventListener("click", stopCurrent);                 // passe à la phrase suivante
 $("pause").addEventListener("click", togglePause);
+$("copyLast").addEventListener("click", e => copierReplique(window, e.currentTarget));
 $("overlayOn").addEventListener("click", openOverlay);
 
 // ---------- Fenêtre flottante ----------
@@ -2254,8 +2286,9 @@ async function openOverlay() {
   const st = d.createElement("style"); st.textContent = OVERLAY_CSS; d.head.append(st);
   d.body.innerHTML = `<header><span id="who">—</span><span id="state"></span></header><div id="bar"><i></i></div>
     <div id="txt" aria-live="polite"></div>
-    <footer><button id="p" type="button">Pause</button><button id="s" type="button">Passer</button><button id="c" type="button">Vider (0)</button></footer>`;
+    <footer><button id="p" type="button">Pause</button><button id="s" type="button">Passer</button><button id="c" type="button">Vider (0)</button><button id="k" type="button" title="Copier la dernière réplique lue">Copier</button></footer>`;
   d.getElementById("p").onclick = togglePause;
+  d.getElementById("k").onclick = e => copierReplique(overlay, e.currentTarget);
   d.getElementById("s").onclick = stopCurrent;
   d.getElementById("c").onclick = clearQueue;
   overlay.addEventListener("pagehide", () => { overlay = null; });

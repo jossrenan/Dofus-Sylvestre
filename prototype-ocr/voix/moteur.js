@@ -31,6 +31,9 @@
     for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onProgress && onProgress(got, total); }
     const buf = new Uint8Array(got); let o = 0; for (const x of parts) { buf.set(x, o); o += x.length; }
     if (crypto.subtle && await hex(buf) !== FILES[url][0]) throw new Error("fichier rejeté : son empreinte ne correspond pas");
+    // Compteur public des téléchargements (le même que la page des voix) : +1 quand le modèle arrive du réseau.
+    if (url.endsWith(".onnx") && !["localhost", "127.0.0.1", "127.0.0.2", ""].includes(location.hostname))
+      fetch("https://abacus.jasoncameron.dev/hit/voix-pnj-dofus/telechargements", { referrerPolicy: "no-referrer", credentials: "omit" }).catch(() => {});
     // Gardées seulement si le navigateur a de la place (navigation privée, disque plein : refusé). Sinon les voix
     // servent pour cette visite, mais ne sont pas marquées « téléchargées » : aucune page ne les retéléchargerait seule.
     let garde = false;

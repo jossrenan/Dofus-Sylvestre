@@ -222,7 +222,7 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
       <button id="pause" type="button">Pause</button>
       <button id="skip" type="button">Passer la phrase</button>
       <button id="stopVoice" type="button">Vider la file</button>
-      <button id="copyLast" type="button" title="Copie la dernière réplique lue, son PNJ et le texte envoyé à la voix : à m'envoyer si une prononciation sonne mal">Copier la réplique</button>
+      <button id="copyLast" type="button" title="Copie les 3 dernières répliques lues, leur PNJ et le texte envoyé à la voix : à m'envoyer si une prononciation sonne mal">Copier les répliques</button>
       <button id="overlayOn" type="button" title="Petite fenêtre toujours au premier plan, à poser sur le jeu (Chrome, Edge, Brave ou Opera sur ordinateur)">Fenêtre flottante</button>
     </div>
     <p id="queueInfo" class="stats" aria-live="polite"></p>
@@ -259,7 +259,7 @@ code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,
   <details><summary>Et sans télécharger les voix ?</summary>
     <p>« Écouter un exemple » utilise les voix de ton ordinateur, juste pour se faire une idée. Pour jouer, télécharge les voix du site : elles sont bien plus naturelles, et une fois téléchargées, la page n'utilise plus qu'elles.</p></details>
   <details><summary>Ça ne marche pas ? Une bulle n'est pas lue ?</summary>
-    <p>Écris-moi en jeu : <b>/w Jojotora</b> (serveur Draconiros). Dis ce qui se passe (navigateur, message affiché en haut de la page) ; pour une bulle non lue, le bouton « Bulle non repérée ? » enregistre l'image sur ton ordinateur, tu pourras me la montrer. Pour un mot mal prononcé, clique sur « Copier la réplique » (ou « Copier » dans la fenêtre flottante) juste après l'avoir entendu, et colle-moi le texte.</p></details>
+    <p>Écris-moi en jeu : <b>/w Jojotora</b> (serveur Draconiros). Dis ce qui se passe (navigateur, message affiché en haut de la page) ; pour une bulle non lue, le bouton « Bulle non repérée ? » enregistre l'image sur ton ordinateur, tu pourras me la montrer. Pour un mot mal prononcé, clique sur « Copier les répliques » (ou « Copier » dans la fenêtre flottante) : les 3 dernières répliques lues sont copiées, la plus récente en bas. Colle-moi le texte et dis-moi laquelle et quel mot.</p></details>
   <details><summary>D'où viennent les voix ?</summary>
     <p>Elles ont été entraînées pour ce site, à partir d'enregistrements de voix sous licence libre (lecteurs français de livres audio, dons de voix, voix de recherche). Aucune voix réelle n'a été copiée sans accord. Détails et crédits dans « Sécurité » (jeux de données CML-TTS, Kyutai et VCTK).</p></details>
 </div>
@@ -1333,13 +1333,15 @@ function asDialogue(items) {
   return items;
 }
 
-// « Copier la réplique » : la dernière bulle lue, son PNJ et le texte vraiment envoyé à la voix (après le dictionnaire),
-// à envoyer quand une prononciation sonne mal : on voit tout de suite si c'est le texte ou la voix qui se trompe.
-let derniereReplique = null;
+// « Copier les répliques » : les 3 dernières bulles lues, leur PNJ et le texte vraiment envoyé à la voix (après le
+// dictionnaire), à envoyer quand une prononciation sonne mal : on voit tout de suite si c'est le texte ou la voix.
+// Trois et pas une : le temps de réagir, la réplique suivante a souvent commencé.
+const dernieresRepliques = [];
 function texteReplique() {
-  const r = derniereReplique; if (!r) return "";
-  const lu = window.prononcer ? window.prononcer(r.lu) : r.lu;
-  return `Réplique : « ${r.bulle.replace(/\s+/g, " ").trim()} »\nPNJ : ${r.pnj || "non reconnu"}\nLu : « ${lu} »`;
+  return dernieresRepliques.map((r, i) => {
+    const lu = window.prononcer ? window.prononcer(r.lu) : r.lu;
+    return `${i === dernieresRepliques.length - 1 ? "Dernière réplique" : "Réplique"} : « ${r.bulle.replace(/\s+/g, " ").trim()} »\nPNJ : ${r.pnj || "non reconnu"}\nLu : « ${lu} »`;
+  }).join("\n\n");
 }
 async function copierReplique(win, bouton) {
   const t = texteReplique(); if (!t) return;
@@ -1372,7 +1374,7 @@ function speakDialogue(text, force, speaker = null) {
     if (items.length) items.splice(0, 1, ...quickStart(items[0]));
     const nouv = asDialogue(items.map(it => ({ ...it, text: forSpeech(it.text), speaker })).filter(it => it.text));
     if (nouv.length && chronoEnCours) { nouv[0].chrono = chronoEnCours; chronoEnCours = null; }
-    if (nouv.length) derniereReplique = { bulle, pnj: speaker, lu: nouv.map(it => it.text).join(" ") };
+    if (nouv.length) dernieresRepliques.push({ bulle, pnj: speaker, lu: nouv.map(it => it.text).join(" ") }) > 3 && dernieresRepliques.shift();
     queue.push(...nouv);
     speakNext();
   }
@@ -2286,7 +2288,7 @@ async function openOverlay() {
   const st = d.createElement("style"); st.textContent = OVERLAY_CSS; d.head.append(st);
   d.body.innerHTML = `<header><span id="who">—</span><span id="state"></span></header><div id="bar"><i></i></div>
     <div id="txt" aria-live="polite"></div>
-    <footer><button id="p" type="button">Pause</button><button id="s" type="button">Passer</button><button id="c" type="button">Vider (0)</button><button id="k" type="button" title="Copier la dernière réplique lue">Copier</button></footer>`;
+    <footer><button id="p" type="button">Pause</button><button id="s" type="button">Passer</button><button id="c" type="button">Vider (0)</button><button id="k" type="button" title="Copier les 3 dernières répliques lues">Copier</button></footer>`;
   d.getElementById("p").onclick = togglePause;
   d.getElementById("k").onclick = e => copierReplique(overlay, e.currentTarget);
   d.getElementById("s").onclick = stopCurrent;

@@ -99,7 +99,10 @@
     .replace(/\p{L}+(?:'\p{L}+)+/gu, recoller)
     // Seconde passe du dictionnaire : mots nés du recollage (« qu't'es » -> « ktes », lu sans voyelle). Aucune
     // réécriture n'est elle-même une entrée du dictionnaire : un mot n'est jamais réécrit deux fois.
-    .replace(re, (m, a, w) => a + MOTS[w]);
+    .replace(re, (m, a, w) => a + MOTS[w])
+    // Hoquet « hic » (écrit « hips ») : collé aux mots voisins, il se fond dans la phrase (Whisper ne l'entend qu'une
+    // fois sur trois). Entouré de virgules, il est détaché par une petite pause.
+    .replace(/([\p{L}\d])\s+([Hh]ic)(?!\p{L})/gu, "$1, $2").replace(/(?<!\p{L})([Hh]ic)\s+(?=\p{L})/gu, "$1, ");
 
   // Silences : certaines voix du modèle marquent plus d'une seconde de pause à une virgule (une virgule
   // parlée, c'est ~0,3 s). Tout silence de plus de 0,35 s au milieu de la phrase est ramené à 0,3 s.

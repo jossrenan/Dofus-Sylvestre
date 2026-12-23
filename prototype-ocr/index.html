@@ -225,7 +225,7 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
     <div id="dlSlot" class="dl-slot" hidden><p class="dl-titre"><b>Étape 1 :</b> télécharge les voix, une seule fois (environ 85 Mo). Le navigateur les garde ensuite.</p></div>
     <div class="acts row">
       <button id="watch" type="button" class="solid">Surveiller la fenêtre Dofus</button>
-      <button id="missed" type="button" hidden title="Enregistre l'image du jeu sur ton ordinateur, pour améliorer le repérage des bulles">Bulle non repérée ?</button>
+      <button id="missed" type="button" hidden title="Enregistre l'image du jeu sur ton ordinateur, pour améliorer le repérage des bulles">Bulle non lue</button>
       <button id="missedSend" type="button" hidden>Envoyer le signalement</button>
     </div>
     <div id="noVoix" class="choix-voix" hidden>
@@ -268,7 +268,7 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
   </dialog>
   <dialog id="dlgBul" class="signal" aria-labelledby="dlgBulTitre">
     <form id="formBul" novalidate>
-      <h2 id="dlgBulTitre">Signaler une bulle non repérée</h2>
+      <h2 id="dlgBulTitre">Signaler une bulle non lue</h2>
       <label class="champ">Nom du PNJ <input type="text" id="bulPnj" maxlength="80" autocomplete="off"></label>
       <fieldset><legend>Position sur la carte (facultatif)</legend>
         <div class="pos"><label class="champ">X <input type="number" id="bulX" min="-200" max="200" step="1"></label>
@@ -317,7 +317,7 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
   <details><summary>Et sans télécharger les voix ?</summary>
     <p>« Écouter un exemple » utilise les voix de ton ordinateur, juste pour se faire une idée. Pour jouer, télécharge les voix du site : elles sont bien plus naturelles, et une fois téléchargées, la page n'utilise plus qu'elles.</p></details>
   <details><summary>Ça ne marche pas ? Une bulle n'est pas lue ?</summary>
-    <p>Écris-moi en jeu : <b>/w Jojotora</b> (serveur Draconiros). Dis ce qui se passe (navigateur, message affiché en haut de la page) ; pour une bulle non lue, le bouton « Bulle non repérée ? » (ou « Bulle ratée » dans la fenêtre flottante) enregistre l'image sur ton ordinateur, tu pourras me la montrer. Pour un mot mal prononcé, clique sur « Copier les répliques » (ou « Copier » dans la fenêtre flottante) : les 3 dernières répliques lues sont copiées, la plus récente en bas. Colle-moi le texte et dis-moi laquelle et quel mot.<span id="faqSignal" class="siEnvoi" hidden> Tu peux aussi me les envoyer avec « Signaler » ou « Envoyer le signalement » : ça arrive dans un dépôt privé que je suis seul à lire (l'image du jeu seulement si tu coches la case).</span></p></details>
+    <p>Écris-moi en jeu : <b>/w Jojotora</b> (serveur Draconiros). Dis ce qui se passe (navigateur, message affiché en haut de la page) ; pour une bulle non lue, le bouton « Bulle non lue » (sur la page ou dans la fenêtre flottante) enregistre l'image sur ton ordinateur, tu pourras me la montrer. Pour un mot mal prononcé, clique sur « Copier les répliques » (ou « Copier » dans la fenêtre flottante) : les 3 dernières répliques lues sont copiées, la plus récente en bas. Colle-moi le texte et dis-moi laquelle et quel mot.<span id="faqSignal" class="siEnvoi" hidden> Tu peux aussi me les envoyer avec « Signaler » ou « Envoyer le signalement » : ça arrive dans un dépôt privé que je suis seul à lire (l'image du jeu seulement si tu coches la case).</span></p></details>
   <details><summary>D'où viennent les voix ?</summary>
     <p>Elles ont été entraînées pour ce site, à partir d'enregistrements de voix sous licence libre (lecteurs français de livres audio, dons de voix, voix de recherche). Aucune voix réelle n'a été copiée sans accord. Détails et crédits dans « Sécurité » (jeux de données CML-TTS, Kyutai et VCTK).</p></details>
 </div>
@@ -994,18 +994,18 @@ function stopWatch() {
   setStatus("Surveillance arrêtée."); updateQueueInfo();
 }
 
-// Bulle ratée : l'image de la fenêtre est enregistrée sur l'ordinateur (dossier Téléchargements),
+// Bulle non lue : l'image de la fenêtre est enregistrée sur l'ordinateur (dossier Téléchargements),
 // rien n'est envoyé. Elle sert à corriger le repérage. Avec le relais, « Envoyer le signalement » apparaît ensuite
 // (l'image n'est jointe que si le joueur coche la case).
 let imageRatee = null, imageJointe = null;   // image de la bulle ratée ; sa version réduite { url, octets, largeur, hauteur }
-// Même capture depuis la page et depuis la fenêtre flottante (bouton « Bulle ratée », avec son retour sur le bouton).
+// Même capture depuis la page et depuis la fenêtre flottante (bouton « Bulle non lue », avec son retour sur le bouton).
 let bulleMinuteur = 0;
 function capturerBulleRatee(bouton) {
   const f = grabFrame();   // tout de suite : la bulle peut se fermer
   const retour = t => {
     if (!bouton) return;
     bouton.textContent = t; clearTimeout(bulleMinuteur);
-    bulleMinuteur = setTimeout(() => { bouton.textContent = "Bulle ratée"; }, 1500);
+    bulleMinuteur = setTimeout(() => { bouton.textContent = "Bulle non lue"; }, 1500);
   };
   if (!f) return retour("Impossible");
   // Signalement en cours de saisie : son image ne change pas sous les yeux du joueur.
@@ -2446,7 +2446,7 @@ async function signalerDepuisFenetre(b) {
   remettre(err ? 4000 : 2500);
 }
 
-// Bulle non repérée : PNJ, position, commentaire ; l'image du jeu seulement si la case est cochée, réduite avant
+// Bulle non lue : PNJ, position, commentaire ; l'image du jeu seulement si la case est cochée, réduite avant
 // l'envoi (JPEG, 1280 px de large au plus, moins de 400 Ko) et montrée avant de partir.
 async function reduireImage(src) {
   if (!src) return null;
@@ -2545,7 +2545,7 @@ async function openOverlay() {
   const st = d.createElement("style"); st.textContent = OVERLAY_CSS; d.head.append(st);
   d.body.innerHTML = `<header><span id="who">—</span><span id="state"></span></header><div id="bar"><i></i></div>
     <div id="txt" aria-live="polite"></div>
-    <footer><button id="p" type="button">Pause</button><button id="s" type="button">Passer</button><button id="c" type="button">Vider (0)</button><button id="k" type="button" title="Copier les 3 dernières répliques lues">Copier</button><button id="m" type="button" aria-live="polite">Bulle ratée</button>${ENVOI
+    <footer><button id="p" type="button">Pause</button><button id="s" type="button">Passer</button><button id="c" type="button">Vider (0)</button><button id="k" type="button" title="Copier les 3 dernières répliques lues">Copier</button><button id="m" type="button" aria-live="polite">Bulle non lue</button>${ENVOI
       ? '<button id="g" type="button">Signaler</button>' : ""}</footer>`;
   d.getElementById("p").onclick = togglePause;
   d.getElementById("k").onclick = e => copierReplique(overlay, e.currentTarget);

@@ -4,7 +4,7 @@ Ce dossier contient un petit programme, le **relais**, qui permet aux joueurs de
 sans compte :
 
 - **« Signaler »** : une réplique mal prononcée (le texte de la bulle, le texte envoyé à la voix, le mot, un commentaire) ;
-- **« Envoyer le signalement »** (après « Bulle non repérée ? ») : le nom du PNJ, sa position, un commentaire, et
+- **« Envoyer le signalement »** (après « Bulle non lue ») : le nom du PNJ, sa position, un commentaire, et
   l'image du jeu **seulement si le joueur coche la case**.
 
 Le relais tourne chez Cloudflare (offre gratuite, « Workers ») et ajoute chaque signalement à un fichier d'un

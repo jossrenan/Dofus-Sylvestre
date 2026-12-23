@@ -353,13 +353,7 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
   <summary><h2 id="h-reglages">Réglages</h2><span class="stats">voix du site, lecture, raccourcis</span></summary>
 <section class="sub" aria-labelledby="h-choix" id="voixSite">
   <h3 id="h-choix">Les voix du site</h3>
-  <p>Les voix sont fabriquées dans cette page : rien n'est installé sur l'ordinateur.</p>
-  <ul class="facts">
-    <li>11 voix françaises (6 hommes, 5 femmes), chacune en plusieurs hauteurs, entraînées pour ce site</li>
-    <li>Un seul téléchargement d'environ 85 Mo (les voix, 77 Mo, et le moteur qui les fait parler), gardé ensuite par le navigateur</li>
-    <li>Une fois téléchargées, ce sont les seules voix utilisées</li>
-  </ul>
-  <p class="stats">Rien n'est téléchargé tant que tu n'as pas cliqué.</p>
+  <p>11 voix françaises entraînées pour ce site, téléchargées une seule fois (environ 85 Mo) et gardées par le navigateur. Une fois téléchargées, ce sont les seules voix utilisées.</p>
   <p id="dlMoved" class="stats" hidden>Le bouton « Télécharger les voix » est <a href="#enjeu">en haut de la page</a>.</p>
   <div id="dlRow" class="row"><button id="webOn" type="button" class="solid">Télécharger les voix</button>
     <button id="webCancel" type="button" hidden>Annuler le téléchargement</button>
@@ -377,7 +371,7 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
   <p id="engineHelp">Le serveur local donne les voix les plus naturelles ; la voix de l'ordinateur sert de secours.</p>
   <p class="stats" id="voixHelp">Chaque personnage garde toujours la même voix, choisie parmi celles du site. Chaque voix existe aussi en version un peu plus grave et un peu plus aiguë : c'est ce qui permet de distinguer deux personnages du même sexe.</p>
   <div class="row">
-    <label class="opt">Source des voix
+    <label class="opt" id="engineLbl">Source des voix
       <select id="engine">
         <option value="pocket">Serveur local (voix les plus naturelles)</option>
         <option value="web">Voix du site (sans installation)</option>
@@ -387,9 +381,9 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
     <span id="engineInfo" class="stats" aria-live="polite"></span>
   </div>
   <div class="row" id="pocketRow">
-    <label class="opt">Voix commune à tous les personnages <select id="pocketVoice" aria-describedby="aideVoixCommune"></select></label>
+    <label class="opt" id="communeLbl">Voix commune à tous les personnages <select id="pocketVoice" aria-describedby="aideVoixCommune"></select></label>
     <span id="aideVoixCommune" class="stats">Utilisée seulement si « Une voix différente pour chaque personnage » est décoché.</span>
-    <label class="opt">Voix du narrateur (lit les actions entre étoiles)
+    <label class="opt" id="narrLbl">Voix du narrateur (lit les actions entre étoiles)
       <select id="pocketNarr"><option value="browser">Voix par défaut</option></select>
     </label>
   </div>
@@ -419,13 +413,13 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
     <button type="button" id="keysReset">Retirer les raccourcis</button>
     <span id="keysInfo" class="stats" aria-live="polite"></span>
   </div>
-  <h3 style="margin-top:1.2em">Dialogues lus</h3>
-  <div class="row">
+  <h3 style="margin-top:1.2em" class="outilDev">Dialogues lus</h3>
+  <div class="row outilDev">
     <button id="export" type="button">Exporter les bulles lues (0)</button>
   </div>
 </section>
 
-<section class="sub" aria-labelledby="h-atelier">
+<section class="sub outilDev" aria-labelledby="h-atelier">
 <h3 id="h-atelier">Atelier d'écoute des voix</h3>
 <details id="atelier">
   <summary><span id="atProgress" class="stats">Écouter et noter les voix</span></summary>
@@ -466,7 +460,7 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
 </details>
 </section>
 
-<section class="sub" aria-labelledby="h-lecture">
+<section class="sub outilDev" aria-labelledby="h-lecture">
   <h3 id="h-lecture">Lecture de l'écran</h3>
   <p>La page repère la bulle de dialogue dans la fenêtre du jeu et lit son texte grâce à une reconnaissance de texte intégrée à la page (Tesseract.js), en français, dans le navigateur.</p>
   <canvas id="view" aria-label="Image : glisse la souris pour délimiter la bulle de dialogue" hidden></canvas>
@@ -2109,7 +2103,7 @@ function engineStatus() {
     bo.disabled = true;
     if ($("engine").value === "browser") { $("engine").value = "web"; try { localStorage.setItem("moteur", "web"); } catch (e) {} refreshVoices(); }
   } else bo.disabled = false;
-  $("browserRow").hidden = $("narrVoiceLbl").hidden = HOSTED && webReady;   // plus d'Edge une fois les voix du site téléchargées
+  $("browserRow").hidden = $("narrVoiceLbl").hidden = HOSTED;   // en ligne : voix de l'ordinateur choisies seules (démo), jamais une fois les voix du site téléchargées
   const eng = $("engine").value;
   $("engineInfo").textContent = eng === "web"
     ? (webReady ? `Voix du site prêtes (11 voix, ${Object.values(WEB_VOICES).filter(f => !(f.clarte < CLARTE_MIN)).length} avec les variantes de hauteur).`
@@ -2262,12 +2256,25 @@ function speakBrowser(item) {
 
 $("engine").value = localStorage.getItem("moteur") || (HOSTED ? "web" : "pocket");
 if (HOSTED) {
-  if ($("engine").value === "pocket") $("engine").value = "web";
+  // En ligne, pas de choix de la source : les voix du site, dès qu'elles sont téléchargées ; avant, « Surveiller »
+  // propose de les télécharger ou de faire une démo avec les voix de l'ordinateur.
+  $("engine").value = "web"; try { localStorage.setItem("moteur", "web"); } catch (e) {}
   $("engine").querySelector('option[value="pocket"]').remove();   // pas de serveur local sur le site en ligne : l'option disparaît
-  $("engineHelp").hidden = true;
+  $("engineLbl").hidden = $("engineHelp").hidden = true;
+  // Outils pour améliorer le site (atelier d'écoute, lecture d'image, export) : seulement avec l'adresse …/?outils
+  if (!new URLSearchParams(location.search).has("outils")) document.querySelectorAll(".outilDev").forEach(e => { e.hidden = true; });
+}
+// Réglages montrés seulement quand ils servent : la voix commune si « Une voix différente… » est décoché,
+// la voix du narrateur si les actions entre étoiles sont lues.
+function reglagesUtiles() {
+  $("communeLbl").hidden = $("aideVoixCommune").hidden = $("perNpc").checked;
+  $("narrLbl").hidden = $("narr").value !== "voice";
+}
+{
+  $("perNpc").addEventListener("change", reglagesUtiles); $("narr").addEventListener("change", reglagesUtiles);
+  setTimeout(reglagesUtiles);   // après la reprise des choix gardés dans le navigateur
   $("keysHelp").textContent = "Ils marchent seulement quand cet onglet est au premier plan : quand Dofus est devant, utilise la fenêtre flottante (Chrome, Edge, Brave ou Opera).";
   $("fullHosted").hidden = false;
-  if (localStorage.getItem("voixNavigateur") === "oui" && $("engine").value === "browser") $("engine").value = "web";   // voix déjà téléchargées : on n'utilise qu'elles
 }
 $("engine").addEventListener("change", () => {
   localStorage.setItem("moteur", $("engine").value);

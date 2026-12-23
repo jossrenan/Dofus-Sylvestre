@@ -868,14 +868,16 @@ const Lecteur=(()=>{
   function texte(el){
     const c=el.cloneNode(true);
     c.querySelectorAll(".fan,img,figure,figcaption,svg,small,.visually-hidden,.qn,button").forEach(x=>x.remove());
-    c.querySelectorAll("a.cref").forEach(x=>x.replaceWith("\u0001"));
+    // Renvois de chapitre : seuls ceux entre parenthèses « (voir XVI) » sont tus ; « du chapitre XXVII » dans la phrase
+    // est lu (« du chapitre 27 »), sinon les mots autour se collent (« lumièreelles »).
+    c.querySelectorAll("a.cref").forEach(x=>x.replaceWith("\u0001"+x.textContent+"\u0002"));
     let t=c.textContent.replace(/\s+/g," ");
-    t=t.replace(/\(\s*(?:voir\s*)?(?:(?:au |aux |le |les )?chapitres?\s*)?(?:\u0001\s*(?:,|et)?\s*)+\)/g,"")
-       .replace(/,?\s*(?:voir\s+)?(?:(?:au |aux |le |les |du |des )?chapitres?\s*)?(?:\u0001\s*(?:,|et)?\s*)+/g,"")
+    t=t.replace(/\s*\(\s*(?:voir\s*)?(?:(?:au |aux |le |les )?chapitres?\s*)?(?:\u0001[^\u0002]*\u0002\s*(?:,|et)?\s*)+\)/g,"")
+       .replace(/[\u0001\u0002]/g,"")
        .replace(/[^.]*©\s*Ankama[^.]*\.?/g,"").replace(/\s+([.,;:!?])/g,"$1").replace(/\s+/g," ").trim();
     return t;
   }
-  function decouper(t){const out=[];for(const ph of t.match(/[^.!?…]+[.!?…»"]*\s*/g)||[]){const x=ph.trim();if(!x)continue;
+  function decouper(t){const out=[];for(const ph of t.match(/(?:[^.!?…]|\.(?=[\p{L}\d]))+[.!?…»"]*\s*/gu)||[]){const x=ph.trim();if(!x)continue;
     if(out.length&&(out[out.length-1].length+x.length<160))out[out.length-1]+=" "+x;else out.push(x)}return out}
   // Portée : "ch" = le récit du chapitre (sans le parcours de quêtes), "suite" = tout le parcours, "q-N-k" = une seule quête.
   function collecter(){

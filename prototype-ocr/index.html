@@ -2188,7 +2188,7 @@ function placerTelechargement(enHaut) {
   placerTelechargement(aTelecharger);
   // Étape 1 déjà affichée dans le bloc de téléchargement : la ligne d'état reste vide (cachée) jusqu'à du nouveau.
   if (HOSTED && !present && !stream && !webLoading)
-    setStatus(aTelecharger ? "" : "Sur ordinateur : télécharge les voix, ouvre Dofus, puis clique sur « Surveiller la fenêtre Dofus ».");
+    setStatus(aTelecharger || !$("pcOnly").hidden ? "" : "Sur ordinateur : télécharge les voix, ouvre Dofus, puis clique sur « Surveiller la fenêtre Dofus ».");
   webStored();
   // Déjà téléchargées lors d'une visite précédente : on les recharge (depuis le cache du navigateur, sans réseau).
   if ($("engine").value === "web" && present && localStorage.getItem("voixNavigateur") === "oui") enableWeb().catch(() => {});

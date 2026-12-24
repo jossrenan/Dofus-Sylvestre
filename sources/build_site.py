@@ -51,7 +51,25 @@ def bandeau(page, garder):
     return page
 
 
+def pour_la_racine(page):
+    """Fichier autonome, à la racine du projet : la feuille des polices est dans prototype-ocr/lib/ (« ../lib/ » ne vaut
+    que pour lore/index.html du site en ligne, où build_netlify.py garde le chemin d'origine)."""
+    LIEN = '<link rel="stylesheet" href="../lib/fonts/fonts.css">'
+    assert page.count(LIEN) == 1, "lien vers les polices introuvable dans sources/site/index.html"
+    page = page.replace(LIEN, '<link rel="stylesheet" href="prototype-ocr/lib/fonts/fonts.css">')
+    # Carte des personnages (d3, markmap) et moteur des voix : même déplacement que les polices.
+    page = page.replace('"../lib/', '"prototype-ocr/lib/').replace('"../voix/', '"prototype-ocr/voix/')
+    assert '"../' not in page, "chemin « ../ » restant dans le lore autonome"
+    # Ouvert directement (file://), le navigateur refuse de lire les voix : les boutons « Écouter » sont cachés plutôt
+    # que de finir sur « connexion coupée ». Servi par le site local (http://localhost:8000/), ils restent.
+    CACHE = ('<style>.hors-ligne .ecoute,.hors-ligne .h2play,.hors-ligne .suiteplay,.hors-ligne [aria-label^="Écouter"]'
+             '{display:none!important}</style>'
+             '<script>if(location.protocol==="file:")document.documentElement.classList.add("hors-ligne")</script>')
+    assert page.count("</head>") == 1
+    return page.replace("</head>", CACHE + "</head>")
+
+
 if __name__ == "__main__":
-    page = bandeau(assembler(), garder=False)
+    page = pour_la_racine(bandeau(assembler(), garder=False))
     (ROOT / "Site_lore_Dofus_Sylvestre.html").write_text(page, encoding="utf-8", newline="\n")
     print(f"Site_lore_Dofus_Sylvestre.html : {len(page) // 1024} Ko")

@@ -2978,7 +2978,11 @@ function showFiche(nom) {
   const f = ficheDe(nom), box = $("npcFiche");
   ficheCourante = f ? f.nom : "";
   if (!f) { box.hidden = true; return; }
-  box.innerHTML = `<a href="lore/#fiche=${encodeURIComponent(f.cle)}" target="_blank" rel="noopener">Fiche de ${f.nom}</a>`;
+  // Lien construit élément par élément : le nom vient de fiches.json, il est posé comme texte, jamais lu comme du HTML.
+  const a = document.createElement("a");
+  a.href = "lore/#fiche=" + encodeURIComponent(f.cle); a.target = "_blank"; a.rel = "noopener";
+  a.textContent = "Fiche de " + f.nom;
+  box.replaceChildren(a);
   box.hidden = false;
 }
 function overlayUpdate() {

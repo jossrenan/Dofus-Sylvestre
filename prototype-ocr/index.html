@@ -195,7 +195,7 @@ html{scroll-padding-top:70px}
 [hidden]{display:none!important}   /* les boutons ont un display propre : sans ça, « hidden » ne les cache pas */
 #demoNow{margin:.2em 0 0}
 code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,monospace}
-/* Signalements (relais des retours) : deux petites fenêtres de dialogue, cibles de 44 px. */
+/* Signalements et message (relais des retours) : petites fenêtres de dialogue, cibles de 44 px. */
 dialog.signal{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:linear-gradient(180deg,#1e2734,#171e29);color:var(--ink);border:1.5px solid #dcb75f;border-radius:16px;padding:clamp(16px,2.2vw,24px);box-shadow:var(--ombre)}
 dialog.signal::backdrop{background:#000a}
 dialog.signal h2{font-size:24px;margin:0 0 .5em}
@@ -217,6 +217,9 @@ dialog.signal [aria-invalid=true]{border-color:#e07a5f}
 dialog.signal .res:empty{display:none}
 dialog.signal .res{font-weight:600;color:var(--gold2)}
 .pot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}   /* pot de miel : invisible, jamais rempli par un humain */
+/* Bouton dans une phrase (FAQ) : l'allure d'un lien du texte. */
+button.lien{display:inline;min-height:0;padding:0;border:0;border-radius:0;background:none;color:var(--gold2);font:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+button.lien:hover{color:#fff}
 </style>
 </head>
 <body>
@@ -301,6 +304,18 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
       <div class="row"><button type="submit" class="solid" id="bulEnv">Envoyer</button><button type="button" id="bulAnn">Annuler</button></div>
     </form>
   </dialog>
+  <dialog id="dlgMsg" class="signal" aria-labelledby="dlgMsgTitre">
+    <form id="formMsg" novalidate>
+      <h2 id="dlgMsgTitre">Écrire un message</h2>
+      <label class="champ">Ton message <textarea id="msgTexte" maxlength="2000" rows="6"></textarea></label>
+      <label class="opt"><input type="checkbox" id="msgInfos" checked aria-describedby="msgDetail"> Joindre mon navigateur et l'état de la page</label>
+      <div id="msgDetail" class="detail stats"></div>
+      <div class="pot" aria-hidden="true"><label>Ne pas remplir <input type="text" id="msgPiege" tabindex="-1" autocomplete="off"></label></div>
+      <p class="stats">Envoyé dans un dépôt privé que je suis seul à lire.</p>
+      <p id="msgRes" class="res" role="status" aria-live="polite"></p>
+      <div class="row"><button type="submit" class="solid" id="msgEnv">Envoyer</button><button type="button" id="msgAnn">Annuler</button></div>
+    </form>
+  </dialog>
 </div></section>
 
 <div class="annexes"><div class="wrap">
@@ -317,7 +332,7 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
   <details><summary>La page touche-t-elle au jeu ?</summary>
     <p>Non. Elle regarde seulement l'image de la fenêtre que tu partages, comme un partage d'écran en visio. Elle ne modifie ni le jeu ni ses fichiers et ne lui envoie rien.</p></details>
   <details><summary>Pourquoi partager la fenêtre de Dofus ?</summary>
-    <p>C'est ce qui permet à la page de voir les bulles de dialogue. Elle ne voit que cette fenêtre, jamais ton écran entier, et l'image est lue sur ton ordinateur. Rien n'est envoyé sur Internet tant que tu ne lances pas la surveillance ; ensuite, seul le nom du PNJ est envoyé à DofusDB, pour retrouver le texte exact de la réplique<span class="siEnvoi" hidden> (plus ce que tu m'envoies toi-même avec « Signaler »)</span>.</p></details>
+    <p>C'est ce qui permet à la page de voir les bulles de dialogue. Elle ne voit que cette fenêtre, jamais ton écran entier, et l'image est lue sur ton ordinateur. Rien n'est envoyé sur Internet tant que tu ne lances pas la surveillance ; ensuite, seul le nom du PNJ est envoyé à DofusDB, pour retrouver le texte exact de la réplique<span class="siEnvoi" hidden> (plus ce que tu m'envoies toi-même)</span>.</p></details>
   <details><summary>Quel navigateur utiliser ?</summary>
     <p>Un navigateur récent sur ordinateur : Chrome, Edge, Brave, Opera ou Firefox. La « Fenêtre flottante » n'existe que sur Chrome, Edge, Brave et Opera.</p></details>
   <details><summary>Que faut-il laisser ouvert pendant que je joue ?</summary>
@@ -330,15 +345,15 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
     <p>Bouton « Supprimer les voix téléchargées », dans « Réglages » : tout est effacé du navigateur.</p></details>
   <details><summary>Et sans télécharger les voix ?</summary>
     <p>« Écouter un exemple » utilise les voix de ton ordinateur, juste pour se faire une idée. Pour jouer, télécharge les voix du site : elles sont bien plus naturelles, et une fois téléchargées, la page n'utilise plus qu'elles.</p></details>
-  <details id="faqSignal" class="siEnvoi" hidden><summary>Une bulle n'est pas lue ? Un mot sonne mal ?</summary>
-    <p>Signale-le depuis cette page. Bulle non lue : clique sur « Bulle non lue », puis sur « Envoyer le signalement » (l'image du jeu part seulement si tu coches la case). Mot mal prononcé : clique sur « Signaler » et choisis la réplique. Ça arrive dans un dépôt privé que je suis seul à lire.</p></details>
+  <details id="faqSignal" class="siEnvoi" hidden><summary>Un souci ? Une bulle n'est pas lue ? Un mot sonne mal ?</summary>
+    <p>Signale-le depuis cette page. Bulle non lue : clique sur « Bulle non lue », puis sur « Envoyer le signalement » (l'image du jeu part seulement si tu coches la case). Mot mal prononcé : clique sur « Signaler » et choisis la réplique. Autre souci : clique sur <button type="button" id="faqMsg" class="lien">Écrire un message</button>. Ça arrive dans un dépôt privé que je suis seul à lire.</p></details>
   <details><summary>D'où viennent les voix ?</summary>
     <p>Elles ont été entraînées pour ce site, à partir d'enregistrements de voix sous licence libre (lecteurs français de livres audio, dons de voix, voix de recherche). Aucune voix réelle n'a été copiée sans accord. Détails et crédits dans « Sécurité » (jeux de données CML-TTS, Kyutai et VCTK).</p></details>
 </div>
 
 <section class="sub" aria-labelledby="h-confiance" id="securite">
   <h3 id="h-confiance">Sécurité</h3>
-  <p class="intro"><b>En clair :</b> rien n'est installé, seuls des fichiers de voix vérifiés sont téléchargés, et la page ne regarde que la fenêtre que tu partages ; l'image reste sur ton ordinateur, seul le nom du PNJ part vers DofusDB<span class="siEnvoi" hidden>, plus ce que tu m'envoies toi-même avec « Signaler »</span>.</p>
+  <p class="intro"><b>En clair :</b> rien n'est installé, seuls des fichiers de voix vérifiés sont téléchargés, et la page ne regarde que la fenêtre que tu partages ; l'image reste sur ton ordinateur, seul le nom du PNJ part vers DofusDB<span class="siEnvoi" hidden>, plus ce que tu m'envoies toi-même</span>.</p>
   <details class="tools">
     <summary>Voir le détail des garanties</summary>
   <ul class="facts garanties">
@@ -347,7 +362,7 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div><b>Tes images restent chez toi.</b> La fenêtre Dofus est lue sur ton ordinateur. Seul le nom du PNJ est envoyé à DofusDB (base de données publique du jeu) pour retrouver le texte exact de la réplique<span class="siEnvoi" hidden> ; l'image ne part que si tu la joins toi-même à un signalement</span>. Pour le vérifier, si tu es curieux : les outils du navigateur (touche F12, onglet « Réseau ») listent tout ce qui est envoyé.</div></li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg><div><b>Tu gardes la main.</b> Rien n'est téléchargé avant ton clic. Le bouton « Supprimer les voix téléchargées » efface tout du navigateur.</div></li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19h16M7 15V9M12 15V5M17 15v-3"/></svg><div><b>Un seul compteur.</b> Quand un téléchargement des voix se termine, la page ajoute 1 à un compteur public (abacus.jasoncameron.dev), et le total s'affiche en bas de la page. Ce service voit alors ton adresse IP, comme tout site visité ; il ne reçoit rien d'autre (ni image, ni texte, ni identifiant).</div></li>
-    <li id="garSignal" class="siEnvoi" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l11-10"/></svg><div><b>Tes signalements restent privés.</b> « Signaler » et « Envoyer le signalement » m'envoient ta remarque (réplique ou PNJ, position, mot, commentaire), et l'image du jeu seulement si tu coches la case. Elle arrive dans un dépôt privé que je suis seul à lire, par un petit relais (Cloudflare) qui ne garde ni ton adresse IP ni ton navigateur ; Cloudflare voit ton adresse IP, comme tout site visité.</div></li>
+    <li id="garSignal" class="siEnvoi" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l11-10"/></svg><div><b>Tes signalements et messages restent privés.</b> « Signaler » et « Envoyer le signalement » m'envoient ta remarque (réplique ou PNJ, position, mot, commentaire), et l'image du jeu seulement si tu coches la case. « Écrire un message » m'envoie ton message, et ton navigateur et l'état de la page seulement si la case est cochée. Tout arrive dans un dépôt privé que je suis seul à lire, par un petit relais (Cloudflare) qui ne garde pas ton adresse IP ; Cloudflare la voit, comme tout site visité.</div></li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><div><b>Le code est public.</b> Toute la page et la façon dont les voix ont été entraînées sont lisibles sur <a href="https://github.com/jossrenan/Dofus-Sylvestre" target="_blank" rel="noopener">GitHub</a>.</div></li>
   </ul>
   </details>
@@ -509,7 +524,7 @@ function ouvrirCible(id) { const t = id && document.getElementById(id); for (let
 document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) ouvrirCible(decodeURIComponent(a.hash.slice(1))); });
 if (location.hash) ouvrirCible(decodeURIComponent(location.hash.slice(1)));
 </script>
-<footer><div class="wrap">Projet de fan, non officiel. Dofus et ses personnages appartiennent à Ankama ; les textes exacts des dialogues viennent des données du jeu (DofusDB). <a href="#h-confiance">Sécurité</a> · <a href="../Site_lore_Dofus_Sylvestre.html#accueil">Le lore du Dofus Sylvestre</a><br>Un souci ou une bulle non lue ? Écris-moi en jeu : <b>/w Jojotora</b> (Draconiros).<span id="nbTele" hidden></span></div></footer>
+<footer><div class="wrap">Projet de fan, non officiel. Dofus et ses personnages appartiennent à Ankama ; les textes exacts des dialogues viennent des données du jeu (DofusDB). <a href="#h-confiance">Sécurité</a> · <a href="../Site_lore_Dofus_Sylvestre.html#accueil">Le lore du Dofus Sylvestre</a><span class="siEnvoi" hidden> · <a href="#message">Écrire un message</a></span><br><span id="nbTele" hidden></span></div></footer>
 <script>
 // Total des téléchargements des voix, demandé seulement quand le pied de page devient visible (pas au chargement).
 (() => {
@@ -2250,11 +2265,12 @@ const RELAIS = "";
 const ENVOI = HOSTED && RELAIS !== "";
 // Voix calculées sur plusieurs cœurs (~2,3 fois plus vite, mesuré) : la page doit être « isolée », ce que
 // règle le service worker du site (sw.js). À la première visite, la page n'est pas encore passée par lui :
-// dès qu'il est en place, elle se recharge une seule fois, si rien n'est en cours (sinon : à la visite suivante).
+// dès qu'il est en place, elle se recharge une seule fois, si rien n'est en cours, ni fenêtre de dialogue ouverte
+// (sinon : à la visite suivante).
 if (HOSTED && "serviceWorker" in navigator && !self.crossOriginIsolated) {
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     try {
-      if (sessionStorage.getItem("isolationRecharge") || stream || speaking || queue.length || webAbort) return;
+      if (sessionStorage.getItem("isolationRecharge") || stream || speaking || queue.length || webAbort || document.querySelector("dialog[open]")) return;
       sessionStorage.setItem("isolationRecharge", "1");
     } catch (e) { return; }
     location.reload();
@@ -2535,7 +2551,7 @@ if (DRAPEAU_VOIX) {
   // texte posé directement : setStatus() préviendrait la fenêtre flottante, pas encore définie à ce stade du script
   if ($("engine").value === "web") $("status").textContent = "Préparation des voix…";
 }
-(async () => {
+const voixVerifiees = (async () => {   // promesse attendue aussi par l'arrivée sur …/#message (fenêtre « Écrire un message »)
   let present = false;
   try { const c = await caches.open(WEB_CACHE); present = !!(await c.match(webUrl(WEB_MODELS.groupe) + ".onnx")); } catch (e) {}
   // Marquées « téléchargées » mais absentes (effacées par le navigateur, ancienne version) : on ne relance rien seul.
@@ -2688,10 +2704,12 @@ const pourEnvoi = r => ({ bulle: r.bulle.replace(/\s+/g, " ").trim().slice(0, 20
   lu: (window.prononcer ? window.prononcer(r.lu) : r.lu).slice(0, 3000) });
 const court = t => { t = t.replace(/\s+/g, " ").trim(); return t.length > 140 ? t.slice(0, 139) + "…" : t; };
 // Fin d'envoi dans une fenêtre de dialogue : merci (le bouton Envoyer se grise, Annuler devient Fermer) ou l'erreur.
+// Grisé pendant l'envoi, « Envoyer » avait perdu le focus : après une erreur, il le reprend (sinon, il restait sur la page).
 function finEnvoi(res, env, ann, err) {
   $(res).textContent = err || "Merci, c'est envoyé.";
   $(env).disabled = !err;
   if (!err) { $(ann).textContent = "Fermer"; $(ann).focus(); }
+  else if (document.activeElement === document.body) $(env).focus();
 }
 function preparerDialogue(res, env, ann) { $(res).textContent = ""; $(env).disabled = false; $(ann).textContent = "Annuler"; }
 
@@ -2831,6 +2849,73 @@ $("formBul").addEventListener("submit", async e => {
   const err = await envoyerRelais("/bulle", corps);
   finEnvoi("bulRes", "bulEnv", "bulAnn", err);
   if (!err) { $("missedSend").hidden = true; imageRatee = imageJointe = null; }
+});
+
+// Message libre (« Écrire un message ») : envoyé au même relais (/message), dans le même dépôt privé. Avec la case cochée
+// (d'office), s'y joignent le navigateur en bref et la ligne d'état de la page, relevés à l'ouverture et montrés tels qu'ils
+// partiront. Ouvert par le bouton de la FAQ, les liens « #message » (pied de page) ou en arrivant du lore (…/#message).
+// Le texte tapé reste si la fenêtre est fermée sans envoi ; il est effacé après un envoi réussi.
+function navigateurCourt() {
+  const d = navigator.userAgentData;   // Chrome, Edge, Opera, Brave : marque et version majeure, sans analyser l'en-tête
+  if (d && Array.isArray(d.brands)) {
+    const marques = d.brands.filter(b => !/not.a.brand/i.test(b.brand)), m = marques.find(b => b.brand !== "Chromium") || marques[0];
+    if (m) return (m.brand.replace(/^(Google|Microsoft) /, "") + " " + m.version + (d.platform ? ", " + d.platform : "")).slice(0, 120);
+  }
+  const ua = navigator.userAgent;
+  const nom = [[/Edg(?:A|iOS)?\/(\d+)/, "Edge"], [/OPR\/(\d+)/, "Opera"], [/SamsungBrowser\/(\d+)/, "Samsung Internet"],
+    [/(?:Firefox|FxiOS)\/(\d+)/, "Firefox"], [/(?:Chrome|CriOS)\/(\d+)/, "Chrome"], [/Version\/(\d+).*Safari\//, "Safari"]]
+    .map(([re, n]) => { const x = ua.match(re); return x && n + " " + x[1]; }).find(Boolean);
+  const os = /Windows/.test(ua) ? "Windows" : /Android/.test(ua) ? "Android" : /iPhone|iPad|iPod/.test(ua) ? "iOS"
+    : /Mac OS X/.test(ua) ? "macOS" : /CrOS/.test(ua) ? "ChromeOS" : /Linux/.test(ua) ? "Linux" : "";
+  return [nom || "inconnu", os].filter(Boolean).join(", ").slice(0, 120);
+}
+let msgNav = "", msgEtat = "", msgEnvoye = false;
+function ouvrirMessage() {
+  if ($("dlgMsg").open) return;
+  if (capturing) { capturing = null; renderKeys(); }   // un raccourci en cours de choix prendrait les lettres tapées
+  if (msgEnvoye) { $("msgTexte").value = ""; msgEnvoye = false; }
+  $("msgPiege").value = ""; $("msgTexte").removeAttribute("aria-invalid");
+  msgNav = navigateurCourt(); msgEtat = $("status").textContent.replace(/\s+/g, " ").trim().slice(0, 300);
+  const d = $("msgDetail");
+  d.textContent = "";
+  for (const [cle, val] of [["Navigateur", msgNav], ["État de la page", msgEtat || "—"]]) {
+    const l = document.createElement("div"), b = document.createElement("b");
+    b.textContent = cle + " : "; l.append(b, val); d.append(l);
+  }
+  d.hidden = !$("msgInfos").checked;
+  preparerDialogue("msgRes", "msgEnv", "msgAnn");
+  $("dlgMsg").showModal();
+  $("msgTexte").focus();
+}
+if (ENVOI) {
+  $("faqMsg").addEventListener("click", ouvrirMessage);
+  // Liens « Écrire un message » : la fenêtre s'ouvre sans quitter la page (Ctrl+clic : nouvel onglet, qui l'ouvre à son tour).
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest('a[href="#message"]');
+    if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); ouvrirMessage();
+  });
+  // Arrivée par …/#message (bandeau du lore) : ouverte une fois la page prête (chargée, voix gardées vérifiées : l'état joint
+  // est celui qui reste affiché), puis #message est retiré de l'adresse.
+  if (location.hash === "#message") {
+    const depuisAdresse = () => voixVerifiees.finally(() => {
+      ouvrirMessage(); history.replaceState(history.state, "", location.pathname + location.search);
+    });
+    if (document.readyState === "complete") depuisAdresse(); else addEventListener("load", depuisAdresse, { once: true });
+  }
+}
+$("msgAnn").addEventListener("click", () => $("dlgMsg").close());
+$("msgInfos").addEventListener("change", () => { $("msgDetail").hidden = !$("msgInfos").checked; });
+$("msgTexte").addEventListener("input", () => $("msgTexte").removeAttribute("aria-invalid"));
+$("formMsg").addEventListener("submit", async e => {
+  e.preventDefault();
+  const message = $("msgTexte").value.replace(/[\u200B-\u200D\u2060\uFEFF]/g, "").trim(), infos = $("msgInfos").checked;
+  if (!message) { $("msgTexte").setAttribute("aria-invalid", "true"); $("msgTexte").focus(); $("msgRes").textContent = "Écris ton message."; return; }
+  $("msgEnv").disabled = true; $("msgRes").textContent = "Envoi…";
+  const err = await envoyerRelais("/message", { message, page: "voix", navigateur: infos ? msgNav : "", etat: infos ? msgEtat : "",
+    piege: $("msgPiege").value });
+  finEnvoi("msgRes", "msgEnv", "msgAnn", err);
+  if (!err) msgEnvoye = true;
 });
 
 // ---------- Fenêtre flottante ----------

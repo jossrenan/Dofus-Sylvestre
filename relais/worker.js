@@ -1,8 +1,9 @@
 // Relais des retours de la page « Voix des PNJ de Dofus » (Cloudflare Worker, module ES).
 //
 // Pourquoi un relais : la page est un site statique (GitHub Pages). Pour qu'un joueur signale une prononciation
-// ou une bulle non repérée sans compte, il faut quelqu'un qui écrive à sa place. Le jeton GitHub ne peut pas être
-// mis dans la page (tout le monde le lirait) : il reste ici, en secret du Worker (GITHUB_TOKEN).
+// ou une bulle non repérée, ou envoie un message, sans compte, il faut quelqu'un qui écrive à sa place. Le jeton
+// GitHub ne peut pas être mis dans la page (tout le monde le lirait) : il reste ici, en secret du Worker
+// (GITHUB_TOKEN).
 //
 // Les retours vont dans un dépôt PRIVÉ à part (REPO, par exemple jossrenan/Dofus-Sylvestre-retours), jamais dans
 // le dépôt public du site : l'image du jeu peut montrer le pseudo et le chat d'autres joueurs, et le jeton, limité
@@ -11,19 +12,26 @@
 // Ce que fait le relais, et rien d'autre :
 //   POST /replique : ajoute un bloc à repliques-AAAA-MM.txt (prononciation à corriger) ;
 //   POST /bulle    : ajoute un bloc à bulles-AAAA-MM.txt (bulle non repérée), et l'image si le joueur l'a jointe,
-//                    dans images/<date>-<hasard>.jpg.
+//                    dans images/<date>-<hasard>.jpg ;
+//   POST /message  : ajoute un bloc à messages-AAAA-MM.txt (message libre, « Écrire un message »).
 // Un fichier par mois : chaque envoi relit et réécrit le fichier entier, il ne doit pas grossir sans fin.
-// Il ne garde ni l'adresse IP ni le navigateur du joueur : l'adresse IP sert seulement, transformée en empreinte
-// secrète qui change toutes les heures, à limiter le nombre d'envois (voir limiter()).
+// Il ne garde jamais l'adresse IP et ne relève jamais lui-même le navigateur du joueur (l'en-tête User-Agent de
+// l'appel n'est pas lu) : il écrit seulement les champs que la page envoie, et la page montre au joueur ce qui
+// part avant l'envoi (pour un message, son navigateur et l'état de la page ne partent que s'il laisse la case
+// cochée). L'adresse IP sert seulement, transformée en empreinte secrète qui change toutes les heures, à limiter
+// le nombre d'envois (voir limiter()).
 //
 // Réglages (wrangler.toml ou tableau de bord Cloudflare) :
 //   REPO, BRANCH, ORIGINE : variables en clair ; GITHUB_TOKEN : secret ; LIMITES : espace KV (obligatoire).
 //   Facultatifs : LIMITE_HEURE (10 envois par heure et par connexion), LIMITE_JOUR (200 envois par jour en tout),
 //   LIMITE_IMAGES_JOUR (30 images par jour en tout).
 
-const LIMITES_TEXTE = { bulle: 2000, lu: 3000, pnj: 80, mot: 80, commentaire: 500 };
+const LIMITES_TEXTE = { bulle: 2000, lu: 3000, pnj: 80, mot: 80, commentaire: 500, message: 2000, navigateur: 120, etat: 300 };
 const IMAGE_MAX = 400 * 1024;           // octets de l'image JPEG, une fois décodée
-const CORPS_MAX = { "/replique": 32 * 1024, "/bulle": 600 * 1024 };   // une image de 400 Ko fait ~546 Ko en base64
+// Une image de 400 Ko fait ~546 Ko en base64. Un message de 2000 caractères tient dans 16 Ko même si chacun
+// s'écrit \uXXXX dans le JSON (6 octets), navigateur et état compris.
+const CORPS_MAX = { "/replique": 32 * 1024, "/bulle": 600 * 1024, "/message": 16 * 1024 };
+const PAGES = ["voix", "lore"];         // pages d'où part un message ; toute autre valeur est notée « — »
 const COMMITTER = { name: "Relais des retours", email: "relais@dofus-sylvestre.invalid" };   // .invalid : adresse qui n'appartient à personne
 
 export default {
@@ -47,7 +55,7 @@ export default {
     // Uniquement du JSON, et pas trop gros : refus avant de lire quand la taille est annoncée, et lecture
     // arrêtée dès que la limite est dépassée quand elle ne l'est pas.
     if (!(request.headers.get("Content-Type") || "").toLowerCase().startsWith("application/json")) {
-      return reponse(415, { ok: false, erreur: "Envoi refusé : format attendu JSON." }, cors);
+      return reponse(415, { ok: false, erreur: "Envoi refusé : format attendu JSON." }, cors);
     }
     const max = CORPS_MAX[url.pathname];
     if (Number(request.headers.get("Content-Length") || 0) > max) return reponse(413, { ok: false, erreur: "Envoi trop gros." }, cors);
@@ -67,7 +75,8 @@ export default {
     // faux succès (il n'apprend rien) et rien n'est écrit.
     if (typeof donnees.piege === "string" && donnees.piege.trim() !== "") return reponse(200, { ok: true }, cors);
 
-    const verif = url.pathname === "/replique" ? verifierReplique(donnees) : verifierBulle(donnees);
+    const verif = url.pathname === "/replique" ? verifierReplique(donnees)
+      : url.pathname === "/bulle" ? verifierBulle(donnees) : verifierMessage(donnees);
     if (verif.erreur) return reponse(400, { ok: false, erreur: verif.erreur }, cors);
 
     const refus = await limiter(request, env, Boolean(verif.image));
@@ -77,6 +86,8 @@ export default {
       const maintenant = new Date(), mois = maintenant.toISOString().slice(0, 7);
       if (url.pathname === "/replique") {
         await ajouterBloc(env, `repliques-${mois}.txt`, blocReplique(verif, maintenant), "Retour : prononciation signalée");
+      } else if (url.pathname === "/message") {
+        await ajouterBloc(env, `messages-${mois}.txt`, blocMessage(verif, maintenant), "Retour : message");
       } else {
         let chemin = "";
         if (verif.image) {
@@ -146,7 +157,7 @@ function nettoyer(v) {
 }
 function champ(v, nom, libelle, obligatoire = false) {
   const t = nettoyer(v);
-  if (t === null) return { erreur: `${libelle} : texte attendu.` };
+  if (t === null) return { erreur: `${libelle} : texte attendu.` };
   if (obligatoire && !t) return { erreur: `${libelle} manquant.` };
   if ([...t].length > LIMITES_TEXTE[nom]) return { erreur: `${libelle} trop long (${LIMITES_TEXTE[nom]} caractères au plus).` };
   return { t };
@@ -176,33 +187,45 @@ function verifierBulle(d) {
   const commentaire = champ(d.commentaire, "commentaire", "Commentaire"); if (commentaire.erreur) return commentaire;
   let position = "";
   const p = nettoyer(d.position);
-  if (p === null) return { erreur: "Position : texte attendu." };
+  if (p === null) return { erreur: "Position : texte attendu." };
   if (p) {
     // Coordonnées de carte de Dofus : deux entiers, de -200 à 200 (la carte du monde tient largement dedans).
     const m = /^\[?\s*(-?\d{1,3})\s*[,;]\s*(-?\d{1,3})\s*\]?$/.exec(p);
     const x = m && Number(m[1]), y = m && Number(m[2]);
-    if (!m || Math.abs(x) > 200 || Math.abs(y) > 200) return { erreur: "Position invalide : deux nombres entiers de -200 à 200, comme 4,-18." };
+    if (!m || Math.abs(x) > 200 || Math.abs(y) > 200) return { erreur: "Position invalide : deux nombres entiers de -200 à 200, comme 4,-18." };
     position = `${x},${y}`;
   }
   let image = "";
   if (d.image !== undefined && d.image !== null && d.image !== "") {
     if (typeof d.image !== "string") return { erreur: "Image illisible." };
     const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/]+={0,2})$/.exec(d.image);
-    if (!m) return { erreur: "Image refusée : JPEG attendu." };
+    if (!m) return { erreur: "Image refusée : JPEG attendu." };
     const b64 = m[1], octets = Math.floor(b64.length * 3 / 4) - (b64.endsWith("==") ? 2 : b64.endsWith("=") ? 1 : 0);
     if (octets > IMAGE_MAX) return { erreur: "Image trop lourde (400 Ko au plus)." };
     // Vrai JPEG ? Il commence toujours par les octets FF D8 FF : on n'écrit pas n'importe quoi sous le nom .jpg.
     let debut;
     try { debut = atob(b64.slice(0, 8)); } catch (e) { return { erreur: "Image illisible." }; }
-    if (debut.charCodeAt(0) !== 0xFF || debut.charCodeAt(1) !== 0xD8 || debut.charCodeAt(2) !== 0xFF) return { erreur: "Image refusée : JPEG attendu." };
+    if (debut.charCodeAt(0) !== 0xFF || debut.charCodeAt(1) !== 0xD8 || debut.charCodeAt(2) !== 0xFF) return { erreur: "Image refusée : JPEG attendu." };
     image = b64;
   }
-  if (!pnj.t && !position && !commentaire.t && !image) return { erreur: "Signalement vide : indique au moins le PNJ, la position ou un commentaire." };
+  if (!pnj.t && !position && !commentaire.t && !image) return { erreur: "Signalement vide : indique au moins le PNJ, la position ou un commentaire." };
   return { pnj: pnj.t, position, commentaire: commentaire.t, image };
 }
 
+// Message libre : le texte du joueur (obligatoire), et seulement s'il a laissé la case cochée, son navigateur
+// (nom, version, système) et la ligne d'état de la page, tels que la page les lui affiche avant l'envoi.
+// La page d'où part le message n'est qu'une étiquette posée par la page : une valeur inconnue (ou qui n'est pas
+// du texte) est notée « — » au lieu de refuser l'envoi, le message compte plus qu'elle.
+function verifierMessage(d) {
+  const message = champ(d.message, "message", "Message", true); if (message.erreur) return message;
+  const navigateur = champ(d.navigateur, "navigateur", "Navigateur"); if (navigateur.erreur) return navigateur;
+  const etat = champ(d.etat, "etat", "État de la page"); if (etat.erreur) return etat;
+  const page = nettoyer(d.page);
+  return { message: message.t, page: PAGES.includes(page) ? page : "", navigateur: navigateur.t, etat: etat.t };
+}
+
 // ---------- Format des fichiers de retours ----------
-// Un bloc par signalement, des lignes « Clé : valeur », les blocs séparés par une ligne vide : lisible tel quel
+// Un bloc par envoi, des lignes « Clé : valeur », les blocs séparés par une ligne vide : lisible tel quel
 // sur GitHub, et facile à découper par un script (séparer sur les lignes vides).
 
 function dateLisible(d) { return d.toISOString().slice(0, 16).replace("T", " ") + " UTC"; }
@@ -230,6 +253,16 @@ function blocBulle(v, chemin, d) {
     `Position : ${v.position ? `[${v.position}]` : "—"}`,
     `Commentaire : ${ou(v.commentaire)}`,
     `Image : ${ou(chemin)}`
+  ].join("\n") + "\n";
+}
+function blocMessage(v, d) {
+  return [
+    `Date : ${dateLisible(d)}`,
+    "Type : message",
+    `Page : ${ou(v.page)}`,
+    `Navigateur : ${ou(v.navigateur)}`,
+    `État : ${ou(v.etat)}`,
+    `Message : « ${v.message} »`
   ].join("\n") + "\n";
 }
 
@@ -266,9 +299,9 @@ async function limiter(request, env, avecImage) {
     const cleIp = "ip-" + await empreinte(sel, `${groupeIp(request.headers.get("CF-Connecting-IP") || "")}|${heure}`);
     const cleJour = "jour-" + jour, cleImages = "images-" + jour;
     const [nIp, nJour, nImages] = await Promise.all([lire(cleIp), lire(cleJour), avecImage ? lire(cleImages) : 0]);
-    if (nIp >= parHeure) return { statut: 429, erreur: "Trop d'envois depuis ta connexion : réessaie dans une heure." };
-    if (nJour >= parJour) return { statut: 429, erreur: "Trop d'envois aujourd'hui pour tout le monde : réessaie demain." };
-    if (avecImage && nImages >= imagesJour) return { statut: 429, erreur: "Trop d'images reçues aujourd'hui : envoie le signalement sans l'image, ou réessaie demain." };
+    if (nIp >= parHeure) return { statut: 429, erreur: "Trop d'envois depuis ta connexion : réessaie dans une heure." };
+    if (nJour >= parJour) return { statut: 429, erreur: "Trop d'envois aujourd'hui pour tout le monde : réessaie demain." };
+    if (avecImage && nImages >= imagesJour) return { statut: 429, erreur: "Trop d'images reçues aujourd'hui : envoie le signalement sans l'image, ou réessaie demain." };
     await kv.put(cleIp, String(nIp + 1), { expirationTtl: 3600 });
     // Compteurs du jour : clés partagées par tous, et KV n'accepte qu'environ une écriture par seconde sur une
     // même clé. Un raté ici ne bloque pas l'envoi (la limite du jour reste approximative).
@@ -278,7 +311,7 @@ async function limiter(request, env, avecImage) {
     ]);
   } catch (e) {
     // KV indisponible (quota du jour dépassé…) : on refuse plutôt que d'écrire sans limite.
-    return { statut: 429, erreur: "Relais saturé : réessaie plus tard." };
+    return { statut: 429, erreur: "Relais saturé : réessaie plus tard." };
   }
   if (memoireEssai.size > 5000) memoireEssai.clear();
   return null;
@@ -372,7 +405,7 @@ async function ajouterBloc(env, chemin, bloc, message) {
     if (conflit) { await patienter(essai); continue; }
     throw erreurGithub(r);
   }
-  throw new ErreurRelais("Trop d'envois en même temps : réessaie dans un instant.");
+  throw new ErreurRelais("Trop d'envois en même temps : réessaie dans un instant.");
 }
 
 // Nouveau fichier (image) : nom unique, donc un conflit (409) ne vient que d'un autre envoi au même moment sur la
@@ -384,7 +417,7 @@ async function creerFichier(env, chemin, contenuBase64, message) {
     if (r.status === 409) { await patienter(essai); continue; }
     throw erreurGithub(r);
   }
-  throw new ErreurRelais("Trop d'envois en même temps : réessaie dans un instant.");
+  throw new ErreurRelais("Trop d'envois en même temps : réessaie dans un instant.");
 }
 
 // Base64 <-> texte UTF-8 (atob/btoa ne connaissent que les octets : accents et « » passent par TextEncoder).

@@ -2,28 +2,56 @@
 
 Source : sources/site/index.html (page) + sources/site/content.json (texte, généré par make_site.py).
 Le contenu est inclus dans la page, et les liens vers la page des voix sont recalés pour la racine.
+Le bandeau de contact (lien vers « Écrire un message » de la page des voix) n'est jamais dans ce fichier, donc jamais sur
+le site local non plus (serveur_site.py sert ce fichier) : il n'y a pas de relais des retours hors ligne. Le site en ligne
+le garde seulement quand le relais est branché : sources/build_netlify.py appelle assembler() et bandeau() ci-dessous.
 Lancer depuis le dossier du projet :  python sources/build_site.py
 """
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-page = (ROOT / "sources/site/index.html").read_text(encoding="utf-8")
-content = json.loads((ROOT / "sources/site/content.json").read_text(encoding="utf-8"))
-# Parcours détaillé quête par quête (facultatif, sous certains chapitres)
-parcours = json.loads((ROOT / "sources/site/parcours.json").read_text(encoding="utf-8"))
-content["parcours"] = {k: v for k, v in parcours.items() if not k.startswith("_") and k != "ordre"}
-content["ordre_quetes"] = parcours.get("ordre", [])
-# Carnet de route : le lore à l'étape où en est le joueur
-content["carnet"] = json.loads((ROOT / "sources/site/carnet.json").read_text(encoding="utf-8"))["etapes"]
+# Le bandeau de contact et sa feuille de style (marge du bas de la page, --bandeau : place gardée pour lui en bas de l'écran),
+# chacun entre <!-- bandeau-contact … --> et <!-- /bandeau-contact --> dans sources/site/index.html.
+BANDEAU = re.compile(r"<!-- bandeau-contact[^>]*-->.*?<!-- /bandeau-contact -->\n?", re.S)
+MARQUE = re.compile(r"<!-- /?bandeau-contact[^>]*-->\n?")
 
-FETCH = 'fetch("content.json").then(r=>r.json()).then(d=>{'
-assert page.count(FETCH) == 1, "chargement du contenu introuvable dans la page"
-page = page.replace(FETCH, "Promise.resolve(window.__CONTENT__).then(d=>{")
-page = page.replace('href="../../prototype-ocr/"', 'href="prototype-ocr/"')
-data = json.dumps(content, ensure_ascii=False).replace("</", "<\\/")      # pas de « </script> » dans les données
-page = page.replace("<script>\n{\n", f"<script>window.__CONTENT__={data};</script>\n<script>\n{{\n", 1)
-assert "window.__CONTENT__=" in page, "point d'insertion du contenu introuvable"
 
-(ROOT / "Site_lore_Dofus_Sylvestre.html").write_text(page, encoding="utf-8", newline="\n")
-print(f"Site_lore_Dofus_Sylvestre.html : {len(page) // 1024} Ko")
+def assembler():
+    """La page du lore, contenu inclus, avec le bandeau de contact et ses marques."""
+    page = (ROOT / "sources/site/index.html").read_text(encoding="utf-8")
+    content = json.loads((ROOT / "sources/site/content.json").read_text(encoding="utf-8"))
+    # Parcours détaillé quête par quête (facultatif, sous certains chapitres)
+    parcours = json.loads((ROOT / "sources/site/parcours.json").read_text(encoding="utf-8"))
+    content["parcours"] = {k: v for k, v in parcours.items() if not k.startswith("_") and k != "ordre"}
+    content["ordre_quetes"] = parcours.get("ordre", [])
+    # Carnet de route : le lore à l'étape où en est le joueur
+    content["carnet"] = json.loads((ROOT / "sources/site/carnet.json").read_text(encoding="utf-8"))["etapes"]
+
+    FETCH = 'fetch("content.json").then(r=>r.json()).then(d=>{'
+    assert page.count(FETCH) == 1, "chargement du contenu introuvable dans la page"
+    page = page.replace(FETCH, "Promise.resolve(window.__CONTENT__).then(d=>{")
+    page = page.replace('href="../../prototype-ocr/"', 'href="prototype-ocr/"')
+    data = json.dumps(content, ensure_ascii=False).replace("</", "<\\/")      # pas de « </script> » dans les données
+    page = page.replace("<script>\n{\n", f"<script>window.__CONTENT__={data};</script>\n<script>\n{{\n", 1)
+    assert "window.__CONTENT__=" in page, "point d'insertion du contenu introuvable"
+    return page
+
+
+def bandeau(page, garder):
+    """Garde le bandeau de contact (seules ses marques partent), ou le retire avec sa feuille de style : plus de marge
+    en bas de la page, et sans --bandeau le lecteur, « retour en haut », le sommaire et le focus reprennent leur place."""
+    if garder:
+        page, n = MARQUE.subn("", page)
+        assert n == 4, "bandeau de contact : marques introuvables dans sources/site/index.html"
+        return page
+    page, n = BANDEAU.subn("", page)
+    assert n == 2 and 'class="contact-bar"' not in page, "bandeau de contact : marques introuvables dans sources/site/index.html"
+    return page
+
+
+if __name__ == "__main__":
+    page = bandeau(assembler(), garder=False)
+    (ROOT / "Site_lore_Dofus_Sylvestre.html").write_text(page, encoding="utf-8", newline="\n")
+    print(f"Site_lore_Dofus_Sylvestre.html : {len(page) // 1024} Ko")

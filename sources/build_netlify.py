@@ -9,15 +9,24 @@ Contenu : la page « Voix des PNJ » en page d'accueil (index.html), ses fiches 
 maison (voix/), le site du lore sous lore/, _redirects (anciennes adresses /prototype-ocr/ vers l'accueil),
 sw.js (le site s'ouvre sans connexion après une première visite) et _headers (pas d'indexation par les moteurs de recherche, en-têtes de sécurité).
 Les images du jeu ne sont pas copiées : la page en ligne les lit chez DofusDB.
-Lancer après sources/build_site.py.
+Le lore est assemblé ici comme Site_lore_Dofus_Sylvestre.html (build_site.py), à une différence près : son bandeau de
+contact (« Écris-moi un message », vers le formulaire de la page des voix) est gardé quand le relais des retours est
+branché (RELAIS non vide dans prototype-ocr/index.html). Sinon, il est retiré avec la place gardée pour lui.
+La publication lance sources/build_site.py, puis ce script.
 """
 
 import re
+import sys
 import json
 import shutil
 import time
 import hashlib
 from pathlib import Path
+
+# build_site.py est à côté : son dossier est ajouté au chemin des modules, que Python n'y cherche pas toujours seul
+# (Python portable en mode isolé, comme sur ce PC).
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_site import assembler, bandeau  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site-netlify"
@@ -75,6 +84,15 @@ def with_date(html):
     return html.replace("</div></footer>", mention, 1)
 
 
+def relais_des_retours(page):
+    """Adresse du relais des retours, lue dans la page des voix (const RELAIS) : vide tant qu'il n'est pas branché.
+    Même règle que la page (ENVOI = HOSTED && RELAIS !== "") : toute valeur non vide compte."""
+    m = re.search(r'^const RELAIS = "([^"]*)";', page, re.M)
+    if not m:
+        raise SystemExit('prototype-ocr/index.html : « const RELAIS = "…"; » introuvable')
+    return m.group(1)
+
+
 def empreinte(dossier):
     """Empreinte courte d'un dossier (chemins et contenus). Pour lib/, c'est le nom du cache des bibliothèques dans
     sw.js : il ne change que si une bibliothèque change, pas à chaque publication (rien à retélécharger)."""
@@ -90,13 +108,15 @@ def main():
     (OUT / "lore").mkdir(parents=True)
     # Accueil : la page des voix (l'outil principal du site). Ses liens vers le lore passent à lore/.
     page = (ROOT / "prototype-ocr" / "index.html").read_text(encoding="utf-8")
+    relais = relais_des_retours(page)
     page = page.replace("../Site_lore_Dofus_Sylvestre.html", "lore/")
     page = page.replace('<meta name="viewport"', META_PAGE, 1)
     (OUT / "index.html").write_text(with_sw(with_date(page), "./"), encoding="utf-8", newline="\n")
     for f in ("personnages.json", "pnj.tsv"):           # pnj.tsv : fiche de tous les PNJ (tts-server/fiche_pnj.py)
         shutil.copy2(ROOT / "prototype-ocr" / f, OUT / f)
-    # Le lore, sous lore/ : ses liens vers la page des voix pointent vers l'accueil.
-    site = (ROOT / "Site_lore_Dofus_Sylvestre.html").read_text(encoding="utf-8")
+    # Le lore, sous lore/ : ses liens vers la page des voix pointent vers l'accueil. Bandeau de contact seulement avec un
+    # relais : il mène au formulaire de la page des voix (../#message), qui n'envoie rien sans relais.
+    site = bandeau(assembler(), garder=bool(relais))
     site = site.replace('<meta name="viewport"', META_PAGE, 1)
     site = site.replace('href="prototype-ocr/"', 'href="../"')
     (OUT / "lore" / "index.html").write_text(with_sw(with_date(site), "../"), encoding="utf-8", newline="\n")
@@ -128,7 +148,7 @@ def main():
         if not (OUT / (f + "index.html" if f == "" or f.endswith("/") else f)).is_file():
             raise SystemExit(f"sw.js : ./{f} est gardé à l'installation mais manque dans {OUT}")
     n = sum(1 for p in OUT.rglob("*") if p.is_file())
-    print(f"{n} fichiers dans {OUT}")
+    print(f"{n} fichiers dans {OUT}" + (" (lore avec bandeau de contact : relais branché)" if relais else " (lore sans bandeau de contact : pas de relais)"))
 
 
 if __name__ == "__main__":

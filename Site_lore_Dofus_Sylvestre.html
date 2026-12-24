@@ -99,7 +99,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.
 /* Zone tactile de 44 px sans agrandir le bouton dessiné : la zone invisible déborde autour */
 .h2play,.qplay,.suiteplay{position:relative}.h2play::after,.suiteplay::after{content:"";position:absolute;inset:-6px}.qplay::after{content:"";position:absolute;inset:-8px}
 #read .lu:not(.title){background:#e9b94914;box-shadow:-10px 0 0 #e9b94914,10px 0 0 #e9b94914;border-radius:6px}#read .lu{outline:1px solid #e9b94955;outline-offset:4px;border-radius:6px}
-.lecteur{position:fixed;left:50%;transform:translateX(-50%);bottom:52px;z-index:1001;width:min(720px,calc(100% - 20px));padding:10px 14px 12px;border-radius:14px;border:1px solid #d9b45a8c;background:#121821f2;box-shadow:0 10px 30px #0009;backdrop-filter:blur(6px)}
+.lecteur{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + var(--bandeau,0px));z-index:1001;width:min(720px,calc(100% - 20px));padding:10px 14px 12px;border-radius:14px;border:1px solid #d9b45a8c;background:#121821f2;box-shadow:0 10px 30px #0009;backdrop-filter:blur(6px)}
 .lecteur[hidden],.lecteur [hidden]{display:none}
 .retour-q{margin:0 0 14px}.retour-q a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600}
 h1[tabindex="-1"]:focus{outline:none}
@@ -108,12 +108,12 @@ h1[tabindex="-1"]:focus{outline:none}
 .qrow{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}.lk{background:none;border:0;padding:0 4px;min-height:44px;color:var(--gold2);font:inherit;text-decoration:underline;cursor:pointer}
 .carte-plus{margin:14px 0 0;font-size:15.5px;color:var(--mute)}.carte-plus a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .pied-nav{display:flex;flex-wrap:wrap;gap:0 6px;margin:0 0 10px}.pied-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 0}
-html{scroll-padding-bottom:64px}
+html{scroll-padding-bottom:calc(20px + var(--bandeau,0px))}   /* --bandeau : place du bandeau de contact en bas de l'écran (0 sans lui) */
 /* En remontant au clavier (Maj+Tab), l'élément focalisé s'arrête sous l'en-tête collant (--toph) au lieu de passer dessous.
    Pas de scroll-padding-top : il s'ajouterait aux marges des intertitres, du panneau et des quêtes */
 .view :is(a,button,summary,select,input,[tabindex="0"]){scroll-margin-top:var(--toph,68px)}
 /* Lecteur ouvert : l'élément qui reçoit le focus s'arrête au-dessus de la barre (--lth : sa hauteur, mesurée en direct) */
-html:has(#lecteur:not([hidden])){scroll-padding-bottom:calc(var(--lth,106px) + 64px)}
+html:has(#lecteur:not([hidden])){scroll-padding-bottom:calc(var(--lth,106px) + 20px + var(--bandeau,0px))}
 @media(max-width:700px){html:has(#lecteur:not([hidden])){scroll-padding-bottom:calc(var(--lth,124px) + 20px)}}
 .lt-bar{height:4px;border-radius:4px;background:#ffffff1a;overflow:hidden;margin-bottom:8px}.lt-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
 .lt-msg{margin:0 0 6px;font-size:14px;color:var(--mute)}.lt-msg:empty{display:none}.lt-msg a{color:var(--gold2)}.lt-qsuiv{background:none;border:0;padding:4px 0;color:var(--gold2);font:inherit;text-decoration:underline;cursor:pointer}
@@ -122,7 +122,7 @@ html:has(#lecteur:not([hidden])){scroll-padding-bottom:calc(var(--lth,106px) + 6
 .lecteur .lt-pp,.lt-invite .lt-get{background:var(--gold);color:#1b1206;border-color:var(--gold);font-weight:600}
 .lt-invite button:disabled,.lt-invite button[aria-disabled=true]{opacity:.5;cursor:default}
 /* Invitation à télécharger les voix : dans le texte, sous le bouton qui l'a demandée (rien n'est recouvert) */
-.lt-invite{display:block;max-width:560px;margin:14px auto 8px;padding:12px 14px;border-radius:14px;border:1px solid #d9b45a8c;background:#121821;text-align:left;font:400 15px/1.5 var(--sans);font-variant:normal;text-transform:none;letter-spacing:0;color:var(--ink);scroll-margin:calc(var(--toph,68px) + 28px) 0 72px}
+.lt-invite{display:block;max-width:560px;margin:14px auto 8px;padding:12px 14px;border-radius:14px;border:1px solid #d9b45a8c;background:#121821;text-align:left;font:400 15px/1.5 var(--sans);font-variant:normal;text-transform:none;letter-spacing:0;color:var(--ink);scroll-margin:calc(var(--toph,68px) + 28px) 0 calc(28px + var(--bandeau,0px))}
 .lt-invite[hidden]{display:none}.lt-invite .lt-msg{font-size:15px;color:var(--ink)}.lt-invite [hidden]{display:none}
 .lt-pos{color:var(--mute);font-size:13px;margin-left:auto}.lecteur label{color:var(--mute);font-size:14px;display:flex;align-items:center;gap:6px}
 @media(max-width:700px){.lecteur{bottom:8px}.lt-pos{margin-left:0}}
@@ -151,7 +151,7 @@ details.fold>summary:focus-visible .more{outline:2px solid var(--gold);outline-o
 .gbtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid #c9a24a66;background:transparent;color:var(--gold2);font:500 15px var(--sans);cursor:pointer}
 .gbtn:hover,.gbtn[aria-expanded=true]{background:#c9a24a22}
 .gsearch{border-top:1px solid #c9a24a30;padding:10px max(5vw,16px) 14px}.gsearch .gin{max-width:860px;margin:0 auto}
-.gsearch .res{max-height:min(60vh,520px);overflow:auto;margin-top:8px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.gsearch .res{max-height:min(60vh,520px);overflow:auto;margin-top:8px}.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:640px){.gbtn span{display:none}.gbtn{padding:0 10px;min-width:44px;justify-content:center}}
 @media (min-width:601px) and (max-width:640px){.top .wrap{flex-wrap:nowrap}}
 .top nav a.vx[aria-current]{color:#fff;border-color:var(--teal)}
@@ -301,7 +301,7 @@ details.fold>summary:focus-visible .more{outline:2px solid var(--gold);outline-o
 
 /* Lecture d'un chapitre */
 .chap{display:grid;grid-template-columns:minmax(0,240px) minmax(0,70ch);gap:clamp(24px,4vw,56px);justify-content:center;align-items:start}
-.toc{position:sticky;top:80px;font-size:15.5px;line-height:1.4;padding:16px;max-height:calc(100vh - 200px);overflow-y:auto;scrollbar-width:thin}   /* le bas reste au-dessus du bandeau de contact, même avant défilement */
+.toc{position:sticky;top:80px;font-size:15.5px;line-height:1.4;padding:16px;max-height:calc(100vh - 156px - var(--bandeau,0px));overflow-y:auto;scrollbar-width:thin}   /* le bas reste au-dessus du bandeau de contact, même avant défilement */
 .toc b{display:block;font:700 16px var(--serif);color:var(--gold);margin-bottom:8px;font-variant:small-caps}
 .toc button{display:block;width:100%;text-align:start;background:none;border:0;border-inline-start:2px solid #3a4558;color:var(--ink);font:inherit;padding:7px 0 7px 12px;min-height:38px;cursor:pointer}
 .toc button:hover,.toc button.on{border-color:var(--gold);color:var(--gold2)}
@@ -365,7 +365,7 @@ figure.dg figcaption{font-size:15px;color:var(--mute);margin-top:10px;text-align
  .mtoc summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-family:var(--serif);color:var(--gold)}.mtoc button{display:block;background:none;border:0;color:var(--ink);font:16px var(--sans);padding:8px 0;min-height:42px;text-align:start;cursor:pointer}}
 
 /* Fiche du personnage, sous la carte */
-.fiche{margin-top:18px;padding:clamp(16px,2.2vw,24px);scroll-margin:calc(var(--toph,90px) + 12px) 0 72px}
+.fiche{margin-top:18px;padding:clamp(16px,2.2vw,24px);scroll-margin:calc(var(--toph,90px) + 12px) 0 calc(28px + var(--bandeau,0px))}
 .fiche-tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin-bottom:10px}
 .fiche-tete h2{margin:0;font-size:20px}
 .fiche-ou{margin-top:10px;font-size:.93em;line-height:1.55}.fiche-ou p{margin:.45em 0}.fiche-ou b{color:var(--gold2);font-weight:600}.fiche-ou a{color:var(--ink)}
@@ -1394,21 +1394,8 @@ Promise.resolve(window.__CONTENT__).then(d=>{
 </script>
 <script>if(location.protocol==="file:")document.querySelectorAll("a[data-voix]").forEach(a=>a.href="http://localhost:8000/prototype-ocr/")</script>
 <style>
-/* Bandeau de contact : fixé en bas sur PC (une ligne), en bas de page sur téléphone */
-.contact-bar{position:fixed;left:0;right:0;bottom:0;z-index:1000;padding:10px 16px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  background:rgba(14,18,24,.94);border-top:1px solid var(--goldd);color:var(--ink);font-size:15px;line-height:1.5}
-.contact-bar strong{color:var(--gold2);font-family:var(--serif);letter-spacing:.02em}
-body{padding-bottom:52px}
-/* Téléphone : le bandeau suit le texte, aligné à gauche, sur deux lignes ; la marge du bas laisse la place au bouton flottant « retour en haut » */
-@media (max-width:700px){
-  .contact-bar{position:static;text-align:left;white-space:normal;padding:12px 16px 76px;font-size:14px}
-  .cb-long{display:none}
-  body{padding-bottom:0}
-}
-</style>
-<style>
 /* Retour en haut : apparaît après un écran et demi de défilement, au-dessus du bandeau de contact */
-#haut{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:68px;z-index:999;width:46px;height:46px;display:grid;place-items:center;
+#haut{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(24px + var(--bandeau,0px));z-index:999;width:46px;height:46px;display:grid;place-items:center;
   border-radius:50%;border:1px solid #c9a24a99;background:#161c26f2;color:var(--gold);cursor:pointer;box-shadow:0 8px 22px #0008;
   transition:opacity 170ms ease,transform 170ms cubic-bezier(.23,1,.32,1),border-color 170ms ease,color 170ms ease}
 #haut[hidden]{display:grid;opacity:0;transform:translateY(8px);pointer-events:none;visibility:hidden}
@@ -1417,8 +1404,10 @@ body{padding-bottom:52px}
 #haut svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:700px){#haut{bottom:max(16px,env(safe-area-inset-bottom))}}
 /* Lecteur ouvert sur écran étroit : le bouton passe au-dessus de la barre de lecture (--lth), au lieu d'être caché dessous */
-@media (max-width:860px){html:has(#lecteur:not([hidden])) #haut{bottom:calc(var(--lth,76px) + 60px)}}
+@media (max-width:860px){html:has(#lecteur:not([hidden])) #haut{bottom:calc(var(--lth,76px) + 16px + var(--bandeau,0px))}}
 @media (max-width:700px){html:has(#lecteur:not([hidden])) #haut{bottom:calc(var(--lth,124px) + 16px)}}
+/* Téléphone : le bas du pied de page laisse la place au bouton (sans bandeau de contact, qui le faisait jusque-là) */
+@media (max-width:700px){footer.band{padding-bottom:calc(72px - var(--bandeau,0px))}}
 </style>
 <button id="haut" type="button" aria-label="Retour en haut de la page" title="Retour en haut" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
@@ -1440,6 +1429,5 @@ body{padding-bottom:52px}
 <label>Vitesse <select class="lt-vit"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select></label>
 <span class="lt-pos"></span><button type="button" class="lt-stop">Arrêter</button></div>
 </div>
-<div class="contact-bar">💬 <span class="cb-long">Un souci ? </span>Contacte-moi en jeu : <strong>/w Jojotora (Draconiros)</strong></div>
 </body>
 </html>

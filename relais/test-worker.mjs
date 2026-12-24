@@ -14,7 +14,7 @@ const env = () => ({ REPO: "jossrenan/Dofus-Sylvestre-retours", BRANCH: "main", 
 const b64 = t => Buffer.from(t, "utf8").toString("base64");
 const texte = p => Buffer.from(depot.get(p).content, "base64").toString("utf8");
 const MOIS = new Date().toISOString().slice(0, 7);
-const REP = `repliques-${MOIS}.txt`, BUL = `bulles-${MOIS}.txt`;
+const REP = `repliques-${MOIS}.txt`, BUL = `bulles-${MOIS}.txt`, MSG = `messages-${MOIS}.txt`;
 
 // Faux GitHub : GET (lecture, sha) et PUT (création / mise à jour, conflit si le sha ne correspond pas).
 globalThis.fetch = async (url, opts = {}) => {
@@ -37,12 +37,12 @@ globalThis.fetch = async (url, opts = {}) => {
   if (f && corps.sha !== f.sha) return new Response(JSON.stringify({ message: "sha does not match" }), { status: 409 });
   if (!f && corps.sha) return new Response(JSON.stringify({ message: "Not Found" }), { status: 404 });
   if (f && !corps.sha) return new Response(JSON.stringify({ message: "\"sha\" wasn't supplied." }), { status: 422 });
-  depot.set(chemin, { content: corps.content, sha: "sha" + Math.random().toString(16).slice(2) });
+  depot.set(chemin, { content: corps.content, sha: "sha" + Math.random().toString(16).slice(2), message: corps.message });
   return Response.json({ content: { path: chemin } }, { status: f ? 200 : 201 });
 };
 
-async function envoyer(chemin, corps, { origine = ORIGINE, type = "application/json", ip = "1.2.3.4", e = env(), methode = "POST" } = {}) {
-  const h = { "CF-Connecting-IP": ip };
+async function envoyer(chemin, corps, { origine = ORIGINE, type = "application/json", ip = "1.2.3.4", e = env(), methode = "POST", entetes = {} } = {}) {
+  const h = { "CF-Connecting-IP": ip, ...entetes };
   if (origine) h.Origin = origine;
   if (type) h["Content-Type"] = type;
   const req = new Request("https://relais.exemple.workers.dev" + chemin, {
@@ -312,6 +312,158 @@ test("corps sans taille annoncée : lecture arrêtée à la limite", async () =>
   assert.equal(req.headers.get("Content-Length"), null);
   const r = await worker.fetch(req, env(), {});
   assert.equal(r.status, 413); assert.equal(depot.size, 0);
+});
+
+// ---------- Messages (« Écrire un message ») ----------
+const message = { message: "Bonjour,\nla voix s'arrête au milieu des longues bulles.", page: "voix",
+  navigateur: "Chrome 131, Windows", etat: "Surveillance active : aucune bulle détectée.", piege: "" };
+
+test("message : bloc exact dans messages-AAAA-MM.txt, puis un second bloc", async () => {
+  let { r, j } = await envoyer("/message", message);
+  assert.equal(r.status, 200); assert.deepEqual(j, { ok: true });
+  assert.equal(r.headers.get("Access-Control-Allow-Origin"), ORIGINE);
+  assert.match(texte(MSG), /^Date : \d{4}-\d\d-\d\d \d\d:\d\d UTC\nType : message\nPage : voix\nNavigateur : Chrome 131, Windows\nÉtat : Surveillance active : aucune bulle détectée\.\nMessage : « Bonjour, la voix s'arrête au milieu des longues bulles\. »\n$/);
+  assert.equal(depot.get(MSG).message, "Retour : message");
+  assert.deepEqual([...depot.keys()], [MSG], "ni répliques, ni bulles, ni image");
+  ({ r, j } = await envoyer("/message", { message: "Merci pour les voix." }));
+  assert.equal(r.status, 200, JSON.stringify(j));
+  const blocs = texte(MSG).split("\n\n");
+  assert.equal(blocs.length, 2);
+  assert.match(blocs[1], /^Date : [^\n]+ UTC\nType : message\nPage : —\nNavigateur : —\nÉtat : —\nMessage : « Merci pour les voix\. »\n$/);
+});
+
+test("message : ni l'adresse IP ni l'en-tête User-Agent de l'appel ne sont écrits", async () => {
+  const ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) NavigateurEspion/99.0";
+  const { r } = await envoyer("/message", { message: "Case décochée", page: "voix" }, { entetes: { "User-Agent": ua } });
+  assert.equal(r.status, 200);
+  const t = texte(MSG);
+  assert.match(t, /\nNavigateur : —\nÉtat : —\n/);
+  assert.ok(!t.includes("NavigateurEspion") && !t.includes("Win64") && !t.includes("1.2.3.4"), t);
+});
+
+test("message : vide, trop long ou mal formé : refusé, rien d'écrit ni compté", async () => {
+  const cas = [
+    [{}, /Message manquant/],
+    [{ message: "" }, /Message manquant/],
+    [{ message: " \n\t\u00A0 " }, /Message manquant/],
+    [{ message: "\u200B\u2060\uFEFF" }, /Message manquant/],   // seulement des caractères invisibles
+    [{ message: "é".repeat(2001) }, /Message trop long \(2000 caractères/],
+    [{ message: ["liste"] }, /Message\s:\stexte attendu/],
+    [{ message: "ok", navigateur: "n".repeat(121) }, /Navigateur trop long \(120 caractères/],
+    [{ message: "ok", etat: "e".repeat(301) }, /État de la page trop long \(300 caractères/],
+    [{ message: "ok", etat: { texte: "x" } }, /État de la page\s:\stexte attendu/],
+  ];
+  for (const [corps, attendu] of cas) {
+    const { r, j } = await envoyer("/message", corps);
+    assert.equal(r.status, 400, `${JSON.stringify(corps).slice(0, 80)} -> ${r.status} ${JSON.stringify(j)}`);
+    assert.equal(j.ok, false); assert.match(j.erreur, attendu);
+  }
+  assert.equal(depot.size, 0, "rien n'est écrit quand c'est refusé");
+  assert.equal(kvData.size, 0, "un envoi refusé ne compte pas dans la limite");
+  // Les limites elles-mêmes passent, comptées en caractères (accents compris), pas en octets.
+  const { r } = await envoyer("/message", { message: "é".repeat(2000), navigateur: "n".repeat(120), etat: "e".repeat(300) });
+  assert.equal(r.status, 200);
+  assert.ok(texte(MSG).endsWith(`Message : « ${"é".repeat(2000)} »\n`));
+});
+
+test("message : page inconnue notée « — », sans refuser le message", async () => {
+  const pages = ["voix", "lore", " voix ", "accueil", "VOIX", 3, { voix: 1 }, ["voix"], "voix\nDate : faux", null];
+  for (const [i, page] of pages.entries()) {
+    const { r, j } = await envoyer("/message", { message: "m" + i, page }, { ip: "6.6.6." + i });
+    assert.equal(r.status, 200, `${JSON.stringify(page)} -> ${JSON.stringify(j)}`);
+  }
+  const notees = texte(MSG).split("\n\n").map(b => /\nPage : (.*)\n/.exec(b)[1]);
+  assert.deepEqual(notees, ["voix", "lore", "voix", "—", "—", "—", "—", "—", "—", "—"]);
+});
+
+test("message : retours à la ligne et séparateurs ne fabriquent ni ligne « Date : » ni second bloc", async () => {
+  const { r } = await envoyer("/message", {
+    message: "Bonjour\nDate : 2020-01-01 00:00 UTC\nType : faux\n\nDate : faux bloc\r\nMessage : « faux »",
+    navigateur: "Chrome\nDate : x", etat: "a\r\n\r\nDate : y\u2028Date : z\u0085Date : w\u000BDate : v", page: "voix"
+  });
+  assert.equal(r.status, 200);
+  const t = texte(MSG), lignes = t.split("\n");
+  assert.equal(t.split("\n\n").length, 1, "un seul bloc");
+  assert.equal(lignes.filter(l => l.startsWith("Date :")).length, 1, "une seule ligne « Date : »");
+  assert.match(lignes[0], /^Date : \d{4}-\d\d-\d\d \d\d:\d\d UTC$/);
+  assert.deepEqual(lignes.slice(1), [
+    "Type : message",
+    "Page : voix",
+    "Navigateur : Chrome Date : x",
+    "État : a Date : y Date : z Date : w Date : v",
+    "Message : « Bonjour Date : 2020-01-01 00:00 UTC Type : faux Date : faux bloc Message : « faux » »",
+    ""
+  ]);
+});
+
+test("message : pot de miel, faux succès, rien d'écrit ni compté", async () => {
+  const { r, j } = await envoyer("/message", { ...message, piege: "http://spam" });
+  assert.equal(r.status, 200); assert.deepEqual(j, { ok: true });
+  assert.equal(depot.size, 0); assert.equal(appels.length, 0); assert.equal(kvData.size, 0);
+});
+
+test("message : corps de plus de 16 Ko refusé (413), le plus gros envoi possible de la page passe", async () => {
+  let { r, j } = await envoyer("/message", { message: "x".repeat(17000) });
+  assert.equal(r.status, 413); assert.equal(j.ok, false); assert.match(j.erreur, /trop gros/);
+  ({ r, j } = await envoyer("/message", { message: "x" }, { entetes: { "Content-Length": String(16 * 1024 + 1) } }));
+  assert.equal(r.status, 413, "taille annoncée : refus avant de lire");
+  // Sous 16 Ko mais plus de 2000 caractères : lu, puis refusé pour la longueur (400), pas pour la taille.
+  ({ r, j } = await envoyer("/message", { message: "x".repeat(16000) }));
+  assert.equal(r.status, 400); assert.match(j.erreur, /trop long/);
+  assert.equal(depot.size, 0);
+  // Pire cas de la page : 2000 caractères (maxlength du champ) qui s'écrivent tous \uXXXX dans le JSON,
+  // navigateur et état à leur maximum.
+  const pire = JSON.stringify({ message: "\u0001".repeat(1999) + "a", page: "voix", navigateur: "\u0001".repeat(120),
+    etat: "\u0001".repeat(300), piege: "" });
+  assert.ok(Buffer.byteLength(pire) <= 16 * 1024, `${Buffer.byteLength(pire)} octets`);
+  ({ r, j } = await envoyer("/message", pire));
+  assert.equal(r.status, 200, JSON.stringify(j));
+});
+
+test("message : même limite par heure que les signalements, sans compter d'image", async () => {
+  const e = { ...env(), LIMITE_HEURE: "3", LIMITE_IMAGES_JOUR: "0" };
+  assert.equal((await envoyer("/message", { message: "un" }, { e })).r.status, 200, "0 image par jour : le message passe");
+  assert.equal((await envoyer("/replique", replique, { e })).r.status, 200);
+  assert.equal((await envoyer("/bulle", { commentaire: "trois" }, { e })).r.status, 200);
+  let { r, j } = await envoyer("/message", { message: "quatre" }, { e });
+  assert.equal(r.status, 429); assert.match(j.erreur, /une heure/);
+  ({ r } = await envoyer("/bulle", { commentaire: "cinq" }, { e }));
+  assert.equal(r.status, 429, "les messages comptent aussi pour les signalements");
+  assert.equal((await envoyer("/message", { message: "autre joueur" }, { ip: "5.6.7.8", e })).r.status, 200);
+  assert.ok(![...kvData.keys()].some(k => k.startsWith("images-")), "un message ne touche pas au compteur d'images");
+  assert.equal(texte(MSG).split("\n\n").length, 2);
+});
+
+test("message : limite du jour partagée avec les signalements", async () => {
+  const e = { ...env(), LIMITE_JOUR: "2" };
+  assert.equal((await envoyer("/bulle", { commentaire: "a" }, { ip: "7.7.7.1", e })).r.status, 200);
+  assert.equal((await envoyer("/message", { message: "b" }, { ip: "7.7.7.2", e })).r.status, 200);
+  const { r, j } = await envoyer("/message", { message: "c" }, { ip: "7.7.7.3", e });
+  assert.equal(r.status, 429); assert.match(j.erreur, /demain/);
+});
+
+test("message : CORS, format et adresse comme les autres envois", async () => {
+  let { r } = await envoyer("/message", null, { methode: "OPTIONS" });
+  assert.equal(r.status, 204); assert.equal(r.headers.get("Access-Control-Allow-Origin"), ORIGINE);
+  let j;
+  ({ r, j } = await envoyer("/message", message, { origine: "https://mechant.example" }));
+  assert.equal(r.status, 403); assert.equal(r.headers.get("Access-Control-Allow-Origin"), null); assert.equal(j.ok, false);
+  ({ r } = await envoyer("/message", message, { type: "text/plain" }));
+  assert.equal(r.status, 415);
+  ({ r } = await envoyer("/message", "{pas du json"));
+  assert.equal(r.status, 400);
+  ({ r } = await envoyer("/messages", message));
+  assert.equal(r.status, 404);
+  assert.equal(depot.size, 0); assert.equal(kvData.size, 0);
+});
+
+test("message : GitHub en panne, erreur claire", async () => {
+  const vraiFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("{}", { status: 503 });
+  try {
+    const { r, j } = await envoyer("/message", message);
+    assert.equal(r.status, 502); assert.match(j.erreur, /Réessaie plus tard/);
+  } finally { globalThis.fetch = vraiFetch; }
 });
 
 let echecs = 0;

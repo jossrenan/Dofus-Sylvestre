@@ -5,10 +5,13 @@ sans compte :
 
 - **« Signaler »** : une réplique mal prononcée (le texte de la bulle, le texte envoyé à la voix, le mot, un commentaire) ;
 - **« Envoyer le signalement »** (après « Bulle non lue ») : le nom du PNJ, sa position, un commentaire, et
-  l'image du jeu **seulement si le joueur coche la case**.
+  l'image du jeu **seulement si le joueur coche la case** ;
+- **« Écrire un message »** : un message libre, avec le navigateur (nom, version, système) et la ligne d'état de
+  la page **seulement si le joueur laisse la case cochée** (la fenêtre lui montre exactement ce qui sera joint).
+  Le lien « Écris-moi un message » du lore ouvre cette fenêtre sur la page des voix.
 
-Le relais tourne chez Cloudflare (offre gratuite, « Workers ») et ajoute chaque signalement à un fichier d'un
-**dépôt GitHub privé, à part** : `Dofus-Sylvestre-retours`. Pas dans le dépôt du site, pour trois raisons :
+Le relais tourne chez Cloudflare (offre gratuite, « Workers ») et ajoute chaque signalement ou message à un fichier
+d'un **dépôt GitHub privé, à part** : `Dofus-Sylvestre-retours`. Pas dans le dépôt du site, pour trois raisons :
 
 - l'image du jeu peut montrer le pseudo et le chat **d'autres joueurs** : elle ne doit pas être publique ;
 - un texte publié dans un dépôt public reste dans son historique même effacé ;
@@ -23,8 +26,9 @@ GitHub ne doit jamais être dans la page (tout le monde pourrait le lire). Il re
 | `wrangler.toml` | ses réglages (nom, dépôt, branche, adresse du site) ; **aucun secret dedans** |
 | `test-worker.mjs` | essais sans réseau : `node relais/test-worker.mjs` (GitHub et Cloudflare sont simulés) |
 
-Tant que la constante `RELAIS` de la page est vide, rien de tout ça n'est utilisé : les boutons d'envoi sont
-cachés et la page marche comme avant (« Copier les répliques » reste là).
+Tant que la constante `RELAIS` de la page est vide, rien de tout ça n'est utilisé : les boutons d'envoi et
+« Écrire un message » sont cachés, le lore n'a pas de bandeau de contact, et la page marche comme avant
+(« Copier les répliques » reste là).
 
 ---
 
@@ -53,10 +57,11 @@ and authentication**).
 
 ### 3. Créer l'espace des compteurs (limite d'envois)
 
-Le relais limite les envois : **10 par heure et par connexion**, **200 par jour en tout**, dont **30 images**. Il
-les compte dans un petit espace de stockage Cloudflare appelé « KV ». **Sans lui, le relais refuse tout.** Il n'y
-met jamais l'adresse IP : seulement une empreinte calculée avec un code secret tiré au hasard chaque jour, qui
-s'efface toute seule au bout d'une heure (le code secret, au bout de deux jours).
+Le relais limite les envois, signalements et messages confondus : **10 par heure et par connexion**, **200 par
+jour en tout**, dont **30 images**. Il les compte dans un petit espace de stockage Cloudflare appelé « KV ».
+**Sans lui, le relais refuse tout.** Il n'y met jamais l'adresse IP : seulement une empreinte calculée avec un
+code secret tiré au hasard chaque jour, qui s'efface toute seule au bout d'une heure (le code secret, au bout de
+deux jours).
 
 1. Menu de gauche : **Stockage et bases de données** → **KV** (« Workers KV »).
 2. **Créer** (« Create a namespace »), nom : `LIMITES`. Valide.
@@ -167,9 +172,12 @@ Dans `prototype-ocr/index.html`, cherche `const RELAIS = ""` et mets l'adresse d
 const RELAIS = "https://retours-voix-pnj.TON-SOUS-DOMAINE.workers.dev";
 ```
 
-Les boutons « Signaler » et « Envoyer le signalement » apparaissent alors sur le site en ligne (jamais en local),
-avec quelques mots de plus dans la FAQ et dans « Sécurité ». Le site est republié comme d'habitude, quand tu le
-décides. Le relais n'écrit jamais dans le dépôt du site : il ne peut ni le modifier ni lancer sa publication.
+Les boutons « Signaler » et « Envoyer le signalement », ainsi que le lien « Écrire un message » (FAQ et bas de
+la page), apparaissent alors sur le site en ligne (jamais en local), avec quelques mots de plus dans la FAQ et
+dans « Sécurité ». Le lore en ligne affiche en bas « Écris-moi un message » : la construction du site l'ajoute
+seulement quand `RELAIS` est rempli (jamais dans le fichier autonome du lore). Le site est republié comme
+d'habitude, quand tu le décides. Le relais n'écrit jamais dans le dépôt du site : il ne peut ni le modifier ni
+lancer sa publication.
 
 ---
 
@@ -187,9 +195,10 @@ puis `git pull` dans ce dossier pour avoir les nouveaux. Tu peux aussi les lire 
 | --- | --- |
 | `repliques-AAAA-MM.txt` | prononciations à corriger (bouton « Signaler »), un fichier par mois |
 | `bulles-AAAA-MM.txt` | bulles de dialogue non repérées (bouton « Envoyer le signalement »), un fichier par mois |
+| `messages-AAAA-MM.txt` | messages libres (« Écrire un message »), un fichier par mois |
 | `images/*.jpg` | images du jeu jointes à un signalement de bulle, seulement quand le joueur a coché la case |
 
-Un bloc par signalement, le plus récent en bas, les blocs séparés par une ligne vide. Chaque champ tient sur une
+Un bloc par envoi, le plus récent en bas, les blocs séparés par une ligne vide. Chaque champ tient sur une
 seule ligne ; « — » veut dire « non rempli ». Les heures sont en temps universel (UTC : une heure de moins que
 l'heure de Paris en hiver, deux en été).
 
@@ -221,6 +230,20 @@ ne les recopie pas dans le dépôt du site ni ailleurs en public. Une fois un re
 bloc ou l'image : le relais relit toujours le fichier avant d'ajouter le suivant. Les répliques peuvent aussi
 contenir le pseudo du joueur (quand un PNJ l'appelle par son nom).
 
+```
+Date : 2026-12-24 18:02 UTC
+Type : message
+Page : voix
+Navigateur : Chrome 131, Windows
+État : Surveillance active : aucune bulle détectée.
+Message : « La voix s'arrête au milieu des longues bulles. »
+```
+
+« Navigateur » et « État » (la ligne d'état de la page au moment de l'envoi) valent « — » quand le joueur a
+décoché la case. « Page » vaut `voix` (le lien du lore ouvre la fenêtre sur la page des voix) ; une autre valeur
+que `voix` ou `lore` est notée « — », sans refuser le message. Les retours à la ligne du message deviennent des
+espaces. Un message peut contenir le pseudo ou un contact du joueur : ne le recopie pas en public.
+
 ---
 
 ## Couper le relais
@@ -230,7 +253,8 @@ contenir le pseudo du joueur (quand un PNJ l'appelle par son nom).
   configuré »).
 - **Le mettre en pause** : dans Cloudflare, page du Worker → **Paramètres** → **Domaines et itinéraires** →
   désactive l'adresse `workers.dev`. Ou supprime le Worker.
-- **Cacher les boutons** : remets `const RELAIS = ""` dans la page et republie le site.
+- **Cacher les boutons** (et « Écrire un message », bandeau du lore compris) : remets `const RELAIS = ""` dans la
+  page et republie le site.
 - **Jeton expiré** (au bout d'un an au plus) : refais l'étape 5 ; rien d'autre à changer.
 
 ## Limites et coûts
@@ -241,10 +265,12 @@ contenir le pseudo du joueur (quand un PNJ l'appelle par son nom).
 - Les limites sont approximatives (KV met jusqu'à une minute à se mettre à jour d'un centre de données à l'autre).
   Quelqu'un de décidé peut épuiser la limite du jour : les vrais joueurs ne peuvent alors plus rien envoyer
   jusqu'au lendemain. C'est le prix d'un envoi sans compte ; rien n'est perdu ni exposé pour autant.
-- Taille : commentaire de 500 caractères au plus, nom de PNJ 80, image JPEG de 400 Ko au plus (la page la réduit
-  avant l'envoi). Les caractères invisibles sont retirés, et chaque champ tient sur une ligne.
+- Taille : commentaire de 500 caractères au plus, message 2000, nom de PNJ 80, image JPEG de 400 Ko au plus (la
+  page la réduit avant l'envoi). Les caractères invisibles sont retirés, et chaque champ tient sur une ligne.
 - Un champ caché (« pot de miel ») piège les robots qui remplissent tout : ils reçoivent un faux « ok » et rien
   n'est écrit.
-- Ce que le relais ne garde jamais : l'adresse IP, le navigateur (« user agent »), ni rien d'autre que ce que le
-  joueur a écrit. Cloudflare voit l'adresse IP de chaque appel, comme tout hébergeur ; les journaux d'appels du
-  Worker sont désactivés (étape 4).
+- Le relais ne garde jamais l'adresse IP et ne lit pas le navigateur (« user agent ») de l'appel. Il écrit
+  seulement ce que la page envoie, et la page le montre au joueur avant l'envoi : ce qu'il a écrit ou choisi, et,
+  pour un message, son navigateur (nom, version, système) et la ligne d'état de la page s'il a laissé la case
+  cochée. Cloudflare voit l'adresse IP de chaque appel, comme tout hébergeur ; les journaux d'appels du Worker sont
+  désactivés (étape 4).

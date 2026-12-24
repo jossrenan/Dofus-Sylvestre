@@ -931,13 +931,24 @@ const Lecteur=(()=>{
     audio.onended=()=>{URL.revokeObjectURL(u);audio=null;if(moi!==demande)return;i++;lire()};
     audio.play().catch(()=>{jouer=false;maj()});
   }
+  let tSuite=0,suiteAuto=false;
+  // Message de fin de chapitre : compte à rebours (ench), lien « Écouter le chapitre suivant », ou simple lien quand le
+  // chapitre suivant ne se lit pas (galerie, annexes : NOLIRE).
+  function ecrireFin(ench){const m=bar().querySelector(".lt-msg");if(!suivant){m.textContent="Chapitre terminé.";return}
+    if(NOLIRE.has(suivant.n)){m.innerHTML=`Chapitre terminé. Chapitre suivant : <a href="#ch-${suivant.n}">${suivant.roman}. ${esc(suivant.title)}</a>`;return}
+    m.innerHTML=`Chapitre terminé.${ench?" Suite dans 3 s :":""} <a href="#ch-${suivant.n}" data-auto="1">${ench?"":"Écouter le chapitre suivant : "}${suivant.roman}. ${esc(suivant.title)}</a>`}
+  // Compte à rebours annulé : message vidé (la lecture reprend) ou remis en lien (case « Enchaîner » décochée).
+  function annulerSuite(vider){if(!tSuite)return;clearTimeout(tSuite);tSuite=0;if(vider)bar().querySelector(".lt-msg").textContent="";else ecrireFin(false)}
   function fin(){jouer=false;document.querySelectorAll("#read .lu").forEach(e=>e.classList.remove("lu"));const b=bar(),m=b.querySelector(".lt-msg");
-    if(portee==="ch")m.innerHTML=suivant?`Chapitre terminé. <a href="#ch-${suivant.n}" data-auto="1">Écouter le chapitre suivant : ${suivant.roman}. ${esc(suivant.title)}</a>`:"Chapitre terminé.";
+    if(portee==="ch"){const ench=suivant&&!NOLIRE.has(suivant.n)&&b.querySelector(".lt-suite").checked;ecrireFin(ench);
+      // Enchaînement (case « Enchaîner », cochée par défaut, gardée dans ce navigateur) : le chapitre suivant démarre seul
+      // après 3 s ; « Arrêter », une autre lecture, ‹ › ou « Réécouter » l'annulent (annulerSuite, demande change).
+      if(ench){const moi=demande,n=suivant.n;clearTimeout(tSuite);tSuite=setTimeout(()=>{tSuite=0;if(moi!==demande)return;prochain=n;suiteAuto=true;document.documentElement.dataset.enchaine="1";location.hash="#ch-"+n},3000)}}
     else if(portee==="suite")m.textContent="Suite de quêtes terminée.";
     else{const li=document.getElementById(portee),nx=li&&li.nextElementSibling&&li.nextElementSibling.matches(".grp")?li.nextElementSibling.nextElementSibling:li&&li.nextElementSibling;
       const nb=nx&&nx.querySelector(".qplay");m.innerHTML="Quête terminée."+(nb?` <button type="button" class="lt-qsuiv" data-quete="${nb.dataset.quete}">Quête suivante : ${esc(nb.getAttribute("aria-label").replace(/^Écouter la quête : /,""))}</button>`:"")}
     b.querySelector(".lt-bar i").style.width="100%";b.querySelector(".lt-pp").textContent="Réécouter";i=0}
-  function arreter(){demande++;jouer=false;if(audio){audio.pause();audio=null}document.querySelectorAll("#read .lu").forEach(e=>e.classList.remove("lu"));const b=bar();if(b)b.hidden=true;fermerInvite()}
+  function arreter(){demande++;clearTimeout(tSuite);jouer=false;if(audio){audio.pause();audio=null}document.querySelectorAll("#read .lu").forEach(e=>e.classList.remove("lu"));const b=bar();if(b)b.hidden=true;fermerInvite()}
   // Arrêt demandé (« Arrêter », Échap dans le lecteur) : le focus revient au bouton qui a lancé la lecture, sinon au titre du chapitre
   // (avant : perdu, le Tab suivant repartait du haut). Au clavier, il est ramené à l'écran, hors de l'en-tête ; à la souris, la page ne bouge pas.
   function arretDemande(clavier){arreter();const h1=document.querySelector("#read h1");
@@ -981,6 +992,7 @@ const Lecteur=(()=>{
   async function demarrer(depuis,quoi="ch",decl,prendre=true){   // prendre faux : démarrage seul, le focus reste où il est
     demande++;if(audio){audio.pause();audio=null}portee=quoi;if(decl)ancre=decl;
     const b=bar();memo(depuis,quoi);
+    const sc=b.querySelector(".lt-suite");if(!sc.dataset.lu){sc.dataset.lu="1";try{if(localStorage.getItem("lore-enchainer")==="0")sc.checked=false}catch(x){}}   // choix « Enchaîner » gardé
     // On vérifie d'abord si les voix sont là : la barre de lecture n'apparaît que si la lecture peut vraiment démarrer.
     try{await charger()}catch(e){b.hidden=true;invite("Lecture impossible : "+humain(e)+".",{get:"Réessayer",focus:prendre});return}
     if(!((await VoixSite.present())||VoixSite.nonGardees())){b.hidden=true;
@@ -1015,6 +1027,7 @@ const Lecteur=(()=>{
     const sp=e.target.closest(".suiteplay");if(sp){e.preventDefault();const d=document.querySelector("#read details.parcours");if(d)d.open=true;demarrer(null,"suite",sp);return}
     const qp=e.target.closest(".qplay,.lt-qsuiv");if(qp){const d=document.querySelector("#read details.parcours");if(d)d.open=true;demarrer(null,qp.dataset.quete,qp.classList.contains("lt-qsuiv")?document.querySelector(`.qplay[data-quete="${qp.dataset.quete}"]`):qp);return}
     const b=e.target.closest("#lecteur button,#lt-invite button");if(b){
+      if(b.classList.contains("lt-pp")||b.classList.contains("lt-prev")||b.classList.contains("lt-next"))annulerSuite(true);
       if(b.classList.contains("lt-pp")){if(jouer){jouer=false;demande++;if(audio)audio.pause();maj()}else if(audio&&audio.paused&&audio.currentTime>0){jouer=true;const moi=++demande;audio.onended=()=>{audio=null;if(moi!==demande)return;i++;lire()};audio.play();maj()}else{jouer=true;bar().querySelector(".lt-msg").textContent=noteVoix();lire()}}
       if(b.classList.contains("lt-stop"))arretDemande(e.detail===0);   // detail 0 : Entrée ou Espace
       if(b.classList.contains("lt-get"))telecharger();
@@ -1025,7 +1038,9 @@ const Lecteur=(()=>{
     }
     const a=e.target.closest("#lecteur a[data-auto]");if(a)prochain=+a.getAttribute("href").slice(4);
   });
-  document.addEventListener("change",e=>{if(e.target.matches("#lecteur .lt-vit")&&audio)audio.playbackRate=+e.target.value});
+  document.addEventListener("change",e=>{if(e.target.matches("#lecteur .lt-vit")&&audio)audio.playbackRate=+e.target.value;
+    if(e.target.matches("#lecteur .lt-suite")&&!e.target.checked)annulerSuite(false);
+    if(e.target.matches("#lecteur .lt-suite"))try{localStorage.setItem("lore-enchainer",e.target.checked?"1":"0")}catch(x){}});
   // Voix téléchargées entre-temps sur la page des voix (autre onglet) : au retour sur cet onglet, la lecture démarre seule.
   async function revoir(){if(inv.hidden||inv.dataset.etat==="dl"||inv.dataset.refus||!window.VoixSite)return;
     if(await VoixSite.present()){const d=inv.dataset.depuis;demarrer(d&&d!=="0"?document.getElementById(d):null,inv.dataset.portee||"ch",null,libre())}}
@@ -1034,7 +1049,9 @@ const Lecteur=(()=>{
       if(NOLIRE.has(n))return;
       document.querySelectorAll("#read h2").forEach(h=>{if(h.closest("table,.tw"))return;const bt=document.createElement("button");bt.type="button";bt.className="h2play";bt.dataset.lire=h.id;
         bt.setAttribute("aria-label","Écouter à partir de : "+h.textContent);bt.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';h.append(bt)});
-      if(auto)demarrer(null)},
+      // Enchaîné par le minuteur : le focus ne va sur « Pause » que s'il était dans le lecteur (ou nulle part), jamais pris à un champ.
+      const ae=document.activeElement,prendre=!suiteAuto||!ae||ae===document.body||bar().contains(ae);suiteAuto=false;
+      if(auto)demarrer(null,"ch",undefined,prendre)},
     arreter,get segments(){return segs.map(x=>x.t)}};
 })();
 window.Lecteur=Lecteur;   // pour les vérifications (console)
@@ -1368,7 +1385,9 @@ function route(v){
   else if(h==="carte"){document.getElementById("carte-fold").open=true;document.documentElement.style.setProperty("--toph",enTete()+8+"px");document.getElementById("carte-band").scrollIntoView();if(pendingPlace){window.pickPlace(pendingPlace);pendingPlace=null}}
   else window.scrollTo(0,0);
   // Le focus suit la navigation : sur le titre de la page, sans changer le défilement (lecteurs d'écran, clavier)
-  if(routeFaite&&h!=="carte"&&h!=="sommaire"){const t=document.querySelector("#v-"+view+" h1");if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}
+  // Sauf après l'enchaînement automatique du lecteur (data-enchaine) quand on tape dans un champ : le focus y reste.
+  const enchaine=document.documentElement.dataset.enchaine;delete document.documentElement.dataset.enchaine;
+  if(routeFaite&&h!=="carte"&&h!=="sommaire"&&!(enchaine&&document.activeElement&&document.activeElement.matches("input,textarea,select"))){const t=document.querySelector("#v-"+view+" h1");if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}
   routeFaite=true;
 }
 
@@ -1443,7 +1462,7 @@ body{padding-bottom:52px}
 <p class="lt-msg" aria-live="polite"></p>
 <div class="lt-ctl"><button type="button" class="lt-prev" aria-label="Phrase précédente">‹</button><button type="button" class="lt-pp">Pause</button><button type="button" class="lt-next" aria-label="Phrase suivante">›</button>
 <label>Vitesse <select class="lt-vit" name="vitesse"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select></label>
-<span class="lt-pos"></span><button type="button" class="lt-stop">Arrêter</button></div>
+<span class="lt-pos"></span><label class="lt-ench"><input type="checkbox" class="lt-suite" name="enchainer" checked> Enchaîner</label><button type="button" class="lt-stop">Arrêter</button></div>
 </div>
 <div class="contact-bar">💬 <span class="cb-long">Un souci ? </span>Contacte-moi en jeu : <strong>/w Jojotora (Draconiros)</strong></div>
 </body>

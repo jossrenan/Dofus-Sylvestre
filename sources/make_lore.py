@@ -313,7 +313,7 @@ S.append(tbl([
 ], [2.6*cm, 12*cm, 2.4*cm]))
 S.append(P("Ce que ce tableau révèle", H2))
 S.append(P("Les dieux ne sont ni bons ni mauvais en bloc. Crâ fait passer une promesse avant une sentence ; Sram protège puis trahit ; "
-           "Xélor crée un objet capable d'asservir ses pairs, puis efface les mémoires pour le protéger. Le héros n'agit jamais "
+           "Xélor veut qu'un objet capable d'asservir ses pairs soit fabriqué, puis efface les mémoires pour le protéger. Le héros n'agit jamais "
            "« au nom des dieux » : il compose avec eux, comme Rathrosk a fini par le faire."))
 S.append(PageBreak())
 
@@ -1083,7 +1083,7 @@ S.append(tbl([
     ['Simple', 'Fils de Saule, disciple sadida', 'Tué par Silvosse ; son fantôme demande sa guérison', 'XXIX'],
     ['Arthodan', 'Roi de Valonia', 'Refuse les Dieux ; tué par Rathrosk', 'XXVIII, XXX, XXXII'],
     ['Magni', 'Forgelance, porteur de Muspel', 'Abat le Grand Arbre corrompu', 'XXVIII, XXIX'],
-    ['Nascherite', 'Reine nimbo', 'Rassemble les Forgelances du Serment', 'XXVIII'],
+    ['Nascherite', "Reine nimbo d'Ereboria", 'Doit inhumer le roi Skori avec toutes ses armes', 'XXVIII'],
     ['Gobdepin', 'Gobelin collectionneur', 'Confie le Dom de Pin au héros', 'XXVIII'],
     ['Kalisthe', 'Archère maudite par Crâ', 'Aveugle le héros ; guérie avec le sang des dragons', 'VI, XIII'],
     ['Terrakourial', "Dragon de la Terre, créateur de l'Ocre", "Scelle la Reine cornue dans l'ambre ; lui ouvre son rêve", 'I, III, IV, V, VI, VII, VIII, IX, XIII …'],
@@ -1167,9 +1167,9 @@ S.append(tbl([
     ["An 0", "Création du temps avec l'Horloge de Xélor", "Chronologie de fans"],
     ["An 10", "Djaul trompe Aguabrial ; naissance de Bolgrot ; l'Harmonie est brisée", "Chronologie de fans"],
     ["Ensuite", "Rykke Errel tue Bolgrot ; les six Dofus sont retrouvés", "Récit officiel"],
-    ["An 24–26", "Lukryh devient Hyrkul ; première Aurore Pourpre ; Gúltar devient Dark Vlad", "Chronologie de fans"],
+    ["An 24–26", "Lukryh devient Hyrkul ; première Aurore Pourpre ; Goultard devient le Dark Vlad", "Chronologie de fans"],
     ["An 132", "Hyrkul tue Dardondakal", "Chronologie de fans"],
-    ["≈ 1000 ans avant Valonia", "Arthodan et Heimër ; Rathrosk maudit l'île ; Valonia se brise en trois", "Wiki de fans"],
+    ["Il y a environ mille ans", "Arthodan et Heimër ; Rathrosk maudit l'île ; Valonia se brise en trois", "Wiki de fans"],
     ["Il y a 17 ans", "Magni abat le Grand Arbre d'Albuera corrompu", "Quête « Par l'héritage qui vous lie »"],
     ["Époque du héros", "Quête des six Dofus ; Quatre sur six ; Six sur six ; Pandala ; Valonia", "Quêtes"],
     ["An 649", "Draconiros enquête sur les cauchemars des Douziens", "Wiki de fans"],
@@ -1229,9 +1229,8 @@ LIEUX = [
     ("forêt", "Forêt Maléfique", "Où Terrakourial a scellé la Reine cornue dans l'ambre.", "XXVI"),
     ("forêt", "Bois des Arak-haï", "Domaine de Silvosse, où le héros retrouve Simple.", "XXIX"),
     ("cité", "Astrub", "Cité protégée par Rathrosk ; patrie du chevalier de l'Automne.", "I, XVI, XXX"),
-    ("cité", "Brâkmar", "Cité démoniaque élevée en une nuit par Rushu.", "V"),
+    ("cité", "Brâkmar", "Cité démoniaque élevée en une nuit par Djaul et Rushu.", "V"),
     ("cité", "Château d'Amakna", "Où les champs pourrissent et où Silvosse tue Simple.", "XXIX"),
-    ("montagne", "Montagne des Craqueleurs", "La caverne de Rathrosk.", "XIV, XXXI"),
     ("montagne", "Tour des Chants Pétrifiés", "Où les Cavaliers appellent Thanatena.", "XVI"),
     ("île", "Valonia", "Île maudite par Rathrosk ; terre des Forgelances.", "XXVIII"),
     ("île", "Pandala et Grobe", "Royaume du Domakuro, île du Dorigami.", "XV"),
@@ -1257,9 +1256,10 @@ S.append(P(f"{FAN} Selon le wiki de fans, l'idée revient à Méthée, et la Fra
            "dieux. Mais la boîte exigerait d'énormes quantités d'Orichor raffiné ; d'où la création, dans l'ombre, des Voyageurs "
            "dimensionnels chargés d'en collecter.", NOTE))
 S.append(P("Septange, la gardienne disparue", H2))
-S.append(P(f"{FAN} Septange est une Veilleuse, autrefois Olivie Frange, membre des Voyageurs dimensionnels, atteinte du mal "
-           "dimensionnel avant de recouvrer la raison. Sur ordre de Xélor, elle efface la mémoire de l'Ordre des Voyageurs. Elle "
-           "avait la garde de la boîte et a disparu avec elle ; le jeu ne dit pas encore où."))
+S.append(P("Septange, la guide des Veilleurs, le dit elle-même au héros : « Tu m'as autrefois connue sous un autre nom… "
+           "celui d'Olivie Frange. » Elle était membre des Voyageurs dimensionnels. Sur ordre de Xélor, elle efface la mémoire "
+           "de l'Ordre des Voyageurs. Elle avait la garde de la boîte et a disparu avec elle ; le jeu ne dit pas encore où."))
+S.append(P(f"{FAN} Selon le wiki de fans, elle avait été atteinte du mal dimensionnel avant de recouvrer la raison."))
 S.append(P("Le sac lumineux de Misère", H2))
 S.append(P("Allisterine avait volé à Misère un sac lumineux qui absorbait sa vie. À la fin de "
            "« L'avis de la Mort », la relique retourne au Reliquaire d'Externam. « Entretemps, une renaissance » révèle ensuite qu'il s'agit d'une relique du "
@@ -1281,9 +1281,9 @@ S.append(tbl([
     ["−211 à 789", "Âge des Dofus", "Toutes les quêtes du lore s'y déroulent."],
     ["789", "Ogrest réunit les six Dofus primordiaux, affronte les dieux et pleure au sommet du mont Zinit : le Chaos d'Ogrest commence.", "Les six Dofus du chapitre VIII passent entre ses mains."],
     ["969", "Début de l'Ère du Wakfu vue par le jeu Wakfu", "Le monde est noyé par les larmes d'Ogrest."],
-    ["990", "Apparition de la Grande Déesse Eliatrope (Wakfu, saison 4)", "Elle est l'autre parent du Krosmoz (chapitre I)."],
+    ["990", "Apparition de la Grande Déesse Eliatrope (Wakfu, saison 4)", "Avec le Grand Dragon, elle forme le couple fondateur du chapitre I."],
     ["Vers 1000", "La Grande Vague, puis l'Éliocalypse", "Les quatre Cavaliers du chapitre XVI frappent pour de bon."],
-    ["1010", "Ère de Waven : il ne reste que les Havre-Îles, les dieux sont très affaiblis", "Ce que la Septange a voulu éviter."],
+    ["1010", "Ère de Waven : il ne reste que les Havre-Îles, les dieux sont très affaiblis", "Ce que Septange a voulu éviter."],
     ["1023", "Dernière aventure du comte Lance Dur, Forgelance et roi d'Albuera", "Les Forgelances et Albuera du chapitre XXVIII."],
 ], [2.4*cm, 8.2*cm, 6.4*cm]))
 S.append(P("Les fils qui continuent", H2))
@@ -1303,7 +1303,7 @@ S.append(PageBreak())
 S.append(P("XL. Canon et sources de fans", PART))
 S.append(P("Canon (quêtes et récits officiels)", H2))
 S.extend(B([
-    "Les récits des quêtes résumés dans les deuxième à cinquième parties, d'après les guides de quêtes.",
+    "Les récits des quêtes résumés dans les première à cinquième parties, d'après les guides de quêtes.",
     "Les récits officiels d'Ankama : Gamakna hors-série 2, devblog des Songes infinis, récit « Le grand débordement ».",
     "La légende de Rykke Errel et de Bolgrot.",
 ]))
@@ -1317,7 +1317,7 @@ S.append(tbl([
     ["Arrivée des Ravageurs sur l'atoll", "An 541", "An 651", "XXII"],
     ["Spiritia", "L'un des trois dragons d'Osamodas", "Enfant de Prysmaradoth (d'après « La Pyramide ocre »)", "IV"],
     ["Grougalorasalar", "Fils direct d'Ouronigride (anciens récits)", "L'un des six dragons primordiaux (wikis récents)", "III"],
-    ["Allisterine", "Fille d'Allisteria", "Petite-fille d'Allisteria", "XXIV"],
+    ["Allisterine", "Fille d'Allisteria", "Petite-fille d'Allisteria (ce que dit le jeu)", "XXIV"],
     ["Début de l'Ère de Waven", "Vers l'an 1000", "En l'an 1010", "XXXIX"],
     ["Senga Egrab", "Nom du Dieu mort (anciennes chronologies)", "Prophétesse dont le songe libère Entropix (sources récentes)", "XIX, XXV"],
     ["Épouse(s) de Goultard", "Une seule (court métrage)", "Trois sorcières (manga, tome 6)", "XI"],

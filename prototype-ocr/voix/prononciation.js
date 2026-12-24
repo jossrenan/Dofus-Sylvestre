@@ -71,12 +71,12 @@
   // Devant un mot qui commence par le son [o] ou [ɔ] (au, aux, eau, haut, hors, homme, or…), « os » garde son [ɔs] :
   // « les os au pied » se dit « lé zoss o pié » (choix du propriétaire, 24/12), « lé zo o pié » fondrait les deux [o].
   const O_SUIT = /^\s*[»"”]?\s+(?:h?(?:au|eau|[oôòó](?![iuyeœ]|[nm](?![nmaeiouyéèêëîïôh]))))/iu;
-  // La liaison qui mène à « os » : en z après un mot fini par s, x ou z (« les », « vieux », « deux », « d'autres »), en t
-  // après « cent » et « vingt ». Sans liaison (« quatre os », « huit os », « mille os »), « os » garde son [ɔs].
-  const osPluriel = (m, a, g, i, s) => {
-    const liaison = /[sxzSXZ]$/.test(a) ? "z" : /(?<!\p{L})(?:[Cc]ent|[Vv]ingt)$/u.test(a) ? "t" : "";
-    return !liaison || O_SUIT.test(s.slice(i + m.length)) ? m : a + " " + (g || "") + liaison + "eau";
-  };
+  // [o] seulement après une liaison en z, quand le mot d'avant finit par s, x ou z (« les », « vieux », « deux »,
+  // « d'autres ») : « lé zo ». Après « cent » et « vingt », la liaison en t garde [ɔs] : « san toss », « vin toss » (choix
+  // du propriétaire, 24/12 ; l'outil ne liait pas « cent os »), comme « huit os », « sept os » (« ui toss », « sè toss »).
+  // Sans liaison (« quatre os », « mille os »), « os » garde son [ɔs].
+  const osPluriel = (m, a, g, i, s) => /(?<!\p{L})(?:[Cc]ent|[Vv]ingt)$/u.test(a) ? a + " " + (g || "") + "toss" :
+    !/[sxzSXZ]$/.test(a) || O_SUIT.test(s.slice(i + m.length)) ? m : a + " " + (g || "") + "zeau";
   window.prononcer = t => t
     .replace(/’/g, "'").replace(/(\p{L})‘(?=\p{L})/gu, "$1'")   // « n‘y », « d‘un » : apostrophe ouvrante au lieu de l'apostrophe
     // Élision devant un guillemet (« le nom stupide d'« autrement » », « À la fin d'« Entretemps… » ») : la lettre élidée,
@@ -148,14 +148,14 @@
     .replace(/(?<=(?:[Cc]en|[Qq]uaran|[Tt]ren|[Cc]inquan|[Ss]oixan|[Pp]énul|[Hh]ui))(?=tièmes?(?!\p{L}))/gu, "t")
     // « dix-neuvième » lu « di-neuvième » : le z de « dix-neuf » tombait ; il est écrit.
     .replace(/([Dd])ix-(?=neuvièmes?(?!\p{L}))/gu, "$1iz-")
-    // « os » au pluriel se dit [o] quand une liaison y mène : « j'ai les os trop lourds », « lé zo tro lourds » ; sans
-    // liaison, il garde son [ɔs] : « un tas d'os », « besoin d'os », « quatre os » (choix du propriétaire, 24/12). L'outil
-    // disait toujours [ɔs]. Écrit « zeau » (« teau » après « cent » et « vingt ») : la consonne de liaison collée au nom
-    // s'entend « lé zo », et sans s final rien ne se lie après (« des os à ronger »). Seulement après un déterminant pluriel
-    // ou un nombre (avec au plus trois adjectifs de ADJ_OS entre eux), ou après « de » + un de ces adjectifs (« faire de
-    // vieux os », « d'autres os ») ; jamais devant le son [o] (O_SUIT : « les os au pied », « lé zoss o pié »). Ne bougent
-    // pas : le singulier (« un os », « l'os », « cet os », « le gros os », « de tout os »), « en os », « en chair et en
-    // os », « poudre d'os », « tas d'os », « os divinatoires » sans déterminant, « sans os ».
+    // « os » au pluriel se dit [o] après une liaison en z : « j'ai les os trop lourds », « lé zo tro lourds » ; après une
+    // liaison en t ou sans liaison, il garde son [ɔs] : « cent os » (san toss), « un tas d'os », « besoin d'os », « quatre
+    // os » (choix du propriétaire, 24/12). L'outil disait toujours [ɔs]. Écrit « zeau » : la consonne de liaison collée au
+    // nom s'entend « lé zo », et sans s final rien ne se lie après (« des os à ronger »). Seulement après un déterminant
+    // pluriel ou un nombre (avec au plus trois adjectifs de ADJ_OS entre eux), ou après « de » + un de ces adjectifs
+    // (« faire de vieux os », « d'autres os ») ; jamais devant le son [o] (O_SUIT : « les os au pied », « lé zoss o pié »).
+    // Ne bougent pas : le singulier (« un os », « l'os », « cet os », « le gros os », « de tout os »), « en os », « en chair
+    // et en os », « poudre d'os », « tas d'os », « os divinatoires » sans déterminant, « sans os ».
     .replace(reOs, osPluriel)
     // « une vis », « serre la vis » : l'objet se dit [vis] ; l'outil disait « vi » (verbes voir, vivre). « je la vis » ne bouge pas.
     .replace(/(?<!\p{L})([Uu]ne|[Ss]err\p{L}+ la) vis(?![\p{L}-])/gu, "$1 visse")

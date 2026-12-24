@@ -607,14 +607,14 @@ const R={I:1,V:5,X:10,L:50};
 const r2i=r=>[...r].reduce((t,c,i,a)=>t+(R[a[i+1]]>R[c]?-R[c]:R[c]),0);
 const refs=s=>s?s.replace(/\b([IVXL]+)\b/g,m=>`<a class="cref" href="#ch-${r2i(m)}">${m}</a>`):"";
 let D=null,flat=[];
-const PCOL=["#efe4c6","#3fbf63","#c79bf0","#e9a62a","#7fd14f","#c9ced6"];   // une couleur d'œuf par partie
-// Un Dofus par partie, tiré de son contenu : Ivoire (dragons des origines), Émeraude (la quête),
+const PCOL=["#f08a2c","#3fbf63","#c79bf0","#e9a62a","#7fd14f","#c9ced6"];   // une couleur d'œuf par partie
+// Un Dofus par partie, tiré de son contenu : Dofawa (les premiers pas), Émeraude (la quête),
 // Cauchemar (l'Éliocalypse), Ocre (l'ambre du Prologue), Sylvestre, Argenté (Rathrosk, portraits).
-const PDOF=["ivoire","emeraude","cauchemar","ocre","sylv","argente"];
+const PDOF=["dofawa","emeraude","cauchemar","ocre","sylv","argente"];
 const pdof=p=>PDOF[D.parts.indexOf(p)%PDOF.length];
 // Icônes officielles des Dofus, affichées depuis DofusDB (rien n'est copié dans le projet).
 // Hors ligne ou si l'image ne vient pas, l'œuf dessiné reste.
-const DOFUS={emeraude:23002,pourpre:23001,turquoise:23003,ocre:23012,ivoire:23011,ebene:23007,sylv:23036,argente:23025,cauchemar:23034,tachete:23008};
+const DOFUS={dofawa:23009,emeraude:23002,pourpre:23001,turquoise:23003,ocre:23012,ivoire:23011,ebene:23007,sylv:23036,argente:23025,cauchemar:23034,tachete:23008};
 function useIcons(root=document){
   root.querySelectorAll("[data-dofus]:not([data-done])").forEach(el=>{
     const id=DOFUS[el.dataset.dofus];if(!id)return;el.dataset.done="1";

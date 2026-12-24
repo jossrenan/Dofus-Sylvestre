@@ -403,27 +403,21 @@ S.append(PageBreak())
 # ---------------- IX (ancien XXVI) Hell Mina ----------------
 S.append(P("IX. Hell Mina et le mal sous le tumulus", PART))
 S.append(P("Le récit d'Otomaï", H2))
-S.append(P("Gardien du Dofus Ocre, Otomaï explique qu'être gardien d'un Dofus, c'est aussi respecter les volontés du dragon qui l'a "
-           "créé. Terrakourial avait une grande influence sur les forêts, et elle persiste après sa mort. Il y a deux mille ans, "
-           "il a enfermé un mal ancien sous un tumulus, dans une forêt peuplée d'esprits : la Forêt Maléfique."))
-S.append(P("À la mort du dragon, le mal s'est endormi. Les esprits ont quitté la forêt, remplacés par des Bworks et des créatures de "
-           "la nuit, et le lieu est devenu le fief du Dark Vlad, même si la magie du dragon s'y maintient. Récemment, les Bworks ont "
-           "été chassés et les esprits sont revenus. Otomaï demande au héros de veiller à ce que le mal ne soit jamais libéré."))
+S.append(P("Gardien du Dofus Ocre, Otomaï explique qu'être gardien d'un Dofus, c'est aussi respecter les volontés du dragon qui l'a créé. Le Dofus lui a été confié, dit-il, « dans des circonstances qu'il m'est interdit de révéler ». Terrakourial avait une grande influence sur les forêts, et elle persiste après sa mort. Il y a deux mille ans, il a enfermé un mal ancien sous un tumulus, dans une forêt peuplée d'esprits : la Forêt Maléfique."))
+S.append(P("À la mort du dragon, le mal s'est endormi. Les esprits ont quitté la forêt, remplacés par des Bworks et des créatures de la nuit, et le lieu est devenu le fief du Dark Vlad, même si la magie du dragon s'y maintient. Récemment, les Bworks ont été chassés et les esprits sont revenus. Otomaï demande au héros de veiller à ce que le mal ne soit jamais libéré."))
+S.append(P("Les trois ambres", H2))
+S.append(P("La quête du Dofus Ocre passe par trois ambres à purifier, avec un anneau que Terrakourial a créé dans sa jeunesse. L'ambre antédiluvien se trouve dans la Grotte Hesque (quête « Après lui, le déluge »), l'ambre enchanté auprès de l'Abraknyde Ancestral (« Comme un corbac sur sa branche »), et l'ambre spirituel à Plantala (« Rester planté là »)."))
 S.append(P("Hell Mina", H2))
-S.append(P("Le Bwodigardh révèle la suite : le Dark Vlad voudrait libérer le mal, et sa disciple Hell Mina l'aurait déjà réveillé en "
-           "brûlant une grosse pierre rouge. Hell Mina règne sur le Tertre du long sommeil ; son âme est l'une de celles que réclame "
-           "L'éternelle moisson, l'arche d'âmes d'Otomaï."))
+S.append(P("Le Bwodigardh révèle la suite : le Dark Vlad voudrait libérer le mal, et sa disciple Hell Mina l'aurait déjà réveillé en brûlant une grosse pierre rouge. Hell Mina règne sur le Tertre du long sommeil ; son âme est l'une de celles que réclame L'éternelle moisson, l'arche d'âmes d'Otomaï."))
+S.append(P("Elle se trahit elle-même. Elle cherche sa karne, Karnhell, qu'elle veut apprendre à monter pour impressionner Vlad, et répète les ordres reçus : garder le tertre, brûler les intrus et réduire le bloc d'ambre à néant par les flammes. Le sceau est d'ailleurs rongé par un feu spectral, nourri par un esprit boutefeu ; il faut l'aide de Koumiho pour le soumettre (quête « Quand les esprits s'échauffent »)."))
+S.append(P(FAN + " " + "Selon une fiche de fans, Hell Mina aurait partagé la vie du Dark Vlad, qui aurait allumé la flamme de sa pertuisane."))
 S.append(P("Le mal endormi est la Reine cornue", H2))
-S.append(P("Le jeu l'établit : dans « La bête au bois dormant », "
-           "le héros doit pénétrer dans le bloc d'ambre caché sous le tumulus pour parler à la Reine cornue. Le mal ancien enterré "
-           "par Terrakourial, que le Dark Vlad et Hell Mina voulaient libérer, c'est elle. Le Prologue est donc bien la conclusion "
-           "de ce que la quête du Dofus Ocre avait commencé."))
+S.append(P("Le jeu l'établit : dans « La bête au bois dormant », le héros doit pénétrer dans le bloc d'ambre caché sous le tumulus pour parler à la Reine cornue. Le mal ancien enterré par Terrakourial, que le Dark Vlad et Hell Mina voulaient libérer, c'est elle. Draconiros précise qu'elle est la sœur d'Helzbeth (voir chapitre V)."))
+S.append(P("Le Vieux moussu raconte son histoire. Reine sans royaume, elle errait à l'écart des Dix. Après sa rencontre avec Terrakourial, pour l'impressionner ou par simple cruauté, elle a commis des massacres, et Crâ et la Main Grise l'ont traquée pendant des mois. Dans la forêt, les deux dragons se sont battus. Terrakourial serait mort sans l'intervention de la démone, qui a failli dévorer le cœur de Crâ ; il l'en a empêchée. Après un marchandage, la Reine a été emprisonnée à jamais, et la forêt sacrifiée."))
 S.append(P("Le serment de l'ambre", H2))
-S.append(P("Dès la quête du Dofus Ocre, le héros entre une première fois dans le bloc d'ambre et y change d'apparence. La Reine "
-           "cornue le prend d'abord pour un allié du Dark Vlad, puis reconnaît en lui « une présence, un souffle ancien ». Furieuse "
-           "de son silence, elle envoie ses esprits l'attaquer, et le héros renforce le sceau."))
-S.append(pov("Otomaï", "Il n'a jamais su pourquoi on lui avait confié l'Ocre, mais il respecte la volonté du dragon. Son arche "
-             "d'âmes et sa vigilance sur la forêt sont deux façons de garder ce que Terrakourial a laissé derrière lui."))
+S.append(P("Dès la quête du Dofus Ocre, le héros entre une première fois dans le bloc d'ambre et y change d'apparence. La Reine cornue le prend d'abord pour un allié du Dark Vlad, puis reconnaît en lui « une présence, un souffle ancien ». Furieuse de son silence, elle envoie ses esprits l'attaquer, et le héros renforce le sceau."))
+S.append(P("À la fin de « La bête au bois dormant », la libérer romprait le serment et la mènerait au Néant. Terrakourial lui propose une autre issue : le rejoindre dans son rêve, « un automne éternel ». Il prévient aussi le héros que Médoroziam n'appréciera pas qu'on ait empêché la libération de sa sœur. Le Prologue est donc bien la conclusion de ce que la quête du Dofus Ocre avait commencé."))
+S.append(pov("Otomaï", "Il sait pourquoi on lui a confié l'Ocre, mais n'a pas le droit de le dire, et il respecte la volonté du dragon. Son arche d'âmes et sa vigilance sur la forêt sont deux façons de garder ce que Terrakourial a laissé derrière lui."))
 S.append(PageBreak())
 
 # ---------------- X (ancien XXIII) Goultard ----------------
@@ -682,27 +676,20 @@ S.append(PageBreak())
 # ---------------- XIX (ancien XXXV) Pierre tourmentée ----------------
 S.append(P("XIX. La pierre tourmentée, Entropix et les Ravageurs", PART))
 S.append(P("Le Cauchemar des Ravageurs", H2))
-S.append(P(f"{FAN} Selon les wikis de fans, le Cauchemar est une dimension sans couleur du plan astral, une représentation chaotique "
-           "de Bonta et de Brâkmar. Né des peurs inconscientes du Dieu mort après la rupture de l'harmonie des Dofus, il s'ancre "
-           "invisiblement dans les âmes des Bontariens et des Brâkmariens : sans le savoir, chaque génération l'attise. Il aurait "
-           "influencé Julith et conduit le roi Léorictus à la folie. Helzbeth s'en empare et y lâche ses Ravageurs."))
-S.append(P("L'Aurore pourpre", H2))
-S.append(P(f"{FAN} La première grande bataille entre Bonta et Brâkmar, l'Aurore pourpre, a lieu le 12 Septange de l'an 26 et ouvre "
-           "les guerres des Cités. Hyrkul y tue Ménalt avec le Feu Noir. Dans le jeu, Draconiros envoie le héros revivre cette "
-           "bataille dans le Cauchemar pour affaiblir l'influence de la Mère des Ravageurs."))
+S.append(P("Dans le jeu, Draconiros le dit clairement : c'est la Mère des sept mers, la Mère des Ravageurs, qui guide les Ravageurs et « a enfanté le cauchemar ». Il ajoute plus tard que ce cauchemar est né de l'inconscient du héros (voir chapitre XXII)."))
+S.append(P(FAN + " " + "Selon les wikis de fans, le Cauchemar est une dimension sans couleur du plan astral, une représentation chaotique de Bonta et de Brâkmar. Il s'ancrerait invisiblement dans les âmes des Bontariens et des Brâkmariens : sans le savoir, chaque génération l'attise. Il aurait influencé Julith et conduit le roi Léorictus à la folie."))
+S.append(P("Dans le présent, les Douziens font d'étranges cauchemars. Le héros entre dans ceux de plusieurs rêveurs et rapporte des pierres à Draconiros. Il traque ensuite quatre Horlemars et les capture avec un attrape-cauchemar."))
+S.append(P("L'Aurore Pourpre", H2))
+S.append(P("La première grande bataille entre Bonta et Brâkmar est racontée dans un livre du jeu, « L'Aurore Pourpre ». Hyrkul y tue Ménalt, commandeur de l'Ordre du Cœur Vaillant, avec le Feu Noir, et l'aube rouge donne son nom à la bataille. Le héros la revisite dans la quête « Aux frontières du réel », où des Xélors, les Enfants de Many, rêvent d'une nouvelle Aurore. Un donjon permet aussi de revivre la Bataille de l'Aurore Pourpre."))
+S.append(P(FAN + " " + "Selon les fans, la bataille a lieu le 12 Septange de l'an 26 et ouvre les guerres des Cités."))
 S.append(P("La pierre tourmentée", H2))
-S.append(P(f"{FAN} À l'origine du Cauchemar se trouve une pierre tourmentée. Helzbeth la confie aux quatre Fléaux, qui s'en "
-           "servent pour asservir la conscience du Monde des Douze et faire cauchemarder les Douziens. Sa manifestation, le "
-           "Tourment de l'Éliocalypse, est liée à leur pacte : en le vainquant, le héros brise ce pacte et met temporairement fin "
-           "à l'Éliocalypse."))
+S.append(P("La pierre tourmentée n'est pas l'origine du Cauchemar : elle vient après, et d'un endroit inattendu. C'est le héros lui-même qui l'a rapportée du futur. Draconiros explique que son essence se mêle à celle du démon. Vidée de sa substance, elle a nourri les Cavaliers avant qu'ils ne s'incarnent. Les quatre Fléaux s'en servent pour asservir la conscience du Monde des Douze."))
+S.append(P("Pour briser leur pacte, le héros, aidé de Septange et de sa fille Pandora, sème la discorde entre les Cavaliers dans la caverne de la conscience, puis bat le Tourment Éliocalyptique (quête « Prise de conscience »). Le Veilleur Martalo prévient pourtant que neutraliser les Cavaliers n'empêchera pas l'Éliocalypse ; cela peut seulement changer le futur."))
 S.append(P("Entropix, l'enfant du paradoxe", H2))
-S.append(P("Quand la pierre est confiée aux Fléaux, elle crée un paradoxe : un morceau de temps se détache du songe de Senga Egrab, "
-           "passe par le Xélorium et arrive dans le Monde des Douze. Ce fragment, c'est Entropix, un chronomorphe qui combat aux "
-           "côtés du héros. Pour que tout ne recommence pas, il doit disparaître : le héros s'excuse, Entropix, apeuré, puise dans "
-           "le Dofus, et le héros doit l'affronter devant une faille temporelle. Après « Un héritage tourmenté », Entropix réapparaît "
-           "pourtant, transformé, pour orienter le héros vers Allisterine."))
-S.append(pov("Entropix", "Né par accident, il aide ceux qui doivent le détruire. C'est l'un des personnages les plus tragiques de "
-             "l'Éliocalypse : un fragment de rêve qui n'a jamais demandé à exister."))
+S.append(P("Le héros assiste à sa naissance. Au Mégalithe du Xélorium, Fraktale touche un « pixel perpétuel », et un petit chronomorphe apparaît, qui se met à le suivre (quête « Chaque chose en son temps »). Entropix ne parle pas : il affiche des mots ou des symboles sur ses pixels. Grâce à lui, le héros remonte le temps et libère Martalo d'une boucle temporelle ; le Veilleur voit en lui « une singularité douée de conscience » (quête « Ce sera mieux avant »). Plus tard, Entropix sauve in extremis le héros et le Veilleur Joullier des Cavaliers."))
+S.append(P("Draconiros révèle d'où il vient. Quand la pierre est confiée aux Fléaux, elle crée un paradoxe : un morceau de temps se détache d'un songe de Senga Egrab, passe par le Xélorium et arrive dans le Monde des Douze. S'il reste, les prophéties s'effaceront des mémoires, et les Cavaliers pourront revenir sans que personne y soit préparé."))
+S.append(P("Pour que tout ne recommence pas, il doit disparaître : le héros s'excuse, Entropix, apeuré, puise dans le Dofus, et le héros doit l'affronter devant une faille temporelle. Il en reste un fragment, le Pixel d'Entropix, que l'Envoyée de Xélor remet au héros et qui ouvre des anomalies cachées. Après « Un héritage tourmenté », Entropix réapparaît pourtant, transformé, pour orienter le héros vers Allisterine."))
+S.append(pov("Entropix", "Né par accident, il aide ceux qui doivent le détruire. C'est l'un des personnages les plus tragiques de l'Éliocalypse : un fragment de rêve qui n'a jamais demandé à exister."))
 S.append(PageBreak())
 
 # ---------------- XX (ancien XXII) Veilleurs ----------------
@@ -746,28 +733,25 @@ S.append(PageBreak())
 
 # ---------------- XXII (ancien XXXIII) Kabahal ----------------
 S.append(P("XXII. Kabahal et le Dofus du Cauchemar", PART))
+S.append(P("Les disparus de Grobe", H2))
+S.append(P("Tout commence par une enquête. Une prêtresse des Douze signale des disciples disparus. Le héros remonte la piste chez les Bworks, les Gobelins et les Porkass, jusqu'au port des Ravageurs, sur Grobe (quête « Toute possession dépossède »)."))
+S.append(P("Pour approcher le chef des Possédés, il explore le Pandamonium, enivre la tavernière avec des boissons pandawas et entre dans la carcasse d'une baleine (quête « Le chant du Pandamonium »). C'est là que vit Kabahal."))
 S.append(P("Le chaman possédé", H2))
-S.append(P(f"{FAN} Selon les wikis de fans, Kabahal était un chaman pandawa. Quand les Ravageurs, les démons d'Helzbeth, "
-           "débarquent sur un atoll au large de Grobe pour posséder des Douziens, il se distingue par ses talents et devient le "
-           "chef des Possédés. Depuis le Pandamonium, les Ravageurs pratiquent un rituel qui possède ou sacrifie les Douziens. "
-           "Les sources datent cette arrivée tantôt de l'an 541, tantôt de l'an 651."))
+S.append(P("Kabahal se présente lui-même comme « un chaman et un nécromant ». Il s'est installé dans la baleine parce que son esprit est un guide des morts, plus disponible que les Trépasseurs. Cet esprit, Bakujikera, raconte au héros qu'elle a été assassinée il y a plus de six cents ans, quand l'Horloge était encore jeune. Son squelette a été repêché, et depuis, la magie de Kabahal torture son âme."))
+S.append(P(FAN + " " + "Selon les wikis de fans, Kabahal était un chaman pandawa. Les Ravageurs, les démons d'Helzbeth, auraient débarqué sur un atoll au large de Grobe pour posséder des Douziens ; les sources datent cette arrivée tantôt de l'an 541, tantôt de l'an 651."))
 S.append(P("Un Dofus né d'un cauchemar", H2))
-S.append(P(f"{FAN} À partir du Cauchemar des Ravageurs, Kabahal crée un Dofus par un rituel lié à la dissonance des Dofus. Ce "
-           "Dofus rend le Cauchemar inaccessible au Maître des songes. C'est un renversement complet de la règle du chapitre I : "
-           "un œuf né non de l'amour, mais de la peur."))
+S.append(P("À partir du Cauchemar des Ravageurs, Kabahal crée un Dofus par un rituel lié à la dissonance des Dofus. Il le décrit comme « une célébration de la Dissonance », fait de sang, de larmes, de soufre et de sacrifices, sans qu'aucun dragon y ait part. Ce Dofus rend le Cauchemar inaccessible à Draconiros, le Maître des rêves. C'est un renversement complet de la règle du chapitre I : un œuf né non de l'amour, mais de la peur."))
+S.append(P("Un livre du jeu l'avait annoncé. La prophétie de Senga Egrab parle de la dissonance des Dofus provoquée par Djaul, d'un cauchemar qui hantera le sommeil, de la guerre des deux cités, puis des Ravageurs qui préparent les Cavaliers. Elle se termine sur les Six, « début de la fin »."))
+S.append(P("Trouver le nom du démon", H2))
+S.append(P("Interrogé, Djaul nie à sa manière et renvoie le héros à l'Abecedarius Daemonica, à la lettre X. Il faut ensuite le démonologiste Ilaster Kro'Li pour obtenir le nom du démon, qu'il ne fait que chuchoter (quête « Le début de la fin »). Kro'Li ne veut pas de kamas, mais une faveur : une page du grimoire de la sorcière Rewona. Il l'avale, puis écrit la formule du sortilège."))
+S.append(P("La doyenne des Huppermages, Rimanda, juge l'œuf démoniaque impossible à détruire. Il faut lui opposer l'Harmonie, grâce à la rune originelle que seul son père, Prosperus Elementor, sait graver. Prosperus veille dans l'Éther, et Rimanda envoie le héros le joindre par l'Arbre des vagabonds (voir chapitre XXI). Son messager grave dans l'esprit du héros le tracé de la rune."))
 S.append(P("Reprendre le Dofus", H2))
-S.append(P("Draconiros, gardien du réceptacle des Dofus, charge le héros de trouver comment maîtriser ce Dofus. Le Mage Ax le "
-           "conduit à l'Arbre des vagabonds, où le messager de Prosperus Elementor grave dans son esprit le tracé de la rune "
-           "d'Harmonie. Le héros rééquilibre les pyramides prismatiques de Bonta pour opposer l'Harmonie à la Dissonance, récite "
-           "le sortilège trouvé avec Kro'Li sous la mâchoire du cauchemar, affronte les Cavaliers et Entropix, et libère "
-           "Draconiros."))
+S.append(P("Draconiros, gardien du réceptacle des Dofus, charge le héros de maîtriser ce Dofus. Le héros rééquilibre les pyramides prismatiques de Bonta pour opposer l'Harmonie à la Dissonance. Kabahal lui remet une étoile de corail, et la baleine le porte à travers l'Océan Gris, fait de cendres, jusqu'à l'archipel des Ravageurs (quête « Descendre aux cendres »)."))
+S.append(P("Sous la mâchoire du cauchemar, le héros récite le sortilège trouvé avec Kro'Li. Il neutralise les Cavaliers avec l'aide d'Entropix et d'un allié providentiel, puis libère Draconiros."))
 S.append(P("La fin de l'Éliocalypse", H2))
-S.append(P("Draconiros juge Helzbeth, la Mère des Ravageurs, et la condamne à un sommeil sans rêve. Il révèle qu'Entropix est un "
-           "paradoxe né lorsque la pierre tourmentée a été confiée aux Fléaux. Il combine cette pierre au Dofus de Kabahal et "
-           "remet au héros le Dofus né de son propre cauchemar : il devra désormais veiller sur son songe. La quête clôt le "
-           "chapitre de l'Éliocalypse et annonce un nouvel arc sur l'identité réelle du héros."))
-S.append(pov("Draconiros", "Pour le Maître des rêves, la pire peine n'est pas la mort mais l'absence de rêve. C'est celle qu'il "
-             "inflige à Helzbeth, la mère des cauchemars ; et c'est un rêve à surveiller qu'il confie au héros."))
+S.append(P("Draconiros juge Helzbeth, la Mère des Ravageurs, et la condamne à un sommeil sans rêve (voir chapitre V). Il révèle qu'Entropix est un paradoxe, puis combine la pierre tourmentée au Dofus de Kabahal. Il remet au héros le Dofus né de son propre cauchemar : il devra désormais veiller sur ce songe, sans espérer en faire sa marionnette. Avec le temps, prédit-il, l'esprit redeviendra un simple mauvais rêve."))
+S.append(P("La quête clôt le chapitre de l'Éliocalypse et annonce un nouvel arc sur l'identité réelle du héros."))
+S.append(pov("Draconiros", "Le Maître des rêves ne tue pas Helzbeth : il la condamne à un sommeil sans rêve. C'est la peine qu'il inflige à la mère des cauchemars ; et c'est un rêve à surveiller qu'il confie au héros."))
 S.append(PageBreak())
 
 # ---------------- XXIII (ancien XXXVII) Helzbeth ----------------
@@ -822,8 +806,8 @@ S.extend(B([
 S.append(P("Le grand débordement", H2))
 S.append(P("Dans un récit officiel publié en 2020, le Veilleur Martalo, réfugié au Sanctuaire du dernier espoir, voit apparaître les silhouettes des membres du conseil, qu'il reconnaît grâce aux prophéties. Une seule manque : Allisterine. Ce récit prépare sa réapparition dans l'océan de poussière."))
 S.append(P("Une famille unie", H2))
-S.append(P("Pour sauver Allisterine, perdue dans l'entretemps, le héros va chercher son médaillon, béni dans la chapelle Féca et gardé par un Bélier divin. Le médaillon brille à l'entrée d'Externam comme un phare et la guide hors de l'océan de poussière. À la fin d'« Entretemps, une renaissance », le héros le remet à Allisteria, la fille de Fallanster, à Astrub : c'est à elle qu'il était destiné à l'origine."))
-S.append(P(FAN + " " + "Les généalogies ne s'accordent pas toutes : le guide de la quête fait d'Allisteria la grand-mère d'Allisterine, d'autres sources sa mère. Le sens reste le même : une famille réunie à travers les époques, au moment même où le héros apprend qu'il a, lui, oublié la sienne."))
+S.append(P("Pour sauver Allisterine, perdue dans l'entretemps, le héros va chercher son médaillon, béni dans la chapelle Féca et gardé par un Bélier divin. Le médaillon brille à l'entrée d'Externam comme un phare et la guide hors de l'océan de poussière. À la fin d'« Entretemps, une renaissance », Allisterine demande qu'on le remette à sa grand-mère, Allisteria, la fille de Fallanster, qui n'a jamais connu sa propre mère. Le héros le lui porte à Astrub : c'est à elle qu'il était destiné à l'origine."))
+S.append(P("Une famille se trouve ainsi réunie à travers les époques, au moment même où le héros apprend qu'il a, lui, oublié la sienne."))
 S.append(PageBreak())
 
 # ---------------- PARTIE 4 ----------------
@@ -1048,30 +1032,23 @@ S.append(PageBreak())
 
 # ---------------- XXXI (ancien XVII) Aure ----------------
 S.append(P("XXXI. Aure, le phénix et le fils de la Mort", PART))
-S.append(P("Le Dofus Argenté Scintillant est né d'un deuil. Aure, un phénix qui guide les âmes des défunts, rencontre dans sa "
-           "jeunesse un dragon sans nom, le fils de Thanatena, et lui donne son nom : Rathrosk. Ils voyagent ensemble à travers le "
-           "Krosmoz jusqu'à la mort d'Aure. Le dragon crée alors un œuf d'où elle revient à la vie, et depuis, le phénix meurt et "
-           "renaît de ses cendres."))
+S.append(P("Le Dofus Argenté Scintillant est né d'un deuil. Le jeu raconte l'histoire dans deux livres, les « Souvenirs d'entre les mondes »."))
+S.append(P("La florétoile", H2))
+S.append(P("Aure, la première des phénix, guide les âmes des défunts. Elle naît d'une florétoile sur une branche du Grand Arbre. Rathrosk, le fils de Thanatena, métamorphosé en écureuil, a attendu son éclosion, et c'est le premier mot d'Aure qui lui donne son nom. Ils voyagent ensemble à travers le Krosmoz."))
+S.append(P("À la mort d'Aure, Rathrosk parcourt le Pays Gris, menace les dieux et supplie les Nordes, qui restent inflexibles ; Atroskulda, elle, souriait. Le dragon crée alors un œuf d'argent d'où Aure revient à la vie, et depuis, la phénix meurt et renaît de ses cendres. Par son chant, elle lui apprend la compassion : il pleure pour la première fois."))
+S.append(P("En Externam, Aure demande à Thanatena d'aider les âmes errantes. La reine des morts érige des statues à l'image de la phénix, qui ressuscitent ceux dont l'heure n'est pas venue : ce sont les statues de phénix que les joueurs connaissent."))
 S.append(P("La séparation", H2))
-S.append(P("Quand Rathrosk part pour l'Inglorium et devient le bourreau des Dieux, Aure, vouée à sauver les âmes, se sépare de lui. "
-           "L'ami qui l'a ramenée de la mort s'est mis à donner la mort au nom des Dieux : leurs chemins ne pouvaient plus se "
-           "croiser."))
+S.append(P("C'est Enutrof qui vante à Rathrosk le statut de dieu. Le dragon part pour l'Ingloriom et devient le bourreau des Dix, sous le nom de Main Grise. Aure, vouée à sauver les âmes, se sépare de lui. La rupture vient un siècle plus tard, quand Rathrosk exécute un dieu mineur. L'ami qui l'a ramenée de la mort s'est mis à donner la mort au nom des Dieux."))
 S.append(P("La sorcière et l'oiseau de feu", H2))
-S.append(P("Un vieux récit raconte qu'un phénix offrit une pierre d'étoile à une sorcière Enutrof amoureuse du dieu Enutrof. Cette "
-           "sorcière est Barda Yaga, la mère de Mériana. Les pierres d'étoiles expliquent la traque : seul le phénix peut les "
-           "récupérer, et la confrérie des Enutrofors la poursuit pour cela. Aure se cache d'eux."))
+S.append(P("Un vieux récit raconte qu'une phénix offrit une pierre d'étoile à une sorcière Enutrof amoureuse du dieu Enutrof. Cette sorcière est Barda Yaga, et Mériana le dit elle-même : « elle est aussi celle qui m'a donné la vie »."))
+S.append(P("Les pierres d'étoiles expliquent la traque. Dans « Le silence est d'Aure », le héros lit les deux livres et un conte trouvé au temple enutrof. Une confrérie de chasseurs d'étoiles veut capturer une phénix pour extraire des pierres solaires à la source. Aure se cache d'eux."))
 S.append(P("Les retrouvailles", H2))
-S.append(P("Le héros convainc le dieu Enutrof de dissoudre la confrérie en lui suggérant que ses chasseurs veulent égaler sa fortune. "
-           "En Externam, Thanatena accepte d'aider à réunir son fils et le phénix, et transforme le héros en fantôme. Sous forme "
-           "humaine, Aure doute que Rathrosk ait changé, mais accepte de le revoir. Elle a souffert de le voir rejoindre "
-           "l'Inglorium ; il se dit prêt à changer. Quand le chef des chasseurs s'étrangle seul, c'est Rathrosk : il laisse "
-           "pourtant l'Enutrofor en paix. Le Dofus Argenté devient Scintillant."))
-S.append(pov("Aure", "Elle ne pardonne pas à Rathrosk ce qu'il a fait, mais elle accepte de vérifier s'il a changé. Le geste "
-             "final du dragon, épargner un ennemi, est la réponse qu'elle attendait."))
+S.append(P("Le héros convainc le dieu Enutrof de dissoudre la confrérie. En Externam, Thanatena avoue avoir été contrariée quand son fils a ramené Aure ; elle l'a pourtant exemptée, avec les phénix, d'une loi qu'elle avait instaurée, et leur séparation l'a attristée. Elle accepte d'aider à les réunir et transforme le héros en fantôme."))
+S.append(P("Sous forme humaine, Aure doute que Rathrosk ait changé, mais accepte de le revoir. Elle a souffert de le voir rejoindre l'Ingloriom ; il se dit prêt à changer. Il raconte avoir rêvé dans son Dofus et cherché la florétoile sans la trouver, puis s'être réveillé quand ses songes se sont arrêtés. Quand le chef des chasseurs s'étrangle seul, c'est Rathrosk : il laisse pourtant l'Enutrofor en paix. Le Dofus Argenté devient Scintillant, et brille désormais « comme un amour perdu dont la flamme brûlerait à nouveau »."))
+S.append(P(FAN + " " + "Selon une fiche de fans, Rathrosk aurait aussi créé un second Dofus Argenté pour réincarner le chevalier de l'automne, qui aurait préféré rester en Externam."))
+S.append(pov("Aure", "Elle ne pardonne pas à Rathrosk ce qu'il a fait, mais elle accepte de vérifier s'il a changé. Le geste final du dragon, épargner un ennemi, est la réponse qu'elle attendait."))
 S.append(P("Ce que cela change pour la suite", H2))
-S.append(P("Ces retrouvailles ouvrent la porte d'Externam. Dans « L'avis de la Mort », c'est Rathrosk qui conseille au héros de ne pas "
-           "sous-estimer Externam, la création de sa mère pour les trois Nordes. Le héros convainc ensuite Thanatena de ne pas "
-           "devenir le cinquième Cavalier. Sans le phénix, le fils n'aurait sans doute pas parlé pour sa mère."))
+S.append(P("Rathrosk reparaît dans « L'avis de la Mort » : c'est lui qui conseille au héros de ne pas sous-estimer Externam, la création de sa mère pour les trois Nordes. Le héros convainc ensuite Thanatena de ne pas devenir le cinquième Cavalier (voir chapitre XVIII)."))
 S.append(PageBreak())
 
 # ---------------- XXXII (ancien X) ----------------

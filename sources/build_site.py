@@ -2,9 +2,10 @@
 
 Source : sources/site/index.html (page) + sources/site/content.json (texte, généré par make_site.py).
 Le contenu est inclus dans la page, et les liens vers la page des voix sont recalés pour la racine.
-Le bandeau de contact (lien vers « Écrire un message » de la page des voix) n'est jamais dans ce fichier, donc jamais sur
-le site local non plus (serveur_site.py sert ce fichier) : il n'y a pas de relais des retours hors ligne. Le site en ligne
-le garde seulement quand le relais est branché : sources/build_netlify.py appelle assembler() et bandeau() ci-dessous.
+Le bandeau de contact donne le contact en jeu (/w Jojotora). Le lien vers « Écrire un message » de la page des voix n'est
+jamais dans ce fichier, donc jamais sur le site local non plus (serveur_site.py sert ce fichier) : il n'y a pas de relais
+des retours hors ligne. Le site en ligne l'ajoute quand le relais est branché : sources/build_netlify.py appelle
+assembler() et bandeau() ci-dessous.
 Lancer depuis le dossier du projet :  python sources/build_site.py
 """
 import json
@@ -13,8 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 # Le bandeau de contact et sa feuille de style (marge du bas de la page, --bandeau : place gardée pour lui en bas de l'écran),
-# chacun entre <!-- bandeau-contact … --> et <!-- /bandeau-contact --> dans sources/site/index.html.
-BANDEAU = re.compile(r"<!-- bandeau-contact[^>]*-->.*?<!-- /bandeau-contact -->\n?", re.S)
+# chacun entre <!-- bandeau-contact … --> et <!-- /bandeau-contact --> dans sources/site/index.html ; dans le bandeau,
+# <!-- avec-relais --> (lien du message) et <!-- sans-relais --> (contact en jeu seul).
 MARQUE = re.compile(r"<!-- /?bandeau-contact[^>]*-->\n?")
 
 
@@ -40,14 +41,14 @@ def assembler():
 
 
 def bandeau(page, garder):
-    """Garde le bandeau de contact (seules ses marques partent), ou le retire avec sa feuille de style : plus de marge
-    en bas de la page, et sans --bandeau le lecteur, « retour en haut », le sommaire et le focus reprennent leur place."""
-    if garder:
-        page, n = MARQUE.subn("", page)
-        assert n == 4, "bandeau de contact : marques introuvables dans sources/site/index.html"
-        return page
-    page, n = BANDEAU.subn("", page)
-    assert n == 2 and 'class="contact-bar"' not in page, "bandeau de contact : marques introuvables dans sources/site/index.html"
+    """Bandeau de contact du lore : toujours gardé (contact en jeu, /w Jojotora, voulu pour le début). Avec un relais
+    (garder vrai), il propose aussi « Écris-moi un message » (formulaire de la page des voix) ; sans relais, le lien part."""
+    page, n = MARQUE.subn("", page)
+    assert n == 4, "bandeau de contact : marques introuvables dans sources/site/index.html"
+    garde, jete = ("avec-relais", "sans-relais") if garder else ("sans-relais", "avec-relais")
+    page, n1 = re.subn(rf"<!-- {jete} -->.*?<!-- /{jete} -->", "", page, flags=re.S)
+    page, n2 = re.subn(rf"<!-- /?{garde} -->", "", page)
+    assert n1 == 1 and n2 == 2 and "relais -->" not in page, "bandeau de contact : variantes introuvables"
     return page
 
 

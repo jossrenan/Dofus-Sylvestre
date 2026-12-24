@@ -94,7 +94,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.
 .h2play:hover{background:#c9a24a2e}
 .qplay{display:inline-grid;place-items:center;width:28px;height:28px;margin-left:8px;vertical-align:middle;border-radius:50%;border:1px solid #d9b45a70;background:transparent;color:var(--gold);cursor:pointer}
 .qplay svg,.suiteplay svg{width:13px;height:13px;fill:currentColor}.qplay:hover,.suiteplay:hover{background:#c9a24a2e}
-.suiteplay{display:inline-flex;align-items:center;gap:6px;min-height:32px;margin-left:auto;padding:4px 12px;border-radius:999px;border:1px solid #d9b45a8c;background:transparent;color:var(--gold2);font:600 13.5px var(--sans);cursor:pointer}
+.suite-ecoute{display:flex;justify-content:flex-end;margin:18px 0 -6px}   /* hors du <summary> : un bouton dans un résumé se lit mal au clavier */
+.suiteplay{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 12px;border-radius:999px;border:1px solid #d9b45a8c;background:transparent;color:var(--gold2);font:600 13.5px var(--sans);cursor:pointer}
 @media (pointer:coarse){.qplay{width:40px;height:40px}.suiteplay{min-height:40px}.qplay::after,.suiteplay::after{inset:-2px}}
 /* Zone tactile de 44 px sans agrandir le bouton dessiné : la zone invisible déborde autour */
 .h2play,.qplay,.suiteplay{position:relative}.h2play::after,.suiteplay::after{content:"";position:absolute;inset:-6px}.qplay::after{content:"";position:absolute;inset:-8px}
@@ -812,7 +813,7 @@ function addArt(n,read){const list=ART[n];if(!list)return;
 function parcoursHtml(n){
   const p=D.parcours&&D.parcours[n];if(!p)return"";
   const q=p.quetes.map((x,i)=>(x.groupe?`<li class="grp"><h3>${esc(x.groupe)}</h3></li>`:"")+`<li id="q-${n}-${i}"><h3><span class="qn">${i+1}</span>${esc(x.nom)} <small>niv. ${esc(x.niv)}</small>${NOLIRE.has(n)?"":`<button type="button" class="qplay" data-quete="q-${n}-${i}" aria-label="Écouter la quête : ${esc(x.nom)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>`}</h3><p>${esc(x.texte)}</p></li>`).join("");
-  return `<details class="parcours"><summary><b>Le parcours détaillé, quête par quête</b><span>${p.quetes.length} quêtes · facultatif, contient des spoilers</span>${NOLIRE.has(n)?"":`<button type="button" class="suiteplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Écouter la suite</button>`}</summary><p class="pi">${esc(p.intro)}</p><ol>${q}</ol><p class="ps"><a href="#quetes">Toutes les suites de quêtes, dans l'ordre du jeu</a> · Récit écrit d'après les objectifs des quêtes du jeu (données DofusDB). Les textes du jeu appartiennent à Ankama.</p></details>`;
+  return `${NOLIRE.has(n)?"":`<p class="suite-ecoute"><button type="button" class="suiteplay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Écouter la suite</button></p>`}<details class="parcours"><summary><b>Le parcours détaillé, quête par quête</b><span>${p.quetes.length} quêtes · facultatif, contient des spoilers</span></summary><p class="pi">${esc(p.intro)}</p><ol>${q}</ol><p class="ps"><a href="#quetes">Toutes les suites de quêtes, dans l'ordre du jeu</a> · Récit écrit d'après les objectifs des quêtes du jeu (données DofusDB). Les textes du jeu appartiennent à Ankama.</p></details>`;
 }
 // Carnet de route : le lore à l'étape où en est le joueur, en questions courtes et repliées.
 let carnetPret=false;
@@ -902,7 +903,7 @@ const Lecteur=(()=>{
     const read=document.getElementById("read"),list=[];
     if(portee==="ch"){
       const h1=read.querySelector("h1.title");if(h1)list.push({el:h1,t:texte(h1)});
-      const ok=e=>!e.closest(".banner,.spoilbar,.mtoc,.places,.pn,table,.tw,figure,.seeview,.go,.lt-invite,.retour-q,details.parcours");
+      const ok=e=>!e.closest(".banner,.spoilbar,.mtoc,.places,.pn,table,.tw,figure,.seeview,.go,.lt-invite,.retour-q,details.parcours,.suite-ecoute");
       read.querySelectorAll("h2,p,li:not(:has(p))").forEach(e=>{if(!ok(e))return;const t=texte(e);if(t.length>1)list.push({el:e,t})});
     }else{
       const racine=portee==="suite"?read.querySelector("details.parcours"):document.getElementById(portee);
@@ -1010,7 +1011,7 @@ const Lecteur=(()=>{
     finally{inv.querySelector(".lt-annuler").removeAttribute("aria-disabled")}}
   document.addEventListener("click",e=>{
     const go=e.target.closest(".ecoute,.h2play");if(go){const id=go.dataset.lire;demarrer(id==="0"?null:document.getElementById(id),"ch",go);return}
-    const sp=e.target.closest(".suiteplay");if(sp){e.preventDefault();const d=sp.closest("details");d.open=true;demarrer(null,"suite",sp);return}
+    const sp=e.target.closest(".suiteplay");if(sp){e.preventDefault();const d=document.querySelector("#read details.parcours");if(d)d.open=true;demarrer(null,"suite",sp);return}
     const qp=e.target.closest(".qplay,.lt-qsuiv");if(qp){const d=document.querySelector("#read details.parcours");if(d)d.open=true;demarrer(null,qp.dataset.quete,qp.classList.contains("lt-qsuiv")?document.querySelector(`.qplay[data-quete="${qp.dataset.quete}"]`):qp);return}
     const b=e.target.closest("#lecteur button,#lt-invite button");if(b){
       if(b.classList.contains("lt-pp")){if(jouer){jouer=false;demande++;if(audio)audio.pause();maj()}else if(audio&&audio.paused&&audio.currentTime>0){jouer=true;const moi=++demande;audio.onended=()=>{audio=null;if(moi!==demande)return;i++;lire()};audio.play();maj()}else{jouer=true;bar().querySelector(".lt-msg").textContent=noteVoix();lire()}}
@@ -1392,14 +1393,14 @@ fetch("content.json").then(r=>r.json()).then(d=>{
 }
 </script>
 <script>if(location.protocol==="file:")document.querySelectorAll("a[data-voix]").forEach(a=>a.href="http://localhost:8000/prototype-ocr/")</script>
-<!-- bandeau-contact : gardé seulement en ligne, relais des retours branché (sources/build_site.py, sources/build_netlify.py) -->
+<!-- bandeau-contact : toujours là ; lien vers le message seulement en ligne, relais branché (sources/build_site.py, sources/build_netlify.py) -->
 <style>
 /* Bandeau de contact : fixé en bas sur PC (une ligne), en bas de page sur téléphone. Il mène au formulaire « Écrire un message »
    de la page des voix. --bandeau : la place qu'il prend en bas de l'écran (lecteur, « retour en haut », sommaire et focus restent au-dessus) */
 :root{--bandeau:44px}
 .contact-bar{position:fixed;left:0;right:0;bottom:0;z-index:1000;padding:10px 16px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   background:rgba(14,18,24,.94);border-top:1px solid var(--goldd);color:var(--ink);font-size:15px;line-height:1.5}
-.contact-bar a{color:var(--gold2);font-family:var(--serif);font-weight:700;letter-spacing:.02em}.contact-bar a:hover{color:#fff}
+.contact-bar a,.contact-bar strong{color:var(--gold2);font-family:var(--serif);font-weight:700;letter-spacing:.02em}.contact-bar a:hover{color:#fff}
 body{padding-bottom:52px}
 /* Téléphone : le bandeau suit le texte, aligné à gauche, sur deux lignes ; la marge du bas laisse la place au bouton flottant « retour en haut » */
 @media (max-width:700px){
@@ -1442,11 +1443,11 @@ body{padding-bottom:52px}
 <div class="lt-bar" aria-hidden="true"><i></i></div>
 <p class="lt-msg" aria-live="polite"></p>
 <div class="lt-ctl"><button type="button" class="lt-prev" aria-label="Phrase précédente">‹</button><button type="button" class="lt-pp">Pause</button><button type="button" class="lt-next" aria-label="Phrase suivante">›</button>
-<label>Vitesse <select class="lt-vit"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select></label>
+<label>Vitesse <select class="lt-vit" name="vitesse"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select></label>
 <span class="lt-pos"></span><button type="button" class="lt-stop">Arrêter</button></div>
 </div>
 <!-- bandeau-contact -->
-<div class="contact-bar">💬 <span class="cb-long">Un souci ? </span><a href="../#message">Écris-moi un message</a></div>
+<div class="contact-bar">💬 <span class="cb-long">Un souci ? </span><!-- avec-relais --><a href="../#message">Écris-moi un message</a> ou en jeu<!-- /avec-relais --><!-- sans-relais -->Contacte-moi en jeu<!-- /sans-relais --> : <strong>/w Jojotora (Draconiros)</strong></div>
 <!-- /bandeau-contact -->
 </body>
 </html>

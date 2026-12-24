@@ -11,8 +11,8 @@ maison (voix/), le site du lore sous lore/, _redirects (anciennes adresses /prot
 sw.js (le site s'ouvre sans connexion après une première visite) et _headers (pas d'indexation par les moteurs de recherche, en-têtes de sécurité).
 Les images du jeu ne sont pas copiées : la page en ligne les lit chez DofusDB.
 Le lore est assemblé ici comme Site_lore_Dofus_Sylvestre.html (build_site.py), à une différence près : son bandeau de
-contact (« Écris-moi un message », vers le formulaire de la page des voix) est gardé quand le relais des retours est
-branché (RELAIS non vide dans prototype-ocr/index.html). Sinon, il est retiré avec la place gardée pour lui.
+contact propose aussi « Écris-moi un message » (formulaire de la page des voix) quand le relais des retours est branché
+(RELAIS non vide dans prototype-ocr/index.html). Sinon, il donne seulement le contact en jeu.
 La publication lance sources/build_site.py, puis ce script.
 """
 
@@ -51,7 +51,7 @@ HEADERS = """/*
 META_PAGE = '<meta name="robots" content="noindex, nofollow">\n<meta name="referrer" content="no-referrer">\n<meta name="viewport"'
 
 PAGE_404 = """<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2317331f%27/%3E%3Cellipse cx=%2716%27 cy=%2717%27 rx=%279%27 ry=%2711%27 fill=%27%23e8a845%27/%3E%3Cpath d=%27M16 9c-4 4-4 10 0 15 4-5 4-11 0-15z%27 fill=%27%2317331f%27/%3E%3C/svg%3E">
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0e1218">
 <title>Page introuvable - Voix des PNJ de Dofus</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e1218;color:#eee8da;font:18px/1.6 system-ui,sans-serif;padding:24px}
@@ -234,8 +234,8 @@ def main():
     (OUT / "index.html").write_text(page, encoding="utf-8", newline="\n")
     for f in ("personnages.json", "pnj.tsv"):           # pnj.tsv : fiche de tous les PNJ (tts-server/fiche_pnj.py)
         shutil.copy2(ROOT / "prototype-ocr" / f, OUT / f)
-    # Le lore, sous lore/ : ses liens vers la page des voix pointent vers l'accueil. Bandeau de contact seulement avec un
-    # relais : il mène au formulaire de la page des voix (../#message), qui n'envoie rien sans relais.
+    # Le lore, sous lore/ : ses liens vers la page des voix pointent vers l'accueil. Bandeau de contact toujours là (contact
+    # en jeu) ; avec un relais, il mène aussi au formulaire de la page des voix (../#message), qui n'envoie rien sans relais.
     site = bandeau(assembler(), garder=bool(relais))
     site = site.replace('<meta name="viewport"', META_PAGE, 1)
     site = site.replace('href="prototype-ocr/"', 'href="../"')
@@ -255,7 +255,7 @@ def main():
     # GitHub Pages n'a pas de redirections : une petite page renvoie vers l'accueil.
     (OUT / "prototype-ocr").mkdir()
     (OUT / "prototype-ocr" / "index.html").write_text(
-        '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">'
+        '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2317331f%27/%3E%3Cellipse cx=%2716%27 cy=%2717%27 rx=%279%27 ry=%2711%27 fill=%27%23e8a845%27/%3E%3Cpath d=%27M16 9c-4 4-4 10 0 15 4-5 4-11 0-15z%27 fill=%27%2317331f%27/%3E%3C/svg%3E">'
         '<meta http-equiv="refresh" content="0; url=../"><title>Voix des PNJ de Dofus</title></head>'
         '<body><a href="../">La page des voix a déménagé : clique ici.</a></body></html>\n', encoding="utf-8", newline="\n")
     (OUT / "404.html").write_text(PAGE_404, encoding="utf-8", newline="\n")   # GitHub Pages sert 404.html pour toute adresse inconnue
@@ -272,7 +272,7 @@ def main():
         if not (OUT / (f + "index.html" if f == "" or f.endswith("/") else f)).is_file():
             raise SystemExit(f"sw.js : ./{f} est gardé à l'installation mais manque dans {OUT}")
     n = sum(1 for p in OUT.rglob("*") if p.is_file())
-    print(f"{n} fichiers dans {OUT}" + (" (lore avec bandeau de contact : relais branché)" if relais else " (lore sans bandeau de contact : pas de relais)"))
+    print(f"{n} fichiers dans {OUT}" + (" (bandeau du lore avec le lien du message : relais branché)" if relais else " (bandeau du lore : contact en jeu seulement, pas de relais)"))
 
 
 if __name__ == "__main__":

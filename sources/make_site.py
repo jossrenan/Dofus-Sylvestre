@@ -37,11 +37,25 @@ LIEU_TYPE = {n: TYPE_LIEU[k] for k, n, t, c in ns["LIEUX"]}
 def titrer(s, titre):
     return s.replace("<svg ", '<svg role="img" ', 1).replace("<title>...</title>\n\t<desc>...</desc>\n\t", f"<title>{titre}</title>\n\t", 1)
 
+def ids_uniques(s, n):
+    """Chaque pictogramme a ses propres identifiants (reportlab écrit id="clip" et id="group" dans chacun : 16 fois le
+    même id dans la page) ; viewBox et preserveAspectRatio, écrits deux fois (ici puis par reportlab), une seule fois."""
+    s = s.replace('id="clip"', f'id="clip-{n}"').replace("url(#clip)", f"url(#clip-{n})").replace(' id="group"', "")
+    for att in ("viewBox", "preserveAspectRatio"):
+        vus = re.findall(rf' {att}="[^"]*"', s[:s.index(">")])
+        for v in vus[1:]: s = s.replace(v, "", 1)
+    return s
+
+N_SVG = [0]
+
 def svg(d, titre=None):
     s = renderSVG.drawToString(d)
     s = s[s.index("<svg"):]
     s = re.sub(r'width="[\d.]+" height="[\d.]+"', f'viewBox="0 0 {d.width} {d.height}" preserveAspectRatio="xMidYMid meet"', s, count=1)
-    return titrer(s, titre) if titre else s
+    if titre:
+        N_SVG[0] += 1
+        return ids_uniques(titrer(s, titre), N_SVG[0])
+    return s
 
 def cell(c, titre=None):
     if isinstance(c, Paragraph): return link_roman_list(mk(c.text))

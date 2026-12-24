@@ -345,6 +345,8 @@ button.lien:hover{color:#fff}
     <p>Bouton « Supprimer les voix téléchargées », dans « Réglages » : tout est effacé du navigateur.</p></details>
   <details><summary>Et sans télécharger les voix ?</summary>
     <p>« Écouter un exemple » utilise les voix de ton ordinateur, juste pour se faire une idée. Pour jouer, télécharge les voix du site : elles sont bien plus naturelles, et une fois téléchargées, la page n'utilise plus qu'elles.</p></details>
+  <details id="faqJeu" class="sansEnvoi"><summary>Un souci ? Une bulle n'est pas lue ? Un mot sonne mal ?</summary>
+    <p>Écris-moi en jeu : <b>/w Jojotora</b> (Draconiros), avec le nom du PNJ et la phrase. Bulle non lue : dis-moi aussi où tu étais.</p></details>
   <details id="faqSignal" class="siEnvoi" hidden><summary>Un souci ? Une bulle n'est pas lue ? Un mot sonne mal ?</summary>
     <p>Signale-le depuis cette page. Bulle non lue : clique sur « Bulle non lue », puis sur « Envoyer le signalement » (l'image du jeu part seulement si tu coches la case). Mot mal prononcé : clique sur « Signaler » et choisis la réplique. Autre souci : clique sur <button type="button" id="faqMsg" class="lien">Écrire un message</button>. Ça arrive dans un dépôt privé que je suis seul à lire.</p></details>
   <details><summary>D'où viennent les voix ?</summary>
@@ -524,7 +526,7 @@ function ouvrirCible(id) { const t = id && document.getElementById(id); for (let
 document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) ouvrirCible(decodeURIComponent(a.hash.slice(1))); });
 if (location.hash) ouvrirCible(decodeURIComponent(location.hash.slice(1)));
 </script>
-<footer><div class="wrap">Projet de fan, non officiel. Dofus et ses personnages appartiennent à Ankama ; les textes exacts des dialogues viennent des données du jeu (DofusDB). <a href="#h-confiance">Sécurité</a> · <a href="../Site_lore_Dofus_Sylvestre.html#accueil">Le lore du Dofus Sylvestre</a><span class="siEnvoi" hidden> · <a href="#message">Écrire un message</a></span><br><span id="nbTele" hidden></span></div></footer>
+<footer><div class="wrap">Projet de fan, non officiel. Dofus et ses personnages appartiennent à Ankama ; les textes exacts des dialogues viennent des données du jeu (DofusDB). <a href="#h-confiance">Sécurité</a> · <a href="../Site_lore_Dofus_Sylvestre.html#accueil">Le lore du Dofus Sylvestre</a><span class="siEnvoi" hidden> · <a href="#message">Écrire un message</a></span><br>Un souci ? Écris-moi en jeu : <b>/w Jojotora</b> (Draconiros).<span id="nbTele" hidden></span></div></footer>
 <script>
 // Total des téléchargements des voix, demandé seulement quand le pied de page devient visible (pas au chargement).
 (() => {
@@ -1197,7 +1199,8 @@ $("export").addEventListener("click", () => {
   const blob = new Blob([JSON.stringify(captures, null, 1)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `bulles-dofus-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}.json`;
+  const t = new Date(), d2 = x => String(x).padStart(2, "0");   // heure locale, comme bulle-non-lue-….png
+  a.download = `bulles-dofus-${t.getFullYear()}-${d2(t.getMonth() + 1)}-${d2(t.getDate())}-${d2(t.getHours())}-${d2(t.getMinutes())}.json`;
   a.click();
   setStatus(`${captures.length} bulle(s) exportée(s). Range le fichier dans prototype-ocr/test/captures/.`);
 });
@@ -2681,6 +2684,8 @@ $("overlayOn").addEventListener("click", openOverlay);
 // l'ajoute à un fichier d'un dépôt GitHub privé, à part (jamais le dépôt public du site). Rien ne part sans clic sur « Envoyer », et l'image du jeu
 // seulement si la case est cochée. Sans relais (RELAIS vide, ou page en local) : tout reste caché.
 if (ENVOI) { $("signal").hidden = false; document.querySelectorAll(".siEnvoi").forEach(e => { e.hidden = false; }); }
+// Sans relais, le contact passe par le jeu (/w Jojotora) ; avec lui, la FAQ montre l'envoi depuis la page à la place.
+if (ENVOI) document.querySelectorAll(".sansEnvoi").forEach(e => { e.hidden = true; });
 async function envoyerRelais(chemin, corps) {
   try {
     const r = await fetch(RELAIS.replace(/\/+$/, "") + chemin, {

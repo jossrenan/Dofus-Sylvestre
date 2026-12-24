@@ -198,22 +198,18 @@ S.append(PageBreak())
 # ---------------- II (ancien XXIX) Prysmaradoth ----------------
 S.append(P("II. Prysmaradoth, Incarnam et Externam", PART))
 S.append(P("Le dragon qui porte un monde", H2))
-S.append(P(f"{FAN} Selon les sites de fans, Prysmaradoth est un ancien dragon arc-en-ciel, fils du Grand Dragon, qui porte "
-           "Incarnam sur son dos. Il serait le frère de Thanatena et le père de Spiritia ; c'est aussi de lui que proviennent les "
-           "écailles de la sagesse, de la férocité, de l'endurance et du courage. Une nuit, les démons de la Shukrute tentèrent "
-           "d'envahir l'archipel céleste ; avec l'aide de la déesse Sacrieur, il hérissa son échine de rochers tranchants et les "
-           "chassa."))
+S.append(P(FAN + " " + "Selon les sites de fans, Prysmaradoth est un ancien dragon arc-en-ciel, fils du Grand Dragon, qui porte Incarnam sur son dos. Il serait le frère de Thanatena et le père de Spiritia ; c'est aussi de lui que proviennent les écailles de la sagesse, de la férocité, de l'endurance et du courage. Une nuit, les démons de la Shukrute tentèrent d'envahir l'archipel céleste ; avec l'aide de la déesse Sacrieur, il hérissa son échine de rochers tranchants et les chassa."))
 S.append(P("Deux pôles du cycle des âmes", H2))
-S.append(P(f"{FAN} Les fans lisent le frère et la sœur comme deux pôles complémentaires : Incarnam, sur le dos de Prysmaradoth, "
-           "accompagne l'arrivée des âmes dans l'existence ; Externam, sous l'autorité de Thanatena, accueille celles qui la "
-           "quittent. Le pacte avec les Nordes, qui permit à Thanatena de rester auprès de son frère, lie ainsi la naissance et "
-           "la mort."))
-S.append(P("Dans le jeu", H2))
-S.extend(B([
-    "<b>Le Dofus Émeraude.</b> Dans le jeu, Mériana reconstitue le talisman de Prysmaradoth à partir de ses écailles : en le "
-    "portant, le héros devient un reflet du dragon et reçoit le courage, l'endurance et la férocité nécessaires pour affronter "
-    "le Dark Vlad.",
-]))
+S.append(P(FAN + " " + "Les fans lisent le frère et la sœur comme deux pôles complémentaires : Incarnam, sur le dos de Prysmaradoth, accompagne l'arrivée des âmes dans l'existence ; Externam, sous l'autorité de Thanatena, accueille celles qui la quittent. Le pacte avec les Nordes, qui permit à Thanatena de rester auprès de son frère, lie ainsi la naissance et la mort."))
+S.append(P("Incarnam, là où tout commence", H2))
+S.append(P("Dans le jeu, tout héros commence sa vie sur Incarnam, une île qui flotte dans le ciel au-dessus d'Astrub. Ses premiers pas se font au Temple céleste, auprès de Ganymède. Avant de le laisser partir, celui-ci lui fait découvrir les statues des six Dofus primordiaux et la carte du Monde des Douze (quête « Réponses à tout »)."))
+S.append(P("Au village, la bibliothécaire Fécaline la Sage explique que les Dofus gardent l'harmonie du Monde des Douze. Elle envoie le héros rencontrer des aventuriers qui les ont cherchés avant lui. Lykhen a failli réunir les six, puis y a renoncé : les rassembler aurait causé l'apocalypse. Oskar Khas, un ancien voleur, est mort en voulant prendre le Dofus Émeraude et n'est plus qu'un fantôme (quête « Espoirs et tragédies »)."))
+S.append(P("Quand le héros est prêt, Fécaline l'envoie chez Maître Anemo, le gardien du portail. Le héros le franchit et arrive au Temple des Douze, à Astrub, où l'Envoyée des Douze l'accueille : il a quitté Incarnam pour de bon (quête « Destination Astrub »)."))
+S.append(P(FAN + " " + "Selon les sites de fans, le village d'Incarnam est dirigé par la maire Ternette Nhin, chargée d'accueillir les nouvelles âmes. Une milice, les Kerubims, fondée par Kerubim Crépin, protège l'île des invasions de Shushus, des monstres et des bandits."))
+S.append(P("Le talisman de Prysmaradoth", H2))
+S.append(P("Le dragon revient dans la quête du Dofus Émeraude. Mériana reconstitue le talisman de Prysmaradoth à partir de ses écailles : en le portant, le héros devient un reflet du dragon et reçoit le courage, l'endurance et la férocité nécessaires pour affronter le Dark Vlad."))
+S.append(P("Trois de ces écailles sont aux mains des bandits de Cania, Nomekop, Edasse et Eratz, que le héros doit vaincre (quête « Les bandits de Cania »). Pour fixer le pouvoir du dragon, il lui faut encore un pendentif en obsidienne, une fleur des Tourmentés et une bague enchantée du Meulou, qui permet de contrôler la transformation (quête « Draconanthropie »)."))
+S.append(P("La traque ramène le héros là où il a commencé. Sur Incarnam, une mystérieuse inconnue lui demande qui a créé le Dofus Émeraude. Il répond Aerafal, et elle lui offre la quatrième écaille, celle de la sagesse. À la pointe de la Queue du Dragon, il affronte le Dark Vlad sous la forme d'un dragon. Le combat fini, Goultard apparaît : le Dark Vlad, c'était lui. Il remet le Dofus au héros pour l'avoir libéré de son double maléfique (quête « Ultime réminiscence », voir chapitre X)."))
 S.append(PageBreak())
 
 # ---------------- III (ancien XXXVI) Feu blanc / feu noir ----------------
@@ -460,17 +456,19 @@ S.append(PageBreak())
 
 # ---------------- XI (ancien XXVII) Sorcières ----------------
 S.append(P("XI. Les sorcières de Goultard", PART))
-S.append(P(f"{FAN} Le court métrage et le manga ne racontent pas la même vie de Goultard. Dans le court métrage, il épouse une "
-           "seule femme. Dans le tome 6 du manga, il en épouse trois : les Sœurs Sombres, trois jeunes sorcières volant sur leur "
-           "balai, venues piller son village. Vaincues, elles tombent amoureuses de lui et fondent une famille avec lui."))
+S.append(P(FAN + " " + "Le court métrage et le manga ne racontent pas la même vie de Goultard. Dans le court métrage, il épouse une seule femme. Dans le tome 6 du manga, il en épouse trois : les Sœurs Sombres, trois jeunes sorcières volant sur leur balai, venues piller son village. Vaincues, elles tombent amoureuses de lui et fondent une famille avec lui."))
+S.append(P(FAN + " " + "Le manga les nomme Kiki, Azra et Elvie. Ce sont des sorcières des landes de Sidimote, pas foncièrement mauvaises, qui partagent tout, jusqu'à leurs conquêtes. Avec elles, Goultard a vite de nombreux enfants : trois dans la bande-annonce du court métrage, quatre dans le manga."))
+S.append(P(FAN + " " + "Ce bonheur ne dure pas. Katar enlève et tue toute la famille pour réveiller la rage de Goultard, et le démon Médoroziam passe en lui (voir chapitre X)."))
 S.append(P("Trois personnalités pour supporter l'éternité", H2))
-S.append(P(f"{FAN} Le manga donne aussi à Goultard trois personnalités dans le même corps : Goultard, Vald et le Dark Vlad. Les "
-           "deux personnalités de substitution n'ont pas conscience d'être Goultard et n'ont donc pas à porter le souvenir des "
-           "êtres chers disparus. C'est ainsi que l'immortel rend l'éternité supportable."))
+S.append(P(FAN + " " + "Le manga donne aussi à Goultard trois personnalités dans le même corps : Goultard, Vald et le Dark Vlad. Les deux personnalités de substitution n'ont pas conscience d'être Goultard et n'ont donc pas à porter le souvenir des êtres chers disparus. C'est ainsi que l'immortel rend l'éternité supportable."))
+S.append(P("Algathe et la naissance du Dark Vlad", H2))
+S.append(P(FAN + " " + "Dans le hors-série « Les Shushus de Rushu », Goultard, devenu un danger, a été scellé dans une grotte par des chaînes magiques. Une jeune sorcière, Algathe, le libère en échange de son aide : quatre Shushus marchent sur son village. Il accepte, surtout parce qu'elle lui plaît."))
+S.append(P(FAN + " " + "Algathe meurt dans le combat. La rage de Goultard est telle qu'elle fait naître le Dark Vlad, qui massacre les Shushus et les habitants du village. C'est aussi dans cette aventure qu'il obtient le Dofus Émeraude, celui que le héros lui reprendra (voir chapitre II)."))
+S.append(P("Les sorcières du jeu", H2))
+S.append(P("Dans le jeu, les sorcières veillent plus qu'elles ne pillent. Quatre Gardiennes protégeaient autrefois Amakna, chacune d'un point cardinal : Mama Ayuto au nord, Badmorva à l'est, Mériana au sud et Furye à l'ouest. Chacune a placé une part de sa magie dans un totem. Celui de Furye, corrompu par Bolgrot, éveille une colère irrépressible chez qui le touche (voir chapitre VIII)."))
+S.append(P("Barda Yaga, la mère de Mériana, est une sorcière Enutrof amoureuse du dieu Enutrof. Le héros la retrouve près du cirque de Cania, aux prises avec une truche. C'est elle qui lui conseille ensuite de faire dissoudre par le dieu Enutrof la confrérie qui traque le phénix Aure (quête « Le silence est d'Aure », voir chapitre XXXI)."))
 S.append(P("Les sorcières du lore", H2))
-S.append(P("Trois groupes de sorcières traversent ce lore : les Sœurs Sombres de Goultard ; les trois sorcières du Gamakna liées au "
-           f"Dofus Ébène ; et Barda Yaga, mère de Mériana. {FAN} Le wiki de fans ajoute que Mériana faisait partie des Gardiennes "
-           "d'Amakna, des sorcières veillant sur le Monde des Douze.", NOTE))
+S.append(P("Plusieurs sorcières traversent ainsi ce lore : les Sœurs Sombres et Algathe dans la vie de Goultard, les quatre Gardiennes d'Amakna, Barda Yaga, et les trois sorcières du Gamakna liées au Dofus Ébène.", NOTE))
 S.append(PageBreak())
 
 # ---------------- XII (ancien XXXI) Corbac ----------------
@@ -683,16 +681,16 @@ S.append(PageBreak())
 # ---------------- XVIII (ancien XXV) Néant / Fléaux ----------------
 S.append(P("XVIII. Le Néant et les Fléaux", PART))
 S.append(P("Le Néant", H2))
-S.append(P(f"{FAN} Selon les wikis de fans, Externam, parfois appelé le Pays Gris, juge les âmes. Celle qui n'a pas accompli sa "
-           "destinée est renvoyée vers Incarnam pour une nouvelle vie ; celle dont le cycle est terminé est bannie dans le Néant, "
-           "un vide infini entre les univers. Certaines âmes refusent de quitter leur passé et deviennent des fantômes."))
-S.append(P("Ce Néant donne tout son poids à plusieurs scènes du lore. La Reine cornue vit sa dernière réincarnation : si "
-           "Terrakourial la libérait, elle finirait dans le Néant. Sigrid, en refusant de se réincarner, a choisi l'errance plutôt "
-           "que l'oubli. Et la malédiction de Valonia condamne ses morts à ne jamais atteindre Externam."))
+S.append(P(FAN + " " + "Selon les wikis de fans, Externam, parfois appelé le Pays Gris, juge les âmes. Celle qui n'a pas accompli sa destinée est renvoyée vers Incarnam pour une nouvelle vie ; celle dont le cycle est terminé est bannie dans le Néant, un vide infini entre les univers. Certaines âmes refusent de quitter leur passé et deviennent des fantômes."))
+S.append(P("Le jeu montre que le Néant n'est pas seulement une fin. Sur Pandala, le sage Seijin Zena révèle au héros que son âme vient du Néant : elle s'est incarnée sur Incarnam en attendant d'accomplir une destinée extraordinaire (quête « Questions existentielles »)."))
+S.append(P("Ce Néant donne tout son poids à plusieurs scènes du lore. La Reine cornue vit sa dernière réincarnation : si Terrakourial la libérait, elle finirait dans le Néant. Sigrid, en refusant de se réincarner, a choisi l'errance plutôt que l'oubli. Et la malédiction de Valonia condamne ses morts à ne jamais atteindre Externam."))
+S.append(P("Le pays gris", H2))
+S.append(P("Externam a ses lois, et même son administration. Les âmes des morts, les Mânes, attendent leur audience dans une citadelle tenue par un huissier. Une balance pèse chaque âme : si elle reste en équilibre, le Mâne peut espérer revivre (quête « Le pays gris »)."))
+S.append(P("Pour y entrer vivant, il faut franchir la Blessure d'Erazal, gardée par Ilyzaelle. C'est Oskar Khas, le fantôme d'Incarnam, qui souffle au héros l'idée d'un masque mortuaire (quête « Examen de passage »). Le héros vient plaider la réincarnation du dragon blanc Dardondakal. Thanatena refuse d'abord : le dragon a été trop crédule et s'est fait berner par un Douzien (quête « Casse en Enutrosor », voir chapitre XIV)."))
 S.append(P("Les Fléaux", H2))
-S.append(P("Quand Thanatena interroge le héros, l'une des bonnes réponses porte sur « la nature des Fléaux ». "
-           f"{FAN} Les fans désignent ainsi les quatre Cavaliers : des manifestations des peurs les plus profondes et des actes les plus égoïstes des Douziens. Ils sont nés du Cauchemar des Ravageurs, le cauchemar du dieu mort provoqué par la "
-           "dissonance des Dofus."))
+S.append(P("Dans les quêtes de l'Éliocalypse, les « Fléaux » désignent les quatre Cavaliers. Quand Servitude demande à Thanatena de devenir le cinquième, la Mort, c'est au héros de l'en dissuader. Deux de ses arguments portent : les Fléaux sont esclaves de leur nature et ne sont pas plus libres qu'elle, et Externam a besoin de sa reine (quête « L'avis de la Mort », voir chapitre XXXI)."))
+S.append(P(FAN + " " + "Les fans y voient des manifestations des peurs les plus profondes et des actes les plus égoïstes des Douziens. Ils seraient nés du Cauchemar des Ravageurs, le cauchemar du Dieu mort provoqué par la dissonance des Dofus."))
+S.append(P("Le jeu donne sa propre version. Dans « Descendre aux cendres », le Cauchemar des Ravageurs affirme être né des peurs inconscientes du héros, avant que la Mère des Ravageurs ne l'offre aux Fléaux. Si le héros est le Dieu mort, les deux récits se rejoignent (voir chapitre XXV)."))
 S.append(PageBreak())
 
 # ---------------- XIX (ancien XXXV) Pierre tourmentée ----------------
@@ -938,19 +936,22 @@ S.append(P("C'est sur cette histoire d'amour scellée dans l'ambre que s'ouvre l
 # ---------------- XXVII (ancien XXXIX) Akeranzu ----------------
 S.append(P("XXVII. L'Akeranzu et les passages entre les mondes", PART))
 S.append(P("La route des âmes", H2))
-S.append(P(f"{FAN} Selon le wiki de fans, l'Akeranzu est la route des âmes de Pandala : un fleuve qui prend sa source sur le plan "
-           "matériel et coule jusqu'à l'Éther, en traversant la mer de poussière, le rêve des morts et les songes oubliés. "
-           "L'élixir des Trépasseurs permet de le voir ; Karon, le plus vieux des Trépasseurs, propose de le remonter."))
+S.append(P(FAN + " " + "Selon le wiki de fans, l'Akeranzu est la route des âmes de Pandala : un fleuve qui prend sa source sur le plan matériel et coule jusqu'à l'Éther, en traversant la mer de poussière, le rêve des morts et les songes oubliés. L'élixir des Trépasseurs permet de le voir ; Karon, le plus vieux des Trépasseurs, propose de le remonter."))
+S.append(P("Le jeu fait réellement descendre le fleuve au héros. Après avoir bu l'élixir des Trépasseurs, il reçoit la bénédiction « Je vois des gens qui sont morts » et peut suivre la route des âmes jusqu'au ponton brumeux de Karon. La traversée coûte 4 444 kamas, et qui marchande y laisse la vie (quête « Jusqu'à leur dernier soupir »)."))
+S.append(P("Sur la jonque fantôme, des Lémures attaquent pour voler le fluide spirituel des passagers. Une halte mène dans le rêve des morts, une version rêvée de l'ancienne Grobe, où les Pandawas venaient honorer leurs ancêtres."))
+S.append(P("La quête raconte aussi l'histoire du Guide errant, un samouraï qui avait trahi son maître, sans doute un homme cruel. Toute sa vie, la Kitsoune Koumiho l'avait suivi. Après sa mort sur Grobe, il est devenu gardien de la grande traversée (voir chapitre XV)."))
 S.append(P("Un fleuve au cœur du lore", H2))
 S.extend(B([
     "Les Ravageurs quittent le Cauchemar en traversant l'Akeranzu, puis se laissent porter jusqu'à l'atoll des Possédés.",
-    "La mer de poussière qu'il traverse est celle où la baleine de Grobe entend la voix d'Allisterine.",
-    "Dans « Au détour d'un rêve perdu », la Rage de Médoroziam relie le héros à la créatrice de l'Akeranzu ; aucune source "
-    "consultée ne la nomme.",
+    "La mer de poussière qu'il traverse est celle où la baleine de Grobe entend la voix d'Allisterine. Grâce à un médaillon, le héros sort Allisterine de ces eaux poussiéreuses et la guide vers les portes d'Onékros (quête « Entretemps, une renaissance », voir chapitre XXV).",
+    "Dans « Au détour d'un rêve perdu », Draconiros explique que le héros a déjà traversé une contrée onirique pendant son voyage sur l'Akeranzu, et qu'il est lié à celui ou celle qui l'a créée. Il pense à la Mère des Douleurs.",
 ]))
+S.append(P("Les autres passages", H2))
+S.append(P("L'Akeranzu n'est pas la seule porte entre les mondes. Pour entrer dans le Cauchemar des Ravageurs, il faut jeter un Rêve d'harmonie dans un puits démoniaque et placer les douze classes sur un pentacle. La statue du Ch'Tyx ouvre alors les yeux, et le héros doit soutenir son regard (quête « Le poids de son regard »)."))
+S.append(P("À la Taverne du Pandazaap, un bocal posé sur le comptoir mène à l'Éther, à la croisée des mondes : une route sinueuse entre le monde des esprits et le Monde des Douze. Le héros y croise le Grandapan et les dragons Imagiro et Orukam, protecteurs de Pandala (quête « À la croisée des mondes »)."))
 S.append(P("La brèche de Médoroziam", H2))
-S.append(P(f"{FAN} Selon un récit humoristique repris par les fans, Médoroziam, démon à tête de canidé, voulut enterrer un os en plein "
-           "dans l'univers : en creusant, il déchira la trame de l'Univers et ouvrit une brèche vers le monde des démons."))
+S.append(P(FAN + " " + "Selon un récit humoristique repris par les fans, Médoroziam, démon à tête de canidé, voulut enterrer un os en plein dans l'univers : en creusant, il déchira la trame de l'Univers et ouvrit une brèche vers le monde des démons."))
+S.append(P(FAN + " " + "Rushu exploite aussi ces failles. Selon les fans, en l'an 24, Karibd et Silar ouvrent un portail vers la Shukrute, et sa première invasion du Monde des Douze échoue face à Goultard."))
 S.append(PageBreak())
 
 # ---------------- PARTIE 5 ----------------

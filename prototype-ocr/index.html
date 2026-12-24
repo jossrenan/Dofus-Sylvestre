@@ -88,7 +88,8 @@ main{display:block}
 .cmp-cards section.best{border-color:#4fd6c899;background:#4fd6c80f}
 .cmp-cards h4{margin:0 0 .4em;font-size:17px;color:var(--gold2)}.cmp-cards section.best h4{color:#9ff3ea}
 .cmp-cards dl{margin:0;display:grid;gap:6px}.cmp-cards dt{font-size:13.5px;color:#9fb0c2;font-weight:600}.cmp-cards dd{margin:0 0 4px}
-@media(max-width:640px){.cmp-wrap{display:none}.cmp-cards{display:grid}}
+/* Ancien tableau comparatif seulement : la liste des fichiers (Sécurité) reste visible sur téléphone, dans son cadre qui défile. */
+@media(max-width:640px){.cmp .cmp-wrap{display:none}.cmp-cards{display:grid}}
 .opt-card p{margin:.3em 0 .6em}.facts{margin:.3em 0 .7em;padding-left:1.2em;display:grid;gap:.3em}
 .steps.small{font-size:16px}
 progress{width:100%;height:12px;accent-color:var(--teal);margin-top:6px}
@@ -105,12 +106,13 @@ button:hover{border-color:var(--gold);color:#fff}
 button:disabled{opacity:.5;cursor:default}
 .btn.solid,button.solid{background:linear-gradient(180deg,#f6d27a,#d9a23c);border-color:#fff3;color:#1b1206;font-weight:700;box-shadow:0 8px 24px #e9b9493a}
 button.solid:hover{filter:brightness(1.07);color:#1b1206}
-select,input:not([type]),input[type=text],textarea{font:16px var(--sans);color:var(--ink);background:#0f141b;border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-height:42px}
+/* Bordure des champs : #6b7a92, 4,2:1 sur le champ et 3,5:1 au moins sur la carte (--line, 1,9:1, reste aux filets). */
+select,input:not([type]),input[type=text],textarea{font:16px var(--sans);color:var(--ink);background:#0f141b;border:1px solid #6b7a92;border-radius:10px;padding:6px 10px;min-height:42px}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--gold);vertical-align:-3px}
 input[type=range]{accent-color:var(--gold);vertical-align:middle}
 ::placeholder{color:#9aa6b6;opacity:1}   /* gris par défaut : 4,0:1 sur #0f141b ; ici plus de 7:1 */
 textarea{width:100%;min-height:110px;line-height:1.55;padding:.6rem}
-label.opt{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:16px}
+label.opt,span.opt{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:16px}
 label.opt:has(>input[type=checkbox]){flex-wrap:nowrap;align-items:flex-start;gap:10px}label.opt>input[type=checkbox]{flex:none;margin-top:4px}
 .stats,.hint{font-size:15.5px;color:var(--mute)}
 .label{font:700 18px var(--serif);font-variant:small-caps;color:var(--gold2);margin-top:1rem;display:block}
@@ -131,20 +133,25 @@ details.tools{margin-top:1rem}
 details.tools > summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:44px;display:flex;align-items:center}
 footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-size:15px;padding:22px max(5vw,16px)}
 footer a{color:var(--gold2)}
+footer .wrap{max-width:44em;margin:0 0 0 max(0px,(100% - 820px) / 2)}   /* ~90 caractères par ligne (124 avant), aligné sur la colonne */
 @media (max-width:600px){footer a{display:inline-flex;align-items:center;min-height:44px}}
 /* Téléphone : l'en-tête sur deux lignes (142 px sur 812) mangeait 17 % de l'écran ; il défile avec la page. Liens de 44 px minimum. */
 @media (max-width:600px){.top{position:static}.top .wrap{gap:0 8px}.top nav{display:flex;flex-wrap:wrap;gap:0 2px}.top nav a.lx{margin:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}button:active,.btn:active{transform:none!important}}
 #fichiersVoix td:nth-child(3){white-space:nowrap}
+#fichiersVoix{min-width:600px}   /* sur téléphone, le cadre défile au lieu de couper l'empreinte lettre par lettre */
 /* Refonte 20/12 (règles ui-ux-pro-max : une action principale, hiérarchie, longueur de ligne, états animés 150-200 ms). */
 :root{--dur:170ms;--ease:ease;--ease-out:cubic-bezier(.23,1,.32,1);--ombre:0 14px 40px #0007,inset 0 1px 0 #ffffff0d}
 h1,h2,h3{text-wrap:balance}
 .ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .facts.garanties{list-style:none;padding:0;gap:14px}
-.facts.garanties li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px;max-width:78ch}
-.facts.garanties .ico{color:var(--teal);margin-top:2px;grid-row:span 2}
-.facts.garanties b{color:var(--gold2)}
-.card > p,.opt-card > p,.facts li{max-width:75ch}
+/* L'icône à gauche, tout le texte de la ligne dans un seul bloc à droite (un lien ou un span tombait sinon dans la colonne de 28 px). */
+.facts.garanties li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px;max-width:calc(34em + 42px)}
+.facts.garanties .ico{color:var(--teal);margin-top:2px}
+.facts.garanties b{color:var(--gold2);display:block}   /* le titre de chaque garantie sur sa ligne, comme avant */
+/* Lignes d'environ 73 caractères (75ch dépassait la colonne : 85 à 103 caractères à 1024 px). */
+.card > p,.opt-card > p,.facts li,.sub p{max-width:34em}
+.facts li{overflow-wrap:anywhere}   /* texte espacé à 320 px : « abacus.jasoncameron.dev » ne déborde plus */
 #status{display:flex;gap:10px;align-items:flex-start;background:#0f141b;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 #status::before{content:"";flex:none;width:9px;height:9px;margin-top:.55em;border-radius:50%;background:var(--teal)}
 .live{box-shadow:0 18px 50px #000a,0 0 0 1px #e9b94922,inset 0 1px 0 #ffffff12}
@@ -163,14 +170,18 @@ a{text-underline-offset:.18em}
 .faq summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:translateY(-3px) rotate(45deg);transition:transform var(--dur) var(--ease-out)}
 .faq details[open] > summary::after{transform:translateY(2px) rotate(-135deg)}
 .faq summary:hover{color:var(--gold2)}
-.faq details p{margin:0 0 14px;max-width:75ch;color:var(--mute)}
+.faq details p{margin:0 0 14px;max-width:34em;color:var(--mute)}
 .sha-cell{display:flex;align-items:center;gap:8px}
 .copie{flex:none;min-height:36px;padding:4px 10px;font-size:14px}
 .live .vitesse{margin-top:.8em}
 .card > p.intro{color:var(--mute);margin-top:-.2em}
 .prog{margin:.7em 0 .2em}
 .prog-top{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
-#chrono:empty,#status:empty,#queueInfo:empty{display:none}
+#chrono:empty{display:none}
+/* Régions annoncées par le lecteur d'écran : vides, elles restent dans la page (une région qui apparaît avec son texte
+   n'est pas toujours lue), seulement sans marge, cadre ni puce. */
+#status:empty,#queueInfo:empty,#demoNow:empty,#webWarn:empty{display:block;margin:0;padding:0;border:0}
+#status:empty::before{content:none}
 .adv > summary + .sub{border-top:0;margin-top:4px;padding-top:4px}.adv .sub > p.intro{color:var(--mute)}
 .npc-fiche{margin:-4px 0 8px}.npc-fiche[hidden]{display:none}
 .npc-fiche a{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border:1px solid #c9a24a70;border-radius:999px;font-size:13.5px;text-decoration:none;color:var(--gold2)}
@@ -179,10 +190,10 @@ a{text-underline-offset:.18em}
 .prog-top #dlgPos{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 .prog .bar{height:7px;border-radius:99px;background:#ffffff17;overflow:hidden}
 .prog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));transform-origin:left;transform:scaleX(0);transition:transform 200ms linear}
-/* Titres et sections atteints par un lien interne : ils ne passent pas sous l'en-tête collant. */
-[id]{scroll-margin-top:84px}
+/* Élément atteint par un lien interne ou au clavier : il ne passe pas sous l'en-tête collant (57 px). */
+html{scroll-padding-top:70px}
 [hidden]{display:none!important}   /* les boutons ont un display propre : sans ça, « hidden » ne les cache pas */
-#demoNow{margin:.2em 0 0}.tech{color:var(--mute);font-size:.93em}
+#demoNow{margin:.2em 0 0}
 code.sha{font-size:.78em;word-break:break-all;font-family:ui-monospace,Consolas,monospace}
 /* Signalements (relais des retours) : deux petites fenêtres de dialogue, cibles de 44 px. */
 dialog.signal{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:linear-gradient(180deg,#1e2734,#171e29);color:var(--ink);border:1.5px solid #dcb75f;border-radius:16px;padding:clamp(16px,2.2vw,24px);box-shadow:var(--ombre)}
@@ -195,7 +206,7 @@ dialog.signal legend{padding:0 6px;color:var(--gold2);font-weight:600}
 dialog.signal .champ{display:grid;gap:4px;margin:0 0 12px}
 dialog.signal .champ input{width:100%;min-height:44px}
 dialog.signal textarea{min-height:88px}
-dialog.signal input[type=number]{font:16px var(--sans);color:var(--ink);background:#0f141b;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+dialog.signal input[type=number]{font:16px var(--sans);color:var(--ink);background:#0f141b;border:1px solid #6b7a92;border-radius:10px;padding:6px 10px}
 dialog.signal .pos{display:flex;gap:12px}dialog.signal .pos .champ{width:8em;margin:0}
 dialog.signal label.opt{min-height:44px}
 dialog.signal .apercu{display:block;max-width:100%;max-height:220px;border:1px solid var(--line);border-radius:10px;margin-top:6px}
@@ -215,48 +226,51 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
 <main id="app">
 <section class="outil" aria-labelledby="titre"><div class="wrap">
   <p id="pcOnly" class="pc-only" role="note" hidden></p>
-  <p id="fileNotice" class="notice" hidden>Ouverte comme fichier, la page ne peut pas joindre le serveur de voix. Lance <strong>Lancer_le_site.bat</strong> à la racine du projet : il ouvre le site à la bonne adresse.</p>
+  <p id="fileNotice" class="notice" hidden>Ouverte comme fichier, la page ne peut pas joindre le serveur de voix. Lance <strong>Lancer_le_site.bat</strong> à la racine du projet : il ouvre le site à la bonne adresse.</p>
   <div class="live" id="enjeu">
     <div class="live-tete">
       <h1 id="titre">Voix des PNJ</h1>
       <button id="demo" type="button" class="btn petit" title="Deux répliques lues comme en jeu, sans Dofus ni téléchargement"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>Écouter un exemple</button>
     </div>
-    <p id="demoNow" class="stats" aria-live="polite" hidden></p>
-    <div id="dlSlot" class="dl-slot" hidden><p class="dl-titre"><b>Étape 1 :</b> télécharge les voix, une seule fois (environ 85 Mo). Le navigateur les garde ensuite.</p></div>
+    <p id="demoEtat" class="visually-hidden" role="status"></p>
+    <div id="dlSlot" class="dl-slot" hidden><p class="dl-titre"><b>Étape 1 :</b> télécharge les voix, une seule fois (environ 85 Mo). Le navigateur les garde ensuite.</p></div>
     <div class="acts row">
       <button id="watch" type="button" class="solid">Surveiller la fenêtre Dofus</button>
       <button id="missed" type="button" hidden title="Enregistre l'image du jeu sur ton ordinateur, pour améliorer le repérage des bulles">Bulle non lue</button>
       <button id="missedSend" type="button" hidden>Envoyer le signalement</button>
     </div>
     <div id="noVoix" class="choix-voix" hidden>
-      <p>Les voix du site ne sont pas encore téléchargées.</p>
+      <p>Il faut d'abord les voix (environ 85 Mo, une seule fois).</p>
       <div class="row"><button id="noVoixDl" type="button" class="solid">Télécharger les voix et surveiller</button>
         <button id="noVoixPc" type="button">Surveiller avec les voix de l'ordinateur (démo)</button></div>
     </div>
+    <!-- Pause, Passer, Vider avant les lignes qui apparaissent avec une bulle (nom, barre) : ils ne bougent plus quand elle arrive. -->
+    <div class="row" id="ctrlRow" hidden>
+      <button id="pause" type="button">Pause</button>
+      <button id="skip" type="button">Passer la phrase</button>
+      <button id="stopVoice" type="button">Vider la file</button>
+      <button id="copyLast" type="button" title="Copie les 3 dernières répliques lues, leur PNJ et le texte envoyé à la voix : à m'envoyer si une prononciation sonne mal">Copier les répliques</button>
+      <button id="signal" type="button" hidden title="M'envoie une réplique mal prononcée">Signaler</button>
+      <button id="overlayOn" type="button" title="Petite fenêtre toujours au premier plan, à poser sur le jeu (Chrome, Edge, Brave ou Opera sur ordinateur)">Fenêtre flottante</button>
+    </div>
+    <p id="queueInfo" class="stats" aria-live="polite"></p>
     <p id="npcInfo" class="stats" aria-live="polite"></p>
     <div id="npcFiche" class="npc-fiche" hidden></div>
     <div id="dlgProg" class="prog" hidden>
       <div class="prog-top"><span id="dlgWho"></span><span id="dlgPos"></span></div>
       <div class="bar" role="progressbar" aria-label="Avancement du dialogue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
     </div>
-    <p id="chrono" class="stats"></p>
-    <p id="status" class="stats" aria-live="polite">Prêt. Ouvre Dofus, puis clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu.</p>
-    <div class="row" id="ctrlRow" hidden>
-      <button id="pause" type="button">Pause</button>
-      <button id="skip" type="button">Passer la phrase</button>
-      <button id="stopVoice" type="button">Vider la file</button>
-      <button id="copyLast" type="button" title="Copie les 3 dernières répliques lues, leur PNJ et le texte envoyé à la voix : à m'envoyer si une prononciation sonne mal">Copier les répliques</button>
-      <button id="signal" type="button" hidden title="M'envoie une réplique mal prononcée">Signaler</button>
-      <button id="overlayOn" type="button" title="Petite fenêtre toujours au premier plan, à poser sur le jeu (Chrome, Edge, Brave ou Opera sur ordinateur)">Fenêtre flottante</button>
-    </div>
-    <p id="queueInfo" class="stats" aria-live="polite"></p>
-    <label class="opt vitesse">Vitesse de lecture <input type="range" id="rate" min="0.7" max="1.5" step="0.05" value="1"></label>
+    <p id="chrono" class="stats outilDev"></p>
+    <!-- Réplique de l'exemple sous les boutons : « Surveiller » ne descend plus quand sa voix démarre. -->
+    <p id="demoNow" class="stats"></p>
+    <p id="status" class="stats" aria-live="polite">Prêt. Ouvre Dofus, puis clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu.</p>
+    <label class="opt vitesse">Vitesse de lecture <input type="range" id="rate" min="0.7" max="1.5" step="0.05" value="1" aria-valuetext="1×"> <output id="rateVal" for="rate" aria-hidden="true">1×</output></label>
     <p class="req">Sur ordinateur. Garde cet onglet ouvert et la fenêtre de Dofus visible (non réduite).</p>
   </div>
   <dialog id="dlgRep" class="signal" aria-labelledby="dlgRepTitre">
     <form id="formRep" novalidate>
       <h2 id="dlgRepTitre">Signaler une prononciation</h2>
-      <fieldset class="choix-rep"><legend>Quelle réplique ?</legend><div id="repChoix"></div></fieldset>
+      <fieldset class="choix-rep"><legend>Quelle réplique ?</legend><div id="repChoix"></div></fieldset>
       <div id="repDetail" class="detail stats"></div>
       <label class="champ">Mot mal prononcé (facultatif) <input type="text" id="repMot" maxlength="80" autocomplete="off"></label>
       <label class="champ">Commentaire (facultatif) <textarea id="repCom" maxlength="500"></textarea></label>
@@ -296,20 +310,20 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
   <summary><h2 id="h-questions">Questions et sécurité</h2></summary>
   <h3 id="h-faq" class="visually-hidden">Questions fréquentes</h3>
   <div class="faq">
-  <details><summary>Comment ça marche ?</summary>
-    <p>Télécharge les voix (une fois), lance Dofus en laissant sa fenêtre visible, clique sur « Surveiller la fenêtre Dofus », choisis la fenêtre du jeu puis « Partager ». Parle à un PNJ : la bulle est lue avec sa voix. « Fenêtre flottante » garde Pause, Passer et Vider au-dessus du jeu.</p></details>
+  <details><summary>Comment ça marche ?</summary>
+    <p>Télécharge les voix (une fois), lance Dofus en laissant sa fenêtre visible, clique sur « Surveiller la fenêtre Dofus », choisis la fenêtre du jeu puis « Partager ». Parle à un PNJ : la bulle est lue avec sa voix. « Fenêtre flottante » garde Pause, Passer et Vider au-dessus du jeu.</p></details>
   <details><summary>C'est gratuit ? Faut-il un compte ?</summary>
     <p>Gratuit et sans compte. C'est un projet de fan, non officiel.</p></details>
   <details><summary>La page touche-t-elle au jeu ?</summary>
     <p>Non. Elle regarde seulement l'image de la fenêtre que tu partages, comme un partage d'écran en visio. Elle ne modifie ni le jeu ni ses fichiers et ne lui envoie rien.</p></details>
   <details><summary>Pourquoi partager la fenêtre de Dofus ?</summary>
-    <p>C'est ce qui permet à la page de voir les bulles de dialogue. Elle ne voit que cette fenêtre, jamais ton écran entier, et l'image est lue sur ton ordinateur. Rien n'est envoyé sur Internet tant que tu ne lances pas la surveillance ; ensuite, seul le nom du PNJ est envoyé à DofusDB, pour retrouver le texte exact de la réplique<span class="siEnvoi" hidden> (plus ce que tu m'envoies toi-même avec « Signaler »)</span>.</p></details>
+    <p>C'est ce qui permet à la page de voir les bulles de dialogue. Elle ne voit que cette fenêtre, jamais ton écran entier, et l'image est lue sur ton ordinateur. Rien n'est envoyé sur Internet tant que tu ne lances pas la surveillance ; ensuite, seul le nom du PNJ est envoyé à DofusDB, pour retrouver le texte exact de la réplique<span class="siEnvoi" hidden> (plus ce que tu m'envoies toi-même avec « Signaler »)</span>.</p></details>
   <details><summary>Quel navigateur utiliser ?</summary>
     <p>Un navigateur récent sur ordinateur : Chrome, Edge, Brave, Opera ou Firefox. La « Fenêtre flottante » n'existe que sur Chrome, Edge, Brave et Opera.</p></details>
   <details><summary>Que faut-il laisser ouvert pendant que je joue ?</summary>
     <p>Cet onglet, et la fenêtre de Dofus bien visible (pas réduite dans la barre des tâches) : la page ne peut lire que ce qu'elle voit. Les voix (environ 85 Mo) ne se téléchargent qu'une fois.</p></details>
   <details><summary>Le texte lu est-il exactement celui du jeu ?</summary>
-    <p>Le plus souvent, oui : la page repère la bulle, puis retrouve la réplique exacte dans les données du jeu (DofusDB) et remplace « #1 » par le nom de ton personnage. Quand DofusDB ne répond pas ou ne connaît pas la réplique, la page lit le texte qu'elle a déchiffré dans l'image, qui peut contenir de petites erreurs.</p></details>
+    <p>Le plus souvent, oui : la page repère la bulle, puis retrouve la réplique exacte dans les données du jeu (DofusDB), avec le nom de ton personnage. Quand DofusDB ne répond pas ou ne connaît pas la réplique, la page lit le texte qu'elle a déchiffré dans l'image, qui peut contenir de petites erreurs.</p></details>
   <details><summary>Pourquoi deux PNJ ont-ils parfois la même voix ?</summary>
     <p>Il y a bien plus de PNJ que de voix. Le site a 11 voix, chacune en plusieurs hauteurs : les PNJ d'un même sexe se partagent ces voix, mais un PNJ garde toujours la même d'une rencontre à l'autre.</p></details>
   <details><summary>Comment retirer les voix téléchargées ?</summary>
@@ -317,33 +331,33 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
   <details><summary>Et sans télécharger les voix ?</summary>
     <p>« Écouter un exemple » utilise les voix de ton ordinateur, juste pour se faire une idée. Pour jouer, télécharge les voix du site : elles sont bien plus naturelles, et une fois téléchargées, la page n'utilise plus qu'elles.</p></details>
   <details><summary>Ça ne marche pas ? Une bulle n'est pas lue ?</summary>
-    <p>Écris-moi en jeu : <b>/w Jojotora</b> (serveur Draconiros). Dis ce qui se passe (navigateur, message affiché en haut de la page) ; pour une bulle non lue, le bouton « Bulle non lue » (sur la page ou dans la fenêtre flottante) enregistre l'image sur ton ordinateur, tu pourras me la montrer. Pour un mot mal prononcé, clique sur « Copier les répliques » (ou « Copier » dans la fenêtre flottante) : les 3 dernières répliques lues sont copiées, la plus récente en bas. Colle-moi le texte et dis-moi laquelle et quel mot.<span id="faqSignal" class="siEnvoi" hidden> Tu peux aussi me les envoyer avec « Signaler » ou « Envoyer le signalement » : ça arrive dans un dépôt privé que je suis seul à lire (l'image du jeu seulement si tu coches la case).</span></p></details>
+    <p>Écris-moi en jeu : <b>/w Jojotora</b> (Draconiros), avec ton navigateur et le message affiché en haut de la page. Bulle non lue : clique sur « Bulle non lue », l'image va dans tes téléchargements ; dis-moi en jeu que tu l'as, on verra comment me l'envoyer. Mot mal prononcé : donne-moi le mot et le nom du PNJ.<span id="faqSignal" class="siEnvoi" hidden> Tu peux aussi me les envoyer avec « Signaler » ou « Envoyer le signalement » : ça arrive dans un dépôt privé que je suis seul à lire (l'image du jeu seulement si tu coches la case).</span></p></details>
   <details><summary>D'où viennent les voix ?</summary>
     <p>Elles ont été entraînées pour ce site, à partir d'enregistrements de voix sous licence libre (lecteurs français de livres audio, dons de voix, voix de recherche). Aucune voix réelle n'a été copiée sans accord. Détails et crédits dans « Sécurité » (jeux de données CML-TTS, Kyutai et VCTK).</p></details>
 </div>
 
 <section class="sub" aria-labelledby="h-confiance" id="securite">
   <h3 id="h-confiance">Sécurité</h3>
-  <p class="intro"><b>En clair :</b> la page ne met aucun programme sur ton ordinateur, elle ne télécharge que des fichiers de voix, et elle ne regarde que la fenêtre que tu partages. Aucun programme installé, chaque fichier de voix vérifié, l'image du jeu lue sur ton PC : seul le nom du PNJ part vers DofusDB pour retrouver la réplique exacte<span class="siEnvoi" hidden>, plus ce que tu m'envoies toi-même avec « Signaler »</span>.</p>
+  <p class="intro"><b>En clair :</b> rien n'est installé, seuls des fichiers de voix vérifiés sont téléchargés, et la page ne regarde que la fenêtre que tu partages ; l'image reste sur ton ordinateur, seul le nom du PNJ part vers DofusDB<span class="siEnvoi" hidden>, plus ce que tu m'envoies toi-même avec « Signaler »</span>.</p>
   <details class="tools">
     <summary>Voir le détail des garanties</summary>
   <ul class="facts garanties">
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><b>Aucun programme n'est installé.</b> Seuls des fichiers de voix sont téléchargés : ce sont des tableaux de nombres, pas des programmes. Ils sont utilisés dans cet onglet, dans une zone protégée du navigateur : la page ne peut ni lire tes fichiers ni voir tes autres fenêtres. <span class="tech">Détail technique : fichiers .onnx lus par onnxruntime-web, une bibliothèque de Microsoft sous licence MIT.</span></li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><b>Chaque fichier est vérifié.</b> Après le téléchargement, la page calcule son empreinte (une sorte de code-barres unique du fichier, appelée SHA-256) et la compare à celle publiée ci-dessous. Si elle diffère, le fichier est rejeté. Les fichiers et leurs empreintes sont publics, dans le dépôt GitHub du projet.</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Tes images restent chez toi.</b> La fenêtre Dofus est lue sur ton ordinateur. Seul le nom du PNJ est envoyé à DofusDB (base de données publique du jeu) pour retrouver le texte exact de la réplique<span class="siEnvoi" hidden> ; l'image ne part que si tu la joins toi-même à un signalement</span>. Pour le vérifier, si tu es curieux : les outils du navigateur (touche F12, onglet « Réseau ») listent tout ce qui est envoyé.</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg><b>Tu gardes la main.</b> Rien n'est téléchargé avant ton clic. Le bouton « Supprimer les voix téléchargées » efface tout du navigateur.</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19h16M7 15V9M12 15V5M17 15v-3"/></svg><b>Un seul compteur.</b> Quand un téléchargement des voix se termine, la page ajoute 1 à un compteur public (abacus.jasoncameron.dev), et le pied de page affiche le total quand tu le fais défiler jusqu'à lui. Ce service voit alors ton adresse IP, comme tout site visité ; il ne reçoit rien d'autre (ni image, ni texte, ni identifiant).</li>
-    <li id="garSignal" class="siEnvoi" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l11-10"/></svg><b>Tes signalements restent privés.</b> « Signaler » et « Envoyer le signalement » m'envoient ta remarque (réplique ou PNJ, position, mot, commentaire), et l'image du jeu seulement si tu coches la case. Elle arrive dans un dépôt privé que je suis seul à lire, par un petit relais (Cloudflare) qui ne garde ni ton adresse IP ni ton navigateur ; Cloudflare voit ton adresse IP, comme tout site visité.</li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><b>Le code est public.</b> Toute la page et la façon dont les voix ont été entraînées sont lisibles sur <a href="https://github.com/jossrenan/Dofus-Sylvestre" target="_blank" rel="noopener">GitHub</a>.</li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><div><b>Aucun programme n'est installé.</b> Seuls des fichiers de voix sont téléchargés : ce sont des tableaux de nombres, pas des programmes. Ils sont utilisés dans cet onglet, dans une zone protégée du navigateur : la page ne peut ni lire tes fichiers ni voir tes autres fenêtres.</div></li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><div><b>Chaque fichier est vérifié.</b> Après le téléchargement, la page calcule son empreinte (une sorte de code-barres unique du fichier, appelée SHA-256) et la compare à celle publiée ci-dessous. Si elle diffère, le fichier est rejeté. Les fichiers et leurs empreintes sont publics, dans le dépôt GitHub du projet.</div></li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div><b>Tes images restent chez toi.</b> La fenêtre Dofus est lue sur ton ordinateur. Seul le nom du PNJ est envoyé à DofusDB (base de données publique du jeu) pour retrouver le texte exact de la réplique<span class="siEnvoi" hidden> ; l'image ne part que si tu la joins toi-même à un signalement</span>. Pour le vérifier, si tu es curieux : les outils du navigateur (touche F12, onglet « Réseau ») listent tout ce qui est envoyé.</div></li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg><div><b>Tu gardes la main.</b> Rien n'est téléchargé avant ton clic. Le bouton « Supprimer les voix téléchargées » efface tout du navigateur.</div></li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19h16M7 15V9M12 15V5M17 15v-3"/></svg><div><b>Un seul compteur.</b> Quand un téléchargement des voix se termine, la page ajoute 1 à un compteur public (abacus.jasoncameron.dev), et le total s'affiche en bas de la page. Ce service voit alors ton adresse IP, comme tout site visité ; il ne reçoit rien d'autre (ni image, ni texte, ni identifiant).</div></li>
+    <li id="garSignal" class="siEnvoi" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l11-10"/></svg><div><b>Tes signalements restent privés.</b> « Signaler » et « Envoyer le signalement » m'envoient ta remarque (réplique ou PNJ, position, mot, commentaire), et l'image du jeu seulement si tu coches la case. Elle arrive dans un dépôt privé que je suis seul à lire, par un petit relais (Cloudflare) qui ne garde ni ton adresse IP ni ton navigateur ; Cloudflare voit ton adresse IP, comme tout site visité.</div></li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><div><b>Le code est public.</b> Toute la page et la façon dont les voix ont été entraînées sont lisibles sur <a href="https://github.com/jossrenan/Dofus-Sylvestre" target="_blank" rel="noopener">GitHub</a>.</div></li>
   </ul>
   </details>
   <details class="tools">
     <summary>Liste des fichiers téléchargés, avec leur empreinte (SHA-256)</summary>
     <div class="cmp-wrap" role="region" aria-label="Fichiers de voix téléchargés" tabindex="0"><table id="fichiersVoix">
-      <thead><tr><th scope="col">Voix</th><th scope="col">Provenance</th><th scope="col">Taille</th><th scope="col">Licence</th><th scope="col">Empreinte SHA-256 du modèle</th></tr></thead>
+      <thead><tr><th scope="col">Voix</th><th scope="col">Provenance</th><th scope="col">Taille du modèle</th><th scope="col">Licence</th><th scope="col">Empreinte SHA-256 du modèle</th></tr></thead>
       <tbody></tbody></table></div>
-    <p class="stats">S'y ajoutent trois bibliothèques de fonctionnement (faire parler les voix, passer du texte aux sons, lire l'image : onnxruntime-web 1.22.0, piper-phonemize et tesseract.js) et les polices Cinzel et Inter : toutes hébergées sur ce site (licences libres, détail dans lib/LISEZ-MOI.md du dépôt).</p>
-    <p class="stats"><b>Crédits des voix</b> (CC BY 4.0) : modèle de départ SIWIS (Piper, rhasspy) ; lecteurs du jeu de données CML-TTS (via kyutai/tts-voices) ; voix VCTK (Centre for Speech Technology Research, université d'Édimbourg) ; voix Javert (dons de voix Kyutai, CC0) ; voix de départ du serveur local (Pocket TTS, Kyutai, CC BY 4.0). Modèle entraîné par le projet Dofus Sylvestre.</p>
+    <p class="stats">S'y ajoutent trois bibliothèques de fonctionnement (faire parler les voix, passer du texte aux sons, lire l'image : onnxruntime-web 1.22.0, piper-phonemize et tesseract.js) et les polices Cinzel et Inter : toutes hébergées sur ce site (licences libres, détail sur <a href="https://github.com/jossrenan/Dofus-Sylvestre/blob/main/prototype-ocr/lib/LISEZ-MOI.md" target="_blank" rel="noopener">GitHub</a>).</p>
+    <p class="stats"><b>Crédits des voix</b> (CC BY 4.0) : modèle de départ SIWIS (Piper, rhasspy) ; lecteurs du jeu de données CML-TTS (via kyutai/tts-voices) ; voix VCTK (Centre for Speech Technology Research, université d'Édimbourg) ; voix Javert (dons de voix Kyutai, CC0) ; voix de départ (Pocket TTS, Kyutai, CC BY 4.0). Modèle entraîné par le projet Dofus Sylvestre.</p>
   </details>
 </section>
 </details></section>
@@ -360,7 +374,7 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
     <button id="webDelete" type="button" hidden>Supprimer les voix téléchargées</button></div>
   <progress id="webBar" max="100" value="0" aria-label="Avancement du téléchargement des voix" hidden></progress>
   <p id="webInfo" class="stats"></p>
-  <p id="webWarn" class="notice" role="status" hidden></p>
+  <p id="webWarn" class="notice" role="status"></p>
   <p id="webLive" class="visually-hidden" role="status" aria-live="polite"></p>
   <p class="stats" id="fullHosted" hidden></p>
 </section>
@@ -406,8 +420,8 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
   <h3 id="h-keys">Raccourcis clavier</h3>
   <p id="keysHelp">Ils marchent aussi quand le jeu a le focus, grâce au serveur local.</p>
   <div class="row">
-    <label class="opt">Passer la phrase <button type="button" id="keySkip" data-action="skip">Choisir…</button></label>
-    <label class="opt">Vider la file <button type="button" id="keyClear" data-action="clear">Choisir…</button></label>
+    <span class="opt"><span id="lblSkip">Passer la phrase</span> <button type="button" id="keySkip" data-action="skip" aria-labelledby="lblSkip keySkip">Choisir…</button></span>
+    <span class="opt"><span id="lblClear">Vider la file</span> <button type="button" id="keyClear" data-action="clear" aria-labelledby="lblClear keyClear">Choisir…</button></span>
   </div>
   <div class="row">
     <button type="button" id="keysReset">Retirer les raccourcis</button>
@@ -450,7 +464,7 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
     <button type="button" id="atPlay" class="solid">Écouter</button>
     <button type="button" id="atNextBtn">Suivante →</button>
     <div class="grp" role="group" aria-label="Qualité de la voix"><span>Qualité</span>
-    <button type="button" data-note="qualite" data-val="1" title="1 : mauvaise">1</button><button type="button" data-note="qualite" data-val="2">2</button><button type="button" data-note="qualite" data-val="3">3</button><button type="button" data-note="qualite" data-val="4">4</button><button type="button" data-note="qualite" data-val="5" title="5 : excellente">5</button></div>
+    <button type="button" data-note="qualite" data-val="1" title="1 : mauvaise">1</button><button type="button" data-note="qualite" data-val="2">2</button><button type="button" data-note="qualite" data-val="3">3</button><button type="button" data-note="qualite" data-val="4">4</button><button type="button" data-note="qualite" data-val="5" title="5 : excellente">5</button></div>
     <div class="grp" role="group" aria-label="Sexe de la voix"><span>Sexe</span>
     <button type="button" data-note="sexe" data-val="F">Femme</button><button type="button" data-note="sexe" data-val="M">Homme</button></div>
     <div class="grp" role="group" aria-label="Âge de la voix"><span>Âge</span>
@@ -463,7 +477,7 @@ dialog.signal .res{font-weight:600;color:var(--gold2)}
 <section class="sub outilDev" aria-labelledby="h-lecture">
   <h3 id="h-lecture">Lecture de l'écran</h3>
   <p>La page repère la bulle de dialogue dans la fenêtre du jeu et lit son texte grâce à une reconnaissance de texte intégrée à la page (Tesseract.js), en français, dans le navigateur.</p>
-  <canvas id="view" aria-label="Image : glisse la souris pour délimiter la bulle de dialogue" hidden></canvas>
+  <canvas id="view" aria-label="Image : glisse la souris pour délimiter la bulle de dialogue" hidden></canvas>
   <p class="hint">Glisse la souris sur l'image pour délimiter la bulle de dialogue. La zone est mémorisée dans ce navigateur et réutilisée pour les captures suivantes.</p>
   <span class="label">Texte lu</span>
   <textarea id="out" aria-label="Texte lu dans l'image" spellcheck="false" placeholder="Le texte lu apparaîtra ici."></textarea>
@@ -495,7 +509,7 @@ function ouvrirCible(id) { const t = id && document.getElementById(id); for (let
 document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) ouvrirCible(decodeURIComponent(a.hash.slice(1))); });
 if (location.hash) ouvrirCible(decodeURIComponent(location.hash.slice(1)));
 </script>
-<footer><div class="wrap">Projet de fan, non officiel. Dofus et ses personnages appartiennent à Ankama ; les textes exacts des dialogues viennent des données du jeu (DofusDB). <a href="#h-confiance">Sécurité</a> · <a href="../Site_lore_Dofus_Sylvestre.html#accueil">Retour au lore</a><br>Un souci ou une bulle non lue ? Écris-moi en jeu : <b>/w Jojotora</b> (Draconiros).<span id="nbTele" hidden></span></div></footer>
+<footer><div class="wrap">Projet de fan, non officiel. Dofus et ses personnages appartiennent à Ankama ; les textes exacts des dialogues viennent des données du jeu (DofusDB). <a href="#h-confiance">Sécurité</a> · <a href="../Site_lore_Dofus_Sylvestre.html#accueil">Le lore du Dofus Sylvestre</a><br>Un souci ou une bulle non lue ? Écris-moi en jeu : <b>/w Jojotora</b> (Draconiros).<span id="nbTele" hidden></span></div></footer>
 <script>
 // Total des téléchargements des voix, demandé seulement quand le pied de page devient visible (pas au chargement).
 (() => {
@@ -532,7 +546,8 @@ function erreurClaire(e) {
   if (/fetch|network|réseau|connexion|load failed|timeout|HTTP|refusé|abort/i.test(m)) return "la connexion a été coupée";
   return "un problème inattendu est survenu";
 }
-function setStatus(t) { $("status").textContent = t; if (typeof overlayUpdate === "function") overlayUpdate(); }
+// Même texte : rien n'est réécrit (la surveillance l'écrit 6 à 12 fois par seconde, et un lecteur d'écran le relirait).
+function setStatus(t) { if ($("status").textContent === t) return; $("status").textContent = t; if (typeof overlayUpdate === "function") overlayUpdate(); }
 
 function loadImage(src) {
   return new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = src; });
@@ -547,7 +562,7 @@ function setImage(img) {
   image = img;
   $("run").disabled = false;
   drawView();
-  setStatus("Image chargée. Délimite la bulle si besoin, puis clique sur « Lire le texte ».");
+  setStatus("Image chargée. Délimite la bulle si besoin, puis clique sur « Lire le texte ».");
 }
 
 function drawView() {
@@ -584,11 +599,11 @@ $("view").addEventListener("pointerup", () => {
   if (!sel || sel.w < 0.02 || sel.h < 0.02) sel = null;   // clic simple : pas de zone
   if (sel) localStorage.setItem("zoneOCR", JSON.stringify(sel)); else localStorage.removeItem("zoneOCR");
   drawView();
-  setStatus(sel ? "Zone mémorisée." : "Zone : toute l'image.");
+  setStatus(sel ? "Zone mémorisée." : "Zone : toute l'image.");
 });
 
 $("reset").addEventListener("click", () => {
-  sel = null; localStorage.removeItem("zoneOCR"); drawView(); setStatus("Zone : toute l'image.");
+  sel = null; localStorage.removeItem("zoneOCR"); drawView(); setStatus("Zone : toute l'image.");
 });
 
 // Préparation : recadrer la zone, agrandir, niveaux de gris, contraste
@@ -630,11 +645,12 @@ function prepare(img, rect = sel) {
 const TESS_OPTS = { workerPath: new URL("lib/tess/worker.min.js", location.href).href,
   corePath: new URL("lib/tess/", location.href).href, langPath: new URL("lib/tess/", location.href).href };
 // Le moteur est créé une seule fois, même s'il est demandé deux fois en même temps (préchauffe + 1re bulle).
+let ocrChauffe = false;   // lecture d'essai au lancement : pas de « Déchiffrage » affiché sans bulle
 async function getWorker() {
   if (!worker) {
-    setStatus("Chargement du moteur OCR et du modèle français (une fois)…");
+    setStatus("Préparation du déchiffrage des bulles (une seule fois)…");
     worker = Tesseract.createWorker("fra", 1, { ...TESS_OPTS,
-      logger: m => { if (m.status === "recognizing text") setStatus(`Lecture : ${Math.round(m.progress * 100)} %`); }
+      logger: m => { if (m.status === "recognizing text" && !ocrChauffe) setStatus("Déchiffrage de la bulle…"); }
     });
   }
   try { return await worker; } catch (e) { worker = null; throw e; }
@@ -677,7 +693,7 @@ $("screen").addEventListener("click", async () => {
     stream.getTracks().forEach(t => t.stop());
     setImage(await loadImage(c.toDataURL("image/png")));
     setStatus("Capture prise. Recadre-la hors de la bulle si besoin, puis lis.");
-  } catch (err) { setStatus(err.name === "Fenêtre requise" ? "Capture refusée : " + err.message + "." : "Capture annulée ou refusée."); }
+  } catch (err) { setStatus(err.name === "Fenêtre requise" ? "Capture refusée : " + err.message + "." : "Capture annulée ou refusée."); }
 });
 
 $("run").addEventListener("click", async () => {
@@ -692,7 +708,7 @@ $("run").addEventListener("click", async () => {
     const secs = ((performance.now() - t0) / 1000).toFixed(1);
     setStatus(`Terminé en ${secs} s, confiance moyenne ${Math.round(data.confidence)} %.`);
   } catch (err) {
-    setStatus("Erreur pendant la lecture : " + erreurClaire(err) + ".");
+    setStatus("Erreur pendant la lecture : " + erreurClaire(err) + ".");
   }
   $("run").disabled = false;
   scoreIt();
@@ -715,12 +731,12 @@ function scoreIt() {
   if (!truth) { $("score").textContent = ""; return; }
   const norm = s => s.replace(/\s+/g, " ");
   const e = lev(norm(truth), norm(got)) / norm(truth).length;
-  $("score").textContent = `Erreur caractères : ${(e * 100).toFixed(1)} % (plus bas = mieux).`;
+  $("score").textContent = `Erreur caractères : ${(e * 100).toFixed(1)} % (plus bas = mieux).`;
 }
 $("truth").addEventListener("input", scoreIt);
 
 // ---------- Surveillance automatique de la fenêtre Dofus ----------
-// 1) La fenêtre partagée reste ouverte ; une image réduite est regardée toutes les 80 ms.
+// 1) La fenêtre partagée reste ouverte ; une image réduite est regardée toutes les 170 ms, ou 80 ms autour d'une bulle.
 // 2) La bulle de dialogue est repérée à sa couleur (bleu nuit), sans recadrage manuel.
 // 3) Le texte n'est lu qu'une fois la bulle stable (deux images identiques), puis ajouté à la liste.
 
@@ -728,14 +744,18 @@ let stream = null, timer = null, lastSig = null, stableCount = 0, busy = false, 
 // Chronomètre : moment où la bulle est vue, où son texte est lu, où la voix démarre.
 let chronoVu = 0, chronoEnCours = null;
 const sec = ms => (ms / 1000).toFixed(2).replace(".", ",") + " s";
-// « Écouter un exemple » : la réplique en cours et sa voix s'affichent sous le bouton, puis disparaissent.
-function demoAffiche(t) { const d = $("demoNow"); d.textContent = t || ""; d.hidden = !t; }
+// « Écouter un exemple » : la réplique en cours et sa voix s'affichent sous le bouton, puis disparaissent. Elles ne sont pas
+// annoncées (la voix les dit déjà) : le lecteur d'écran n'entend que « Exemple en cours. » ou l'échec (#demoEtat).
+function demoAffiche(t) { $("demoNow").textContent = t || ""; }
+function annonceExemple(t) { $("demoEtat").textContent = t; }
+// Exemple en cours (le bouton devient « Arrêter l'exemple »), un de ses sons a démarré, minuteur des 3 s, message d'échec affiché.
+let exempleActif = false, exempleSon = false, exempleMinuteur = 0, demoErreur = false;
 function chronoVoix(item) {
-  if (item && item.demo) demoAffiche(item.demo);
+  if (item && item.demo) { exempleSon = true; demoAffiche(item.demo); }
   const c = item && item.chrono; if (!c) return;
   item.chrono = null;
   const t = performance.now();
-  $("chrono").textContent = `Bulle vue → voix : ${sec(t - c.vu)} (texte lu en ${sec(c.texte - c.vu)}, ` +
+  $("chrono").textContent = `Bulle vue → voix : ${sec(t - c.vu)} (texte lu en ${sec(c.texte - c.vu)}, ` +
     `personnage et texte exact ${sec(c.pret - c.texte)}, voix ${sec(t - c.pret)})`;
 }
 const video = document.createElement("video");
@@ -924,7 +944,8 @@ function warmOcr() {
   const c = document.createElement("canvas"); c.width = 240; c.height = 40;
   const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, 240, 40);
   g.fillStyle = "#000"; g.font = "22px serif"; g.fillText("Bonjour aventurier", 8, 28);
-  getWorker().then(w => w.recognize(c)).catch(() => {});
+  ocrChauffe = true;
+  getWorker().then(w => w.recognize(c)).catch(() => {}).finally(() => { ocrChauffe = false; });
   getNameWorker().then(w => w.recognize(c)).catch(() => {});
 }
 
@@ -968,14 +989,21 @@ async function startWatch() {
   video.srcObject = stream; await video.play();
   stream.getVideoTracks()[0].addEventListener("ended", stopWatch);
   $("watch").textContent = "Arrêter la surveillance"; $("missed").hidden = false; $("ctrlRow").hidden = false; updateQueueInfo();
+  placerEncadre();
   // Minuteur dans un Web Worker : les navigateurs ralentissent fortement les minuteurs
   // d'un onglet en arrière-plan, pas ceux d'un worker. La surveillance continue pendant le jeu.
-  const src = "setInterval(() => postMessage(0), 80);";    // ~12 regards par seconde : un regard coûte peu (image réduite)
+  // Cadence adaptative : un regard coûte 5 à 26 ms (fil principal). Sans bulle, ~6 par seconde (170 ms) ;
+  // dès qu'une bulle est vue, et 3 s après, ~12 par seconde (80 ms). La page change la cadence par un message.
+  const src = "let t = setInterval(() => postMessage(0), 170);" +
+    "onmessage = e => { clearInterval(t); t = setInterval(() => postMessage(0), e.data); };";
   timer = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
-  timer.onmessage = tick;
+  timer.onmessage = tick; cadenceMs = 170;
   warmOcr();
-  setStatus("Surveillance active : je cherche la bulle de dialogue.");
+  setStatus(etatSurveillance("recherche de la bulle de dialogue."));
+  titreEtape();
 }
+let cadenceMs = 0;
+function cadence(ms) { if (timer && ms !== cadenceMs) { cadenceMs = ms; timer.postMessage(ms); } }
 
 function stopWatch() {
   if (timer) timer.terminate();
@@ -983,9 +1011,10 @@ function stopWatch() {
   if (stream) stream.getTracks().forEach(t => t.stop());
   stream = null; lastSig = null; stableCount = 0;
   $("watch").textContent = "Surveiller la fenêtre Dofus"; $("missed").hidden = true; $("ctrlRow").hidden = true;
+  placerEncadre();
   // Surveillance arrêtée : plus de signalement de bulle en attente (sauf s'il est en cours de saisie : voir « close »).
   if (!$("dlgBul").open) { $("missedSend").hidden = true; imageRatee = imageJointe = null; }
-  setStatus("Surveillance arrêtée."); updateQueueInfo();
+  setStatus("Surveillance arrêtée."); updateQueueInfo(); titreEtape();
 }
 
 // Bulle non lue : l'image de la fenêtre est enregistrée sur l'ordinateur (dossier Téléchargements),
@@ -998,7 +1027,7 @@ function capturerBulleRatee(bouton) {
   const f = grabFrame();   // tout de suite : la bulle peut se fermer
   const retour = t => {
     if (!bouton) return;
-    bouton.textContent = t; clearTimeout(bulleMinuteur);
+    bouton.textContent = t; annoncer(bouton, t); clearTimeout(bulleMinuteur);
     bulleMinuteur = setTimeout(() => { bouton.textContent = "Bulle non lue"; }, 1500);
   };
   if (!f) return retour("Impossible");
@@ -1012,11 +1041,11 @@ function capturerBulleRatee(bouton) {
   // Lien créé dans la page, même pour un clic dans la fenêtre flottante : le téléchargement part de l'onglet.
   const a = document.createElement("a");
   a.href = url;
-  a.download = `bulle-non-reperee-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.png`;
+  a.download = `bulle-non-lue-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.png`;
   a.click();
   retour("Enregistrée");
   // Pas la ligne d'état : la surveillance la réécrit aussitôt.
-  $("queueInfo").textContent = "Image enregistrée dans tes téléchargements (rien n'a été envoyé)." + (gardee ? " Prête pour « Envoyer le signalement »." : "");
+  $("queueInfo").textContent = "Image enregistrée dans tes téléchargements (rien n'a été envoyé)." + (gardee ? " Prête pour « Envoyer le signalement »." : "");
 }
 $("missed").addEventListener("click", () => capturerBulleRatee());
 
@@ -1062,9 +1091,10 @@ async function tick() {
     lastSig = null; stableCount = 0;
     // bulle fermée depuis plus d'une seconde (pas un simple raté de détection) : mémoire vidée
     if (Date.now() - lastBubbleAt > 1000 && readHistory.length) forgetRead();
-    setStatus("Surveillance active : aucune bulle de dialogue détectée."); return;
+    if (Date.now() - lastBubbleAt > 3000) cadence(170);
+    setStatus(etatSurveillance("aucune bulle détectée.")); return;
   }
-  lastBubbleAt = Date.now();
+  lastBubbleAt = Date.now(); cadence(80);
   const sig = signature(video, z);
   // nouvelle bulle : on revérifie 40 ms plus tard au lieu d'attendre le prochain regard
   // (seulement à l'apparition : une bulle qui bouge sans cesse ne fait pas tourner la boucle plus vite)
@@ -1079,7 +1109,7 @@ async function tick() {
   // sans bandeau (infobulle d'objet, de sort, de monstre…) ne sont pas des dialogues.
   const fpix = frame.getContext("2d").getImageData(0, 0, frame.width, frame.height).data;
   if (!locateNameBanner(fpix, frame.width, frame.height, z)) {
-    setStatus("Surveillance active : fenêtre sans nom de personnage (objet, sort…), ignorée."); return;
+    setStatus(etatSurveillance("fenêtre sans nom de personnage (objet, sort…), ignorée.")); return;
   }
   busy = true;
   try {
@@ -1108,25 +1138,26 @@ async function tick() {
         const name = info?.pnj?.nom || raw;
         speaker = name ? meetNpc(name) : null;
         if (speaker && info?.pnj) applyGameProfile(speaker, info.pnj);
-        $("npcInfo").textContent = (speaker ? `Personnage : ${speaker}` : "Personnage non reconnu : voix tirée au hasard.") +
+        $("npcInfo").textContent = (speaker ? `Personnage : ${speaker}` : "Personnage non reconnu : voix tirée au hasard.") +
           (info?.message ? " · texte exact du jeu." : "");
         showFiche(name);
       }
       chronoEnCours = { vu: chronoVu, texte: chronoTexte, pret: performance.now() };
       if (speakDialogue(text, false, speaker)) {
-        keepCapture(frame, z, data.text, speaker);
+        // Images des bulles gardées pour l'export (outil de test) : seulement quand il est affiché (13 ms par bulle, ~10 Mo en mémoire).
+        if (OUTILS) keepCapture(frame, z, data.text, speaker);
         // on garde les 40 derniers dialogues à l'écran (la page peut tourner des heures)
         const shown = $("out").value ? $("out").value.split("\n\n") : [];
         shown.push(text);
         $("out").value = shown.slice(-40).join("\n\n");
         scoreIt();
-        setStatus("Nouveau dialogue ajouté à la file. Surveillance active.");
+        setStatus(etatSurveillance("nouveau dialogue ajouté à la file."));
       } else {
-        setStatus("Dialogue déjà lu, ignoré. Surveillance active.");
+        setStatus(etatSurveillance("dialogue déjà lu, ignoré."));
       }
     }
   } catch (err) {
-    setStatus("Erreur de lecture : " + erreurClaire(err) + ".");
+    setStatus(etatSurveillance("erreur de lecture (" + erreurClaire(err) + ")."));
   } finally { busy = false; }
 }
 
@@ -1436,8 +1467,16 @@ function texteReplique() {
     return `${i === dernieresRepliques.length - 1 ? "Dernière réplique" : "Réplique"} : « ${r.bulle.replace(/\s+/g, " ").trim()} »\nPNJ : ${r.pnj || "non reconnu"}\nLu : « ${lu} »`;
   }).join("\n\n");
 }
+// Fenêtre flottante : le retour d'un bouton est aussi dit au lecteur d'écran (zone #annonce de la fenêtre ; rien sur la page).
+function annoncer(bouton, t) { const z = bouton && bouton.ownerDocument.getElementById("annonce"); if (z) z.textContent = t; }
+// Libellé provisoire d'un bouton pendant 1,5 s (« Copiées »…), puis le sien ; deux clics rapprochés ne le perdent pas.
+function retourBouton(bouton, t) {
+  bouton.dataset.libelle = bouton.dataset.libelle || bouton.textContent;
+  bouton.textContent = t; annoncer(bouton, t); clearTimeout(bouton._retour);
+  bouton._retour = setTimeout(() => { bouton.textContent = bouton.dataset.libelle; }, 1500);
+}
 async function copierReplique(win, bouton) {
-  const t = texteReplique(); if (!t) return;
+  const t = texteReplique(); if (!t) return retourBouton(bouton, "Rien à copier pour l'instant");
   let ok = false;
   try { await win.navigator.clipboard.writeText(t); ok = true; } catch (e) {
     try {   // presse-papiers refusé (fenêtre sans le focus) : ancienne méthode
@@ -1445,9 +1484,7 @@ async function copierReplique(win, bouton) {
       ok = d.execCommand("copy"); ta.remove();
     } catch (e2) {}
   }
-  const avant = bouton.textContent;
-  bouton.textContent = ok ? "Copiée" : "Copie impossible";
-  setTimeout(() => { bouton.textContent = avant; }, 1500);
+  retourBouton(bouton, ok ? "Copiées" : "Copie impossible");
 }
 function speakDialogue(text, force, speaker = null) {
   if (!text) return false;
@@ -1688,9 +1725,17 @@ $("perNpc").checked = localStorage.getItem("voixParPersonnage") !== "non";
 $("perNpc").addEventListener("change", () => localStorage.setItem("voixParPersonnage", $("perNpc").checked ? "oui" : "non"));
 
 let paused = false, currentItem = null;
+const phrases = n => n + (n > 1 ? " phrases" : " phrase");
 function updateQueueInfo() {
-  $("queueInfo").textContent = paused ? `En pause, ${queue.length + (speaking ? 1 : 0)} phrase(s) en attente.`
-    : speaking || queue.length ? `Lecture en cours, ${queue.length} phrase(s) en attente.` : "";
+  // Voix du site pas encore prêtes : les phrases attendent, et rien ne dit « Lecture en cours » avant le premier son.
+  // Exemple (hors pause) : ses répliques ne sont pas comptées ; #demoEtat dit déjà « Exemple en cours. », et cette
+  // ligne, annoncée, couvrait sa voix.
+  const ex = exempleActif && !paused, file = ex ? queue.filter(it => !it.exemple) : queue;
+  const lit = speaking && !(ex && currentItem && currentItem.exemple);
+  const t = paused ? `En pause, ${phrases(queue.length + (speaking ? 1 : 0))} en attente.`
+    : !lit && file.length && voixEnAttente() ? `${etatVoix()} : ${phrases(file.length)} en attente.`
+    : lit || file.length ? (file.length ? `Lecture en cours, ${phrases(file.length)} en attente.` : "Lecture en cours.") : "";
+  if ($("queueInfo").textContent !== t) $("queueInfo").textContent = t;
   $("pause").textContent = paused ? "Reprendre" : "Pause";
   const actif = !!stream || speaking || queue.length > 0 || paused;
   for (const id of ["pause", "skip", "stopVoice"]) $(id).disabled = !actif;
@@ -1711,7 +1756,7 @@ function togglePause() {
 // téléchargé une fois puis gardé par le navigateur. Découpage en sons : piper-phonemize (espeak-ng) ; calcul : onnxruntime-web.
 // Modèle de groupe entraîné par le projet (entrainement-voix/, 60 époques) ; fiches : sexe estimé (notes_auto.py),
 // hauteur mesurée sur le modèle, clarté Whisper (tts-server/clarte_navigateur.py, 21/12/2026).
-const WEB_VOICES = {"groupe-javert": {"sexe": "M", "sexe_sur": true, "registre": "grave", "age": "âgé", "clarte": 0.836, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; voix Javert, dons de voix Kyutai, CC0)"}, "groupe-charles": {"sexe": "M", "sexe_sur": true, "registre": "grave", "age": "adulte", "clarte": 0.77, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; voix VCTK, université d'Édimbourg)"}, "groupe-fr-35": {"sexe": "M", "sexe_sur": true, "registre": "grave", "age": "adulte", "clarte": 0.826, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-10": {"sexe": "M", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.831, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-11": {"sexe": "M", "sexe_sur": false, "registre": "aigu", "age": "adulte", "clarte": 0.875, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-20": {"sexe": "M", "sexe_sur": true, "registre": "aigu", "age": "adulte", "clarte": 0.802, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-29": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.875, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-23": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "jeune", "clarte": 0.802, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-26": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.879, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-32": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.912, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-21": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.783, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}};
+const WEB_VOICES = {"groupe-javert": {"sexe": "M", "sexe_sur": true, "registre": "grave", "age": "âgé", "clarte": 0.836, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; voix Javert, dons de voix Kyutai, CC0)"}, "groupe-charles": {"sexe": "M", "sexe_sur": true, "registre": "grave", "age": "adulte", "clarte": 0.77, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; voix VCTK, université d'Édimbourg)"}, "groupe-fr-35": {"sexe": "M", "sexe_sur": true, "registre": "grave", "age": "adulte", "clarte": 0.826, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-10": {"sexe": "M", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.831, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-11": {"sexe": "M", "sexe_sur": false, "registre": "aigu", "age": "adulte", "clarte": 0.875, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-20": {"sexe": "M", "sexe_sur": true, "registre": "aigu", "age": "adulte", "clarte": 0.802, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-29": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.875, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-23": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "jeune", "clarte": 0.802, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-26": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.879, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-32": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.912, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-21": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.783, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}};
 // Clarté des variantes grave et aiguë, mesurée à ×0,88 et ×1,12 (la page utilise ×0,9 et ×1,1, moins marqué).
 // Une voix ou une variante sous CLARTE_MIN (0,80) n'est pas proposée.
 const WEB_CLARTE_SHIFT = {"groupe-javert": {"grave": 0.791, "aigu": 0.757}, "groupe-charles": {"grave": 0.82, "aigu": 0.838}, "groupe-fr-35": {"grave": 0.783, "aigu": 0.848}, "groupe-fr-10": {"grave": 0.867, "aigu": 0.854}, "groupe-fr-11": {"grave": 0.875, "aigu": 0.848}, "groupe-fr-20": {"grave": 0.85, "aigu": 0.809}, "groupe-fr-29": {"grave": 0.901, "aigu": 0.839}, "groupe-fr-23": {"grave": 0.82, "aigu": 0.833}, "groupe-fr-26": {"grave": 0.879, "aigu": 0.833}, "groupe-fr-32": {"grave": 0.86, "aigu": 0.85}, "groupe-fr-21": {"grave": 0.844, "aigu": 0.89}};
@@ -1744,6 +1789,17 @@ async function sha256Hex(buf) {
 const WEB_PHON = new URL("lib/piper/piper_phonemize", location.href).href;   // bibliothèques hébergées avec la page (lib/)
 const WEB_ORT = new URL("lib/ort/", location.href).href;
 let webReady = false, webLoading = null, webPhon = null;
+// « Voix du site demandées » : posé par « Télécharger les voix » (ou « … et surveiller »), ou quand les voix sont déjà
+// gardées dans le navigateur. Tant qu'il est posé et qu'elles ne sont pas prêtes, les bulles attendent dans la file :
+// jamais les voix de l'ordinateur, réservées à la démo choisie et à « Écouter un exemple ».
+let voixDemandees = false;
+let webPresent = false;   // le modèle (.onnx) est gardé dans ce navigateur (vu au chargement, après un téléchargement, ou par un autre onglet)
+let webEtat = "";         // pendant enableWeb() : "telechargement" ou "preparation" (modèle déjà gardé, rien ne passe par le réseau)
+let webEchec = "";        // raison du dernier échec (ou "annulé") depuis le dernier clic : aucun nouveau téléchargement sans un autre clic
+// Focus clavier sur « Télécharger les voix » (qui se désactive) ou « Annuler » (qui se cache) : il suit, au lieu de tomber
+// sur la page. Pas après un clic de souris : Espace, pour faire défiler, aurait annulé ou relancé le téléchargement.
+let focusDl = false;
+const auClavier = b => { try { return document.activeElement === b && b.matches(":focus-visible"); } catch (e) { return false; } };   // sélecteur inconnu d'un vieux navigateur : pas d'erreur au clic
 const webSessions = new Map();
 
 // Variantes de hauteur : chaque voix existe aussi un peu plus grave et un peu plus aiguë.
@@ -1807,13 +1863,26 @@ async function webSession(key) {
   })());
   try { return await webSessions.get(key); } catch (e) { webSessions.delete(key); throw e; }
 }
+// Module du découpage en sons, créé pendant la préparation des voix (avant « Voix prêtes ») : sa grosse donnée (18 Mo)
+// est demandée ici, par fetch, pour qu'une coupure donne une erreur (le chargeur d'origine restait bloqué sans rien dire).
+let piperPromesse = null;
+function piperModule(signal) {
+  if (!piperPromesse) piperPromesse = (async () => {
+    const r = await fetch(WEB_PHON + ".data", { signal });
+    if (!r.ok) throw new Error("téléchargement refusé (HTTP " + r.status + ")");
+    const donnees = await r.arrayBuffer();
+    const m = await createPiperPhonemize({
+      print: d => { m.out = d; }, printErr: () => {}, getPreloadedPackage: () => donnees,
+      locateFile: u => u.endsWith(".wasm") ? WEB_PHON + ".wasm" : u.endsWith(".data") ? WEB_PHON + ".data" : u,
+    });
+    return m;
+  })().catch(e => { piperPromesse = null; throw e; });
+  return piperPromesse;
+}
 // Texte -> numéros de sons. Le module est créé une fois et réutilisé (~15 ms par phrase).
 // Numéros recalculés avec la table du modèle (elle varie d'un modèle à l'autre) : ^, chaque son suivi de _, $.
 async function webPhonemize(text, config) {
-  if (!webPhon) webPhon = await createPiperPhonemize({
-    print: d => { webPhon.out = d; }, printErr: () => {},
-    locateFile: u => u.endsWith(".wasm") ? WEB_PHON + ".wasm" : u.endsWith(".data") ? WEB_PHON + ".data" : u,
-  });
+  if (!webPhon) webPhon = await piperModule();
   webPhon.out = null;
   webPhon.callMain(["-l", config.espeak.voice, "--input", JSON.stringify([{ text: (window.prononcer || (x => x))(text) }]), "--espeak_data", "/espeak-ng-data"]);
   if (!webPhon.out) throw new Error("découpage en sons impossible");
@@ -1833,7 +1902,11 @@ function pcmToWav(pcm, sr) {
   return new Blob([b], { type: "audio/wav" });
 }
 async function synthWeb(text, voice, item = null) {
-  if (!webReady) await enableWeb();
+  if (!webReady) {
+    // Jamais de second téléchargement sans clic : après un échec ou une annulation, seul « Télécharger les voix » relance.
+    if (!webLoading && webEchec) throw new Error("voix du site non téléchargées");
+    await enableWeb();
+  }
   if (!WEB_VOICES[voice]) voice = "groupe-fr-32";
   const [key, spk] = webModelOf(voice), r = webBase(voice)[1];
   const { config: c, session } = await webSession(key);
@@ -1850,33 +1923,109 @@ async function synthWeb(text, voice, item = null) {
     pcm = rognerBords(pcm, c.audio.sample_rate, item.coupeDebut && BORDS[item.coupeDebut][1], item.coupeFin && BORDS[item.coupeFin][0]);
   return pcmToWav(pcm, Math.round(c.audio.sample_rate * r));
 }
-// Active les voix dans le navigateur : bibliothèques, puis le modèle (barre de progression).
-// Le texte visible ne change que si le nombre de Mo entier change ; la lecture d'écran n'annonce que le début, chaque quart,
-// et les messages (sinon ~80 annonces pendant le téléchargement).
+// Active les voix dans le navigateur : bibliothèques, puis le modèle (barre de progression), puis le découpage en sons.
+// Le texte visible ne change qu'à chaque pour cent ; la lecture d'écran n'annonce que le début, chaque quart,
+// et les messages (sinon ~100 annonces pendant le téléchargement).
 let webQuart = -1;
 function webProgress(t, pct) {
   if ($("webInfo").textContent !== t) $("webInfo").textContent = t;
   $("webBar").hidden = pct == null; if (pct != null) $("webBar").value = pct;
   if (pct == null) { webQuart = -1; $("webLive").textContent = t; return; }
   const q = Math.min(4, Math.floor(pct / 25));
-  if (q !== webQuart) { webQuart = q; $("webLive").textContent = q ? `Téléchargement des voix : ${q * 25} %` : t; }
+  if (q !== webQuart) { webQuart = q; $("webLive").textContent = q ? `Téléchargement des voix : ${q * 25} %` : t; }
+}
+// Voix du site demandées mais pas prêtes (téléchargement, préparation ou échec) : les bulles attendent dans la file.
+function voixEnAttente() { return $("engine").value === "web" && !webReady && (voixDemandees || !!webLoading); }
+const enPreparation = () => (webLoading ? webEtat === "preparation" : webPresent);
+function etatVoix() { return webLoading || webPresent ? (enPreparation() ? "Voix en préparation" : "Voix en téléchargement") : "Voix non téléchargées"; }
+// Mode des voix, dit dans chaque message de la surveillance tant qu'il dure (démo, téléchargement, préparation) ; rien une fois prêtes.
+function modeVoix() {
+  if (voixEnAttente()) return enPreparation() ? " (voix en préparation)" : " (voix en téléchargement)";
+  return usePocket() || !$("tts").checked ? "" : " (voix de démo)";
+}
+function messageEchec() {
+  return webEchec === "annulé"
+    ? "Téléchargement des voix annulé. Clique sur « Télécharger les voix » pour reprendre : les bulles en attente seront lues ensuite."
+    : `Les voix n'ont pas pu être téléchargées (${webEchec}). Clique sur « Télécharger les voix » pour réessayer : les bulles en attente seront lues ensuite.`;
+}
+// Même échec sous l'étape 1 ; rien pendant la surveillance, où la ligne d'état le dit déjà (sinon deux fois à l'écran et à l'oreille).
+function texteEchec() {
+  if (!webEchec || webLoading || webReady || (stream && voixEnAttente())) return "";
+  return webEchec === "annulé" ? "Téléchargement annulé : il recommencera depuis le début." : `Les voix n'ont pas pu être téléchargées : ${webEchec}. Réessaie.`;
+}
+// Ligne d'état pendant la surveillance : après un échec du téléchargement, c'est l'échec qui reste affiché.
+function etatSurveillance(quoi) {
+  if (voixEnAttente() && !webLoading && webEchec) return messageEchec();
+  return `Surveillance active${modeVoix()} : ${quoi}`;
+}
+// Ligne du haut (encadré de l'étape 1) : l'étape 1 tant que les voix manquent ; ensuite une seule ligne, et
+// « Ouvre Dofus… » seulement quand la surveillance ne tourne pas.
+const TITRE_ETAPE1 = $("dlSlot").querySelector(".dl-titre").innerHTML;
+function titreEtape() {
+  const t = $("dlSlot").querySelector(".dl-titre");
+  if (!webReady && !webPresent) { if (t.innerHTML !== TITRE_ETAPE1) t.innerHTML = TITRE_ETAPE1; return; }
+  const v = (webReady && webNonGarde ? "Voix prêtes pour cette visite (le navigateur n'a pas pu les garder)."
+    : "Voix prêtes. Elles restent dans le navigateur pour les prochaines fois.") + (stream ? "" : " Ouvre Dofus, puis « Surveiller la fenêtre Dofus ».");
+  if (t.textContent !== v) t.textContent = v;
+}
+// Voix prêtes (ou gardées par un autre onglet) : le téléchargement retourne dans Réglages, où la FAQ le place, et
+// « Voix téléchargées » n'est plus un bouton doré qui ne fait rien.
+function afficherVoixPretes() {
+  placerTelechargement(false);
+  $("webOn").textContent = "Voix téléchargées"; $("webOn").disabled = true; $("webOn").classList.remove("solid");
+  titreEtape();
+}
+// Voix absentes (supprimées) : retour à l'étape 1.
+function afficherVoixAbsentes() {
+  $("webOn").textContent = "Télécharger les voix"; $("webOn").disabled = false; $("webOn").classList.add("solid");
+  placerTelechargement(ETAPE1);
+  titreEtape();
+}
+async function modeleGarde() {
+  try { return await caches.has(WEB_CACHE) && !!(await (await caches.open(WEB_CACHE)).match(webUrl(WEB_MODELS.groupe) + ".onnx")); }
+  catch (e) { return false; }
+}
+// Un seul téléchargement à la fois entre onglets (verrou du navigateur) : un second onglet attend la fin du premier,
+// puis trouve le modèle dans le stockage au lieu de le télécharger une seconde fois.
+async function unSeulTelechargement(f) {
+  if (!navigator.locks) return f();
+  try {
+    if ((await navigator.locks.query()).held.some(l => l.name === "voix-du-site"))
+      webProgress("Téléchargement des voix en cours dans un autre onglet…", null);
+  } catch (e) {}
+  return navigator.locks.request("voix-du-site", { signal: webAbort.signal }, f);
+}
+// Téléchargement annulé ou coupé : le petit fichier de réglages (6 Ko), gardé seul, est retiré.
+async function nettoyerPartiel() {
+  try {
+    const c = await caches.open(WEB_CACHE), base = webUrl(WEB_MODELS.groupe);
+    if (!(await c.match(base + ".onnx"))) await c.delete(base + ".onnx.json");
+  } catch (e) {}
 }
 // Place libre dans le navigateur : on prévient (sans bloquer) s'il en reste peu pour les ~85 Mo.
 async function verifierPlace() {
-  const w = $("webWarn"); w.hidden = true;
+  const w = $("webWarn"); w.textContent = "";   // région annoncée : vidée, pas cachée
   try {
     const e = navigator.storage && navigator.storage.estimate && await navigator.storage.estimate();
     if (e && e.quota && e.quota - (e.usage || 0) < 200e6) {
-      w.textContent = "Il reste peu de place dans ce navigateur : le téléchargement risque d'échouer."; w.hidden = false;
+      w.textContent = "Il reste peu de place dans ce navigateur : le téléchargement risque d'échouer.";
     }
   } catch (x) {}
 }
 async function enableWeb() {
   if (webReady) return;
   if (!webLoading) webLoading = (async () => {
-    webAbort = new AbortController(); $("webCancel").hidden = false; $("webDelete").hidden = true;
-    await verifierPlace();
-    webProgress("Chargement du moteur de voix…", 0);
+    webAbort = new AbortController(); webEchec = ""; voixDemandees = true; refreshVoices();
+    $("webDelete").hidden = true; $("webOn").disabled = true;
+    // Modèle déjà gardé : 5 à 10 s de préparation sans réseau, sans « Annuler » ni pourcentage.
+    webEtat = webPresent ? "preparation" : "telechargement";   // en attendant la réponse du stockage
+    webEtat = await modeleGarde() ? "preparation" : "telechargement";
+    const prep = webEtat === "preparation";
+    $("webCancel").hidden = prep;
+    if (!prep && focusDl && [document.body, $("webOn")].includes(document.activeElement)) $("webCancel").focus();
+    engineStatus(); updateQueueInfo();
+    if (prep) webProgress("Préparation des voix…", null);
+    else { await verifierPlace(); webProgress("Téléchargement des voix : 0 %", 0); }
     await loadScript(WEB_ORT + "ort.wasm.min.js");
     await loadScript(WEB_PHON + ".js");
     ort.env.wasm.wasmPaths = WEB_ORT;
@@ -1891,56 +2040,73 @@ async function enableWeb() {
       // Total : taille connue du modèle. GitHub Pages l'envoie compressé, et Content-Length (71 Mo) était plus
       // petit que ce qui arrive une fois décompressé (77 Mo) : le compteur affichait « 77 / 71 Mo ».
       const total = WEB_FILES[keys[i]].onnx[1];
-      await webBytes(webUrl(path) + ".onnx", got => webProgress(
-        `Téléchargement des voix (${Math.min(got, total) / 1e6 | 0} / ${Math.round(total / 1e6)} Mo)`,
-        ((i + Math.min(1, got / total)) / keys.length) * 100));
-      webProgress("Vérification et préparation des voix…", ((i + 1) / keys.length) * 100);
+      await unSeulTelechargement(() => webBytes(webUrl(path) + ".onnx", got => {
+        const pct = ((i + Math.min(1, got / total)) / keys.length) * 100;
+        webProgress(`Téléchargement des voix : ${Math.floor(pct)} %`, pct);
+      }));
+      if (!prep) webProgress("Vérification et préparation des voix…", ((i + 1) / keys.length) * 100);
     }
-    await webSession("groupe");                      // voix prêtes tout de suite
-    webReady = true;
-    // Chauffe : une phrase calculée sans être jouée. La toute première phrase d'un modèle est ~2 fois
-    // plus lente (mesuré : 1,5 s contre 0,8 s) ; ainsi la première bulle du jeu ne paie pas ce surcoût.
-    synthWeb("Bonjour, aventurier.", "groupe-fr-32").catch(() => {});
-    if (!webNonGarde) try { localStorage.setItem("voixNavigateur", "oui"); } catch (e) {}
+    await webSession("groupe");
+    // Découpage en sons chargé aussi avant « prêtes » : sinon la 1re phrase l'attendait, sans son, sous « Lecture en cours ».
+    if (!webPhon) webPhon = await piperModule(webAbort.signal);
+    webReady = true; webEtat = ""; webEchec = "";
+    if (!webNonGarde) { webPresent = true; try { localStorage.setItem("voixNavigateur", "oui"); } catch (e) {} }
     webProgress(webNonGarde
-      ? "Voix prêtes pour cette visite. Le navigateur n'a pas pu les garder (navigation privée ou disque plein) : il faudra les télécharger de nouveau la prochaine fois."
-      : "Voix prêtes : 11 voix, chacune en plusieurs hauteurs. Elles restent enregistrées pour les prochaines fois.", null);
-    $("webOn").textContent = "Voix téléchargées";
-    { const t = document.querySelector("#dlSlot .dl-titre"); if (t) t.innerHTML = "<b>Étape 1 faite :</b> les voix sont téléchargées. Étape suivante : ouvre Dofus, puis « Surveiller la fenêtre Dofus »."; }
-    if (!stream) setStatus("Voix prêtes. Ouvre Dofus, puis clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu.");
+      ? "Voix prêtes pour cette visite. Le navigateur n'a pas pu les garder (navigation privée ou disque plein) : il faudra les télécharger de nouveau la prochaine fois."
+      : "Voix prêtes : 11 voix, chacune en plusieurs hauteurs. Elles restent enregistrées pour les prochaines fois.", null);
+    if (auClavier($("webCancel"))) focusDl = true;   // déplacé dans Réglages, il va perdre le focus
+    afficherVoixPretes();
+    // La ligne du haut le dit déjà (téléchargement fait dans cette visite) : pas une seconde fois dans la ligne d'état.
+    if (!stream) setStatus($("dlSlot").hidden ? "Voix prêtes. Ouvre Dofus, puis clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu." : "");
+    refreshVoices();
+    if (queue.length) speakNext();   // bulles en attente : lues maintenant
+    // Sinon, chauffe : une phrase calculée sans être jouée. La toute première phrase d'un modèle est ~2 fois
+    // plus lente (mesuré : 1,5 s contre 0,8 s) ; ainsi la première bulle du jeu ne paie pas ce surcoût.
+    else synthWeb("Bonjour, aventurier.", "groupe-fr-32").catch(() => {});
   })();
   try { await webLoading; }
   catch (e) {
-    webLoading = null;
-    webProgress(e.name === "AbortError" ? "Téléchargement annulé : il recommencera depuis le début."
-      : "Les voix n'ont pas pu être téléchargées : " + erreurClaire(e) + ". Réessaie.", null);
+    webLoading = null; webEtat = "";
+    webEchec = e.name === "AbortError" ? "annulé" : erreurClaire(e);
+    $("webOn").textContent = "Télécharger les voix"; $("webOn").classList.add("solid");   // le bouton que nomme le message d'échec
+    webProgress(texteEchec(), null);
+    nettoyerPartiel();
     throw e;
   }
-  finally { webAbort = null; $("webCancel").hidden = true; webStored(); refreshVoices(); engineStatus(); }
+  finally {
+    const perdu = auClavier($("webCancel")) || (focusDl && [document.body, $("webOn")].includes(document.activeElement));
+    focusDl = false;
+    webAbort = null; $("webCancel").hidden = true; $("webOn").disabled = webReady;
+    webStored(); refreshVoices(); engineStatus(); updateQueueInfo(); titreEtape();
+    if (stream && webEchec) setStatus(messageEchec());   // sans attendre le prochain regard
+    // Focus sur « Annuler » (caché) ou perdu : après un échec, « Télécharger les voix » ; sinon l'étape suivante.
+    if (perdu) (!webReady ? $("webOn") : stream ? $("pause") : !$("watch").hidden ? $("watch") : $("demo")).focus();
+  }
 }
-// Place prise par les voix gardées dans le navigateur ; le bouton « Supprimer » n'apparaît que s'il y a quelque chose.
+// Le bouton « Supprimer » n'apparaît que si le modèle lui-même est gardé (pas seulement son fichier de réglages, 6 Ko).
 async function webStored() {
-  let n = 0;
-  try {
-    if (await caches.has(WEB_CACHE)) {
-      const c = await caches.open(WEB_CACHE);
-      for (const r of await c.keys()) n += (await (await c.match(r)).blob()).size;
-    }
-  } catch (e) {}
-  $("webDelete").hidden = !n || !!webAbort;
-  if (n) $("webDelete").textContent = `Supprimer les voix téléchargées (${n < 1e6 ? "moins de 1" : Math.round(n / 1e6)} Mo)`;
-  return n;
+  const garde = await modeleGarde();
+  webPresent = garde; if (garde) voixDemandees = true;
+  $("webDelete").hidden = !garde || !!webAbort;
+  return garde;
 }
 async function deleteWeb() {
-  if (!confirm("Supprimer les voix téléchargées dans ce navigateur ? Il faudra les télécharger de nouveau pour les utiliser.")) return;
-  if (webAbort) webAbort.abort();
+  if (!confirm("Supprimer les voix téléchargées dans ce navigateur ? Il faudra les télécharger de nouveau pour les utiliser.")) return;
+  // Plus de voix du site : la surveillance s'arrête (les bulles ne passent jamais seules aux voix de l'ordinateur).
+  const surveillait = !!stream;
+  if (stream) stopWatch();
+  clearQueue();
+  if (webAbort) { const l = webLoading; webAbort.abort(); if (l) await l.catch(() => {}); }
   try { await caches.delete(WEB_CACHE); } catch (e) {}
   for (const s of webSessions.values()) s.then(x => x.session.release && x.session.release()).catch(() => {});
   webSessions.clear(); webReady = false; webLoading = null;
+  webEtat = webEchec = ""; voixDemandees = webPresent = webNonGarde = false;
   try { localStorage.removeItem("voixNavigateur"); } catch (e) {}
-  $("webOn").textContent = "Télécharger les voix";
+  afficherVoixAbsentes();
   webProgress("Voix supprimées de ce navigateur.", null);
-  await webStored(); refreshVoices(); engineStatus();
+  if (!surveillait) setStatus("");
+  await webStored(); refreshVoices(); engineStatus(); updateQueueInfo();
+  $("webOn").focus();   // « Supprimer » vient de disparaître : le focus va sur le bouton qui le remplace
 }
 // Réplique et fiche du PNJ, demandées à DofusDB depuis la page (sans serveur local).
 const ACCENTS = { a: "aàâä", c: "cç", e: "eéèêë", i: "iîï", o: "oôö", u: "uùûü", y: "yÿ" };
@@ -2076,6 +2242,8 @@ let currentAudio = null;
 // Page en ligne (Netlify) : on n'interroge pas le serveur local (le navigateur demanderait
 // l'accès au réseau local, et le serveur refuse cette origine) ; voix dans le navigateur seulement.
 const HOSTED = !["localhost", "127.0.0.1", ""].includes(location.hostname);
+// Outils pour améliorer le site (atelier d'écoute, lecture d'image, export, chronomètre) : en local, ou en ligne avec …/?outils
+const OUTILS = !HOSTED || new URLSearchParams(location.search).has("outils");
 // Relais des retours (« Signaler », « Envoyer le signalement ») : à remplir avec l'adresse du Worker (relais/LISEZ-MOI.md),
 // par exemple "https://retours-voix-pnj.xxx.workers.dev". Vide : les envois sont cachés et la page marche comme avant.
 const RELAIS = "";
@@ -2109,7 +2277,8 @@ async function checkPocket() {
 // Voix du moteur choisi : serveur local, ou Piper dans le navigateur une fois activé.
 function refreshVoices() {
   const eng = $("engine").value;
-  const [list, info] = eng === "web" ? (webReady || webLoading ? [Object.keys(WEB_VOICES), WEB_VOICES] : [null, {}])   // en chargement : on attend le modèle
+  // voix du site en chargement, ou demandées (même après un échec) : les bulles attendent le modèle, jamais les voix de l'ordinateur
+  const [list, info] = eng === "web" ? (webReady || webLoading || voixDemandees ? [Object.keys(WEB_VOICES), WEB_VOICES] : [null, {}])
     : eng === "pocket" && serverUp ? [serverVoices, serverInfo] : [null, {}];
   const changed = JSON.stringify(list) !== JSON.stringify(pocketVoices);
   pocketVoices = list; voiceInfo = info;
@@ -2126,12 +2295,12 @@ function engineStatus() {
   $("browserRow").hidden = $("narrVoiceLbl").hidden = HOSTED;   // en ligne : voix de l'ordinateur choisies seules (démo), jamais une fois les voix du site téléchargées
   const eng = $("engine").value;
   $("engineInfo").textContent = eng === "web"
-    ? (webReady ? `Voix du site prêtes (11 voix, ${Object.values(WEB_VOICES).filter(f => !(f.clarte < CLARTE_MIN)).length} avec les variantes de hauteur).`
-       : webLoading ? "Préparation des voix dans le navigateur…"
-       : "Voix du site pas encore téléchargées : bouton « Télécharger les voix ».")
-    : eng === "browser" ? "Démonstration seulement : les voix de ton ordinateur sont moins naturelles et identiques pour tous les personnages. Dès que les voix du site sont téléchargées, seules elles servent."
+    ? (webReady || webLoading || webPresent ? ""   // déjà dit par la ligne du téléchargement (« Voix prêtes : 11 voix… », « Préparation des voix… »)
+       : !$("dlMoved").hidden ? ""   // déjà dit par le renvoi « Le bouton « Télécharger les voix » est en haut de la page. »
+       : "Voix du site pas encore téléchargées : bouton « Télécharger les voix ».")
+    : eng === "browser" ? "Démonstration seulement : les voix de ton ordinateur sont moins naturelles et identiques pour tous les personnages. Dès que les voix du site sont téléchargées, seules elles servent."
     : eng === "pocket" ? (serverUp ? `Serveur de voix connecté (${serverVoices.length} voix).`
-       : "Serveur de voix non lancé : voix du navigateur utilisées. Lance Lancer_le_site.bat (ou redémarre la session Windows) ; la page le détecte seule.")
+       : "Serveur de voix non lancé : voix du navigateur utilisées. Lance Lancer_le_site.bat (ou redémarre la session Windows) ; la page le détecte seule.")
     : "";
 }
 
@@ -2140,8 +2309,9 @@ function usePocket() {
 }
 
 // Didascalies : voix narrateur du navigateur par défaut, ou une voix Pocket choisie dans la liste.
+// item.ordi : réplique de l'exemple confiée aux voix de l'ordinateur (voix du site pas là).
 function pocketFor(item) {
-  return usePocket() && (!item.narr || $("pocketNarr").value !== "browser" || $("engine").value === "web");
+  return !item.ordi && usePocket() && (!item.narr || $("pocketNarr").value !== "browser" || $("engine").value === "web");
 }
 
 function fillPocketVoices() {
@@ -2201,7 +2371,7 @@ function playPocket(item) {
   pendingItem = item;
   pocketAudio(item).then(blob => {
     pendingItem = null;
-    if (item.cancelled) { speaking = false; speakNext(); return; }   // passée pendant la génération
+    if (item.cancelled) { currentItem = null; speaking = false; speakNext(); return; }   // passée pendant la génération
     const url = URL.createObjectURL(blob);
     const a = new Audio(url);
     a.playbackRate = parseFloat($("rate").value);
@@ -2213,15 +2383,15 @@ function playPocket(item) {
     return a.play();
   }).catch(() => {
     pendingItem = null;
-    if (item.cancelled) { speaking = false; speakNext(); return; }
+    if (item.cancelled) { currentItem = null; speaking = false; speakNext(); return; }
     if ($("engine").value === "web") {          // erreur ponctuelle : un nouvel essai, puis la phrase est passée (jamais Edge)
       if (!item.retried) { item.retried = true; item.audio = null; playPocket(item); return; }
-      $("engineInfo").textContent = "Une phrase n'a pas pu être lue : elle a été passée.";
+      $("engineInfo").textContent = "Une phrase n'a pas pu être lue : elle a été passée.";
       currentItem = null; speaking = false; speakNext(); return;
     }
     // Serveur coupé en cours de route : cette phrase et les suivantes passent par le navigateur.
     serverUp = false; pocketVoices = null;
-    $("engineInfo").textContent = "Serveur de voix ne répond plus : voix du navigateur utilisées.";
+    $("engineInfo").textContent = "Serveur de voix ne répond plus : voix du navigateur utilisées.";
     speakBrowser(item);
   });
 }
@@ -2230,21 +2400,30 @@ function stopCurrent() {
   if (paused && !currentAudio && speaking) { speech.cancel(); speech.resume(); }
   if (currentAudio) { currentAudio.pause(); currentAudio.onended(); }
   else if (pendingItem) pendingItem.cancelled = true;   // sera sautée dès que le serveur répond
+  else if (!speaking && queue.length) { queue.shift(); updateQueueInfo(); }   // phrases qui attendent les voix : la première est passée
   else speech.cancel();
 }
 
 // Prépare les deux phrases suivantes, l'une après l'autre : une suite longue est prête à temps
 // même quand la phrase en cours est courte (première phrase coupée court).
 function prefetchNext() {
+  if (voixEnAttente()) return;   // voix du site pas prêtes : rien à préparer (et aucun téléchargement lancé d'ici)
   const [a, b] = queue.filter(it => pocketFor(it)).slice(0, 2);
   if (a) { const p = pocketAudio(a); if (b) p.then(() => pocketAudio(b), () => {}); }
 }
 
 function speakNext() {
   updateQueueInfo();
-  if (!speaking && !queue.length && !paused) demoAffiche("");
+  finExemple();
+  if (!speaking && !queue.length && !paused && !demoErreur) demoAffiche("");
   if (speaking || !queue.length || paused) {
     if ((speaking || paused) && !pendingItem) prefetchNext();   // préparer la suite pendant la lecture (pas pendant le calcul de la phrase en cours)
+    return;
+  }
+  // Voix du site demandées mais pas prêtes : les phrases attendent ici, sans « Lecture en cours » (enableWeb() les lance
+  // une fois prêtes). Jamais de téléchargement d'ici : seules des voix déjà gardées sont préparées.
+  if (pocketFor(queue[0]) && voixEnAttente()) {
+    if (!webLoading && !webEchec && webPresent) enableWeb().catch(() => {});
     return;
   }
   const item = queue.shift();
@@ -2268,7 +2447,8 @@ function speakBrowser(item) {
   if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "fr-FR"; }
   u.rate = parseFloat($("rate").value);
   u.onboundary = e => { item.said = e.charIndex / (item.text.length || 1); };   // avancement dans la phrase
-  const next = () => { speaking = false; currentItem = null; speakNext(); };
+  // Seulement pour la phrase en cours : une synthèse arrêtée de force (exemple muet) peut répondre après la suivante.
+  const next = () => { if (currentItem !== item) return; speaking = false; currentItem = null; speakNext(); };
   u.onend = next; u.onerror = next;
   u.onstart = () => chronoVoix(item);
   speech.speak(u);
@@ -2281,8 +2461,10 @@ if (HOSTED) {
   $("engine").value = "web"; try { localStorage.setItem("moteur", "web"); } catch (e) {}
   $("engine").querySelector('option[value="pocket"]').remove();   // pas de serveur local sur le site en ligne : l'option disparaît
   $("engineLbl").hidden = $("engineHelp").hidden = true;
-  // Outils pour améliorer le site (atelier d'écoute, lecture d'image, export) : seulement avec l'adresse …/?outils
-  if (!new URLSearchParams(location.search).has("outils")) document.querySelectorAll(".outilDev").forEach(e => { e.hidden = true; });
+  // Outils pour améliorer le site (atelier d'écoute, lecture d'image, export, chronomètre) : seulement avec l'adresse …/?outils
+  if (!OUTILS) document.querySelectorAll(".outilDev").forEach(e => { e.hidden = true; });
+  // Aucune des voix du site n'a d'accent étranger : la case ne sert qu'avec le serveur local.
+  $("accents").closest("label").hidden = true;
 }
 // Réglages montrés seulement quand ils servent : la voix commune si « Une voix différente… » est décoché,
 // la voix du narrateur si les actions entre étoiles sont lues.
@@ -2293,7 +2475,7 @@ function reglagesUtiles() {
 {
   $("perNpc").addEventListener("change", reglagesUtiles); $("narr").addEventListener("change", reglagesUtiles);
   setTimeout(reglagesUtiles);   // après la reprise des choix gardés dans le navigateur
-  $("keysHelp").textContent = "Ils marchent seulement quand cet onglet est au premier plan : quand Dofus est devant, utilise la fenêtre flottante (Chrome, Edge, Brave ou Opera).";
+  $("keysHelp").textContent = "Ils marchent seulement quand cet onglet est au premier plan : quand Dofus est devant, utilise la fenêtre flottante (Chrome, Edge, Brave ou Opera).";
   $("fullHosted").hidden = false;
 }
 $("engine").addEventListener("change", () => {
@@ -2302,8 +2484,11 @@ $("engine").addEventListener("change", () => {
   if ($("engine").value === "web" && !webReady && localStorage.getItem("voixNavigateur") === "oui") enableWeb().catch(() => {});
   checkPocket();
 });
+// Un clic sur « Télécharger les voix » (ou « … et surveiller ») : voix du site demandées, et un nouvel essai permis après un échec.
+function demanderVoix() { voixDemandees = true; webEchec = ""; refreshVoices(); }
 $("webOn").addEventListener("click", async () => {
-  $("webOn").disabled = true;
+  focusDl = auClavier($("webOn"));
+  demanderVoix(); $("webOn").disabled = true;
   try { await enableWeb(); $("engine").value = "web"; localStorage.setItem("moteur", "web"); refreshVoices(); engineStatus(); }
   catch (e) {} finally { $("webOn").disabled = webReady; }
 });
@@ -2313,57 +2498,163 @@ $("webDelete").addEventListener("click", deleteWeb);
 const PEUT_PARTAGER = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
 const TACTILE = matchMedia("(pointer: coarse)").matches && !matchMedia("(pointer: fine)").matches;
 if (!PEUT_PARTAGER || TACTILE) {
-  $("pcOnly").innerHTML = "<b>Cet outil se lance sur un ordinateur</b>, à côté de Dofus : " +
+  $("pcOnly").innerHTML = "<b>Cet outil se lance sur un ordinateur</b>, à côté de Dofus : " +
     (PEUT_PARTAGER ? "sur téléphone ou tablette, la page ne peut pas voir le jeu." : "ce navigateur ne peut pas partager une fenêtre.") +
-    " Tu peux écouter l'exemple ici, puis ouvrir cette page sur ton PC.";
+    " Tu peux écouter l'exemple ici, puis ouvrir cette page sur ton ordinateur.";
   $("pcOnly").hidden = false;
+  // Le bandeau le dit : ici, le bouton principal est l'exemple. « Surveiller » reste là s'il peut marcher (tablette qui partage).
+  $("demo").classList.add("solid"); $("watch").classList.remove("solid"); $("watch").hidden = !PEUT_PARTAGER;
+  document.querySelector(".live p.req").hidden = true;
 }
-// Tant que les voix manquent, le téléchargement (étape 1) est mis dans « En jeu », au-dessus de « Surveiller ».
+// Fenêtre flottante : seulement là où le navigateur la permet (Chrome, Edge, Brave, Opera sur ordinateur).
+$("overlayOn").hidden = !("documentPictureInPicture" in window);
+// Tant que les voix manquent, le téléchargement (étape 1) est mis dans « En jeu », au-dessus de « Surveiller » (en ligne, sur
+// un ordinateur qui peut partager) ; une fois les voix prêtes, il retourne dans Réglages.
+const ETAPE1 = HOSTED && PEUT_PARTAGER && !TACTILE;
 function placerTelechargement(enHaut) {
-  const row = $("dlRow");
-  if (enHaut) { $("dlSlot").append(row, $("webBar"), $("webInfo"), $("webWarn")); $("dlSlot").hidden = false; $("dlMoved").hidden = false; }
+  const elts = [$("dlRow"), $("webBar"), $("webInfo"), $("webWarn")];
+  if (enHaut) { $("dlSlot").append(...elts); $("dlSlot").hidden = false; }
+  else $("webLive").before(...elts);
+  $("dlMoved").hidden = !enHaut;
+  engineStatus();   // sa phrase dépend du renvoi (une seule des deux)
+}
+// Pendant la surveillance, l'encadré passe sous la ligne d'état : quand il se vide (voix prêtes), Pause, Passer et Vider
+// ne remontent plus sous la souris. Un échec n'y est pas répété pendant la surveillance : la ligne d'état le dit.
+function placerEncadre() {
+  const s = $("dlSlot"), acts = $("enjeu").querySelector(".acts"), f = s.contains(document.activeElement) && document.activeElement;
+  if (stream) { if (s.previousElementSibling !== $("status")) $("status").after(s); }
+  else if (s.nextElementSibling !== acts) acts.before(s);
+  if (f && document.activeElement !== f) f.focus({ preventScroll: true });   // déplacé, il perdait le focus
+  if (webEchec && !webLoading && !webReady) $("webInfo").textContent = texteEchec();
+}
+// Voix marquées gardées (par cette page ou par le lore) : affichées comme telles dès l'ouverture, en attendant la réponse
+// du stockage (sinon « Télécharger les voix » et « pas encore téléchargées » s'affichaient un instant).
+const DRAPEAU_VOIX = localStorage.getItem("voixNavigateur") === "oui";
+if (DRAPEAU_VOIX) {
+  webPresent = voixDemandees = true; afficherVoixPretes();
+  // texte posé directement : setStatus() préviendrait la fenêtre flottante, pas encore définie à ce stade du script
+  if ($("engine").value === "web") $("status").textContent = "Préparation des voix…";
 }
 (async () => {
   let present = false;
   try { const c = await caches.open(WEB_CACHE); present = !!(await c.match(webUrl(WEB_MODELS.groupe) + ".onnx")); } catch (e) {}
   // Marquées « téléchargées » mais absentes (effacées par le navigateur, ancienne version) : on ne relance rien seul.
-  if (!present && localStorage.getItem("voixNavigateur") === "oui") try { localStorage.removeItem("voixNavigateur"); } catch (e) {}
-  const aTelecharger = HOSTED && !present && PEUT_PARTAGER && !TACTILE;
-  placerTelechargement(aTelecharger);
+  if (!present && DRAPEAU_VOIX) try { localStorage.removeItem("voixNavigateur"); } catch (e) {}
+  // Voix gardées : demandées d'office (les bulles les attendront, jamais les voix de l'ordinateur).
+  if (present !== webPresent && !webLoading && !webReady) {
+    webPresent = voixDemandees = present;
+    if (present) afficherVoixPretes(); else { afficherVoixAbsentes(); if ($("status").textContent === "Préparation des voix…") setStatus(""); }
+  }
+  refreshVoices(); engineStatus();
+  const aTelecharger = ETAPE1 && !present;
+  if (aTelecharger) placerTelechargement(true);
   // Étape 1 déjà affichée dans le bloc de téléchargement : la ligne d'état reste vide (cachée) jusqu'à du nouveau.
   if (HOSTED && !present && !stream && !webLoading)
-    setStatus(aTelecharger || !$("pcOnly").hidden ? "" : "Sur ordinateur : télécharge les voix, ouvre Dofus, puis clique sur « Surveiller la fenêtre Dofus ».");
+    setStatus(aTelecharger || !$("pcOnly").hidden ? "" : "Sur ordinateur : télécharge les voix, ouvre Dofus, puis clique sur « Surveiller la fenêtre Dofus ».");
   webStored();
   // Déjà téléchargées lors d'une visite précédente : on les recharge (depuis le cache du navigateur, sans réseau).
-  if ($("engine").value === "web" && present && localStorage.getItem("voixNavigateur") === "oui") enableWeb().catch(() => {});
+  if ($("engine").value === "web" && present && DRAPEAU_VOIX && !webLoading && !webReady) {
+    if (!stream) setStatus("Préparation des voix…");
+    enableWeb().catch(() => {});
+  }
 })();
+// Voix téléchargées (ou supprimées) dans un autre onglet : l'affichage suit, sans charger le modèle ici. Il le sera,
+// depuis le stockage du navigateur, au premier besoin (surveillance, exemple) : jamais un second téléchargement.
+addEventListener("storage", async e => {
+  if (e.key !== "voixNavigateur" || (webLoading && !webReady)) return;   // pas pendant un chargement ici
+  const garde = await webStored();   // « Supprimer » suit le stockage, même si les voix sont déjà chargées ici
+  if (webReady || webLoading) return;
+  if (e.newValue === "oui" && garde) {
+    webEchec = ""; refreshVoices(); engineStatus();
+    if (!$("noVoix").hidden) boiteVoix(false);
+    afficherVoixPretes(); webProgress("", null);
+    if (queue.length) speakNext();   // phrases en attente : lues avec les voix gardées
+  } else if (e.newValue === null && !garde) {
+    voixDemandees = false; webEchec = ""; refreshVoices(); engineStatus();
+    afficherVoixAbsentes(); webProgress("", null);
+  }
+  updateQueueInfo();
+});
 checkPocket();
 setInterval(() => { if (!speaking) checkPocket(); }, 15000);   // détecte un serveur lancé après la page
 
 fillVoices();
 speech.addEventListener("voiceschanged", fillVoices);
 $("voice").addEventListener("change", () => localStorage.setItem("voix", $("voice").value));
+// Vitesse : la valeur à côté du curseur (« 1× », « 1,2× ») et pour le lecteur d'écran ; appliquée aussi à la phrase en cours.
+function vitesse() {
+  const v = Math.round(parseFloat($("rate").value) * 100) / 100, t = String(v).replace(".", ",") + "×";
+  $("rateVal").textContent = t; $("rate").setAttribute("aria-valuetext", t);
+  return v;
+}
 $("rate").value = localStorage.getItem("vitesse") || "1";
+vitesse();
+$("rate").addEventListener("input", () => {
+  const v = vitesse();
+  if (currentAudio) currentAudio.playbackRate = v;
+  if (atAudio) atAudio.playbackRate = v;
+});
 $("rate").addEventListener("change", () => localStorage.setItem("vitesse", $("rate").value));
-// « Écouter un exemple » : deux répliques inventées pour la démo, une voix de femme puis une voix d'homme,
-// avec le moteur en place (voix de l'ordinateur tant que rien n'est téléchargé).
+// « Écouter un exemple » : deux répliques inventées pour la démo, une voix de femme puis une voix d'homme. Voix du site
+// si elles sont là (prêtes ou gardées), sinon voix de l'ordinateur. Pendant l'exemple, le bouton l'arrête (Échap aussi).
+function boutonExemple(actif) {
+  const b = $("demo");
+  b.lastChild.textContent = actif ? "Arrêter l'exemple" : "Écouter un exemple";
+  b.querySelector("path").setAttribute("d", actif ? "M7 7h10v10H7z" : "M8 5.5v13l11-6.5z");   // carré « stop », ou triangle « lecture »
+}
+function echecExemple() { const t = "L'exemple n'a pas pu être lu par ce navigateur."; demoErreur = true; demoAffiche(t); annonceExemple(t); }
+// Fin de l'exemple : plus aucune de ses répliques, ni en cours ni en attente. Sans un seul son : on le dit.
+function finExemple() {
+  if (!exempleActif || (currentItem && currentItem.exemple) || queue.some(it => it.exemple)) return;
+  exempleActif = false; clearTimeout(exempleMinuteur); boutonExemple(false); annonceExemple("");
+  if (!exempleSon) echecExemple();
+}
+// Arrêt de l'exemple (bouton, Échap, 3 s sans son) : seules ses répliques partent ; les bulles du jeu arrivées pendant
+// l'exemple, ou qui attendaient les voix, restent dans la file.
+function arreterExemple() {
+  exempleActif = false; clearTimeout(exempleMinuteur); boutonExemple(false); annonceExemple(""); demoAffiche("");
+  for (let i = queue.length - 1; i >= 0; i--) if (queue[i].exemple) queue.splice(i, 1);
+  if (currentItem && currentItem.exemple) stopCurrent();
+  speakNext();
+}
 $("demo").addEventListener("click", () => {
-  clearQueue();
-  const kind = usePocket() ? "local" : "browser";
+  if (exempleActif) return arreterExemple();
+  demoErreur = false; demoAffiche("");
+  const site = $("engine").value === "web" ? webReady || webPresent : usePocket();
+  const kind = site ? "local" : "browser";
   const pick = sexe => { const pool = voicePool(kind, sexe); return pool[Math.floor(Math.random() * pool.length)] || ""; };
   const lignes = [["F", "Te voilà enfin, aventurier. Approche : j'ai une mission pour toi."],
                   ["M", "Une mission ? Méfie-toi, les marécages ne pardonnent pas aux imprudents."]];
-  queue.push(...asDialogue(lignes.map(([sexe, text], i) => {
-    const v = pick(sexe), nom = (v || "voix par défaut").replace(/^groupe-/, "").replace(/~grave$/, " (plus grave)").replace(/~aigu$/, " (plus aiguë)");
-    const demo = `Réplique ${i + 1} sur 2, voix ${sexe === "F" ? "de femme" : "d'homme"} (${nom}) : « ${text} »`;
-    return kind === "local" ? { text, narr: false, voice: v, speaker: "Exemple", demo } : { text, narr: false, voiceNav: v, speaker: "Exemple", demo };
+  // En tête de file : les bulles en attente sont lues ensuite. La phrase en cours est coupée et la pause levée (en pause,
+  // l'exemple ne jouait rien et finissait en échec au bout de 3 s).
+  queue.unshift(...asDialogue(lignes.map(([sexe, text], i) => {
+    const v = pick(sexe), vu = text.replace(" :", "\u00a0:").replace(" ?", "\u00a0?");   // espaces insécables à l'affichage seulement
+    const demo = `Réplique ${i + 1} sur 2, voix ${sexe === "F" ? "de femme" : "d'homme"} : « ${vu} »`;
+    return kind === "local" ? { text, narr: false, voice: v, speaker: "Exemple", demo, exemple: true }
+      : { text, narr: false, voiceNav: v, speaker: "Exemple", demo, exemple: true, ordi: true };
   })));
+  exempleActif = true; exempleSon = false; boutonExemple(true); annonceExemple("Exemple en cours.");
+  if (speaking) stopCurrent();
+  if (paused) { paused = false; speech.resume(); }
+  // Voix de l'ordinateur sans réponse (navigateur sans synthèse vocale) : au bout de 3 s, on le dit au lieu d'attendre.
+  clearTimeout(exempleMinuteur);
+  if (kind === "browser") exempleMinuteur = setTimeout(() => {
+    if (!exempleActif || exempleSon) return;
+    const muette = currentItem && currentItem.exemple && !currentAudio && !pendingItem;   // la synthèse peut ne jamais répondre
+    arreterExemple();
+    if (muette && currentItem && currentItem.exemple) { speaking = false; currentItem = null; speakNext(); }
+    echecExemple();
+  }, 3000);
   speakNext();
 });
 $("narrVoice").addEventListener("change", () => localStorage.setItem("voixNarrateur", $("narrVoice").value));
 $("narr").value = localStorage.getItem("didascalies") || "skip";
 $("narr").addEventListener("change", () => localStorage.setItem("didascalies", $("narr").value));
-function clearQueue() { queue.length = 0; stopCurrent(); updateQueueInfo(); demoAffiche(""); }
+// Vider la file arrête aussi l'exemple (arrêt voulu : pas de message d'échec).
+function clearQueue() {
+  if (exempleActif) { exempleActif = false; clearTimeout(exempleMinuteur); boutonExemple(false); annonceExemple(""); }
+  queue.length = 0; stopCurrent(); updateQueueInfo(); demoAffiche("");
+}
 $("skip").addEventListener("click", stopCurrent);                 // passe à la phrase suivante
 $("pause").addEventListener("click", togglePause);
 $("copyLast").addEventListener("click", e => copierReplique(window, e.currentTarget));
@@ -2384,7 +2675,7 @@ async function envoyerRelais(chemin, corps) {
     if (j && j.ok) return "";
     return (j && j.erreur) || `Envoi refusé (erreur ${r.status}). Réessaie plus tard.`;
   } catch (e) {
-    return e && e.name === "TimeoutError" ? "Le relais ne répond pas : réessaie plus tard." : "Envoi impossible : vérifie ta connexion, puis réessaie.";
+    return e && e.name === "TimeoutError" ? "Le relais ne répond pas : réessaie plus tard." : "Envoi impossible : vérifie ta connexion, puis réessaie.";
   }
 }
 // La réplique que le joueur entend (il réagit à ce qu'il entend), sinon la dernière lue.
@@ -2407,14 +2698,14 @@ function preparerDialogue(res, env, ann) { $(res).textContent = ""; $(env).disab
 // Prononciation : les 3 dernières répliques (la plus récente en haut), un mot et un commentaire facultatifs.
 let repChoisies = [];   // copie à l'ouverture : une nouvelle réplique pendant la saisie ne décale pas le choix
 function ouvrirSignalRep() {
-  if (!dernieresRepliques.length) { $("queueInfo").textContent = "Aucune réplique lue pour l'instant : rien à signaler."; return; }
+  if (!dernieresRepliques.length) { $("queueInfo").textContent = "Aucune réplique lue pour l'instant : rien à signaler."; return; }
   repChoisies = dernieresRepliques.slice();
   const sel = repliqueEnCours(), box = $("repChoix");
   box.textContent = "";
   for (let i = repChoisies.length - 1; i >= 0; i--) {
     const r = repChoisies[i], lab = document.createElement("label"), inp = document.createElement("input"), txt = document.createElement("span");
     inp.type = "radio"; inp.name = "rep"; inp.value = String(i); inp.checked = i === sel;
-    txt.textContent = `${r.pnj || "PNJ non reconnu"} : « ${court(r.bulle)} »`;
+    txt.textContent = `${r.pnj || "PNJ non reconnu"} : « ${court(r.bulle)} »`;
     lab.append(inp, txt); box.append(lab);
   }
   montrerDetailRep();
@@ -2431,7 +2722,7 @@ function montrerDetailRep() {
   const e = pourEnvoi(r);
   for (const [cle, val] of [["PNJ", e.pnj || "—"], ["Bulle", e.bulle], ["Lu par la voix", e.lu || "—"]]) {
     const l = document.createElement("div"), b = document.createElement("b");
-    b.textContent = cle + " : "; l.append(b, val); d.append(l);
+    b.textContent = cle + " : "; l.append(b, val); d.append(l);
   }
 }
 $("repChoix").addEventListener("change", montrerDetailRep);
@@ -2450,7 +2741,7 @@ $("formRep").addEventListener("submit", async e => {
 // Fenêtre flottante : trop petite pour un formulaire, et la page ne peut pas passer devant le jeu toute seule.
 // Donc deux clics : « Signaler » retient la réplique en cours, « Envoyer ? » l'envoie (sans mot ni commentaire).
 // Un double clic ne vaut pas confirmation : le second clic n'est accepté qu'après 600 ms.
-const TITRE_SIGNAL_FENETRE = "M'envoie la réplique en cours (ou la dernière lue), dans un dépôt privé que je suis seul à lire : un clic, puis « Envoyer ? » pour confirmer";
+const TITRE_SIGNAL_FENETRE = "M'envoie la réplique en cours (ou la dernière lue), dans un dépôt privé que je suis seul à lire : un clic, puis « Envoyer ? » pour confirmer";
 let signalFenetre = null, signalMinuteur = 0, signalArme = 0;
 async function signalerDepuisFenetre(b) {
   const remettre = delai => { clearTimeout(signalMinuteur); signalMinuteur = setTimeout(() => {
@@ -2458,18 +2749,18 @@ async function signalerDepuisFenetre(b) {
   }, delai); };
   if (b.dataset.etat === "envoi") return;
   if (b.dataset.etat !== "confirmer") {
-    if (!dernieresRepliques.length) { b.textContent = "Rien à signaler"; remettre(1500); return; }
+    if (!dernieresRepliques.length) { b.textContent = "Rien à signaler"; annoncer(b, b.textContent); remettre(1500); return; }
     signalFenetre = dernieresRepliques[repliqueEnCours()];
-    b.dataset.etat = "confirmer"; b.textContent = "Envoyer ?"; signalArme = Date.now();
-    b.title = `Envoyer « ${court(signalFenetre.bulle)} » ? (sinon, attends 5 secondes)`;
+    b.dataset.etat = "confirmer"; b.textContent = "Envoyer ?"; annoncer(b, b.textContent); signalArme = Date.now();
+    b.title = `Envoyer « ${court(signalFenetre.bulle)} » ? (sinon, attends 5 secondes)`;
     remettre(5000); return;
   }
   if (Date.now() - signalArme < 600) return;
   clearTimeout(signalMinuteur);
-  b.dataset.etat = "envoi"; b.textContent = "Envoi…";
+  b.dataset.etat = "envoi"; b.textContent = "Envoi…"; annoncer(b, b.textContent);
   const err = await envoyerRelais("/replique", { repliques: [pourEnvoi(signalFenetre)], choix: 0, mot: "", commentaire: "", piege: "" });
-  b.textContent = err ? "Échec" : "Envoyé"; b.title = err || "Merci, c'est envoyé.";
-  $("queueInfo").textContent = err ? "Signalement non envoyé : " + err : "Signalement envoyé, merci.";
+  b.textContent = err ? "Échec" : "Envoyé"; annoncer(b, b.textContent); b.title = err || "Merci, c'est envoyé.";
+  $("queueInfo").textContent = err ? "Signalement non envoyé : " + err : "Signalement envoyé, merci.";
   remettre(err ? 4000 : 2500);
 }
 
@@ -2515,7 +2806,7 @@ $("bulImg").addEventListener("change", async () => {
     imageJointe = await reduireImage(imageRatee);
     $("bulEnv").disabled = false; $("bulRes").textContent = "";
   }
-  if (!imageJointe) { $("bulImg").checked = false; $("bulRes").textContent = "Image impossible à réduire : envoie sans elle."; return; }
+  if (!imageJointe) { $("bulImg").checked = false; $("bulRes").textContent = "Image impossible à réduire : envoie sans elle."; return; }
   if (!$("bulImg").checked) return;   // décochée pendant la réduction
   $("bulImgVue").src = imageJointe.url;
   $("bulImgTaille").textContent = `${imageJointe.largeur} × ${imageJointe.hauteur} px, ${Math.round(imageJointe.octets / 1024)} Ko.`;
@@ -2527,10 +2818,10 @@ $("formBul").addEventListener("submit", async e => {
   // Champ fautif marqué et focus dessus ; le message est lu par la ligne de résultat.
   const refuser = (id, msg) => { $(id).setAttribute("aria-invalid", "true"); $(id).focus(); $("bulRes").textContent = msg; };
   for (const id of ["bulX", "bulY"]) $(id).removeAttribute("aria-invalid");
-  if ((x === "") !== (y === "")) return refuser(x === "" ? "bulX" : "bulY", "Position : indique X et Y, ou laisse les deux vides.");
-  if (x && !entier(x)) return refuser("bulX", "Position : deux nombres entiers de -200 à 200.");
-  if (y && !entier(y)) return refuser("bulY", "Position : deux nombres entiers de -200 à 200.");
-  if ($("bulImg").checked && !imageJointe) { $("bulRes").textContent = "Image en préparation : réessaie dans un instant."; return; }
+  if ((x === "") !== (y === "")) return refuser(x === "" ? "bulX" : "bulY", "Position : indique X et Y, ou laisse les deux vides.");
+  if (x && !entier(x)) return refuser("bulX", "Position : deux nombres entiers de -200 à 200.");
+  if (y && !entier(y)) return refuser("bulY", "Position : deux nombres entiers de -200 à 200.");
+  if ($("bulImg").checked && !imageJointe) { $("bulRes").textContent = "Image en préparation : réessaie dans un instant."; return; }
   const corps = { pnj: $("bulPnj").value.trim(), position: x ? `${Number(x)},${Number(y)}` : "", commentaire: $("bulCom").value.trim(),
     image: $("bulImg").checked && imageJointe ? imageJointe.url : "", piege: $("bulPiege").value };
   if (!corps.pnj && !corps.position && !corps.commentaire && !corps.image) {
@@ -2553,7 +2844,8 @@ const OVERLAY_CSS = `
   #state{font-size:11px;color:#bba98a}
   #bar{height:4px;background:#ffffff14;visibility:hidden}
   #bar i{display:block;height:100%;background:linear-gradient(90deg,#4fd6c8,#e9b949);transform-origin:left;transform:scaleX(0);transition:transform 150ms linear}
-  #txt{flex:1;min-height:0;padding:6px 8px;overflow:auto;color:#e9dcc2}
+  #txt{flex:1;min-height:0;padding:6px 8px;overflow:auto;color:#e9dcc2;font-size:15px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   footer{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;border-top:1px solid #4a3a20}
   button{flex:1 1 auto;white-space:nowrap;padding:6px 4px;border:1px solid #6b5430;border-radius:6px;background:#2e2414;color:#f3e7cf;font:inherit;cursor:pointer}
   button:hover{background:#3d301a}
@@ -2562,22 +2854,23 @@ const OVERLAY_CSS = `
 async function openOverlay() {
   if (overlay && !overlay.closed) { overlay.focus(); return; }
   if (!("documentPictureInPicture" in window)) {
-    $("queueInfo").textContent = "Fenêtre flottante : ce navigateur ne la permet pas (essaie Chrome, Edge, Brave ou Opera à jour, sur ordinateur).";
+    $("queueInfo").textContent = "Fenêtre flottante : ce navigateur ne la permet pas (essaie Chrome, Edge, Brave ou Opera à jour, sur ordinateur).";
     return;
   }
   try { overlay = await documentPictureInPicture.requestWindow({ width: ENVOI ? 480 : 420, height: 160 }); }
   catch (e) { $("queueInfo").textContent = "Fenêtre flottante refusée par le navigateur."; return; }
   const d = overlay.document;
   d.title = "Voix des PNJ";
+  d.documentElement.lang = "fr";   // sinon le lecteur d'écran peut lire le français avec une voix anglaise
   const st = d.createElement("style"); st.textContent = OVERLAY_CSS; d.head.append(st);
   d.body.innerHTML = `<header><span id="who">—</span><span id="state"></span></header><div id="bar"><i></i></div>
-    <div id="txt" aria-live="polite"></div>
-    <footer><button id="p" type="button">Pause</button><button id="s" type="button">Passer</button><button id="c" type="button">Vider (0)</button><button id="k" type="button" title="Copier les 3 dernières répliques lues">Copier</button><button id="m" type="button" aria-live="polite">Bulle non lue</button>${ENVOI
-      ? '<button id="g" type="button">Signaler</button>' : ""}</footer>`;
+    <div id="txt"></div>
+    <footer><button id="p" type="button">Pause</button><button id="s" type="button">Passer</button><button id="c" type="button">Vider (0)</button><button id="k" type="button" title="Copier les 3 dernières répliques lues">Copier</button><button id="m" type="button">Bulle non lue</button>${ENVOI
+      ? '<button id="g" type="button">Signaler</button>' : ""}</footer><p id="annonce" class="sr" role="status"></p>`;
   d.getElementById("p").onclick = togglePause;
   d.getElementById("k").onclick = e => copierReplique(overlay, e.currentTarget);
   const m = d.getElementById("m"); m.onclick = () => capturerBulleRatee(m);
-  m.title = "Enregistre l'image du jeu sur ton ordinateur ; rien n'est envoyé" + (ENVOI ? " (tu pourras l'envoyer depuis la page)" : "");
+  m.title = "Enregistre l'image du jeu sur ton ordinateur ; rien n'est envoyé" + (ENVOI ? " (tu pourras l'envoyer depuis la page)" : "");
   if (ENVOI) { const g = d.getElementById("g"); g.title = TITRE_SIGNAL_FENETRE; g.onclick = e => signalerDepuisFenetre(e.currentTarget); }
   d.getElementById("s").onclick = stopCurrent;
   d.getElementById("c").onclick = clearQueue;
@@ -2607,7 +2900,7 @@ function overlayUpdate() {
   if (!overlay || overlay.closed) return;
   const d = overlay.document, it = currentItem;
   d.getElementById("who").textContent = it ? (it.narr ? "Narrateur" : it.speaker || "PNJ") : (stream ? "En attente d'une bulle" : "Surveillance arrêtée");
-  d.getElementById("txt").textContent = it ? it.text : (stream ? "" : "Clique sur « Surveiller la fenêtre Dofus » dans la page.");
+  d.getElementById("txt").textContent = it ? it.text : (stream ? "" : "Clique sur « Surveiller la fenêtre Dofus » dans la page.");
   d.getElementById("state").textContent = paused ? "en pause" : speaking ? "lecture" : "";
   const p = d.getElementById("p");
   p.textContent = paused ? "Reprendre" : "Pause"; p.classList.toggle("on", paused);
@@ -2651,6 +2944,13 @@ setInterval(renderProgress, 150);                                             //
 // la page par un flux d'événements. Sans serveur, les touches marchent seulement quand la page a le focus.
 const KEYS_KEY = "raccourcis";
 let keys = JSON.parse(localStorage.getItem(KEYS_KEY) || "{}");   // { skip: "ctrl+F8", clear: "F9" }
+// Touches qui servent à naviguer ou à activer les boutons : jamais des raccourcis (Tab gardé bloquait le clavier sur toute
+// la page, même après rechargement). Celles déjà gardées sont retirées.
+const toucheRefusee = c => /(^|\+)Tab$/.test(c) || ["Enter", "NumpadEnter", "Space"].includes(c);
+if (Object.values(keys).some(toucheRefusee)) {
+  for (const a of Object.keys(keys)) if (toucheRefusee(keys[a])) delete keys[a];
+  try { localStorage.setItem(KEYS_KEY, JSON.stringify(keys)); } catch (e) {}
+}
 let keysGlobal = {};          // raccourcis acceptés par le serveur
 let keysSent = false, events = null, capturing = null;
 const KEY_ACTIONS = { skip: stopCurrent, clear: clearQueue };
@@ -2667,14 +2967,14 @@ function prettyCombo(c) {
 
 function renderKeys(msg) {
   for (const [a, id] of Object.entries(KEY_BUTTONS)) {
-    $(id).textContent = capturing === a ? "Appuie sur une touche… (Échap : annuler)" : (keys[a] ? prettyCombo(keys[a]) : "Choisir…");
+    $(id).textContent = capturing === a ? "Appuie sur une touche… (Échap : annuler)" : (keys[a] ? prettyCombo(keys[a]) : "Choisir…");
   }
   if (msg !== undefined) { $("keysInfo").textContent = msg; return; }
   const set = Object.keys(keys).filter(a => keys[a]);
   if (!set.length) { $("keysInfo").textContent = ""; return; }
   const global = set.every(a => keysGlobal[a] === keys[a]);
   $("keysInfo").textContent = global ? "Actifs partout, même en jeu."
-    : !serverUp ? (HOSTED ? "Touches actives seulement quand cet onglet est au premier plan (pas quand le jeu est devant)." : "Sans serveur local : touches actives seulement quand cette page a le focus.")
+    : !serverUp ? (HOSTED ? "Touches actives seulement quand cet onglet est au premier plan (pas quand le jeu est devant)." : "Sans serveur local : touches actives seulement quand cette page a le focus.")
     : "Certaines touches ne marchent que quand cette page a le focus.";
 }
 
@@ -2686,8 +2986,8 @@ async function sendKeys() {
     });
     const d = await r.json();
     keysGlobal = d.actifs || {}; keysSent = true;
-    const err = Object.entries(d.erreurs || {}).map(([a, m]) => `${a === "skip" ? "Passer" : "Vider"} : ${m}`);
-    renderKeys(err.length ? err.join(" ; ") + "." : undefined);
+    const err = Object.entries(d.erreurs || {}).map(([a, m]) => `${a === "skip" ? "Passer" : "Vider"} : ${m}`);
+    renderKeys(err.length ? err.join(" ; ") + "." : undefined);
   } catch (e) { keysSent = false; keysGlobal = {}; renderKeys(); }
   if (!events) {
     events = new EventSource(POCKET + "/events");
@@ -2705,7 +3005,10 @@ $("keysReset").addEventListener("click", () => {
 document.addEventListener("keydown", e => {
   if (capturing) {
     if (["Control", "Alt", "Shift", "Meta"].includes(e.key)) return;   // attendre la vraie touche
+    // Tab ou Maj+Tab : on quitte le bouton. La capture est annulée et le focus avance normalement.
+    if (e.key === "Tab") { capturing = null; renderKeys(); return; }
     e.preventDefault();
+    if (e.code !== "Escape" && toucheRefusee(comboOf(e))) return renderKeys("Entrée et Espace servent aux boutons : choisis une autre touche.");
     if (e.code !== "Escape") {
       const combo = comboOf(e), other = Object.keys(keys).find(a => a !== capturing && keys[a] === combo);
       if (other) delete keys[other];                                     // une touche = une action
@@ -2765,7 +3068,7 @@ function mine(i, k) {
 function atRender() {
   const v = atList[atIndex];
   if (!v) {
-    $("atName").textContent = pocketVoices ? "Aucune voix dans cette liste." : (HOSTED ? "Télécharge d'abord les voix du site (bouton « Télécharger les voix »)." : "Lance le serveur local pour écouter les voix.");
+    $("atName").textContent = pocketVoices ? "Aucune voix dans cette liste." : (HOSTED ? "Télécharge d'abord les voix du site (bouton « Télécharger les voix »)." : "Lance le serveur local pour écouter les voix.");
     $("atFacts").textContent = "";
     for (const b of document.querySelectorAll("#atButtons button")) b.disabled = true;
     return;
@@ -2800,7 +3103,7 @@ async function atPlay() {
     atAudio = new Audio(URL.createObjectURL(blob));
     atAudio.playbackRate = parseFloat($("rate").value);
     atAudio.play();
-  } catch (e) { atCache.delete(key); $("atFacts").textContent = "Lecture impossible : " + erreurClaire(e) + "."; }
+  } catch (e) { atCache.delete(key); $("atFacts").textContent = "Lecture impossible : " + erreurClaire(e) + "."; }
 }
 
 function atGo(step) {
@@ -2829,7 +3132,7 @@ async function atNote(k, val) {
     if (k === "qualite" && value && $("atNext").checked || filterDrops) {
       atRefresh(); if (!filterDrops) atGo(1); else { atRender(); if ($("atAuto").checked) atPlay(); }
     } else atRefresh(v);
-  } catch (e) { $("atFacts").textContent = "Note non enregistrée : " + erreurClaire(e) + "."; }
+  } catch (e) { $("atFacts").textContent = "Note non enregistrée : " + erreurClaire(e) + "."; }
 }
 
 $("atPlay").addEventListener("click", atPlay);
@@ -2854,35 +3157,60 @@ document.addEventListener("keydown", e => {
   else if (e.key === "ArrowLeft") { e.preventDefault(); atGo(-1); }
 });
 
-function surveiller(apres) {
-  $("noVoix").hidden = true;
-  if (!PEUT_PARTAGER) return setStatus("Ce navigateur ne peut pas partager une fenêtre : ouvre cette page sur ton ordinateur, avec Chrome, Edge, Brave, Opera ou Firefox.");
-  startWatch().then(apres).catch(err => setStatus(
-    err.name === "NotAllowedError" ? "Partage annulé. Clique de nouveau sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu."
-    : err.name === "Fenêtre requise" ? "Partage refusé : choisis la fenêtre de Dofus, pas l'écran entier ni un onglet."
-    : `Partage non démarré. Dans la boîte de partage, choisis l'onglet « Fenêtre », puis la fenêtre de Dofus.`
+// Le mode des voix (démo, téléchargement) est dit ensuite par la ligne d'état de la surveillance, tant qu'il dure.
+function surveiller() {
+  // Le focus va sur « Surveiller » avant que la boîte (qui l'avait) se cache : il ne retombe pas en haut de la page.
+  if (!$("noVoix").hidden) { $("watch").hidden = false; $("watch").focus(); $("noVoix").hidden = true; }
+  if (!PEUT_PARTAGER) return setStatus("Ce navigateur ne peut pas partager une fenêtre : ouvre cette page sur ton ordinateur, avec Chrome, Edge, Brave, Opera ou Firefox.");
+  startWatch().catch(err => setStatus(
+    err.name === "NotAllowedError" ? (webLoading && !webReady && !enPreparation()
+      ? "Partage annulé. Les voix continuent de se télécharger ; clique ensuite sur « Surveiller la fenêtre Dofus »."
+      : "Partage annulé. Clique de nouveau sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu.")
+    : err.name === "Fenêtre requise" ? "Partage refusé : choisis la fenêtre de Dofus, pas l'écran entier ni un onglet."
+    : `Partage non démarré. Dans la boîte de partage, choisis l'onglet « Fenêtre », puis la fenêtre de Dofus.`
   ));
+}
+// Boîte « Il faut d'abord les voix » : une seule action dorée, donc l'encadré de l'étape 1 (son bouton doré) et
+// « Surveiller » sont cachés tant qu'elle est ouverte. Échap la ferme et rend le focus à « Surveiller ».
+let slotAvantBoite = false;
+function boiteVoix(ouvrir) {
+  if (ouvrir) {
+    slotAvantBoite = !$("dlSlot").hidden;
+    $("dlSlot").hidden = $("watch").hidden = true; $("noVoix").hidden = false; $("noVoixDl").focus();
+  } else {
+    $("dlSlot").hidden = !slotAvantBoite; $("watch").hidden = false; $("watch").focus(); $("noVoix").hidden = true;
+  }
 }
 $("watch").addEventListener("click", () => {
   if (stream) return stopWatch();
-  // Voix du site pas téléchargées : on demande, plutôt que de lire en silence avec les voix de l'ordinateur.
-  if (HOSTED && $("engine").value === "web" && !webReady && !webLoading && PEUT_PARTAGER) {
-    $("noVoix").hidden = false; $("noVoixDl").focus(); return;
-  }
+  // Voix du site ni prêtes ni gardées : on demande, plutôt que de lire avec les voix de l'ordinateur sans l'avoir choisi.
+  if (HOSTED && $("engine").value === "web" && !webReady && !webLoading && !webPresent && PEUT_PARTAGER) return boiteVoix(true);
   surveiller();
+  // Voix gardées mais pas encore chargées dans cet onglet : préparées pendant le partage (sans réseau).
+  if ($("engine").value === "web" && webPresent && !webReady && !webLoading) enableWeb().catch(() => {});
 });
 // Le partage est lancé tout de suite (il doit suivre le clic) ; les voix se téléchargent pendant ce temps,
 // et les bulles attendent qu'elles soient prêtes (jamais les voix de l'ordinateur).
 $("noVoixDl").addEventListener("click", () => {
-  surveiller(() => setStatus("Surveillance active. Téléchargement des voix en cours : les bulles seront lues dès qu'elles seront prêtes."));
-  $("webOn").disabled = true;
+  demanderVoix();
+  placerTelechargement(true);   // la barre et le pourcentage du téléchargement sont dans l'encadré de l'étape 1
+  surveiller();
   enableWeb().then(() => { $("engine").value = "web"; localStorage.setItem("moteur", "web"); }, () => {})
-    .finally(() => { $("webOn").disabled = webReady; refreshVoices(); engineStatus(); });
-  refreshVoices();
+    .finally(() => { refreshVoices(); engineStatus(); });
 });
-$("noVoixPc").addEventListener("click", () => surveiller(() => setStatus(
-  "Surveillance active, avec les voix de l'ordinateur (démo). Pour les vraies voix : « Télécharger les voix »."
-)));
+// Démo choisie : les voix de l'ordinateur lisent les bulles, tant que les voix du site ne sont pas demandées.
+$("noVoixPc").addEventListener("click", () => {
+  voixDemandees = false; refreshVoices();
+  $("dlSlot").hidden = !slotAvantBoite;   // « Télécharger les voix » reste proposé pendant la démo
+  surveiller();
+  speakNext();   // phrases qui attendaient les voix (téléchargement annulé ou coupé) : lues avec la démo choisie
+});
+// Échap : ferme la boîte des voix, ou arrête l'exemple (pas pendant le choix d'un raccourci ni dans une fenêtre de dialogue).
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape" || e.defaultPrevented || document.querySelector("dialog[open]")) return;
+  if (!$("noVoix").hidden) { e.preventDefault(); boiteVoix(false); }
+  else if (exempleActif) { e.preventDefault(); arreterExemple(); }
+});
 </script>
 <script>
 // Petits écrans : le tableau comparatif devient trois fiches (une par façon d'avoir les voix).

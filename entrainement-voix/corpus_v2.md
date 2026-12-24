@@ -107,22 +107,29 @@ Pas fait ici :
   est sensible à la casse) ; « un hic » (le nom) reçoit la virgule du hoquet (« Il y a juste un, hic… ») : les 3
   répliques concernées sont écartées.
 
-## Ce qui reste à faire (rien n'est lancé)
+## Ce qui reste à faire
 
-1. **Mesurer la voix maître** sur les cibles `strict` et sur les phrases à tic et troll : si Pocket dit déjà
-   « boucrier », l'élève l'apprendrait.
-2. **Génération** (changements de `generer.py`, pas faits) :
-   - lire `corpus_v2.txt`, comparer Whisper à `corpus_v2_ref.txt` ; pour les 73 lignes de `refs_avec_tic`, garder le
-     meilleur des deux textes de référence ;
-   - exiger que le mot visé soit entendu seulement pour les cibles `strict` ;
-   - à décider après l'étape 1 : là où le dictionnaire ne fait que corriger espeak (tic réécrit « ouetououvé »),
-     faire lire à la voix maître le texte de référence, l'élève restant entraîné sur les sons de `corpus_v2.txt` ;
-   - rejeter une prise qui dure plus de 2,5 fois l'estimation ;
-   - réutiliser les enregistrements v1 contrôlés quand le texte est le même (~200 lignes par voix, 1/6 du travail) ;
-   - arrêter une voix quand elle a 90 min gardées (silences retirés) : la réserve compense les rejets, sinon Estelle
-     tomberait sous l'heure ;
-   - remplacer Charles par fr-07 et Estelle par fr-08, aux mêmes numéros (docs/plan-voix-v2.md, à confirmer à l'oreille).
-   Environ 2 000 phrases par voix : ~7 h par voix sur 3 processus, 3 à 4 jours pour 12 voix.
-3. **Entraînement** : reprise du modèle v1 (époque 61), ~40-60 époques, lots de 6.
+Mis à jour le 24/12/2026 : les étapes 1 et 2 sont faites (mesure et scripts), rien n'est lancé. Commandes :
+`LISEZ-MOI.md`, « Modèle v2 : lancer » ; chiffres : `docs/plan-voix-v2.md`.
+
+0. **Refaire ce corpus** avant la génération : `prononciation.js` et `index.html` ont changé le 24/12 (passe de
+   prononciation en cours), après le dernier passage (23/12 21:39). Entrées vérifiées le 24/12 par lecture et par un
+   essai de l'extraction de la page seule (sans écrire les sorties) : `corpus_tout.json`, `content.json`,
+   `corpus.txt`, `repliques.txt`, `repliques_v2.txt`, les bancs (`banc-ecoute/corpus.json`, `prono/nr5`, `nr6`,
+   `nr7…`) et `donnees/groupe/metadata.csv` sont là ; forSpeech, toSentences, splitSentences et le retrait des
+   didascalies de speakDialogue sont toujours trouvés dans la page. Les sorties (`corpus_v2.txt`, `corpus_v2_ref.txt`,
+   `corpus_v2_couverture.json` avec `cibles_par_phrase`, `refs_avec_tic`, `etalonnage`, `reserve_premiere_ligne`)
+   sont celles que lisent `generer_v2.py` et `mesurer_maitre.py`.
+1. ~~Mesurer la voix maître~~ : fait (`mesurer_maitre.py`, 12 voix + fr-06, fr-04, fr-19). Pocket rate déjà
+   « panoplie » (13 prises sur 24), « clairière » (5 voix), « ombres »/« d'ambre » (mb), « reflet », Ecaflip(us) (10
+   voix), Pfeuh et Heum ; le texte du tic réécrit pour espeak est mieux lu que le tic du jeu (on garde
+   `LIRE_TIC=envoye`).
+2. ~~Génération~~ : `generer_v2.py` fait tout ce qui était listé (référence et tic, mot visé pour les cibles `strict`,
+   durée ≤ 2,5 fois l'estimation, reprise de l'audio v1, arrêt à 90 min, voix par numéro de place). Essayé sur 60
+   lignes (fr-08, fr-29). ~6 h par voix sur 3 processus, ~3 jours pour 12 voix.
+   - Option non retenue par défaut : `maitre_v2.json` (graphies pour la voix maître seule, par exemple
+     `{"Heum": "Hum"}`, que Pocket dit mieux) : à décider ; « Pfeuh » ne passe avec aucune graphie.
+3. **Entraînement** : reprise du modèle v1 publié (`version_1/last.ckpt`, export du 21/12 19:54), ~1 h 30 par
+   époque, 30 époques avant le garde-fou (~2 jours), 50 au plus (~3 jours).
 4. **Mesure** : banc d'écoute + nr5/nr6/nr7 sur le nouveau modèle, voix par voix ; remplacer v1 seulement si c'est
    mieux partout et sur les sons visés.

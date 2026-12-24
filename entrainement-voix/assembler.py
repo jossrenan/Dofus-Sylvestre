@@ -2,19 +2,25 @@
 corpus à plusieurs voix pour Piper : donnees/<nom>/metadata.csv, lignes « <voix>/wav/<fichier>|<voix>|<texte> ».
 
     python assembler.py groupe javert charles jane …
-Les chemins sont relatifs à donnees/ (à passer en --data.audio_dir).
+    SOURCE=v2 python assembler.py groupe-v2 javert fr-07 …     (corpus v2 : donnees/v2/<voix>/, generer_v2.py)
+Les chemins sont relatifs à donnees/ (à passer en --data.audio_dir). Les numéros de voix suivent l'ordre de la liste.
+NOMS="fr-07=charles fr-08=estelle" : nom donné à une voix dans le modèle (speaker_id_map), si la page doit garder
+l'ancien nom de la place (la page cherche la voix par son nom : un nom absent donne la voix 0 sans erreur).
 """
+import os
 import sys
 from pathlib import Path
 
 ICI = Path(__file__).parent / "donnees"
+SOURCE = os.environ.get("SOURCE", "")             # sous-dossier de donnees/ où sont les voix ("" : v1)
 nom, voix = sys.argv[1], sys.argv[2:]
+NOMS = dict(x.split("=", 1) for x in os.environ.get("NOMS", "").split() if "=" in x)
 lignes, compte = [], {}
 for v in voix:
-    meta = ICI / v / "metadata.csv"
+    meta = ICI / SOURCE / v / "metadata.csv"
     rows = [l.split("|", 1) for l in meta.read_text(encoding="utf-8").splitlines() if "|" in l] if meta.exists() else []
     for wav, texte in rows:
-        lignes.append(f"{v}/wav/{wav}|{v}|{texte}")
+        lignes.append(f"{SOURCE + '/' if SOURCE else ''}{v}/wav/{wav}|{NOMS.get(v, v)}|{texte}")
     compte[v] = len(rows)
 out = ICI / nom
 out.mkdir(parents=True, exist_ok=True)

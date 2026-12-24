@@ -628,7 +628,7 @@ S.append(pov("Servitude", "Draconiros explique que Servitude est une conscience 
              "dieux."))
 S.append(P("Corruption et les grands arbres", H2))
 S.append(P("Pour Corruption, la branche « Mort et renouveau » montre Rathrosk et le dieu Sadida inquiets pour les grands arbres du "
-           "monde, menacés par la Corruption : avec les cinq mérydes, le héros crée une idole pour détruire les bourgeons parasites. "
+           "monde. La Corruption les menace. Avec les cinq mérydes, le héros crée une idole pour détruire les bourgeons parasites. "
            "C'est cette même Corruption qui gagnera Silvosse (chapitre XXIX)."))
 S.append(P("Prise de conscience", H2))
 S.append(P("Maisial et Xélor envoient le héros empêcher deux catastrophes : la guerre de Cania, déclenchée par l'empoisonnement "

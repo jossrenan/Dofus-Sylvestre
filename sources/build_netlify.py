@@ -16,6 +16,7 @@ import re
 import json
 import shutil
 import time
+import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,9 +45,9 @@ PAGE_404 = """<!DOCTYPE html>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e1218;color:#eee8da;font:18px/1.6 system-ui,sans-serif;padding:24px}
 main{max-width:34em}h1{color:#e9b949;font-size:30px;margin:0 0 .4em}a{color:#f7dc8f;font-weight:600}li{margin:.5em 0}</style></head>
 <body><main><h1>Page introuvable</h1>
-<p>Cette adresse n'existe pas (ou plus). Tu peux repartir d'ici :</p>
-<ul><li><a href="/Dofus-Sylvestre/">Les voix des PNJ de Dofus</a> : le jeu lu à voix haute, avec une voix par personnage</li>
-<li><a href="/Dofus-Sylvestre/lore/">Le lore du Dofus Sylvestre</a> : l'histoire racontée comme un livre</li></ul>
+<p>Cette adresse n'existe pas (ou plus). Tu peux repartir d'ici :</p>
+<ul><li><a href="/Dofus-Sylvestre/">Les voix des PNJ de Dofus</a> : le jeu lu à voix haute, avec une voix par personnage</li>
+<li><a href="/Dofus-Sylvestre/lore/">Le lore du Dofus Sylvestre</a> : l'histoire racontée comme un livre</li></ul>
 </main></body></html>
 """
 
@@ -72,6 +73,15 @@ def with_date(html):
     mention = (f' <span class="maj">Mis à jour le <time datetime="{time.strftime("%Y-%m-%d", t)}">'
                f'{t.tm_mday} {MOIS[t.tm_mon - 1]} {t.tm_year}</time>.</span></div></footer>')
     return html.replace("</div></footer>", mention, 1)
+
+
+def empreinte(dossier):
+    """Empreinte courte d'un dossier (chemins et contenus). Pour lib/, c'est le nom du cache des bibliothèques dans
+    sw.js : il ne change que si une bibliothèque change, pas à chaque publication (rien à retélécharger)."""
+    h = hashlib.sha256()
+    for nom, p in sorted((p.relative_to(dossier).as_posix(), p) for p in dossier.rglob("*") if p.is_file()):
+        h.update(nom.encode("utf-8") + b"\0" + hashlib.sha256(p.read_bytes()).digest())
+    return h.hexdigest()[:12]
 
 
 def main():
@@ -103,14 +113,20 @@ def main():
     (OUT / "prototype-ocr" / "index.html").write_text(
         '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">'
         '<meta http-equiv="refresh" content="0; url=../"><title>Voix des PNJ de Dofus</title></head>'
-        '<body><a href="../">La page des voix a déménagé : clique ici.</a></body></html>\n', encoding="utf-8", newline="\n")
+        '<body><a href="../">La page des voix a déménagé : clique ici.</a></body></html>\n', encoding="utf-8", newline="\n")
     (OUT / "404.html").write_text(PAGE_404, encoding="utf-8", newline="\n")   # GitHub Pages sert 404.html pour toute adresse inconnue
     (OUT / ".nojekyll").write_text("", encoding="utf-8")   # GitHub Pages : servir les fichiers tels quels
     sw = (ROOT / "sources" / "sw.js").read_text(encoding="utf-8").replace("__VERSION__", time.strftime("%Y%m%d%H%M%S"))
+    sw = sw.replace("__LIBS__", empreinte(ROOT / "prototype-ocr" / "lib"))
     (OUT / "sw.js").write_text(sw, encoding="utf-8", newline="\n")
     shutil.copytree(ROOT / "prototype-ocr" / "voix", OUT / "voix")  # voix entraînées par le projet
     shutil.copytree(ROOT / "prototype-ocr" / "lib", OUT / "lib")    # bibliothèques et polices hébergées (aucun CDN)
     (OUT / "_headers").write_text(HEADERS, encoding="utf-8", newline="\n")
+    # Fichiers gardés à l'installation du service worker : s'il en manquait un, il ne s'installerait plus, et les
+    # visiteurs garderaient l'ancien (et ses vieilles bibliothèques).
+    for f in re.findall(r'"\./([^"]*)"', re.search(r"const PRECACHE = \[(.*?)\];", sw, re.S).group(1)):
+        if not (OUT / (f + "index.html" if f == "" or f.endswith("/") else f)).is_file():
+            raise SystemExit(f"sw.js : ./{f} est gardé à l'installation mais manque dans {OUT}")
     n = sum(1 for p in OUT.rglob("*") if p.is_file())
     print(f"{n} fichiers dans {OUT}")
 

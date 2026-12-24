@@ -32,9 +32,6 @@
        "q-42-0",
        "Quête : Les principes d'Archie m'aident"
       ]
-     ],
-     "src": [
-      1958
      ]
     },
     {
@@ -46,10 +43,6 @@
        1,
        "Les dragons et la naissance des Dofus"
       ]
-     ],
-     "livres": [
-      113,
-      105
      ]
     },
     {
@@ -61,9 +54,6 @@
        "q-42-1",
        "Quête : On marche sur des œufs"
       ]
-     ],
-     "src": [
-      1959
      ]
     },
     {
@@ -80,10 +70,6 @@
        "q-42-8",
        "Quête : Légende d'automne"
       ]
-     ],
-     "src": [
-      1960,
-      1991
      ]
     },
     {
@@ -95,9 +81,6 @@
        "q-8-0",
        "Quête : Le réceptacle des Dofus"
       ]
-     ],
-     "src": [
-      2192
      ]
     }
    ],
@@ -122,9 +105,6 @@
        "q-8-0",
        "Quête : Le réceptacle des Dofus"
       ]
-     ],
-     "src": [
-      2192
      ]
     },
     {
@@ -136,9 +116,6 @@
        "q-8-0",
        "Quête : Le réceptacle des Dofus"
       ]
-     ],
-     "src": [
-      2192
      ]
     },
     {
@@ -150,9 +127,6 @@
        "q-8-1",
        "Quête : Un sage parmi les sages"
       ]
-     ],
-     "src": [
-      2193
      ]
     },
     {
@@ -164,9 +138,6 @@
        "q-8-3",
        "Quête : Voir le Dark Vlad et mourir… ou pas"
       ]
-     ],
-     "src": [
-      2195
      ]
     },
     {
@@ -178,9 +149,6 @@
        "q-8-4",
        "Quête : La magicienne des marécages"
       ]
-     ],
-     "src": [
-      1462
      ]
     },
     {
@@ -202,10 +170,6 @@
        8,
        "Le réceptacle et les six Dofus primordiaux"
       ]
-     ],
-     "livres": [
-      417,
-      789
      ]
     }
    ],
@@ -241,14 +205,6 @@
        8,
        "Le réceptacle et les six Dofus primordiaux"
       ]
-     ],
-     "livres": [
-      753,
-      750,
-      751,
-      752,
-      755,
-      754
      ]
     },
     {
@@ -270,10 +226,6 @@
        9,
        "Le Dofus Ocre"
       ]
-     ],
-     "src": [
-      1781,
-      2443
      ]
     },
     {
@@ -295,10 +247,6 @@
        44,
        "Le Dofus Émeraude"
       ]
-     ],
-     "src": [
-      1465,
-      1466
      ]
     },
     {
@@ -326,10 +274,6 @@
        10,
        "Goultard, Médoroziam et le Dark Vlad"
       ]
-     ],
-     "src": [
-      1463,
-      1471
      ]
     },
     {
@@ -352,10 +296,6 @@
        45,
        "Le Dofus Turquoise"
       ]
-     ],
-     "src": [
-      1653,
-      1663
      ]
     },
     {
@@ -378,10 +318,6 @@
        46,
        "Le Dofus Pourpre"
       ]
-     ],
-     "src": [
-      1521,
-      1529
      ]
     },
     {
@@ -409,11 +345,6 @@
        47,
        "Le Dofus Ébène"
       ]
-     ],
-     "src": [
-      2035,
-      2039,
-      2044
      ]
     },
     {
@@ -435,10 +366,6 @@
        13,
        "Quatre sur six : l'Éther et l'Ombre"
       ]
-     ],
-     "src": [
-      1782,
-      1785
      ]
     },
     {
@@ -465,10 +392,6 @@
        7,
        "Thanatena et Externam"
       ]
-     ],
-     "src": [
-      1905,
-      1906
      ]
     },
     {
@@ -491,10 +414,6 @@
        48,
        "Le Dofus Ivoire"
       ]
-     ],
-     "src": [
-      1909,
-      1915
      ]
     }
    ],
@@ -524,9 +443,6 @@
        14,
        "Six sur six : les Nordes et le Feu primordial"
       ]
-     ],
-     "src": [
-      2048
      ]
     },
     {
@@ -538,9 +454,6 @@
        "q-14-1",
        "Quête : S'armer contre le destin"
       ]
-     ],
-     "src": [
-      2049
      ]
     },
     {
@@ -557,10 +470,6 @@
        "q-14-2",
        "Quête : La fin… ou le commencement"
       ]
-     ],
-     "src": [
-      2049,
-      2050
      ]
     },
     {
@@ -573,9 +482,6 @@
        "q-14-2",
        "Quête : La fin… ou le commencement"
       ]
-     ],
-     "src": [
-      2050
      ]
     },
     {
@@ -592,24 +498,102 @@
        32,
        "Aure, la phénix et le fils de la Mort"
       ]
-     ],
-     "src": [
-      2051
      ]
     },
     {
      "q": "Et maintenant ?",
-     "r": "Le monde n'a pas fini d'avoir besoin de toi. Des anomalies apparaissent un peu partout, et une prophétie annonce l'arrivée de quatre Cavaliers : c'est l'Éliocalypse, l'étape suivante.",
-     "src": [
-      2062,
-      2120
-     ]
+     "r": "Le monde n'a pas fini d'avoir besoin de toi. Des anomalies apparaissent un peu partout, et une prophétie annonce l'arrivée de quatre Cavaliers : c'est l'Éliocalypse, l'étape suivante."
     }
    ],
    "retenir": [
     "Les six Dofus t'ont mené devant les Nordes, qui voulaient faire de toi l'arme de la fin du monde.",
     "Tu as coupé les fils de ton destin et choisi ta propre voie.",
     "Rathrosk n'est pas qu'un écureuil : il a son propre passé, et il t'a fait retrouver Aure."
+   ]
+  },
+  {
+   "id": "source",
+   "titre": "La Source",
+   "sous": "Le lac des Bellaphones",
+   "intro": "Un portail s'est ouvert au village d'Amakna, vers une île du sud que personne n'atteignait plus. Joris t'attend de l'autre côté.",
+   "questions": [
+    {
+     "q": "C'est quoi, la Source ?",
+     "r": "Une île au sud, en forme d'œuf brisé, avec un lac où convergent six rivières de Wakfu, une par Dofus primordial. C'est là que les six dragons ont déposé leurs Dofus, et c'est là que naissent les Bellaphones.",
+     "liens": [
+      [
+       "ch",
+       49,
+       "La Source : le Lac originel et les Bellaphones"
+      ]
+     ]
+    },
+    {
+     "q": "Faut-il avoir les six Dofus pour y aller ?",
+     "r": "Non. Tu prends le portail d'Amakna et tu suis Joris, à partir de la quête « Open Source ». Prévois tout de même un personnage solide : les étapes sont conseillées au niveau 200.",
+     "liens": [
+      [
+       "q",
+       "q-49-0",
+       "Quête : Open Source"
+      ],
+      [
+       "page",
+       "quetes",
+       "Toutes les quêtes de la Source"
+      ]
+     ]
+    },
+    {
+     "q": "Qui sont les Bellaphones ?",
+     "r": "Un peuple né dans les eaux du lac, de petites créatures qui se métamorphosent près des éclats de coquilles des Dofus. Six sœurs sont les premières des lignées des six dragons, et Tiama, de la lignée d'Aguabrial, est leur aînée.",
+     "liens": [
+      [
+       "ch",
+       49,
+       "La Source : le Lac originel et les Bellaphones"
+      ]
+     ]
+    },
+    {
+     "q": "Pourquoi l'eau du lac se tarit-elle ?",
+     "r": "Tiama te dit que tout vient d'un affrontement avec ses sœurs, et de la corruption de son gardien, Zuhul. Joris, lui, se demande si elle a tout dit. À toi de voir.",
+     "liens": [
+      [
+       "q",
+       "q-49-1",
+       "Quête : La Bellaphone endormie"
+      ]
+     ]
+    },
+    {
+     "q": "À quoi servent les barrages ?",
+     "r": "Chaque sœur en a laissé un, cinq en tout, et ils entravent la purification de Zuhul. Il faut les briser un à un avec le cœur du golem de chaque domaine.",
+     "liens": [
+      [
+       "q",
+       "q-49-2",
+       "Quête : La fureur de la protectrice"
+      ]
+     ]
+    },
+    {
+     "q": "Que devient la Source à la fin ?",
+     "r": "Tiama voulait se servir de Zuhul contre les Dixiens. Vaincue, elle reste liée au lac comme un écho, et les dragons te nomment gardien de la Source, avec le Dofus de la Source.",
+     "sp": 1,
+     "liens": [
+      [
+       "q",
+       "q-49-8",
+       "Quête : Le nouveau gardien"
+      ]
+     ]
+    }
+   ],
+   "retenir": [
+    "La Source est l'île du sud où les six dragons ont déposé leurs Dofus.",
+    "Les Bellaphones naissent au fond du lac ; six sœurs y fondent les lignées des six dragons.",
+    "Tiama, l'aînée, ne t'a pas tout dit sur Zuhul."
    ]
   },
   {
@@ -632,9 +616,6 @@
        16,
        "L'Éliocalypse : les quatre Cavaliers"
       ]
-     ],
-     "src": [
-      2062
      ]
     },
     {
@@ -651,10 +632,6 @@
        "q-16-5",
        "Quête : Quatre contre un"
       ]
-     ],
-     "src": [
-      2097,
-      2099
      ]
     },
     {
@@ -676,10 +653,6 @@
        18,
        "Les quatre Cavaliers, fiche comparée"
       ]
-     ],
-     "src": [
-      2120,
-      2122
      ]
     },
     {
@@ -696,9 +669,6 @@
        12,
        "Le Maître Corbac, ancien Trépasseur"
       ]
-     ],
-     "src": [
-      2136
      ]
     },
     {
@@ -715,10 +685,6 @@
        "q-16-12",
        "Quête : La mère des Dragoeufs"
       ]
-     ],
-     "src": [
-      2078,
-      2079
      ]
     },
     {
@@ -741,10 +707,6 @@
        17,
        "L'Éliocalypse : le Pandamonium et le Dofus du cauchemar"
       ]
-     ],
-     "src": [
-      2138,
-      2422
      ]
     }
    ],
@@ -779,10 +741,6 @@
        15,
        "Pandala : les dragons d'encre et de papier"
       ]
-     ],
-     "src": [
-      2149,
-      2179
      ]
     },
     {
@@ -804,10 +762,6 @@
        20,
        "La pierre tourmentée, Entropix et les Ravageurs"
       ]
-     ],
-     "src": [
-      2424,
-      2439
      ]
     },
     {
@@ -819,9 +773,6 @@
        5,
        "La famille démoniaque"
       ]
-     ],
-     "src": [
-      2452
      ]
     },
     {
@@ -843,10 +794,6 @@
        21,
        "Les Veilleurs, les Voyageurs et la Fratrie des Oubliés"
       ]
-     ],
-     "src": [
-      1938,
-      1954
      ]
     },
     {
@@ -868,10 +815,6 @@
        23,
        "Kabahal et le Dofus du Cauchemar"
       ]
-     ],
-     "src": [
-      2411,
-      2412
      ]
     },
     {
@@ -888,9 +831,6 @@
        25,
        "Le conseil du Dernier Espoir"
       ]
-     ],
-     "src": [
-      2420
      ]
     }
    ],
@@ -920,10 +860,6 @@
        "q-27-1",
        "Quête : Quand les esprits s'échauffent"
       ]
-     ],
-     "src": [
-      2446,
-      2447
      ]
     },
     {
@@ -941,9 +877,6 @@
        27,
        "L'ambre de Terrakourial et le Prologue"
       ]
-     ],
-     "src": [
-      2448
      ]
     },
     {
@@ -956,9 +889,6 @@
        "q-27-3",
        "Quête : La bête au bois dormant"
       ]
-     ],
-     "src": [
-      2449
      ]
     },
     {
@@ -976,9 +906,6 @@
        27,
        "L'ambre de Terrakourial et le Prologue"
       ]
-     ],
-     "src": [
-      2449
      ]
     },
     {
@@ -991,9 +918,6 @@
        "q-27-3",
        "Quête : La bête au bois dormant"
       ]
-     ],
-     "src": [
-      2449
      ]
     },
     {
@@ -1010,9 +934,6 @@
        26,
        "Qui est le héros ? Le Dieu mort"
       ]
-     ],
-     "src": [
-      2409
      ]
     },
     {
@@ -1025,9 +946,6 @@
        "q-25-0",
        "Quête : Entretemps, une renaissance"
       ]
-     ],
-     "src": [
-      2420
      ]
     },
     {
@@ -1045,9 +963,6 @@
        24,
        "Helzbeth et le héros, une vieille histoire"
       ]
-     ],
-     "src": [
-      2409
      ]
     }
    ],
@@ -1072,9 +987,6 @@
        29,
        "Valonia : la lance, le roi et l'arbre"
       ]
-     ],
-     "livres": [
-      662
      ]
     },
     {
@@ -1091,10 +1003,6 @@
        "q-29-12",
        "Quête : Par l'héritage qui vous lie"
       ]
-     ],
-     "src": [
-      2478,
-      2479
      ]
     },
     {
@@ -1116,11 +1024,6 @@
        "q-29-9",
        "Quête : La sorcière exilée"
       ]
-     ],
-     "src": [
-      2468,
-      2474,
-      2475
      ]
     },
     {
@@ -1142,10 +1045,6 @@
        30,
        "Silvosse et la naissance du Sylvestre"
       ]
-     ],
-     "src": [
-      1618,
-      1621
      ]
     },
     {
@@ -1158,9 +1057,6 @@
        "q-30-6",
        "Quête : Qui nous protège du Protecteur ?"
       ]
-     ],
-     "src": [
-      2488
      ]
     },
     {
@@ -1173,9 +1069,6 @@
        "q-30-7",
        "Quête : Flovoraison"
       ]
-     ],
-     "src": [
-      2489
      ]
     }
    ],

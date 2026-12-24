@@ -68,21 +68,15 @@
   const FIN_OS = "(?![\\p{L}]|-(?!(?:là|ci)(?![\\p{L}-])))";   // « os », « os-là », « os-ci » ; pas « os-de-… »
   // Un nombre peut suivre un trait d'union (« vingt-six os », « quatre-vingts os ») ; un déterminant non (« Mange-les os »).
   const reOs = new RegExp(`((?:(?<![\\p{L}-])${DET_OS}|(?<!\\p{L})${liste(NOMBRES_OS)})(?: ${ADJ_OS}){0,3}|(?<![\\p{L}-])(?:[Dd]e |[Dd]')${ADJ_OS}(?: ${ADJ_OS}){0,2}) (["“«]\\s?)?[Oo]s${FIN_OS}`, "gu");
-  const reOsQte = new RegExp(`(?<!\\p{L})((?:${liste("tas sac sacs pile piles monceau monceaux montagne montagnes amas poignée " +
-    "poignées panier paniers paquet paquets plein pleine pleins pleines rempli remplie remplis remplies couvert couverte couverts couvertes " +
-    "jonché jonchée jonchés jonchées parsemé parsemée parsemés parsemées beaucoup trop assez moins plus combien tant autant " +
-    "énormément dizaine dizaines centaine centaines millier milliers million millions milliard milliards multitude quantité " +
-    "quantités nombre")}|(?<![Uu]n )[Pp]eu) d')[Oo]s${FIN_OS}`, "gu");
-  // « d'os » suivi d'un adjectif au pluriel, quand le nom d'avant est au singulier : l'adjectif s'accorde avec « os »
-  // (« une pâte d'os broyés », « besoin d'os divinatoires », « un collier d'os sculptés » ; pas « des poudres d'os
-  // nécessaires », où il s'accorde avec « poudres »).
-  const reOsAdj = /(?<!\p{L})(\p{L}+(?<![sxzSXZ]) d')[Oo]s(?= (?!plus )\p{L}{2,}(?:és|ants|ents|aires|oires|aux)(?![\p{L}-]))/gu;
   // Devant un mot qui commence par le son [o] ou [ɔ] (au, aux, eau, haut, hors, homme, or…), « os » garde son [ɔs] :
   // « les os au pied » se dit « lé zoss o pié » (choix du propriétaire, 24/12), « lé zo o pié » fondrait les deux [o].
   const O_SUIT = /^\s*[»"”]?\s+(?:h?(?:au|eau|[oôòó](?![iuyeœ]|[nm](?![nmaeiouyéèêëîïôh]))))/iu;
-  const osPluriel = (m, a, g, i, s) => O_SUIT.test(s.slice(i + m.length)) ? m :
-    a + " " + (g || "") + (/[sx]$/i.test(a) ? "zeau" : /(?<!\p{L})[Cc]ent$/u.test(a) ? "teau" : "eau");
-  const osQte = (m, a, i, s) => O_SUIT.test(s.slice(i + m.length)) ? m : a + "eau";
+  // La liaison qui mène à « os » : en z après un mot fini par s, x ou z (« les », « vieux », « deux », « d'autres »), en t
+  // après « cent » et « vingt ». Sans liaison (« quatre os », « huit os », « mille os »), « os » garde son [ɔs].
+  const osPluriel = (m, a, g, i, s) => {
+    const liaison = /[sxzSXZ]$/.test(a) ? "z" : /(?<!\p{L})(?:[Cc]ent|[Vv]ingt)$/u.test(a) ? "t" : "";
+    return !liaison || O_SUIT.test(s.slice(i + m.length)) ? m : a + " " + (g || "") + liaison + "eau";
+  };
   window.prononcer = t => t
     .replace(/’/g, "'").replace(/(\p{L})‘(?=\p{L})/gu, "$1'")   // « n‘y », « d‘un » : apostrophe ouvrante au lieu de l'apostrophe
     // Élision devant un guillemet (« le nom stupide d'« autrement » », « À la fin d'« Entretemps… » ») : la lettre élidée,
@@ -154,19 +148,15 @@
     .replace(/(?<=(?:[Cc]en|[Qq]uaran|[Tt]ren|[Cc]inquan|[Ss]oixan|[Pp]énul|[Hh]ui))(?=tièmes?(?!\p{L}))/gu, "t")
     // « dix-neuvième » lu « di-neuvième » : le z de « dix-neuf » tombait ; il est écrit.
     .replace(/([Dd])ix-(?=neuvièmes?(?!\p{L}))/gu, "$1iz-")
-    // « os » au pluriel se dit [o] : « j'ai les os trop lourds », « lé zo tro lourds » (choix du propriétaire, 24/12) ;
-    // l'outil disait toujours [ɔs]. Écrit « eau », sans s (pas de liaison après : « des os à ronger »), avec la consonne
-    // de liaison collée devant quand le mot d'avant finit par s ou x (« les zeau », « vieux zeau », « jolis zeau ») ou
-    // est « cent » (« cent teau ») : l'outil ne la faisait pas toujours, et collée à « eau » elle s'entend « lé zo ».
-    // Après un déterminant pluriel ou un nombre (avec au plus deux adjectifs de ADJ_OS entre eux), après « de » + un de
-    // ces adjectifs (« faire de vieux os », « d'autres os »), après une quantité (« tas d'os », « pleine d'os »), devant un
-    // adjectif au pluriel (reOsAdj), et dans « os divinatoires ». Ne bougent pas ([ɔs]) : « un os », « l'os », « cet os »,
-    // « le gros os », « de tout os », « en os », « en chair et en os », « poudre d'os », « bouts d'os », « sans os », et
-    // tout « os » devant le son [o] (O_SUIT : « les os au pied »).
+    // « os » au pluriel se dit [o] quand une liaison y mène : « j'ai les os trop lourds », « lé zo tro lourds » ; sans
+    // liaison, il garde son [ɔs] : « un tas d'os », « besoin d'os », « quatre os » (choix du propriétaire, 24/12). L'outil
+    // disait toujours [ɔs]. Écrit « zeau » (« teau » après « cent » et « vingt ») : la consonne de liaison collée au nom
+    // s'entend « lé zo », et sans s final rien ne se lie après (« des os à ronger »). Seulement après un déterminant pluriel
+    // ou un nombre (avec au plus trois adjectifs de ADJ_OS entre eux), ou après « de » + un de ces adjectifs (« faire de
+    // vieux os », « d'autres os ») ; jamais devant le son [o] (O_SUIT : « les os au pied », « lé zoss o pié »). Ne bougent
+    // pas : le singulier (« un os », « l'os », « cet os », « le gros os », « de tout os »), « en os », « en chair et en
+    // os », « poudre d'os », « tas d'os », « os divinatoires » sans déterminant, « sans os ».
     .replace(reOs, osPluriel)
-    .replace(reOsQte, osQte)
-    .replace(reOsAdj, "$1eau")
-    .replace(/(?<!\p{L})[Oo]s(?= divinatoires(?![\p{L}-]))/gu, "eau")
     // « une vis », « serre la vis » : l'objet se dit [vis] ; l'outil disait « vi » (verbes voir, vivre). « je la vis » ne bouge pas.
     .replace(/(?<!\p{L})([Uu]ne|[Ss]err\p{L}+ la) vis(?![\p{L}-])/gu, "$1 visse")
     .replace(re, (m, a, w) => a + MOTS[w])

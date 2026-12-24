@@ -54,6 +54,35 @@
   const reMuets = new RegExp("(?<![\\p{L}'-])((?:[dl]')?(?:le|un|ce|du|au|son|mon|ton|notre|votre|quel|chaque|aucun|cet) " +
     "(?:(?:petit|grand|gros|vieux|nouveau|bon|même|seul|second|premier|dernier|beau) )?)(" + Object.keys(MUETS).join("|") + ")(?= [aàâeéèêiîoôuùœ])", "giu");
   const muet = (m, d, n) => { const r = MUETS[n.toLowerCase()]; return d + (n[0] === n[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r); };
+  // « os » au pluriel (voir la règle plus bas) : mots qui peuvent le précéder, chacun avec ou sans capitale initiale
+  // (titres de quête : « Mes Vieux Os »). Les adjectifs sont ceux qui se placent devant le nom, seuls admis entre le
+  // déterminant et « os » (« ces êtres sans os » ne bouge pas) ; « tout », « si », « très »… seulement devant l'un d'eux.
+  const liste = s => "(?:" + s.split(" ").map(w => "[" + w[0].toUpperCase() + w[0] + "]" + w.slice(1)).join("|") + ")";
+  const NOMBRES_OS = "deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize vingt vingts trente quarante cinquante soixante cent cents mille";
+  const DET_OS = liste("les lees des dees mes tes ses ces nos vos leurs aux lesdits desdits auxdits quels quelques plusieurs certains divers différents maints");
+  const ADJ_OS = `(?:${liste("tout si bien trop très plus moins aussi assez")} )?` + liste("vieux gros grands petits beaux jolis " +
+    "jeunes nouveaux bons mauvais longs hauts courts larges fins épais autres mêmes propres pauvres sacrés satanés fichus maudits " +
+    "derniers premiers seuls nombreux menus énormes immenses gigantesques minuscules étranges anciens simples vulgaires vrais faux " +
+    "rares innombrables meilleurs principaux fameux précieux tels curieux superbes magnifiques splendides horribles affreux " +
+    "sinistres misérables maigres frêles fragiles solides " + NOMBRES_OS);
+  const FIN_OS = "(?![\\p{L}]|-(?!(?:là|ci)(?![\\p{L}-])))";   // « os », « os-là », « os-ci » ; pas « os-de-… »
+  // Un nombre peut suivre un trait d'union (« vingt-six os », « quatre-vingts os ») ; un déterminant non (« Mange-les os »).
+  const reOs = new RegExp(`((?:(?<![\\p{L}-])${DET_OS}|(?<!\\p{L})${liste(NOMBRES_OS)})(?: ${ADJ_OS}){0,3}|(?<![\\p{L}-])(?:[Dd]e |[Dd]')${ADJ_OS}(?: ${ADJ_OS}){0,2}) (["“«]\\s?)?[Oo]s${FIN_OS}`, "gu");
+  const reOsQte = new RegExp(`(?<!\\p{L})((?:${liste("tas sac sacs pile piles monceau monceaux montagne montagnes amas poignée " +
+    "poignées panier paniers paquet paquets plein pleine pleins pleines rempli remplie remplis remplies couvert couverte couverts couvertes " +
+    "jonché jonchée jonchés jonchées parsemé parsemée parsemés parsemées beaucoup trop assez moins plus combien tant autant " +
+    "énormément dizaine dizaines centaine centaines millier milliers million millions milliard milliards multitude quantité " +
+    "quantités nombre")}|(?<![Uu]n )[Pp]eu) d')[Oo]s${FIN_OS}`, "gu");
+  // « d'os » suivi d'un adjectif au pluriel, quand le nom d'avant est au singulier : l'adjectif s'accorde avec « os »
+  // (« une pâte d'os broyés », « besoin d'os divinatoires », « un collier d'os sculptés » ; pas « des poudres d'os
+  // nécessaires », où il s'accorde avec « poudres »).
+  const reOsAdj = /(?<!\p{L})(\p{L}+(?<![sxzSXZ]) d')[Oo]s(?= (?!plus )\p{L}{2,}(?:és|ants|ents|aires|oires|aux)(?![\p{L}-]))/gu;
+  // Devant un mot qui commence par le son [o] ou [ɔ] (au, aux, eau, haut, hors, homme, or…), « os » garde son [ɔs] :
+  // « les os au pied » se dit « lé zoss o pié » (choix du propriétaire, 24/12), « lé zo o pié » fondrait les deux [o].
+  const O_SUIT = /^\s*[»"”]?\s+(?:h?(?:au|eau|[oôòó](?![iuyeœ]|[nm](?![nmaeiouyéèêëîïôh]))))/iu;
+  const osPluriel = (m, a, g, i, s) => O_SUIT.test(s.slice(i + m.length)) ? m :
+    a + " " + (g || "") + (/[sx]$/i.test(a) ? "zeau" : /(?<!\p{L})[Cc]ent$/u.test(a) ? "teau" : "eau");
+  const osQte = (m, a, i, s) => O_SUIT.test(s.slice(i + m.length)) ? m : a + "eau";
   window.prononcer = t => t
     .replace(/’/g, "'").replace(/(\p{L})‘(?=\p{L})/gu, "$1'")   // « n‘y », « d‘un » : apostrophe ouvrante au lieu de l'apostrophe
     // Élision devant un guillemet (« le nom stupide d'« autrement » », « À la fin d'« Entretemps… » ») : la lettre élidée,
@@ -125,6 +154,19 @@
     .replace(/(?<=(?:[Cc]en|[Qq]uaran|[Tt]ren|[Cc]inquan|[Ss]oixan|[Pp]énul|[Hh]ui))(?=tièmes?(?!\p{L}))/gu, "t")
     // « dix-neuvième » lu « di-neuvième » : le z de « dix-neuf » tombait ; il est écrit.
     .replace(/([Dd])ix-(?=neuvièmes?(?!\p{L}))/gu, "$1iz-")
+    // « os » au pluriel se dit [o] : « j'ai les os trop lourds », « lé zo tro lourds » (choix du propriétaire, 24/12) ;
+    // l'outil disait toujours [ɔs]. Écrit « eau », sans s (pas de liaison après : « des os à ronger »), avec la consonne
+    // de liaison collée devant quand le mot d'avant finit par s ou x (« les zeau », « vieux zeau », « jolis zeau ») ou
+    // est « cent » (« cent teau ») : l'outil ne la faisait pas toujours, et collée à « eau » elle s'entend « lé zo ».
+    // Après un déterminant pluriel ou un nombre (avec au plus deux adjectifs de ADJ_OS entre eux), après « de » + un de
+    // ces adjectifs (« faire de vieux os », « d'autres os »), après une quantité (« tas d'os », « pleine d'os »), devant un
+    // adjectif au pluriel (reOsAdj), et dans « os divinatoires ». Ne bougent pas ([ɔs]) : « un os », « l'os », « cet os »,
+    // « le gros os », « de tout os », « en os », « en chair et en os », « poudre d'os », « bouts d'os », « sans os », et
+    // tout « os » devant le son [o] (O_SUIT : « les os au pied »).
+    .replace(reOs, osPluriel)
+    .replace(reOsQte, osQte)
+    .replace(reOsAdj, "$1eau")
+    .replace(/(?<!\p{L})[Oo]s(?= divinatoires(?![\p{L}-]))/gu, "eau")
     // « une vis », « serre la vis » : l'objet se dit [vis] ; l'outil disait « vi » (verbes voir, vivre). « je la vis » ne bouge pas.
     .replace(/(?<!\p{L})([Uu]ne|[Ss]err\p{L}+ la) vis(?![\p{L}-])/gu, "$1 visse")
     .replace(re, (m, a, w) => a + MOTS[w])

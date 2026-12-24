@@ -454,7 +454,8 @@ S.append(PageBreak())
 S.append(P("XII. Le Maître Corbac, ancien Trépasseur", PART))
 S.append(P("Le Maître Corbac apparaît dans deux arcs éloignés du lore : la quête du Dofus Pourpre et l'Éliocalypse. Le fil qui les relie est son passé de Trépasseur."))
 S.append(P("Le passeur devenu bibliothécaire", H2))
-S.append(P(FAN + " " + "Selon les wikis de fans, le Maître Corbac était autrefois un Trépasseur, chargé de guider les âmes vers Externam. Il a abandonné cette mission pour se consacrer à sa bibliothèque, au nord de Cania, et a changé la plupart des membres de sa confrérie en corbacs, officiellement pour les protéger d'une folie grandissante. Il tirerait son pouvoir d'un Crâne de Cristal mystique créé par Thanatena : tant que le crâne reste intact, il est immortel."))
+S.append(P("Maisial le dit dans le jeu : le Maître Corbac est un ancien Trépasseur, de ceux qui guident les âmes vers Externam."))
+S.append(P(FAN + " " + "Selon les wikis de fans, il a abandonné cette mission pour se consacrer à sa bibliothèque, au nord de Cania, et a changé la plupart des membres de sa confrérie en corbacs, officiellement pour les protéger d'une folie grandissante. Il tirerait son pouvoir d'un Crâne de Cristal mystique créé par Thanatena : tant que le crâne reste intact, il est immortel."))
 S.append(P("C'est à cette époque qu'il a écrit l'Opuscule du Crépuscule. Il ne s'en souvient plus."))
 S.append(P("Le Dofus Pourpre", H2))
 S.append(P("Le héros le croise d'abord en adversaire. À Astrub, le bibliothécaire Oz Dralett lui apprend que le Livre des Taures se trouve chez le Maître Corbac, et des roublards espions attaquent aussitôt. Mériana demande alors au héros de vaincre le Maître et de rapporter le livre et un os (quête « Le livre des Taures »)."))
@@ -997,9 +998,9 @@ S.append(tbl([
     ["Sauveur", "Il arrache le héros aux Nordes et lui propose de s'affranchir du destin.", "XIV"],
     ["Protecteur", "Protecteur d'Astrub, seul dragon qui ne soit pas l'ennemi des Nimbos ; il s'inquiète des grands arbres.", "I, XVI"],
 ], [3.2*cm, 11.2*cm, 2.6*cm]))
-S.append(P(f"{FAN} Selon le wiki de fans, Thanatena aurait très mal pris l'excès de zèle de son fils lors de l'extermination de "
-           "Valonia. La relation entre la Mort et son fils serait donc houleuse, ce qui éclaire le paradoxe : même la Mort trouve "
-           "qu'il est allé trop loin.", NOTE))
+S.append(P("Karon s'en souvient très bien : quand Rathrosk a anéanti le peuple de Valonia, la Grande Faucheuse a vu d'un très "
+           "mauvais œil l'excès de zèle de son fils, qui arrachait tant d'âmes au cycle des réincarnations. La relation entre la Mort "
+           "et son fils est donc houleuse, ce qui éclaire le paradoxe : même la Mort trouve qu'il est allé trop loin."))
 S.append(pov("Rathrosk", "Il propose au héros de mourir pour s'affranchir du destin, mais lui laisse une chance s'il prouve qu'il "
              "peut tenir tête aux trois Nordes. Pour lui, la liberté vaut plus que la vie : c'est le choix qu'il a fait lui-même en "
              "quittant le service des dieux."))

@@ -50,21 +50,41 @@
     catch (e) { return false; }
   }
 
+  // Un seul téléchargement du modèle à la fois, entre tous les onglets du site (même verrou que la page des voix) :
+  // un onglet qui arrive pendant le téléchargement d'un autre attend sa fin, puis trouve le modèle dans le stockage.
+  function unSeul(f, signal) {
+    if (!navigator.locks) return f();
+    return navigator.locks.request("voix-du-site", signal ? { signal } : {}, f);
+  }
+
+  // Découpage en sons : sa grosse donnée (18 Mo) est demandée ici, par fetch, pour qu'une coupure donne une erreur
+  // (le chargeur d'origine restait bloqué sans rien dire, et la lecture avec lui).
+  async function phonemiseur(signal) {
+    const r = await fetch(PHON + ".data", { signal });
+    if (!r.ok) throw new Error("téléchargement refusé (HTTP " + r.status + ")");
+    const donnees = await r.arrayBuffer();
+    const m = await createPiperPhonemize({ print: d => { m.out = d; }, printErr: () => {}, getPreloadedPackage: () => donnees,
+      locateFile: u => u.endsWith(".wasm") ? PHON + ".wasm" : u.endsWith(".data") ? PHON + ".data" : u });
+    return m;
+  }
+
   // Prépare le moteur ; télécharge le modèle s'il manque (onProgress(reçu, total) ; signal pour annuler).
+  // Prêt veut dire prêt : le découpage en sons est chargé aussi (avant : à la première phrase, sans erreur possible).
   function prepare(onProgress, signal) {
     if (!loading) loading = (async () => {
       await script(ORT + "ort.wasm.min.js"); await script(PHON + ".js"); if (!window.prononcer) await script(DICO);
       ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = 1;
       ort.env.wasm.proxy = true;   // calcul dans un fil à part : la page ne se fige plus pendant chaque phrase
       config = JSON.parse(new TextDecoder().decode(await bytes(BASE + ".onnx.json", null, signal)));
-      session = await ort.InferenceSession.create(await bytes(BASE + ".onnx", onProgress, signal), { executionProviders: ["wasm"] });
+      const modele = await unSeul(() => bytes(BASE + ".onnx", onProgress, signal), signal);
+      session = await ort.InferenceSession.create(modele, { executionProviders: ["wasm"] });
+      if (!phon) phon = await phonemiseur(signal);
     })();
     return loading.catch(e => { loading = null; throw e; });
   }
 
   async function ids(text) {
-    if (!phon) phon = await createPiperPhonemize({ print: d => { phon.out = d; }, printErr: () => {},
-      locateFile: u => u.endsWith(".wasm") ? PHON + ".wasm" : u.endsWith(".data") ? PHON + ".data" : u });
+    if (!phon) phon = await phonemiseur();
     phon.out = null;
     phon.callMain(["-l", config.espeak.voice, "--input", JSON.stringify([{ text: (window.prononcer || (x => x))(text) }]), "--espeak_data", "/espeak-ng-data"]);
     if (!phon.out) throw new Error("découpage en sons impossible");

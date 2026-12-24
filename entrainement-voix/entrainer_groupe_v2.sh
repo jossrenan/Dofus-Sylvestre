@@ -8,9 +8,10 @@
 # génération saute les lignes déjà gardées ou rejetées, l'entraînement reprend de son dernier last.ckpt.
 set -e
 NOM=${NOM:-groupe-v2}; EPOCHS=${EPOCHS:-50}
-# Ordre = numéros du modèle : Charles (1) -> fr-07, Estelle (11) -> fr-08 ; ne jamais changer l'ordre. Pour une autre
-# voix à ces places (mesure du 24/12 : fr-19 et fr-06 disent mieux les sons faibles), la mettre au même rang.
-VOIX=${VOIX:-"javert fr-07 fr-35 fr-11 fr-10 fr-29 fr-23 fr-26 fr-32 fr-20 fr-21 fr-08"}
+# Ordre = numéros du modèle : Charles (1) -> fr-07, Estelle (11) -> fr-06, puis deux des 4 places libres : fr-19 (12) et
+# fr-04 (13) ; ne jamais changer l'ordre. 14 voix sur 16 (7 hommes, 7 femmes), 2 places libres. Décidé le 24/12 :
+# fr-08, la plus faible sur les sons visés (51/63), est écartée.
+VOIX=${VOIX:-"javert fr-07 fr-35 fr-11 fr-10 fr-29 fr-23 fr-26 fr-32 fr-20 fr-21 fr-06 fr-19 fr-04"}
 P=${P:-3}                 # processus par voix (~1,9 Go de mémoire chacun ; 4 ne va pas plus vite, mesuré le 24/12)
 THREADS=${THREADS:-4}     # fils de calcul de Whisper par processus
 CIBLE_MIN=${CIBLE_MIN:-90}
@@ -50,9 +51,9 @@ done
 # 2. Réunion : donnees/groupe-v2/metadata.csv, chemins relatifs à donnees/ (v2/<voix>/wav/…).
 # Noms des places dans le modèle (speaker_id_map) : la page cherche la voix par son nom (« groupe-charles » ->
 # speaker_id_map.charles) et prend la voix 0 sans erreur si le nom manque. Par défaut, les voix des places 1 et 11
-# (fr-07 et fr-08, ou celles mises à leur place dans VOIX) gardent les noms charles et estelle : le modèle v2 se met
+# (fr-07 et fr-06, ou celles mises à leur place dans VOIX) gardent les noms charles et estelle : le modèle v2 se met
 # à la place de v1 sans changer la page (sa fiche, elle, est à revoir : licence CML-TTS, clarté, âge).
-# NOMS=" " : vrais noms (fr-07, fr-08), à faire avec le changement de la page.
+# NOMS=" " : vrais noms (fr-07, fr-06), à faire avec le changement de la page.
 set -- $VOIX
 SOURCE=v2 NOMS="${NOMS:-$2=charles ${12}=estelle}" "$PY" "$ICI/assembler.py" "$NOM" $VOIX
 N=$(echo $VOIX | wc -w)

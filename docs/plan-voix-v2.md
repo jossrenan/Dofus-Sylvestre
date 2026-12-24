@@ -25,7 +25,17 @@ Reprendre l'entraînement depuis le modèle v1 (époque 61), pas repartir de zé
 Garde-fou : si, après ~30 époques sur le nouveau corpus, le banc d'écoute ne progresse pas sur les sons visés,
 repartir de siwis avec tout le nouveau corpus (même nombre de places, mêmes numéros).
 
-## Remplacer Charles et Estelle (décidé le 23/12/2026)
+## Quatre nouvelles voix (décidé le 24/12/2026)
+
+Charles (place 1) devient **fr-07**, Estelle (place 11) devient **fr-06**, et deux des quatre places libres prennent
+**fr-19** (place 12, homme âgé, 63/63 sur les sons visés) et **fr-04** (place 13, femme jeune, 57/63). fr-08 est écartée
+(51/63). Soit 14 voix sur 16 places (7 hommes, 7 femmes), 2 places encore libres ; le fichier du modèle ne grossit pas.
+Coût : génération d'environ 84 h (14 voix × 6 h) au lieu de 72 h, et une époque d'environ 1 h 45 au lieu de 1 h 30
+(corpus un sixième plus gros), soit 6 à 7 jours de PC au total. La page doit apprendre les deux voix des places 12 et 13
+(fiche, sexe, registre, clarté) quand le modèle v2 est publié ; certains PNJ dont la voix est tirée parmi celles du
+même sexe pourront changer de voix.
+
+## Remplacer Charles et Estelle (décidé le 23/12/2026, revu le 24/12 ci-dessus)
 
 Deux places du modèle v1 sont remplacées, en gardant leur numéro et leur sexe : la page ne change pas, seuls les
 PNJ qui avaient ces voix en changent.

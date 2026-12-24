@@ -79,7 +79,8 @@ qu'un modèle par voix : environ 77 Mo au lieu de 12 × 63 Mo à télécharger d
 ## Modèle v2 : lancer (prêt le 24/12/2026, rien n'est lancé)
 
 Plan et chiffres mesurés : `docs/plan-voix-v2.md` ; corpus : `corpus_v2.md`. Mêmes 16 places, mêmes numéros :
-Charles (place 1) devient fr-07, Estelle (place 11) devient fr-08 (ou les voix choisies à leur place, voir
+Charles (place 1) devient fr-07, Estelle (place 11) devient fr-06, et fr-19 et fr-04 prennent les places 12 et 13
+(décidé le 24/12 ; fr-08 écartée ; ou les voix choisies à leur place, voir
 « Avant de lancer »). Toutes les commandes se tapent dans Git Bash, depuis la racine du projet.
 
 Fichiers :

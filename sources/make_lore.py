@@ -105,7 +105,7 @@ _items = ["<b>Première partie — Aux origines</b>",
     "&nbsp;&nbsp;&nbsp;XIV. Six sur six : les Nordes et le Feu primordial",
     "&nbsp;&nbsp;&nbsp;XV. Pandala : les dragons d'encre et de papier",
     "<b>Troisième partie — L'Éliocalypse</b>",
-    "&nbsp;&nbsp;&nbsp;XVI. L'Éliocalypse : le cauchemar du dieu mort",
+    "&nbsp;&nbsp;&nbsp;XVI. L'Éliocalypse : le cauchemar du Dieu mort",
     "&nbsp;&nbsp;&nbsp;XVII. Les quatre Cavaliers, fiche comparée",
     "&nbsp;&nbsp;&nbsp;XVIII. Le Néant et les Fléaux",
     "&nbsp;&nbsp;&nbsp;XIX. La pierre tourmentée, Entropix et les Ravageurs",
@@ -402,7 +402,7 @@ S.append(P("Dans la quête, Mériana confie au héros l'épée Crocobur, scellé
 S.append(P("La Source : le Lac originel et les Bellaphones", H2))
 S.append(P("Au sud-est du Monde des Douze s'étend la Source, un lac sacré nommé le Lac originel. Les quêtes de la mise à jour 3.8 en font le berceau des Dragons primordiaux. Six barrages magiques et le Temple Bellaphone le protègent, et une fresque du lac représente les six Dofus primordiaux."))
 S.append(P("Ses gardiennes sont les Bellaphones, chacune liée à l'une des six couleurs primordiales : Turquoise, Pourpre, Émeraude, Ocre, Ébène et Ivoire. La première, Tiama, a reçu d'Aguabrial, le dragon des eaux, la garde du lac ; une fresque montre une Bellaphone sortant de l'eau pour tendre un objet bleu au dragon. Tiama a créé Zuhul, le gardien de la Source. Mais ses cinq sœurs, Guira, Elil, Ninma, Eresh et Utu, ont corrompu Zuhul et vaincu Tiama : les eaux se sont taries, et Zuhul a été scellé au fond du lac."))
-S.append(P("Le héros y entre par un portail du village d'Amakna, guidé par Joris, lié à la confrérie des Maîtres des Zaap, qui doute que les sœurs se soient retournées sans une influence extérieure. Tiama, endormie dans le lac, leur parle par l'esprit. Avec Joris, le héros purifie Zuhul au Temple Bellaphone ; l'histoire se conclut auprès des dragons, avec la création du Dofus de la Source (quête « Le nouveau gardien »)."))
+S.append(P("Le héros y entre par un portail du village d'Amakna, guidé par Joris, de la confrérie des Maîtres des Zaap. Joris doute que les sœurs se soient retournées sans une influence extérieure. Tiama, endormie dans le lac, leur parle par l'esprit. Avec Joris, le héros purifie Zuhul au Temple Bellaphone ; l'histoire se conclut auprès des dragons, avec la création du Dofus de la Source (quête « Le nouveau gardien »)."))
 S.append(PageBreak())
 
 # ---------------- IX (ancien XXVI) Hell Mina ----------------
@@ -510,7 +510,7 @@ S.append(P("Pour approcher le Grandapan, le héros doit d'abord gagner la confia
            "et le Domakuro, Dofus d'encre, finit par lui revenir."))
 S.append(P("Grobe et le Dorigami", H2))
 S.append(P("Le Dorigami, Dofus de papier, était confié à la famille Lenald. Son gardien, Ronald le Sage Lenald, l'avait caché sur "
-           "l'île de Grobe, mais une marque laissée par Dark Vlad l'empêche d'y retourner ; les anciens gardiens Lenald sont morts "
+           "l'île de Grobe, mais une marque laissée par le Dark Vlad l'empêche d'y retourner. Les anciens gardiens Lenald sont morts "
            "sous ses attaques et errent, maudits, sur l'île. Le Shogun Tofugawa, revenu en fantôme avec son Armée de Brume, a "
            "confié le Dofus au Yokai Péki Garou, devenu incontrôlable avec le réveil de Pandala."))
 S.append(P("Grobe est hantée d'histoires tragiques : celle de Koumiho, la Kitsoune à neuf queues, libérée par un samouraï amoureux "
@@ -534,7 +534,7 @@ S.append(P("Troisième partie", SUB))
 S.append(P("L'Éliocalypse", TITLE))
 S.append(PageBreak())
 # ---------------- XVI (ancien VI) ----------------
-S.append(P("XVI. L'Éliocalypse : le cauchemar du dieu mort", PART))
+S.append(P("XVI. L'Éliocalypse : le cauchemar du Dieu mort", PART))
 S.append(P("Les anomalies et la dissonance", H2))
 S.append(P("Tout commence par des anomalies temporelles. L'Envoyée de Xélor enrôle le héros dans l'enquête, qui mène au Xélorium, "
            "à la Fraktale et à Draconiros. Ces anomalies annoncent une catastrophe venue du futur : l'Éliocalypse."))
@@ -575,8 +575,7 @@ S.append(pov("Guerre", "Elle n'écrase pas les Lyéros parce qu'elle apprécie l
              "qu'elle s'amuse, elle se tient tranquille."))
 S.append(P("Misère et la sacoche d'Allisterine", H2))
 S.append(P("Dans le désert de Misère, les ressources sont rares et des collecteurs d'impôts gardent l'oasis. Le héros aide Mazaithe "
-           "à en sortir et à libérer sa sœur Cozaithe. Misère se dit volée par une étrangère : Allisterine lui a dérobé un sac "
-           "lumineux qui absorbait sa vie : une relique, dont la nature est révélée au chapitre XXV. Allisterine a disparu, et seule sa sacoche reste. "
+           "à en sortir et à libérer sa sœur Cozaithe. Misère se dit volée par une étrangère : Allisterine lui a dérobé un sac lumineux qui absorbait sa vie. C'est une relique, dont la nature est révélée au chapitre XXV. Allisterine a disparu, et seule sa sacoche reste. "
            "C'est elle que le héros retrouvera plus tard, perdue dans l'océan de poussière."))
 S.append(P("Servitude, Draconiros et la boîte à douze faces", H2))
 S.append(P("Dans la Galère de Servitude, le héros trouve un « artefact enchaîné » : Draconiros lui-même. Épuisé d'avoir réparé le "
@@ -603,7 +602,7 @@ S.append(P("Le Pandamonium, Helzbeth et le Dofus cauchemardesque", H2))
 S.append(P("Draconiros envoie le héros vérifier les prophéties d'Eliotrope : elles révèlent que Djaul et la Mère des sept mers "
            "sont liés aux Ravageurs et à l'Éliocalypse. Kabahal guide le héros jusqu'à Helzbeth, qui l'éprouve dans le combat des "
            "Peurs, révèle que le cauchemar est lié aux Cavaliers et veut se réincarner en le possédant. Kabahal, de son côté, "
-           "a créé un Dofus né du cauchemar des Ravageurs."))
+           "a créé un Dofus né du Cauchemar des Ravageurs."))
 S.append(P("Dans « Un héritage tourmenté », il faut opposer l'Harmonie à la Dissonance pour maîtriser ce Dofus. Rimanda, le "
            "démonologue Kro'Li et le grimoire de Rewona fournissent le sortilège ; Entropix combat aux côtés du héros contre les "
            "quatre Cavaliers. Maïmane, protecteur d'Octolliard, apporte le Totem de l'équilibre : des siècles plus tôt, il aurait "
@@ -666,7 +665,7 @@ S.append(PageBreak())
 S.append(P("XIX. La pierre tourmentée, Entropix et les Ravageurs", PART))
 S.append(P("Le Cauchemar des Ravageurs", H2))
 S.append(P(f"{FAN} Selon les wikis de fans, le Cauchemar est une dimension sans couleur du plan astral, une représentation chaotique "
-           "de Bonta et de Brâkmar. Né des peurs inconscientes du dieu mort après la rupture de l'harmonie des Dofus, il s'ancre "
+           "de Bonta et de Brâkmar. Né des peurs inconscientes du Dieu mort après la rupture de l'harmonie des Dofus, il s'ancre "
            "invisiblement dans les âmes des Bontariens et des Brâkmariens : sans le savoir, chaque génération l'attise. Il aurait "
            "influencé Julith et conduit le roi Léorictus à la folie. Helzbeth s'en empare et y lâche ses Ravageurs."))
 S.append(P("L'Aurore pourpre", H2))
@@ -854,14 +853,13 @@ S.extend(B([
     "cauchemars, et le Dofus qu'il reçoit à la fin de l'Éliocalypse, « né de son propre cauchemar », prend un sens littéral.",
     "<b>Misère.</b> Le sac lumineux qui absorbait sa vie contenait une relique du Dieu mort : un fragment du héros.",
     f"<b>Helzbeth.</b> {FAN} Selon le wiki de fans, bloquée en Externam, elle veut se réincarner en prenant possession de la "
-    "réincarnation du dieu mort. Le jeu montre qu'elle veut se réincarner en possédant le héros : les deux affirmations "
+    "réincarnation du Dieu mort. Le jeu montre qu'elle veut se réincarner en possédant le héros : les deux affirmations "
     "désignent la même personne.",
-    f"<b>Médoroziam.</b> {FAN} Un os de dieu mort, « mort avant le début des temps », aurait été trouvé par Médoroziam et enterré "
-    "sur le Monde des Douze avant que Rushu ne tue Médoroziam. Le dieu Ouginak aurait ensuite brisé l'os entre ses crocs. Aucune source ne "
+    f"<b>Médoroziam.</b> {FAN} Médoroziam aurait trouvé un os de dieu mort, « mort avant le début des temps », et l'aurait enterré sur le Monde des Douze avant d'être tué par Rushu. Le dieu Ouginak aurait ensuite brisé l'os entre ses crocs. Aucune source ne "
     "dit s'il s'agit du même dieu.",
 ]))
 S.append(P("Note sur Senga Egrab : les sources récentes désignent ainsi une prophétesse dont le songe a laissé échapper "
-           "Entropix, et non le dieu mort.", NOTE))
+           "Entropix, et non le Dieu mort.", NOTE))
 S.append(pov("Allisterine", "Elle a volé une relique à Misère, s'est perdue entre les époques, et n'a tenu que pour rendre au "
              "héros ce qu'il avait oublié. Pour elle, le porteur des Dofus n'a jamais été un simple mortel."))
 S.append(PageBreak())
@@ -1078,7 +1076,7 @@ S.append(P("Les Nordes tissent la tapisserie du destin : Lachandi tient le Fusea
            "monde viendra, mais pas encore."))
 S.append(P("L'Harmonie et la Dissonance", H2))
 S.append(P("Les six Dofus diffusent l'Harmonie depuis leur naissance. Quand Djaul brise cette harmonie, la dissonance donne "
-           "naissance au cauchemar du dieu mort, aux Ravageurs et aux Cavaliers. Il faut à nouveau opposer l'Harmonie à la "
+           "naissance au cauchemar du Dieu mort, aux Ravageurs et aux Cavaliers. Il faut à nouveau opposer l'Harmonie à la "
            "Dissonance pour maîtriser le Dofus cauchemardesque. Le Totem de l'équilibre de Maïmane et l'équilibre du Wukin et du "
            "Wukang reprennent la même idée."))
 S.append(P("La Corruption", H2))
@@ -1160,7 +1158,7 @@ def frise():
                           ("La Main Grise", "Rathrosk bourreau des Dieux ; la Reine cornue scellée dans l'ambre", "XXVI, XXX"),
                           ("Les six Dofus", "Ponte des Dofus primordiaux ; règne de l'Harmonie", "I, VIII")]),
         ("Âge des Dofus", [("An 0", "Création du temps ; Rushu impose le mois de Djaul", "I, V"),
-                           ("An 10", "Djaul trompe Aguabrial ; la dissonance fait naître le cauchemar du dieu mort", "I, XVI"),
+                           ("An 10", "Djaul trompe Aguabrial ; la dissonance fait naître le cauchemar du Dieu mort", "I, XVI"),
                            ("An 24–26", "Invasion des Shushus ; Aurore pourpre ; Goultard devient le Dark Vlad", "X, XIX"),
                            ("An 132", "Hyrkul tue Dardondakal", "VIII"),
                            ("Valonia", "Arthodan et Heimër ; Rathrosk maudit l'île", "XXVIII"),
@@ -1230,9 +1228,9 @@ S.append(tbl([
     ["Kontinuum", "L'ordre du temps protégé par les Veilleurs de Xélor."],
     ["Éther", "Dimension lointaine où les énergies s'équilibrent ; prison du Vide."],
     ["Éliocalypse", "La catastrophe venue du futur, portée par les quatre Cavaliers."],
-    ["Cauchemar des Ravageurs", "Dimension née du cauchemar du dieu mort (voir chapitre XXV)."],
+    ["Cauchemar des Ravageurs", "Dimension née du cauchemar du Dieu mort (voir chapitre XXV)."],
     ["Pierre tourmentée", "Artefact confié par Helzbeth aux Cavaliers."],
-    ["Dofus cauchemardesque", "Dofus créé par Kabahal à partir du cauchemar des Ravageurs."],
+    ["Dofus cauchemardesque", "Dofus créé par Kabahal à partir du Cauchemar des Ravageurs."],
     ["Wukin / Wukang", "Dimensions de l'encre et du papier liées au dragon de Pandala."],
     ["Externam", "Le monde des morts, où les âmes doivent se rendre."],
     ["Lance Originelle (Heimër)", "Lance du roi Arthodan, qui brisa Valonia ; source du pouvoir des Forgelances."],
@@ -1358,7 +1356,7 @@ S.append(tbl([
     ["Grougalorasalar", "Fils direct d'Ouronigride (anciens récits)", "L'un des six dragons primordiaux (wikis récents)", "III"],
     ["Allisterine", "Fille d'Allisteria", "Petite-fille d'Allisteria", "XXIV"],
     ["Début de l'Ère de Waven", "Vers l'an 1000", "En l'an 1010", "XXXIX"],
-    ["Senga Egrab", "Nom du dieu mort (anciennes chronologies)", "Prophétesse dont le songe libère Entropix (sources récentes)", "XIX, XXV"],
+    ["Senga Egrab", "Nom du Dieu mort (anciennes chronologies)", "Prophétesse dont le songe libère Entropix (sources récentes)", "XIX, XXV"],
     ["Épouse(s) de Goultard", "Une seule (court métrage)", "Trois sorcières (manga, tome 6)", "XI"],
 ], [3.6*cm, 5*cm, 6.2*cm, 2.2*cm]))
 S.append(P("Sources, par partie", H2))

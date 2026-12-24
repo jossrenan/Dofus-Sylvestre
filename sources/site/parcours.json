@@ -1247,60 +1247,60 @@
   ]
  },
  "49": {
-  "intro": "La Source et les Bellaphones : neuf quêtes, du portail d'Amakna jusqu'au Dofus de la Source. Les six Dofus ne sont pas exigés ; les étapes sont conseillées au niveau 200.",
+  "intro": "La Source et les Bellaphones : neuf quêtes, du portail d'Amakna jusqu'au Dofus de la Source. Les six Dofus ne sont pas exigés, et tu peux les commencer dès le niveau 40.",
   "quetes": [
    {
     "nom": "Open Source",
-    "niv": "200",
+    "niv": "40",
     "texte": "Joris t'a attendu de l'autre côté du portail d'Amakna. Tu as suivi les fresques jusqu'à l'entrée d'un temple scellé, trouvé de quoi l'ouvrir et franchi le seuil. Après avoir convaincu le gardien, tu as rencontré une Bellaphone endormie.",
     "groupe": "La Source",
     "id": 2551
    },
    {
     "nom": "La Bellaphone endormie",
-    "niv": "200",
+    "niv": "40",
     "texte": "Tiama, endormie dans le lac, t'a plongé dans ses souvenirs : tu as bravé les flammes de Guira, libéré Elil, percé le secret de Ninma, éclairé les ombres d'Eresh et fouillé la chambre d'Utu. Tu as ensuite assisté à l'affrontement entre Tiama et ses sœurs, puis fait le point avec Joris.",
     "id": 2552
    },
    {
     "nom": "La fureur de la protectrice",
-    "niv": "200",
+    "niv": "40",
     "texte": "Tiama t'a ouvert les Écailles Pourpres, le domaine de Guira. Tu as nourri le chaudron de chair de charbosaure, vaincu la Colère de la Protectrice et pris le cœur du golem pourpre. Tu as détruit le premier barrage, parlé à l'esprit de Guira et commencé à purifier Zuhul avec Joris.",
     "id": 2568
    },
    {
     "nom": "Un vent de liberté",
-    "niv": "200",
+    "niv": "40",
     "texte": "Au Mont Émeraude, tu as rassemblé six pensées d'Elil pour découvrir sa Cachette. Tu y as vaincu la Mélancolie de la Vagabonde, puis détruit le deuxième barrage avec le cœur du golem. L'esprit d'Elil t'a répondu, et la purification a continué.",
     "id": 2569
    },
    {
     "nom": "En quête de ses racines",
-    "niv": "200",
+    "niv": "40",
     "texte": "Tu es entré dans les Archives du Jardin Ocre, le domaine de Ninma, et tu as vaincu le Fardeau de l'Historienne. Une grande pierre noire t'a mené à Ninartu, le héraut des dragons, que tu as confronté à Tiama après la chute du troisième barrage.",
     "id": 2570
    },
    {
     "nom": "Les fleurs du mal",
-    "niv": "200",
+    "niv": "40",
     "texte": "Dans la Nécropole Ébène, un fantôme t'a guidé, et tu as rendu hommage à six illustres Bellaphones. Tu as ouvert le Puits des Âmes, vaincu l'Amertume de la Psychopompe et détruit le quatrième barrage. Après l'esprit d'Eresh, tu as parlé avec Joris au sommet du temple.",
     "id": 2571
    },
    {
     "nom": "La justice est aveugle",
-    "niv": "200",
+    "niv": "40",
     "texte": "À la Tour d'Ivoire, tu as réuni les mélodies des fantômes pour entrer dans l'Ordalie et vaincre le Déni de la Juge. Le dernier barrage tombé, tu as affronté Zuhul, qui n'était pas le gardien qu'on t'avait décrit. Tu as écouté les esprits des sœurs près de leurs statues, puis rejoint les dragons avec Joris.",
     "id": 2572
    },
    {
     "nom": "La mémoire de l'eau",
-    "niv": "200",
+    "niv": "40",
     "texte": "Tu as fondu l'énergie des cinq sœurs dans le cœur du golem turquoise pour plonger dans les Profondeurs. Tu as traversé les paliers du temple, survécu aux thalasshydres et vaincu Tiama dans les Échos Hiératiques.",
     "id": 2573
    },
    {
     "nom": "Le nouveau gardien",
-    "niv": "200",
+    "niv": "40",
     "texte": "Aguabrial et les autres dragons t'ont désigné gardien de la Source. Tu as créé, puis récupéré, le Dofus de la Source.",
     "id": 2574
    }

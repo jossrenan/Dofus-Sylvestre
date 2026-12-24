@@ -29,15 +29,23 @@ def link_roman_list(t):
     t = re.sub(r"\(((?:[IVXL]+, )*[IVXL]+)\)", lambda m: "("+re.sub(r"\b([IVXL]+)\b", lambda k: f'<a class="cref" href="#ch-{r2i(k.group(1))}">{k.group(1)}</a>', m.group(1))+")", t)
     return t
 
-def svg(d):
+# Pictogrammes du glossaire des lieux : reportlab écrit « ... » en titre et en description. Le pictogramme est le seul
+# endroit où le type de lieu est donné : il devient le titre (lu par les lecteurs d'écran), la description vide disparaît.
+TYPE_LIEU = {"forêt": "Forêt", "cité": "Cité", "île": "Île", "montagne": "Montagne", "désert": "Désert", "dimension": "Autre dimension"}
+LIEU_TYPE = {n: TYPE_LIEU[k] for k, n, t, c in ns["LIEUX"]}
+
+def titrer(s, titre):
+    return s.replace("<svg ", '<svg role="img" ', 1).replace("<title>...</title>\n\t<desc>...</desc>\n\t", f"<title>{titre}</title>\n\t", 1)
+
+def svg(d, titre=None):
     s = renderSVG.drawToString(d)
     s = s[s.index("<svg"):]
     s = re.sub(r'width="[\d.]+" height="[\d.]+"', f'viewBox="0 0 {d.width} {d.height}" preserveAspectRatio="xMidYMid meet"', s, count=1)
-    return s
+    return titrer(s, titre) if titre else s
 
-def cell(c):
+def cell(c, titre=None):
     if isinstance(c, Paragraph): return link_roman_list(mk(c.text))
-    if isinstance(c, Drawing): return '<span class="ico">'+svg(c)+'</span>'
+    if isinstance(c, Drawing): return '<span class="ico">'+svg(c, titre)+'</span>'
     if isinstance(c, str): return html.escape(c)
     return ""
 
@@ -50,7 +58,8 @@ def table(t):
         return None
     h = '<div class="tw"><table class="stack"><thead><tr>' + "".join(f"<th>{cell(c)}</th>" for c in rows[0]) + "</tr></thead><tbody>"
     for r in rows[1:]:
-        h += "<tr>" + "".join(f"<td>{cell(c)}</td>" for c in r) + "</tr>"
+        titre = LIEU_TYPE.get(r[1].text) if len(r) > 1 and isinstance(r[1], Paragraph) else None   # ligne du glossaire des lieux
+        h += "<tr>" + "".join(f"<td>{cell(c, titre)}</td>" for c in r) + "</tr>"
     return h + "</tbody></table></div>"
 
 parts=[]; cur=None; ch=None; buf=[]; cover_done=False; pending_label=None; inlist=False

@@ -109,13 +109,20 @@ h1[tabindex="-1"]:focus{outline:none}
 .carte-plus{margin:14px 0 0;font-size:15.5px;color:var(--mute)}.carte-plus a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .pied-nav{display:flex;flex-wrap:wrap;gap:0 6px;margin:0 0 10px}.pied-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 0}
 html{scroll-padding-bottom:64px}
+/* En remontant au clavier (Maj+Tab), l'élément focalisé s'arrête sous l'en-tête collant (--toph) au lieu de passer dessous.
+   Pas de scroll-padding-top : il s'ajouterait aux marges des intertitres, du panneau et des quêtes */
+.view :is(a,button,summary,select,input,[tabindex="0"]){scroll-margin-top:var(--toph,68px)}
+/* Lecteur ouvert : l'élément qui reçoit le focus s'arrête au-dessus de la barre (--lth : sa hauteur, mesurée en direct) */
+html:has(#lecteur:not([hidden])){scroll-padding-bottom:calc(var(--lth,106px) + 64px)}
+@media(max-width:700px){html:has(#lecteur:not([hidden])){scroll-padding-bottom:calc(var(--lth,124px) + 20px)}}
 .lt-bar{height:4px;border-radius:4px;background:#ffffff1a;overflow:hidden;margin-bottom:8px}.lt-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
 .lt-msg{margin:0 0 6px;font-size:14px;color:var(--mute)}.lt-msg:empty{display:none}.lt-msg a{color:var(--gold2)}.lt-qsuiv{background:none;border:0;padding:4px 0;color:var(--gold2);font:inherit;text-decoration:underline;cursor:pointer}
 .lt-ctl,.lt-dl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .lecteur button,.lecteur select,.lt-invite button{min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid #d9b45a70;background:#1b2330;color:var(--ink);font:500 14px var(--sans);cursor:pointer}
 .lecteur .lt-pp,.lt-invite .lt-get{background:var(--gold);color:#1b1206;border-color:var(--gold);font-weight:600}
+.lt-invite button:disabled,.lt-invite button[aria-disabled=true]{opacity:.5;cursor:default}
 /* Invitation à télécharger les voix : dans le texte, sous le bouton qui l'a demandée (rien n'est recouvert) */
-.lt-invite{display:block;max-width:560px;margin:14px auto 8px;padding:12px 14px;border-radius:14px;border:1px solid #d9b45a8c;background:#121821;text-align:left;font:400 15px/1.5 var(--sans);font-variant:normal;text-transform:none;letter-spacing:0;color:var(--ink);scroll-margin:96px 0 72px}
+.lt-invite{display:block;max-width:560px;margin:14px auto 8px;padding:12px 14px;border-radius:14px;border:1px solid #d9b45a8c;background:#121821;text-align:left;font:400 15px/1.5 var(--sans);font-variant:normal;text-transform:none;letter-spacing:0;color:var(--ink);scroll-margin:calc(var(--toph,68px) + 28px) 0 72px}
 .lt-invite[hidden]{display:none}.lt-invite .lt-msg{font-size:15px;color:var(--ink)}.lt-invite [hidden]{display:none}
 .lt-pos{color:var(--mute);font-size:13px;margin-left:auto}.lecteur label{color:var(--mute);font-size:14px;display:flex;align-items:center;gap:6px}
 @media(max-width:700px){.lecteur{bottom:8px}.lt-pos{margin-left:0}}
@@ -191,7 +198,7 @@ details.fold>summary:focus-visible .more{outline:2px solid var(--gold);outline-o
 .list a em{font:700 16px var(--serif);font-style:normal;color:var(--gold);width:2.2em;flex:none}
 .shield{flex:none;width:14px;height:16px;background:linear-gradient(180deg,#f6d27a,#c98f2c);clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
 .srch{display:block}.srch span{display:block;color:var(--mute);font-size:15px;margin-bottom:6px}
-.srch input{width:100%;min-height:50px;font:17px var(--sans);padding:8px 16px;border-radius:12px;border:1px solid #3a4558;background:#0f141b;color:var(--ink)}
+.srch input{width:100%;min-height:50px;font:17px var(--sans);padding:8px 16px;border-radius:12px;border:1px solid #6b7a92;background:#0f141b;color:var(--ink)}   /* bordure visible (contraste > 3:1 sur le champ et la carte) */
 .srch input::placeholder{color:#8f897d}
 .res{margin:12px 0 0;display:grid;gap:9px}
 .res a{display:block;padding:10px 14px;border:1px solid #3a4558;border-radius:12px;text-decoration:none;color:var(--ink);background:#121821}
@@ -227,7 +234,7 @@ details.fold>summary:focus-visible .more{outline:2px solid var(--gold);outline-o
 .map .z{cursor:pointer}.map .z .pill{transition:fill .2s}
 .map .z:focus{outline:none}.map .z:focus-visible .pill{stroke:#4fd6c8;stroke-width:3;stroke-opacity:1}.map .z text{pointer-events:none}
 
-.panel{background:#121821;border:1px solid #3a4558;border-left:4px solid var(--gold);border-radius:12px;padding:16px 20px;margin-top:14px;min-height:118px;scroll-margin-top:80px;outline:none}
+.panel{background:#121821;border:1px solid #3a4558;border-left:4px solid var(--gold);border-radius:12px;padding:16px 20px;margin-top:14px;min-height:118px;scroll-margin-top:calc(var(--toph,68px) + 12px);outline:none}
 .panel h2{font-size:24px;color:var(--gold);font-variant:small-caps}.panel p{margin:.25em 0}
 .go{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .go a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:linear-gradient(180deg,#f6d27a,#d9a23c);color:#1b1206;text-decoration:none;font-weight:600;font-size:16px}
@@ -294,17 +301,17 @@ details.fold>summary:focus-visible .more{outline:2px solid var(--gold);outline-o
 
 /* Lecture d'un chapitre */
 .chap{display:grid;grid-template-columns:minmax(0,240px) minmax(0,70ch);gap:clamp(24px,4vw,56px);justify-content:center;align-items:start}
-.toc{position:sticky;top:80px;font-size:15.5px;line-height:1.4;padding:16px;max-height:calc(100vh - 156px);overflow-y:auto;scrollbar-width:thin}
+.toc{position:sticky;top:80px;font-size:15.5px;line-height:1.4;padding:16px;max-height:calc(100vh - 200px);overflow-y:auto;scrollbar-width:thin}   /* le bas reste au-dessus du bandeau de contact, même avant défilement */
 .toc b{display:block;font:700 16px var(--serif);color:var(--gold);margin-bottom:8px;font-variant:small-caps}
 .toc button{display:block;width:100%;text-align:start;background:none;border:0;border-inline-start:2px solid #3a4558;color:var(--ink);font:inherit;padding:7px 0 7px 12px;min-height:38px;cursor:pointer}
 .toc button:hover,.toc button.on{border-color:var(--gold);color:var(--gold2)}
-.toc .meta{margin-top:16px;color:var(--mute);font-size:14.5px}
+.toc .meta{margin-top:16px;color:var(--mute);font-size:14.5px}.toc .meta:first-child{margin-top:0}   /* chapitre sans intertitre : pas de bloc « Dans ce chapitre » */
 .read{font-size:18.5px;line-height:1.78}
 .read .lead{font-size:20.5px;line-height:1.65;color:#f3eee2}
 .read h2{font-size:25px;margin:2.1em 0 .6em;padding-top:.9em;border-top:1px solid #c9a24a40;color:var(--gold);font-variant:small-caps}
 .read h3{font-size:20px;color:var(--gold2)}
 .read p{margin:0 0 1.05em}
-.read h2{scroll-margin-top:84px}
+.read h2{scroll-margin-top:calc(var(--toph,68px) + 16px)}   /* --toph : hauteur réelle de l'en-tête (94 px à 1024 de large, 8 px quand il ne colle pas) */
 .read ul{padding-inline-start:1.3em;margin:0 0 1.2em}.read li{margin:.4em 0}.read li::marker{color:var(--gold)}
 .read .note{border-inline-start:2px solid #3a4558;padding-inline-start:14px}
 .read blockquote{margin:1.4em 0;padding:4px 0 4px 20px;border-inline-start:3px solid var(--gold);font-style:italic;font-size:20px;color:#e6dfcf}
@@ -334,7 +341,7 @@ figure.dg figcaption{font-size:15px;color:var(--mute);margin-top:10px;text-align
 .etapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:14px 0 18px}
 .etapes button{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;text-align:left;padding:10px 12px;min-height:56px;border-radius:12px;border:1px solid #3a4558;background:#0f141b;color:var(--ink);font:inherit;cursor:pointer}
 .etapes button small{grid-column:2;color:var(--mute);font-size:.8em}.etapes button .qn{grid-row:span 2;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--goldd);color:var(--gold);font-size:.8em}
-.etapes button[aria-selected=true]{border-color:var(--gold);background:#c9a24a1f}.etapes button[aria-selected=true] b{color:var(--gold2)}
+.etapes button[aria-pressed=true]{border-color:var(--gold);background:#c9a24a1f}.etapes button[aria-pressed=true] b{color:var(--gold2)}
 .etapes button:disabled{opacity:.5;cursor:default}
 .cintro{font-size:1.08em;line-height:1.6;margin:0 0 14px}.ctit{font-family:var(--serif);color:var(--gold);font-size:1.5em;margin:6px 0 8px;outline:none}.ctit span{display:block;font:600 .5em var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}.cq{display:grid;gap:10px}
 .cq summary{cursor:pointer;padding:14px 16px;font-family:var(--serif);color:var(--gold2);font-size:1.08em;min-height:44px}.cq details>div{padding:0 16px 14px}.cq p{margin:.4em 0;line-height:1.6}
@@ -353,7 +360,7 @@ figure.dg figcaption{font-size:15px;color:var(--mute);margin-top:10px;text-align
 .parcours li{border-left:2px solid var(--goldd);padding:0 0 4px 18px;margin:0 0 6px 12px;position:relative}
 .parcours h3{font-size:1.02em;margin:0 0 .3em;line-height:1.4}.parcours h3 small{color:var(--mute);font-weight:400;font-size:.8em;margin-left:6px}
 .parcours .qn{position:absolute;left:-13px;top:1px;width:24px;height:24px;border-radius:50%;background:var(--slate2);border:1px solid var(--goldd);color:var(--gold);font-size:.75em;display:grid;place-items:center}
-.parcours li p{margin:0 0 .8em}.parcours li.grp{border:0;margin:18px 0 10px;padding:0}.parcours li.grp h3{font-family:var(--serif);color:var(--gold);font-size:1.08em;letter-spacing:.02em}.parcours li:target{scroll-margin-top:90px}.parcours li.vu{scroll-margin-top:90px}.parcours .ps{margin:8px 18px 14px;font-size:.8em;color:var(--mute)}
+.parcours li p{margin:0 0 .8em}.parcours li.grp{border:0;margin:18px 0 10px;padding:0}.parcours li.grp h3{font-family:var(--serif);color:var(--gold);font-size:1.08em;letter-spacing:.02em}.parcours li:target{scroll-margin-top:calc(var(--toph,68px) + 22px)}.parcours li.vu{scroll-margin-top:calc(var(--toph,68px) + 22px)}.parcours .ps{margin:8px 18px 14px;font-size:.8em;color:var(--mute)}
 @media(max-width:900px){.chap{grid-template-columns:minmax(0,1fr)}.toc{display:none}.mtoc{display:block;margin:0 0 1.4em;border:1px solid #3a4558;border-radius:12px;padding:4px 14px;background:#121821}
  .mtoc summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-family:var(--serif);color:var(--gold)}.mtoc button{display:block;background:none;border:0;color:var(--ink);font:16px var(--sans);padding:8px 0;min-height:42px;text-align:start;cursor:pointer}}
 
@@ -387,32 +394,34 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
  table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #2c3647}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}
  .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}
  .pn{grid-template-columns:minmax(0,1fr)}.pn .nx{text-align:start}.banner::before,.banner::after{display:none}}
+/* Écran bas (téléphone couché, zoom à 400 %) : l'en-tête ne colle plus, il prenait jusqu'au tiers de la hauteur ; le sommaire du chapitre suit la page */
+@media(max-height:30em){.top,.toc{position:static}.toc{max-height:none}}
 </style>
 </head>
 <body>
 
 <a class="skip" href="#app">Aller au contenu</a>
 <header class="top"><div class="wrap"><a class="brand" href="#accueil" aria-label="Le lore du Dofus Sylvestre, accueil"><i class="egg" data-dofus="sylv" style="--c:#7fd14f" aria-hidden="true"></i><b>Le lore du Dofus Sylvestre</b></a>
-<nav><a href="#accueil" data-v="accueil">Accueil</a><a href="#carnet" data-v="carnet"><span class="lg">Carnet de route</span><span class="ct">Carnet</span></a><a href="#personnages" data-v="personnages"><span class="lg">Personnages</span><span class="ct">Persos</span></a><a href="#quetes" data-v="quetes">Quêtes</a><a href="#sommaire" data-v="ch">Chapitres</a><a class="vx" href="../../prototype-ocr/" data-voix><span class="lg">Voix des PNJ</span><span class="ct">Voix</span></a></nav><button class="gbtn" id="gbtn" type="button" aria-expanded="false" aria-controls="gsearch" title="Rechercher"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Rechercher</span></button></div><div id="bar"></div><div class="gsearch" id="gsearch" hidden><div class="gin"><label class="srch"><span class="sr">Rechercher dans le lore</span><input id="gq" type="search" placeholder="Quête, PNJ, lieu…" autocomplete="off"></label><div id="gres" class="res" aria-live="polite"></div></div></div></header>
+<nav><a href="#accueil" data-v="accueil">Accueil</a><a href="#carnet" data-v="carnet"><span class="lg">Carnet de route</span><span class="ct">Carnet</span></a><a href="#personnages" data-v="personnages"><span class="lg">Personnages</span><span class="ct">Persos</span></a><a href="#quetes" data-v="quetes">Quêtes</a><a href="#sommaire" data-v="ch">Chapitres</a><a class="vx" href="../../prototype-ocr/" data-voix><span class="lg">Voix des PNJ</span><span class="ct">Voix</span></a></nav><button class="gbtn" id="gbtn" type="button" aria-expanded="false" aria-controls="gsearch" title="Rechercher"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Rechercher</span></button></div><div id="bar"></div><div class="gsearch" id="gsearch" hidden><div class="gin"><label class="srch"><span class="sr">Rechercher dans le lore</span><input id="gq" type="search" placeholder="Quête, PNJ, lieu…" autocomplete="off"></label><div id="gres" class="res"></div><p class="sr" role="status"></p></div></div></header>
 
 <main id="app">
 <section id="v-accueil" class="view">
-<p id="introuvable" class="spoilbar" role="alert" hidden style="margin:14px max(5vw,16px) 0"><b>Page introuvable</b> Cette adresse ne mène à rien : te voilà de retour à l'accueil.</p>
+<p id="introuvable" class="spoilbar" role="alert" hidden style="margin:14px max(5vw,16px) 0"><b>Page introuvable</b> Cette adresse ne mène à rien : te voilà de retour à l'accueil.</p>
 <div class="hero band"><div class="wrap hero-grid">
 <div>
 <p class="kick">Le lore de Dofus · Krosmoz</p>
 <h1 class="title">Le lore du Dofus Sylvestre</h1>
-<p class="lead-in">Toute l'histoire qui mène au Dofus Sylvestre, des premiers dragons jusqu'au petit pin d'Albuera. Le lore raconté comme un livre, et les quêtes de l'aventure expliquées une par une. Par où commencer ?</p>
+<p class="lead-in">Toute l'histoire qui mène au Dofus Sylvestre, des premiers dragons jusqu'au petit pin d'Albuera. Le lore raconté comme un livre, et les quêtes de l'aventure expliquées une par une. Par où commencer ?</p>
 <div class="doors" role="group" aria-label="Par où commencer">
-<a class="btn" href="#carnet"><b>Je débute</b><span>Le carnet de route : les réponses à tes questions, à l'étape où tu en es, sans spoiler</span></a>
+<a class="btn" href="#carnet"><b>Je débute</b><span>Le carnet de route : les réponses à tes questions, à l'étape où tu en es, sans spoiler</span></a>
 <a class="btn alt" href="#quetes"><b>Je cherche une quête</b><span>Ce que le héros y fait, et dans quel ordre le jeu les débloque</span></a>
 <a class="btn alt" href="#ch-2" id="startbtn"><b>Je veux tout lire</b><span>Les 42 chapitres, d'Incarnam au Dofus Sylvestre</span></a>
 </div>
-<p class="carte-plus">Pour explorer autrement : <a href="#carte">la carte du Monde des Douze</a> · <a href="#frise">la frise du Krosmoz</a></p>
+<p class="carte-plus">Pour explorer autrement : <a href="#carte">la carte du Monde des Douze</a> · <a href="#frise">la frise du Krosmoz</a></p>
 <div class="stats" role="group" aria-label="Le lore en chiffres"><div><b>42</b><span>chapitres</span></div><div><b>6</b><span>parties</span></div><div><b>22</b><span>événements</span></div><div><b>18</b><span>lieux</span></div></div>
 <p class="legend">Ce qui vient de wikis ou de chronologies de fans porte la marque <span class="fan">fan</span>. Tout le reste vient des quêtes et des récits d'Ankama. Aucune théorie.</p>
 </div>
-<figure class="wheel"><svg viewBox="-10 -16 540 552" role="group" aria-label="Les six Dofus primordiaux et le Dofus Sylvestre"><defs><radialGradient id="g-emeraude" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".22" stop-color="#3fbf63"/><stop offset="1" stop-color="#3fbf63"/></radialGradient><radialGradient id="g-pourpre" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".22" stop-color="#e0533a"/><stop offset="1" stop-color="#e0533a"/></radialGradient><radialGradient id="g-turquoise" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".22" stop-color="#2cc4cc"/><stop offset="1" stop-color="#2cc4cc"/></radialGradient><radialGradient id="g-ocre" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".22" stop-color="#e9a62a"/><stop offset="1" stop-color="#e9a62a"/></radialGradient><radialGradient id="g-ivoire" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".22" stop-color="#efe4c6"/><stop offset="1" stop-color="#efe4c6"/></radialGradient><radialGradient id="g-ebene" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".22" stop-color="#6b4a5a"/><stop offset="1" stop-color="#6b4a5a"/></radialGradient><radialGradient id="g-shade" cx="40%" cy="35%" r="70%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><radialGradient id="g-sylv" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#f4ffd8"/><stop offset=".25" stop-color="#8fd14f"/><stop offset="1" stop-color="#2f6b2a"/></radialGradient><radialGradient id="g-core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1f3a3a"/><stop offset="1" stop-color="#121820"/></radialGradient></defs><circle cx="260" cy="260" r="252" fill="none" stroke="#c9a24a" stroke-opacity=".35"/><circle cx="260" cy="260" r="214" fill="none" stroke="#c9a24a" stroke-opacity=".55" stroke-width="1.5"/><line x1="260.0" y1="24.0" x2="260.0" y2="8.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="281.3" y1="16.9" x2="282.0" y2="9.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="302.4" y1="19.7" x2="303.8" y2="11.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="323.2" y1="24.3" x2="325.2" y2="16.6" stroke="#c9a24a" stroke-opacity=".45"/><line x1="343.5" y1="30.7" x2="346.2" y2="23.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="363.1" y1="38.9" x2="366.5" y2="31.6" stroke="#c9a24a" stroke-opacity=".45"/><line x1="378.0" y1="55.6" x2="386.0" y2="41.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="400.0" y1="60.1" x2="404.5" y2="53.6" stroke="#c9a24a" stroke-opacity=".45"/><line x1="416.8" y1="73.1" x2="422.0" y2="67.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="432.5" y1="87.5" x2="438.2" y2="81.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="446.9" y1="103.2" x2="453.0" y2="98.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="459.9" y1="120.0" x2="466.4" y2="115.5" stroke="#c9a24a" stroke-opacity=".45"/><line x1="464.4" y1="142.0" x2="478.2" y2="134.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="481.1" y1="156.9" x2="488.4" y2="153.5" stroke="#c9a24a" stroke-opacity=".45"/><line x1="489.3" y1="176.5" x2="496.8" y2="173.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="495.7" y1="196.8" x2="503.4" y2="194.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="500.3" y1="217.6" x2="508.2" y2="216.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="503.1" y1="238.7" x2="511.0" y2="238.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="496.0" y1="260.0" x2="512.0" y2="260.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="503.1" y1="281.3" x2="511.0" y2="282.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="500.3" y1="302.4" x2="508.2" y2="303.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="495.7" y1="323.2" x2="503.4" y2="325.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="489.3" y1="343.5" x2="496.8" y2="346.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="481.1" y1="363.1" x2="488.4" y2="366.5" stroke="#c9a24a" stroke-opacity=".45"/><line x1="464.4" y1="378.0" x2="478.2" y2="386.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="459.9" y1="400.0" x2="466.4" y2="404.5" stroke="#c9a24a" stroke-opacity=".45"/><line x1="446.9" y1="416.8" x2="453.0" y2="422.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="432.5" y1="432.5" x2="438.2" y2="438.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="416.8" y1="446.9" x2="422.0" y2="453.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="400.0" y1="459.9" x2="404.5" y2="466.4" stroke="#c9a24a" stroke-opacity=".45"/><line x1="378.0" y1="464.4" x2="386.0" y2="478.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="363.1" y1="481.1" x2="366.5" y2="488.4" stroke="#c9a24a" stroke-opacity=".45"/><line x1="343.5" y1="489.3" x2="346.2" y2="496.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="323.2" y1="495.7" x2="325.2" y2="503.4" stroke="#c9a24a" stroke-opacity=".45"/><line x1="302.4" y1="500.3" x2="303.8" y2="508.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="281.3" y1="503.1" x2="282.0" y2="511.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="260.0" y1="496.0" x2="260.0" y2="512.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="238.7" y1="503.1" x2="238.0" y2="511.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="217.6" y1="500.3" x2="216.2" y2="508.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="196.8" y1="495.7" x2="194.8" y2="503.4" stroke="#c9a24a" stroke-opacity=".45"/><line x1="176.5" y1="489.3" x2="173.8" y2="496.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="156.9" y1="481.1" x2="153.5" y2="488.4" stroke="#c9a24a" stroke-opacity=".45"/><line x1="142.0" y1="464.4" x2="134.0" y2="478.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="120.0" y1="459.9" x2="115.5" y2="466.4" stroke="#c9a24a" stroke-opacity=".45"/><line x1="103.2" y1="446.9" x2="98.0" y2="453.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="87.5" y1="432.5" x2="81.8" y2="438.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="73.1" y1="416.8" x2="67.0" y2="422.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="60.1" y1="400.0" x2="53.6" y2="404.5" stroke="#c9a24a" stroke-opacity=".45"/><line x1="55.6" y1="378.0" x2="41.8" y2="386.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="38.9" y1="363.1" x2="31.6" y2="366.5" stroke="#c9a24a" stroke-opacity=".45"/><line x1="30.7" y1="343.5" x2="23.2" y2="346.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="24.3" y1="323.2" x2="16.6" y2="325.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="19.7" y1="302.4" x2="11.8" y2="303.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="16.9" y1="281.3" x2="9.0" y2="282.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="24.0" y1="260.0" x2="8.0" y2="260.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="16.9" y1="238.7" x2="9.0" y2="238.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="19.7" y1="217.6" x2="11.8" y2="216.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="24.3" y1="196.8" x2="16.6" y2="194.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="30.7" y1="176.5" x2="23.2" y2="173.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="38.9" y1="156.9" x2="31.6" y2="153.5" stroke="#c9a24a" stroke-opacity=".45"/><line x1="55.6" y1="142.0" x2="41.8" y2="134.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="60.1" y1="120.0" x2="53.6" y2="115.5" stroke="#c9a24a" stroke-opacity=".45"/><line x1="73.1" y1="103.2" x2="67.0" y2="98.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="87.5" y1="87.5" x2="81.8" y2="81.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="103.2" y1="73.1" x2="98.0" y2="67.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="120.0" y1="60.1" x2="115.5" y2="53.6" stroke="#c9a24a" stroke-opacity=".45"/><line x1="142.0" y1="55.6" x2="134.0" y2="41.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="156.9" y1="38.9" x2="153.5" y2="31.6" stroke="#c9a24a" stroke-opacity=".45"/><line x1="176.5" y1="30.7" x2="173.8" y2="23.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="196.8" y1="24.3" x2="194.8" y2="16.6" stroke="#c9a24a" stroke-opacity=".45"/><line x1="217.6" y1="19.7" x2="216.2" y2="11.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="238.7" y1="16.9" x2="238.0" y2="9.0" stroke="#c9a24a" stroke-opacity=".45"/><a href="#ch-8~emeraude" class="seg" aria-label="Dofus Émeraude, gardé par le dragon Aerafal"><path d="M165.3,86.1A198,198 0 0 1 354.7,86.1L307.8,172.2A100,100 0 0 0 212.2,172.2Z" fill="#3fbf63" fill-opacity=".22" stroke="#3fbf63" stroke-opacity=".8" stroke-width="1.5"/><text x="260.0" y="110.0" text-anchor="middle" class="w-n">Émeraude</text><text x="260.0" y="130.0" text-anchor="middle" class="w-d">Aerafal</text><g transform="translate(260.0,18.0) scale(0.82)"><g class="fl" data-dofus="emeraude"><ellipse class="sh" cx="0" cy="36" rx="16" ry="4" fill="#000" opacity=".35"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-emeraude)"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-shade)" stroke="#0007" stroke-width="1"/><ellipse cx="-7" cy="-11" rx="5" ry="8" fill="#fff" opacity=".55" transform="rotate(20 -7 -11)"/></g></g></a><a href="#ch-8~pourpre" class="seg" aria-label="Dofus Pourpre, gardé par le dragon Ignemikhal"><path d="M363.3,91.1A198,198 0 0 1 457.9,255.1L360.0,257.5A100,100 0 0 0 312.1,174.7Z" fill="#e0533a" fill-opacity=".22" stroke="#e0533a" stroke-opacity=".8" stroke-width="1.5"/><text x="386.4" y="183.0" text-anchor="middle" class="w-n">Pourpre</text><text x="386.4" y="203.0" text-anchor="middle" class="w-d">Ignemikhal</text><g transform="translate(466.1,137.0) scale(0.82)"><g class="fl" data-dofus="pourpre"><ellipse class="sh" cx="0" cy="36" rx="16" ry="4" fill="#000" opacity=".35"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-pourpre)"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-shade)" stroke="#0007" stroke-width="1"/><ellipse cx="-7" cy="-11" rx="5" ry="8" fill="#fff" opacity=".55" transform="rotate(20 -7 -11)"/></g></g></a><a href="#ch-8~turquoise" class="seg" aria-label="Dofus Turquoise, gardé par le dragon Aguabrial"><path d="M457.9,264.9A198,198 0 0 1 363.3,428.9L312.1,345.3A100,100 0 0 0 360.0,262.5Z" fill="#2cc4cc" fill-opacity=".22" stroke="#2cc4cc" stroke-opacity=".8" stroke-width="1.5"/><text x="386.4" y="329.0" text-anchor="middle" class="w-n">Turquoise</text><text x="386.4" y="349.0" text-anchor="middle" class="w-d">Aguabrial</text><g transform="translate(466.1,375.0) scale(0.82)"><g class="fl" data-dofus="turquoise"><ellipse class="sh" cx="0" cy="36" rx="16" ry="4" fill="#000" opacity=".35"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-turquoise)"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-shade)" stroke="#0007" stroke-width="1"/><ellipse cx="-7" cy="-11" rx="5" ry="8" fill="#fff" opacity=".55" transform="rotate(20 -7 -11)"/></g></g></a><a href="#ch-8~ocre" class="seg" aria-label="Dofus Ocre, gardé par le dragon Terrakourial"><path d="M354.7,433.9A198,198 0 0 1 165.3,433.9L212.2,347.8A100,100 0 0 0 307.8,347.8Z" fill="#e9a62a" fill-opacity=".22" stroke="#e9a62a" stroke-opacity=".8" stroke-width="1.5"/><text x="260.0" y="402.0" text-anchor="middle" class="w-n">Ocre</text><text x="260.0" y="422.0" text-anchor="middle" class="w-d">Terrakourial</text><g transform="translate(260.0,494.0) scale(0.82)"><g class="fl" data-dofus="ocre"><ellipse class="sh" cx="0" cy="36" rx="16" ry="4" fill="#000" opacity=".35"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-ocre)"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-shade)" stroke="#0007" stroke-width="1"/><ellipse cx="-7" cy="-11" rx="5" ry="8" fill="#fff" opacity=".55" transform="rotate(20 -7 -11)"/></g></g></a><a href="#ch-8~ivoire" class="seg" aria-label="Dofus Ivoire, gardé par le dragon Dardondakal"><path d="M156.7,428.9A198,198 0 0 1 62.1,264.9L160.0,262.5A100,100 0 0 0 207.9,345.3Z" fill="#efe4c6" fill-opacity=".22" stroke="#efe4c6" stroke-opacity=".8" stroke-width="1.5"/><text x="133.6" y="329.0" text-anchor="middle" class="w-n">Ivoire</text><text x="133.6" y="349.0" text-anchor="middle" class="w-d">Dardondakal</text><g transform="translate(53.9,375.0) scale(0.82)"><g class="fl" data-dofus="ivoire"><ellipse class="sh" cx="0" cy="36" rx="16" ry="4" fill="#000" opacity=".35"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-ivoire)"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-shade)" stroke="#0007" stroke-width="1"/><ellipse cx="-7" cy="-11" rx="5" ry="8" fill="#fff" opacity=".55" transform="rotate(20 -7 -11)"/></g></g></a><a href="#ch-8~ebene" class="seg" aria-label="Dofus Ébène, gardé par le dragon Grougalorasalar"><path d="M62.1,255.1A198,198 0 0 1 156.7,91.1L207.9,174.7A100,100 0 0 0 160.0,257.5Z" fill="#6b4a5a" fill-opacity=".22" stroke="#6b4a5a" stroke-opacity=".8" stroke-width="1.5"/><text x="133.6" y="183.0" text-anchor="middle" class="w-n">Ébène</text><text x="133.6" y="203.0" text-anchor="middle" class="w-d">Grougalorasalar</text><g transform="translate(53.9,137.0) scale(0.82)"><g class="fl" data-dofus="ebene"><ellipse class="sh" cx="0" cy="36" rx="16" ry="4" fill="#000" opacity=".35"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-ebene)"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-shade)" stroke="#0007" stroke-width="1"/><ellipse cx="-7" cy="-11" rx="5" ry="8" fill="#fff" opacity=".55" transform="rotate(20 -7 -11)"/></g></g></a><a href="#ch-30" class="seg core" aria-label="Le Dofus Sylvestre : chapitre XXXI"><circle cx="260" cy="260" r="92" fill="url(#g-core)" stroke="#c9a24a" stroke-width="2"/><g transform="translate(260.0,238.0) scale(1.05)"><g class="fl" data-dofus="sylv"><ellipse class="sh" cx="0" cy="36" rx="16" ry="4" fill="#000" opacity=".35"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-sylv)"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-shade)" stroke="#0007" stroke-width="1"/><ellipse cx="-7" cy="-11" rx="5" ry="8" fill="#fff" opacity=".55" transform="rotate(20 -7 -11)"/></g></g><text x="260" y="298" text-anchor="middle" class="w-c">Dofus</text><text x="260" y="320" text-anchor="middle" class="w-c">Sylvestre</text></a></svg><figcaption>Les six Dofus primordiaux et le Dofus Sylvestre : touche un œuf pour lire son histoire.</figcaption></figure>
+<figure class="wheel"><svg viewBox="-10 -16 540 552" role="group" aria-label="Les six Dofus primordiaux et le Dofus Sylvestre"><defs><radialGradient id="g-emeraude" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".22" stop-color="#3fbf63"/><stop offset="1" stop-color="#3fbf63"/></radialGradient><radialGradient id="g-pourpre" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".22" stop-color="#e0533a"/><stop offset="1" stop-color="#e0533a"/></radialGradient><radialGradient id="g-turquoise" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".22" stop-color="#2cc4cc"/><stop offset="1" stop-color="#2cc4cc"/></radialGradient><radialGradient id="g-ocre" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".22" stop-color="#e9a62a"/><stop offset="1" stop-color="#e9a62a"/></radialGradient><radialGradient id="g-ivoire" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".22" stop-color="#efe4c6"/><stop offset="1" stop-color="#efe4c6"/></radialGradient><radialGradient id="g-ebene" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".22" stop-color="#6b4a5a"/><stop offset="1" stop-color="#6b4a5a"/></radialGradient><radialGradient id="g-shade" cx="40%" cy="35%" r="70%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><radialGradient id="g-sylv" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#f4ffd8"/><stop offset=".25" stop-color="#8fd14f"/><stop offset="1" stop-color="#2f6b2a"/></radialGradient><radialGradient id="g-core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1f3a3a"/><stop offset="1" stop-color="#121820"/></radialGradient></defs><circle cx="260" cy="260" r="252" fill="none" stroke="#c9a24a" stroke-opacity=".35"/><circle cx="260" cy="260" r="214" fill="none" stroke="#c9a24a" stroke-opacity=".55" stroke-width="1.5"/><line x1="260.0" y1="24.0" x2="260.0" y2="8.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="281.3" y1="16.9" x2="282.0" y2="9.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="302.4" y1="19.7" x2="303.8" y2="11.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="323.2" y1="24.3" x2="325.2" y2="16.6" stroke="#c9a24a" stroke-opacity=".45"/><line x1="343.5" y1="30.7" x2="346.2" y2="23.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="363.1" y1="38.9" x2="366.5" y2="31.6" stroke="#c9a24a" stroke-opacity=".45"/><line x1="378.0" y1="55.6" x2="386.0" y2="41.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="400.0" y1="60.1" x2="404.5" y2="53.6" stroke="#c9a24a" stroke-opacity=".45"/><line x1="416.8" y1="73.1" x2="422.0" y2="67.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="432.5" y1="87.5" x2="438.2" y2="81.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="446.9" y1="103.2" x2="453.0" y2="98.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="459.9" y1="120.0" x2="466.4" y2="115.5" stroke="#c9a24a" stroke-opacity=".45"/><line x1="464.4" y1="142.0" x2="478.2" y2="134.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="481.1" y1="156.9" x2="488.4" y2="153.5" stroke="#c9a24a" stroke-opacity=".45"/><line x1="489.3" y1="176.5" x2="496.8" y2="173.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="495.7" y1="196.8" x2="503.4" y2="194.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="500.3" y1="217.6" x2="508.2" y2="216.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="503.1" y1="238.7" x2="511.0" y2="238.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="496.0" y1="260.0" x2="512.0" y2="260.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="503.1" y1="281.3" x2="511.0" y2="282.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="500.3" y1="302.4" x2="508.2" y2="303.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="495.7" y1="323.2" x2="503.4" y2="325.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="489.3" y1="343.5" x2="496.8" y2="346.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="481.1" y1="363.1" x2="488.4" y2="366.5" stroke="#c9a24a" stroke-opacity=".45"/><line x1="464.4" y1="378.0" x2="478.2" y2="386.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="459.9" y1="400.0" x2="466.4" y2="404.5" stroke="#c9a24a" stroke-opacity=".45"/><line x1="446.9" y1="416.8" x2="453.0" y2="422.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="432.5" y1="432.5" x2="438.2" y2="438.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="416.8" y1="446.9" x2="422.0" y2="453.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="400.0" y1="459.9" x2="404.5" y2="466.4" stroke="#c9a24a" stroke-opacity=".45"/><line x1="378.0" y1="464.4" x2="386.0" y2="478.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="363.1" y1="481.1" x2="366.5" y2="488.4" stroke="#c9a24a" stroke-opacity=".45"/><line x1="343.5" y1="489.3" x2="346.2" y2="496.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="323.2" y1="495.7" x2="325.2" y2="503.4" stroke="#c9a24a" stroke-opacity=".45"/><line x1="302.4" y1="500.3" x2="303.8" y2="508.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="281.3" y1="503.1" x2="282.0" y2="511.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="260.0" y1="496.0" x2="260.0" y2="512.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="238.7" y1="503.1" x2="238.0" y2="511.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="217.6" y1="500.3" x2="216.2" y2="508.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="196.8" y1="495.7" x2="194.8" y2="503.4" stroke="#c9a24a" stroke-opacity=".45"/><line x1="176.5" y1="489.3" x2="173.8" y2="496.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="156.9" y1="481.1" x2="153.5" y2="488.4" stroke="#c9a24a" stroke-opacity=".45"/><line x1="142.0" y1="464.4" x2="134.0" y2="478.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="120.0" y1="459.9" x2="115.5" y2="466.4" stroke="#c9a24a" stroke-opacity=".45"/><line x1="103.2" y1="446.9" x2="98.0" y2="453.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="87.5" y1="432.5" x2="81.8" y2="438.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="73.1" y1="416.8" x2="67.0" y2="422.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="60.1" y1="400.0" x2="53.6" y2="404.5" stroke="#c9a24a" stroke-opacity=".45"/><line x1="55.6" y1="378.0" x2="41.8" y2="386.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="38.9" y1="363.1" x2="31.6" y2="366.5" stroke="#c9a24a" stroke-opacity=".45"/><line x1="30.7" y1="343.5" x2="23.2" y2="346.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="24.3" y1="323.2" x2="16.6" y2="325.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="19.7" y1="302.4" x2="11.8" y2="303.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="16.9" y1="281.3" x2="9.0" y2="282.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="24.0" y1="260.0" x2="8.0" y2="260.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="16.9" y1="238.7" x2="9.0" y2="238.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="19.7" y1="217.6" x2="11.8" y2="216.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="24.3" y1="196.8" x2="16.6" y2="194.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="30.7" y1="176.5" x2="23.2" y2="173.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="38.9" y1="156.9" x2="31.6" y2="153.5" stroke="#c9a24a" stroke-opacity=".45"/><line x1="55.6" y1="142.0" x2="41.8" y2="134.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="60.1" y1="120.0" x2="53.6" y2="115.5" stroke="#c9a24a" stroke-opacity=".45"/><line x1="73.1" y1="103.2" x2="67.0" y2="98.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="87.5" y1="87.5" x2="81.8" y2="81.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="103.2" y1="73.1" x2="98.0" y2="67.0" stroke="#c9a24a" stroke-opacity=".45"/><line x1="120.0" y1="60.1" x2="115.5" y2="53.6" stroke="#c9a24a" stroke-opacity=".45"/><line x1="142.0" y1="55.6" x2="134.0" y2="41.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="156.9" y1="38.9" x2="153.5" y2="31.6" stroke="#c9a24a" stroke-opacity=".45"/><line x1="176.5" y1="30.7" x2="173.8" y2="23.2" stroke="#c9a24a" stroke-opacity=".45"/><line x1="196.8" y1="24.3" x2="194.8" y2="16.6" stroke="#c9a24a" stroke-opacity=".45"/><line x1="217.6" y1="19.7" x2="216.2" y2="11.8" stroke="#c9a24a" stroke-opacity=".45"/><line x1="238.7" y1="16.9" x2="238.0" y2="9.0" stroke="#c9a24a" stroke-opacity=".45"/><a href="#ch-8~emeraude" class="seg" aria-label="Dofus Émeraude, gardé par le dragon Aerafal"><path d="M165.3,86.1A198,198 0 0 1 354.7,86.1L307.8,172.2A100,100 0 0 0 212.2,172.2Z" fill="#3fbf63" fill-opacity=".22" stroke="#3fbf63" stroke-opacity=".8" stroke-width="1.5"/><text x="260.0" y="110.0" text-anchor="middle" class="w-n">Émeraude</text><text x="260.0" y="130.0" text-anchor="middle" class="w-d">Aerafal</text><g transform="translate(260.0,18.0) scale(0.82)"><g class="fl" data-dofus="emeraude"><ellipse class="sh" cx="0" cy="36" rx="16" ry="4" fill="#000" opacity=".35"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-emeraude)"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-shade)" stroke="#0007" stroke-width="1"/><ellipse cx="-7" cy="-11" rx="5" ry="8" fill="#fff" opacity=".55" transform="rotate(20 -7 -11)"/></g></g></a><a href="#ch-8~pourpre" class="seg" aria-label="Dofus Pourpre, gardé par le dragon Ignemikhal"><path d="M363.3,91.1A198,198 0 0 1 457.9,255.1L360.0,257.5A100,100 0 0 0 312.1,174.7Z" fill="#e0533a" fill-opacity=".22" stroke="#e0533a" stroke-opacity=".8" stroke-width="1.5"/><text x="386.4" y="183.0" text-anchor="middle" class="w-n">Pourpre</text><text x="386.4" y="203.0" text-anchor="middle" class="w-d">Ignemikhal</text><g transform="translate(466.1,137.0) scale(0.82)"><g class="fl" data-dofus="pourpre"><ellipse class="sh" cx="0" cy="36" rx="16" ry="4" fill="#000" opacity=".35"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-pourpre)"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-shade)" stroke="#0007" stroke-width="1"/><ellipse cx="-7" cy="-11" rx="5" ry="8" fill="#fff" opacity=".55" transform="rotate(20 -7 -11)"/></g></g></a><a href="#ch-8~turquoise" class="seg" aria-label="Dofus Turquoise, gardé par le dragon Aguabrial"><path d="M457.9,264.9A198,198 0 0 1 363.3,428.9L312.1,345.3A100,100 0 0 0 360.0,262.5Z" fill="#2cc4cc" fill-opacity=".22" stroke="#2cc4cc" stroke-opacity=".8" stroke-width="1.5"/><text x="386.4" y="329.0" text-anchor="middle" class="w-n">Turquoise</text><text x="386.4" y="349.0" text-anchor="middle" class="w-d">Aguabrial</text><g transform="translate(466.1,375.0) scale(0.82)"><g class="fl" data-dofus="turquoise"><ellipse class="sh" cx="0" cy="36" rx="16" ry="4" fill="#000" opacity=".35"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-turquoise)"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-shade)" stroke="#0007" stroke-width="1"/><ellipse cx="-7" cy="-11" rx="5" ry="8" fill="#fff" opacity=".55" transform="rotate(20 -7 -11)"/></g></g></a><a href="#ch-8~ocre" class="seg" aria-label="Dofus Ocre, gardé par le dragon Terrakourial"><path d="M354.7,433.9A198,198 0 0 1 165.3,433.9L212.2,347.8A100,100 0 0 0 307.8,347.8Z" fill="#e9a62a" fill-opacity=".22" stroke="#e9a62a" stroke-opacity=".8" stroke-width="1.5"/><text x="260.0" y="402.0" text-anchor="middle" class="w-n">Ocre</text><text x="260.0" y="422.0" text-anchor="middle" class="w-d">Terrakourial</text><g transform="translate(260.0,494.0) scale(0.82)"><g class="fl" data-dofus="ocre"><ellipse class="sh" cx="0" cy="36" rx="16" ry="4" fill="#000" opacity=".35"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-ocre)"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-shade)" stroke="#0007" stroke-width="1"/><ellipse cx="-7" cy="-11" rx="5" ry="8" fill="#fff" opacity=".55" transform="rotate(20 -7 -11)"/></g></g></a><a href="#ch-8~ivoire" class="seg" aria-label="Dofus Ivoire, gardé par le dragon Dardondakal"><path d="M156.7,428.9A198,198 0 0 1 62.1,264.9L160.0,262.5A100,100 0 0 0 207.9,345.3Z" fill="#efe4c6" fill-opacity=".22" stroke="#efe4c6" stroke-opacity=".8" stroke-width="1.5"/><text x="133.6" y="329.0" text-anchor="middle" class="w-n">Ivoire</text><text x="133.6" y="349.0" text-anchor="middle" class="w-d">Dardondakal</text><g transform="translate(53.9,375.0) scale(0.82)"><g class="fl" data-dofus="ivoire"><ellipse class="sh" cx="0" cy="36" rx="16" ry="4" fill="#000" opacity=".35"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-ivoire)"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-shade)" stroke="#0007" stroke-width="1"/><ellipse cx="-7" cy="-11" rx="5" ry="8" fill="#fff" opacity=".55" transform="rotate(20 -7 -11)"/></g></g></a><a href="#ch-8~ebene" class="seg" aria-label="Dofus Ébène, gardé par le dragon Grougalorasalar"><path d="M62.1,255.1A198,198 0 0 1 156.7,91.1L207.9,174.7A100,100 0 0 0 160.0,257.5Z" fill="#6b4a5a" fill-opacity=".22" stroke="#6b4a5a" stroke-opacity=".8" stroke-width="1.5"/><text x="133.6" y="183.0" text-anchor="middle" class="w-n">Ébène</text><text x="133.6" y="203.0" text-anchor="middle" class="w-d">Grougalorasalar</text><g transform="translate(53.9,137.0) scale(0.82)"><g class="fl" data-dofus="ebene"><ellipse class="sh" cx="0" cy="36" rx="16" ry="4" fill="#000" opacity=".35"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-ebene)"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-shade)" stroke="#0007" stroke-width="1"/><ellipse cx="-7" cy="-11" rx="5" ry="8" fill="#fff" opacity=".55" transform="rotate(20 -7 -11)"/></g></g></a><a href="#ch-30" class="seg core" aria-label="Le Dofus Sylvestre : chapitre XXXI"><circle cx="260" cy="260" r="92" fill="url(#g-core)" stroke="#c9a24a" stroke-width="2"/><g transform="translate(260.0,238.0) scale(1.05)"><g class="fl" data-dofus="sylv"><ellipse class="sh" cx="0" cy="36" rx="16" ry="4" fill="#000" opacity=".35"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-sylv)"/><path d="M0,-26C15,-26 22,-4 22,9C22,23 12,30 0,30C-12,30 -22,23 -22,9C-22,-4 -15,-26 0,-26Z" fill="url(#g-shade)" stroke="#0007" stroke-width="1"/><ellipse cx="-7" cy="-11" rx="5" ry="8" fill="#fff" opacity=".55" transform="rotate(20 -7 -11)"/></g></g><text x="260" y="298" text-anchor="middle" class="w-c">Dofus</text><text x="260" y="320" text-anchor="middle" class="w-c">Sylvestre</text></a></svg><figcaption>Les six Dofus primordiaux et le Dofus Sylvestre : choisis un œuf pour lire son histoire.</figcaption></figure>
 </div></div>
 
 <div class="band"><div class="wrap">
@@ -428,8 +437,8 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 <li>11 voix françaises, un seul téléchargement (environ 85 Mo), rien à installer</li>
 </ul>
 </div>
-<div class="ctas"><a class="btn teal" href="../../prototype-ocr/" data-voix><b>Essayer les voix</b><span>Mode d'emploi en 4 étapes</span></a>
-<span class="small">Sur ordinateur, à côté du jeu · gratuit</span></div>
+<div class="ctas"><a class="btn teal" href="../../prototype-ocr/" data-voix><b>Essayer les voix</b><span>Sur ordinateur, à côté de Dofus</span></a>
+<span class="small">Gratuit</span></div>
 </section>
 </div></div>
 
@@ -440,7 +449,7 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 <div>
 <h3 class="kick">Explorer</h3>
 <ul class="list">
-<li><a href="#carnet"><i class="shield"></i><span><b>Le carnet de route</b><small>Tu débutes ? Choisis où tu en es : les réponses aux questions que tu te poses, sans spoiler</small></span></a></li>
+<li><a href="#carnet"><i class="shield"></i><span><b>Le carnet de route</b><small>Tu débutes ? Choisis où tu en es : les réponses aux questions que tu te poses, sans spoiler</small></span></a></li>
 <li><a href="#quetes"><i class="shield"></i><span><b>Les quêtes, une par une</b><small>Retrouver une quête ou une suite de quêtes, et ce que le héros y a fait</small></span></a></li>
 <li><a href="#personnages"><i class="shield"></i><span><b>Les personnages</b><small>Une cinquantaine de noms rangés par famille</small></span></a></li>
 <li><a href="#carte"><i class="shield"></i><span><b>La carte du Monde des Douze</b><small>18 lieux du récit sur la vraie carte du jeu</small></span></a></li>
@@ -448,8 +457,8 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 <li><a href="../../prototype-ocr/" data-voix><i class="shield"></i><span><b>Les voix des PNJ</b><small>En jeu, les bulles de dialogue lues à voix haute, une voix par personnage</small></span></a></li>
 </ul>
 <h3 class="kick">Chercher dans le lore</h3>
-<label class="srch"><span>Un nom, un lieu, une quête</span><input id="q" type="search" placeholder="Ex. : Allisterine, Valonia…" autocomplete="off"></label>
-<div id="res" class="res" aria-live="polite"></div>
+<label class="srch"><span>Un nom, un lieu, une quête</span><input id="q" type="search" placeholder="Ex. : Allisterine, Valonia…" autocomplete="off"></label>
+<div id="res" class="res"></div><p class="sr" role="status"></p>
 </div>
 <div>
 <h3 class="kick">Les six parties du récit</h3>
@@ -461,16 +470,16 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 
 <div class="band" id="carte-band"><div class="wrap"><details class="fold" id="carte-fold"><summary>
 <div class="sechead"><p class="kick">Atlas</p><h2 class="title">La carte du Monde des Douze</h2>
-<p>Les 18 lieux du récit sur la vraie carte du jeu. Touche un lieu : sa description et ses chapitres s'affichent dessous.</p><span class="more"><span class="ouv">Ouvrir la carte</span><span class="fer">Replier la carte</span></span></div></summary>
+<p>Les 18 lieux du récit sur la vraie carte du jeu. Choisis un lieu : sa description et ses chapitres s'affichent dessous.</p><span class="more"><span class="ouv">Ouvrir la carte</span><span class="fer">Replier la carte</span></span></div></summary>
 <div id="carte-zone" class="card mapcard">
 <div class="mapwrap"><div class="map" id="map" role="group" aria-label="Carte du Monde des Douze"></div><div class="zoom" role="group" aria-label="Zoom de la carte"><button id="zin" aria-label="Zoomer">+</button><button id="zout" aria-label="Dézoomer">−</button><button id="zre" aria-label="Vue entière">⤢</button></div></div>
-<p id="mapoff" class="note" hidden>La carte du jeu n'a pas pu se charger (hors ligne ?) : la carte dessinée la remplace, aux côtes approximatives.</p>
-<div class="pnav"><button id="pprev" aria-label="Lieu précédent">←</button><button id="pnext" aria-label="Lieu suivant">→</button><span id="ppos">Parcours les lieux un par un, ou touches-en un sur la carte.</span></div>
+<p id="mapoff" class="note" hidden>La carte du jeu n'a pas pu se charger (hors ligne ?) : la carte dessinée la remplace, aux côtes approximatives.</p>
+<div class="pnav"><button id="pprev" aria-label="Lieu précédent">←</button><button id="pnext" aria-label="Lieu suivant">→</button><span id="ppos">Parcours les lieux un par un, ou choisis-en un sur la carte.</span></div>
 <div class="pstrip" id="pstrip" tabindex="0" role="region" aria-label="Lieux de l'histoire"></div>
-<div class="panel" id="panel" aria-live="polite" tabindex="-1"><h2>Touche un lieu</h2><p>Chaque région de la carte renvoie aux chapitres qui s'y déroulent.</p></div>
+<div class="panel" id="panel" aria-live="polite" tabindex="-1"><h2>Choisis un lieu</h2><p>Chaque région de la carte renvoie aux chapitres qui s'y déroulent.</p></div>
 <p class="kick" style="margin-top:18px">Les autres plans du Krosmoz</p>
 <div class="chips" id="dims"></div>
-<p class="legend">Carte du jeu affichée depuis DofusDB ; les lieux sont placés d'après leurs coordonnées en jeu. Incarnam flotte dans le ciel, au-dessus d'Astrub.</p>
+<p class="legend">Carte du jeu affichée depuis DofusDB ; les lieux sont placés d'après leurs coordonnées en jeu. Incarnam flotte dans le ciel, au-dessus d'Astrub.</p>
 </div>
 </details></div></div>
 
@@ -480,20 +489,20 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 
 <section id="v-carnet" class="view" hidden><div class="band"><div class="qwrap">
 <header class="banner"><div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><p class="kick">Pour accompagner ta partie</p><h1 class="title">Le carnet de route</h1>
-<p class="meta">Choisis où tu en es dans le jeu : tu trouveras les questions que tu te poses à ce moment-là, avec des réponses courtes. Rien n'est dévoilé au-delà de ton étape.</p></header>
-<div class="etapes" id="etapes" role="tablist" aria-label="Où en es-tu dans le jeu ?"></div>
+<p class="meta">Choisis où tu en es dans le jeu : tu trouveras les questions que tu te poses à ce moment-là, avec des réponses courtes. Rien n'est dévoilé au-delà de ton étape.</p></header>
+<div class="etapes" id="etapes" role="group" aria-label="Où en es-tu dans le jeu ?"></div>
 <div id="etape"></div>
 </div></div></section>
 <section id="v-quetes" class="view" hidden><div class="band"><div class="qwrap">
 <header class="banner"><div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><p class="kick">Parcours détaillé</p><h1 class="title">Les quêtes, une par une</h1>
-<p class="meta">Les quêtes de l'aventure principale, rangées par suite de quêtes, dans l'ordre où le jeu les débloque. Cherche une quête, un PNJ ou un lieu, puis touche une quête pour lire ce que le héros y a fait. Attention, spoilers.</p></header>
-<div class="qfield"><label class="srch"><span>Une quête, un PNJ, un lieu, un Dofus</span><input id="qq" type="search" placeholder="Ex. : Toungousa, Ocre…" autocomplete="off"></label><button type="button" class="qclear" id="qclear" aria-label="Effacer la recherche" hidden>×</button></div>
+<p class="meta">Les quêtes de l'aventure principale, rangées par suite de quêtes, dans l'ordre où le jeu les débloque. Cherche une quête, un PNJ ou un lieu, puis choisis une quête pour lire ce que le héros y a fait. Attention, spoilers.</p></header>
+<div class="qfield"><label class="srch"><span>Une quête, un PNJ, un lieu, un Dofus</span><input id="qq" type="search" placeholder="Ex. : Toungousa, Ocre…" autocomplete="off"></label><button type="button" class="qclear" id="qclear" aria-label="Effacer la recherche" hidden>×</button></div>
 <p class="meta qrow"><span id="qcount" aria-live="polite"></span><button type="button" class="lk" id="qall" hidden>Voir toutes les quêtes</button></p>
 <div id="qlist"></div>
 </div></div></section>
 <section id="v-frise" class="view" hidden><div class="band"><div class="fwrap">
 <header class="banner"><div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><p class="kick">Chronologie</p><h1 class="title">La frise du Krosmoz</h1>
-<p class="meta">Fais défiler de gauche à droite, ou utilise les flèches. Touche un événement pour lire son résumé et ouvrir ses chapitres. Les dates absolues viennent de chronologies de fans ; l'ordre des événements vient des quêtes.</p></header>
+<p class="meta">Fais défiler de gauche à droite, ou utilise les flèches. Choisis un événement pour lire son résumé et ouvrir ses chapitres. Les dates absolues viennent de chronologies de fans ; l'ordre des événements vient des quêtes.</p></header>
 <div class="eras" id="eras" role="group" aria-label="Aller à une ère"></div>
 <div class="track" id="track" tabindex="0" role="region" aria-label="Frise chronologique"></div>
 <div class="fnav"><button id="fprev" aria-label="Événement précédent">←</button><button id="fnext" aria-label="Événement suivant">→</button><span id="fpos"></span></div>
@@ -502,14 +511,14 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 
 <section id="v-personnages" class="view" hidden><div class="band"><div class="mmwrap">
 <header class="banner"><div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><p class="kick">Généalogies et alliances</p><h1 class="title">La carte des personnages</h1>
-<p class="meta">Touche un nom : sa fiche s'affiche juste en dessous, et sa branche se déplie. Fais glisser pour te déplacer, et utilise les boutons + et − pour zoomer. Au clavier, passe par la liste « Choisir un personnage », sous la carte.</p></header>
+<p class="meta">Choisis un nom : sa fiche s'affiche juste en dessous, et sa branche se déplie. Fais glisser pour te déplacer, et utilise les boutons + et − pour zoomer. Au clavier, passe par la liste « Choisir un personnage », sous la carte.</p></header>
 <p class="spoilbar"><b>Spoiler</b> Les fiches renvoient à des chapitres qui dévoilent l'histoire.</p>
 <div class="mmbox card"><svg id="mm" role="group" aria-label="Carte mentale des personnages"></svg><div class="zoom" role="group" aria-label="Zoom de la carte des personnages"><button id="mmin" aria-label="Zoomer">+</button><button id="mmout" aria-label="Dézoomer">−</button><button id="mmfit" aria-label="Tout afficher">⤢</button></div></div>
 <p id="mmerr" class="note" hidden>La carte n'a pas pu se charger. Vérifie la connexion puis recharge la page.</p>
 <section class="fiche card" aria-labelledby="fiche-titre">
   <div class="fiche-tete"><h2 id="fiche-titre">Fiche du personnage</h2>
     <label class="fiche-choix">Choisir <select id="fiche-sel"><option value="">un personnage…</option></select></label></div>
-  <div id="fiche" aria-live="polite"><p class="note">Touche un personnage sur la carte pour afficher sa fiche.</p></div>
+  <div id="fiche" aria-live="polite"><p class="note">Choisis un personnage sur la carte pour afficher sa fiche.</p></div>
 </section>
 
 <script type="text/markdown" id="mmsrc"># Les personnages du Dofus Sylvestre
@@ -583,12 +592,16 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 <p id="load" class="band" style="text-align:center;color:var(--mute)">Chargement du lore…</p>
 </main>
 
-<footer class="band"><div class="wrap"><nav class="pied-nav" aria-label="Plan du lore"><a href="#accueil">Accueil</a><a href="#carnet">Carnet de route</a><a href="#personnages">Personnages</a><a href="#quetes">Quêtes</a><a href="#sommaire">Chapitres</a><a href="#carte">Carte du Monde des Douze</a><a href="#frise">Frise du Krosmoz</a></nav>Ce lore est réalisé à partir des guides de quêtes (Dofus pour les Noobs, Dofuserie, Dofus-portals, JOL…), des récits officiels d'Ankama et de wikis de fans, signalés par la marque <span class="fan">fan</span>. Les sources détaillées sont au chapitre XLII. Dofus est une marque d'Ankama ; ce site n'est pas affilié à Ankama.</div></footer>
+<footer class="band"><div class="wrap"><nav class="pied-nav" aria-label="Plan du lore"><a href="#accueil">Accueil</a><a href="#carnet">Carnet de route</a><a href="#personnages">Personnages</a><a href="#quetes">Quêtes</a><a href="#sommaire">Chapitres</a><a href="#carte">Carte du Monde des Douze</a><a href="#frise">Frise du Krosmoz</a></nav>Ce lore est réalisé à partir des guides de quêtes (Dofus pour les Noobs, Dofuserie, Dofus-portals, JOL…), des récits officiels d'Ankama et de wikis de fans, signalés par la marque <span class="fan">fan</span>. Les sources détaillées sont au chapitre XLII. Dofus est une marque d'Ankama ; ce site n'est pas affilié à Ankama.</div></footer>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Élément choisi (lieu, événement…) : .on pour l'œil, aria-current pour le lecteur d'écran, posés et retirés ensemble
+const marquer=(el,on)=>{el.classList.toggle("on",on);if(on)el.setAttribute("aria-current","true");else el.removeAttribute("aria-current")};
+// Hauteur de l'en-tête qui recouvre la page (0 quand il n'est pas collant : écran bas, fort zoom)
+const enTete=()=>{const t=document.querySelector(".top");return getComputedStyle(t).position==="sticky"?t.offsetHeight:0};
 const R={I:1,V:5,X:10,L:50};
 const r2i=r=>[...r].reduce((t,c,i,a)=>t+(R[a[i+1]]>R[c]?-R[c]:R[c]),0);
 const refs=s=>s?s.replace(/\b([IVXL]+)\b/g,m=>`<a class="cref" href="#ch-${r2i(m)}">${m}</a>`):"";
@@ -630,8 +643,12 @@ function buildHome(){
     im.setAttribute("href",`https://api.dofusdb.fr/img/worlds/1/${s}/${i}.jpg`);im.setAttribute("x",col*z);im.setAttribute("y",row*z);
     im.setAttribute("width",z+.5);im.setAttribute("height",z+.5);layer.append(im);return im};
   let fails=0;
-  for(let i=1;i<=64;i++){const k=i-1,im=tile(tl0,0.2,i,k%8,Math.floor(k/8));
-    im.addEventListener("error",()=>{if(++fails===64)offline()})}
+  // Les 64 tuiles (2,5 Mo chez DofusDB) ne se chargent qu'à la première ouverture de la carte ; « #carte » et le choix d'un lieu l'ouvrent aussi.
+  const fold=document.getElementById("carte-fold");
+  const tuiles=()=>{if(fold.dataset.tuiles)return;fold.dataset.tuiles="1";
+    for(let i=1;i<=64;i++){const k=i-1,im=tile(tl0,0.2,i,k%8,Math.floor(k/8));
+      im.addEventListener("error",()=>{if(++fails===64)offline()})}};
+  fold.addEventListener("toggle",()=>{if(fold.open)tuiles()});if(fold.open)tuiles();
   // Hors ligne (ou images distantes bloquées) : on retombe sur la carte dessinée, recalée sur le même repère.
   function offline(){document.getElementById("mapoff").hidden=false;if(!D.mapsvg)return;
     const doc=new DOMParser().parseFromString(D.mapsvg,"image/svg+xml"),k=880/146;
@@ -695,7 +712,7 @@ function buildHome(){
   strip.innerHTML=D.markers.map((m,i)=>`<button class="pc" data-pi="${i}"><b><i></i>${esc(m.name)}</b>${esc(m.label)}<small>${(n=>n+(n>1?" chapitres":" chapitre"))((m.refs.match(/[IVXL]+/g)||[]).length)}</small></button>`).join("");
   let pk=-1;
   const pick=(i,opts={})=>{pk=(i+D.markers.length)%D.markers.length;const m=D.markers[pk];
-    strip.querySelectorAll(".pc").forEach(b=>b.classList.toggle("on",+b.dataset.pi===pk));
+    strip.querySelectorAll(".pc").forEach(b=>marquer(b,+b.dataset.pi===pk));
     const el=strip.querySelector(`.pc[data-pi="${pk}"]`),sr=strip.getBoundingClientRect(),er=el.getBoundingClientRect();
     strip.scrollTo({left:strip.scrollLeft+er.left-sr.left-sr.width/2+er.width/2});
     ppos.textContent=`Lieu ${pk+1} sur ${D.markers.length}`;
@@ -706,13 +723,14 @@ function buildHome(){
   strip.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();pick(pk+1,{reveal:false})}if(e.key==="ArrowLeft"){e.preventDefault();pick(pk<0?0:pk-1,{reveal:false})}});
   const show=window.showPlace=(name,doReveal=true)=>{
     const z=D.markers.find(m=>m.name===name);if(!z)return;
-    document.querySelectorAll(".map .z").forEach(g=>{g.classList.toggle("on",g.dataset.n===name);if(g.dataset.n===name)g.parentNode.append(g)});
+    document.querySelectorAll(".map .z").forEach(g=>{marquer(g,g.dataset.n===name);if(g.dataset.n===name)g.parentNode.append(g)});
+    document.querySelectorAll("#dims button").forEach(x=>marquer(x,false));   // un seul élément choisi à la fois
     const key=name.toLowerCase();
     const more=D.lieux.filter(l=>{const n=l.name.toLowerCase();return key.includes(n.split(" ")[0])&&n.length>3&&(key.includes(n)||n.includes(key.split(" ").slice(-1)[0]))});
     panel.innerHTML=`<h2>${esc(z.name)}</h2><p>${esc(z.label)}</p>`+more.map(l=>`<p>${esc(l.text)}</p>`).join("")+chapLinks(z.refs);
     if(doReveal)reveal();else{panel.classList.remove("flash");void panel.offsetWidth;panel.classList.add("flash")}
   };
-  const chapLinks=r=>{const chs=(r.match(/[IVXL]+/g)||[]);return chs.length?`<div class="go">${chs.map(x=>{const c=flat.find(y=>y.roman===x);return c?`<a href="#ch-${c.n}">Chapitre ${x} : ${esc(c.title)}</a>`:""}).join("")}</div>`:""};
+  const chapLinks=r=>{const chs=(r.match(/[IVXL]+/g)||[]);return chs.length?`<div class="go">${chs.map(x=>{const c=flat.find(y=>y.roman===x);return c?`<a href="#ch-${c.n}">Chapitre ${x} : ${esc(c.title)}</a>`:""}).join("")}</div>`:""};
   const reveal=()=>{panel.classList.remove("flash");void panel.offsetWidth;panel.classList.add("flash");
     // La description est sous la carte (souvent plus d'un écran plus bas) : on l'amène à l'écran, hors du bandeau de contact ;
     // si le défilement doux n'a pas abouti (page occupée, onglet en arrière-plan), on y saute.
@@ -723,8 +741,8 @@ function buildHome(){
   const dims=document.getElementById("dims");
   dims.innerHTML=D.dims.map((d,i)=>`<button data-d="${i}">${esc(d.name)}</button>`).join("");
   dims.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-    dims.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
-    document.querySelectorAll(".map .z").forEach(g=>g.classList.remove("on"));
+    dims.querySelectorAll("button").forEach(x=>marquer(x,x===b));
+    document.querySelectorAll(".map .z,#pstrip .pc").forEach(g=>marquer(g,false));
     const d=D.dims[b.dataset.d];panel.innerHTML=`<h2>${esc(d.name)}</h2><p>${esc(d.text)}</p>`+chapLinks(d.refs);reveal()});
   document.getElementById("flow").innerHTML=D.parts.map((p,i)=>`<li><a href="#ch-${p.chapters[0].n}"><i class="egg" data-dofus="${pdof(p)}" style="--c:${pcol(p)}"></i><em>P${i+1}</em><span><b>${esc(p.title)}</b><small>${p.chapters.length} chapitres, à partir du chapitre ${p.chapters[0].roman}</small></span></a></li>`).join("");
   document.getElementById("parts").innerHTML=D.parts.map(p=>`<div class="part card"><header><i class="egg big" data-dofus="${pdof(p)}" style="--c:${pcol(p)}"></i><div><small>${esc(p.label)}</small><h3>${esc(p.title)}</h3></div></header><ol>`+
@@ -739,11 +757,11 @@ function buildFrise(){
     e.items.map(it=>`<button class="ev" data-i="${i0++}"><b>${esc(it.t)}</b>${esc(it.txt)}</button>`).join("")+`</div></div>`).join("");
   document.getElementById("eras").innerHTML=D.frise.map((e,ei)=>`<button data-e="${ei}">${esc(e.era)}</button>`).join("");
   const sel=(i,scroll=true)=>{k=Math.max(0,Math.min(all.length-1,i));const it=all[k];
-    track.querySelectorAll(".ev").forEach(b=>b.classList.toggle("on",+b.dataset.i===k));
-    document.querySelectorAll("#eras button").forEach(b=>b.classList.toggle("on",+b.dataset.e===it.ei));
+    track.querySelectorAll(".ev").forEach(b=>marquer(b,+b.dataset.i===k));
+    document.querySelectorAll("#eras button").forEach(b=>marquer(b,+b.dataset.e===it.ei));
     const chs=it.refs.match(/[IVXL]+/g)||[];
     det.innerHTML=`<p class="era-l">${esc(it.era)}</p><h2>${esc(it.t)}</h2><p>${esc(it.txt)}</p>`+
-      (chs.length?`<div class="go">${chs.map(r=>{const c=flat.find(x=>x.roman===r);return c?`<a href="#ch-${c.n}">Lire le chapitre ${r} : ${esc(c.title)}</a>`:""}).join("")}</div>`:"");
+      (chs.length?`<div class="go">${chs.map(r=>{const c=flat.find(x=>x.roman===r);return c?`<a href="#ch-${c.n}">Lire le chapitre ${r} : ${esc(c.title)}</a>`:""}).join("")}</div>`:"");
     pos.textContent=`Événement ${k+1} sur ${all.length}`;
     const el=track.querySelector(`.ev[data-i="${k}"]`);
     if(scroll&&el){const tr=track.getBoundingClientRect(),er=el.getBoundingClientRect();track.scrollTo({left:track.scrollLeft+er.left-tr.left-tr.width/2+er.width/2})}
@@ -789,7 +807,7 @@ function addArt(n,read){const list=ART[n];if(!list)return;
       im.addEventListener("load",()=>frameSprite(im),{once:true})});
     const h=sec&&[...read.querySelectorAll("h2")].find(x=>fold(x.textContent).startsWith(fold(sec)));
     const at=h||read.querySelector("p.lead");if(at)at.after(fig);else (read.querySelector(".places")||read.querySelector(".mtoc")||read.querySelector("header.banner"))?.after(fig)});
-  read.querySelector(".pn")?.insertAdjacentHTML("beforebegin",`<p class="credit">Illustrations : images du jeu © Ankama, affichées depuis DofusDB.</p>`)}
+  read.querySelector(".pn")?.insertAdjacentHTML("beforebegin",`<p class="credit">Illustrations : images du jeu © Ankama, affichées depuis DofusDB.</p>`)}
 // Parcours détaillé : l'aventure du héros quête par quête, replié par défaut (spoilers).
 function parcoursHtml(n){
   const p=D.parcours&&D.parcours[n];if(!p)return"";
@@ -802,18 +820,18 @@ function showCarnet(){
   const E=D.carnet||[],bar=document.getElementById("etapes"),box=document.getElementById("etape");
   const lien=l=>{if(l[0]==="page")return`<a href="#${l[1]}">${esc(l[2])}</a>`;const c=flat.find(x=>x.n===(l[0]==="ch"?l[1]:+l[1].split("-")[1]));if(!c)return"";
     // le titre vient des données du chapitre (plus de libellé écrit à la main, qui pouvait s'écarter du vrai titre)
-    return l[0]==="ch"?`<a href="#ch-${c.n}">Chapitre ${c.roman} : ${esc(c.title)}</a>`:`<a href="#ch-${c.n}" data-q="${l[1]}">${esc(l[2])}</a>`};
+    return l[0]==="ch"?`<a href="#ch-${c.n}">Chapitre ${c.roman} : ${esc(c.title)}</a>`:`<a href="#ch-${c.n}" data-q="${l[1]}">${esc(l[2])}</a>`};
   const montrer=id=>{
     const e=E.find(x=>x.id===id&&!x.bientot)||E[0];try{localStorage.setItem("carnet",e.id)}catch(_){}
-    bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===e.id));
+    bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===e.id));   // boutons enfoncés (avant : onglets sans panneau)
     const i=E.indexOf(e),suite=E[i+1];
-    box.innerHTML=`<h2 class="ctit" id="ctit" tabindex="-1"><span>Étape ${i+1}</span>${esc(e.titre)}</h2><p class="cintro">${esc(e.intro)}</p><div class="cq">${e.questions.map((x,k)=>`<details class="card"${k||x.sp?"":" open"}><summary>${esc(x.q)}${x.sp?`<span class="sp">fin de branche</span>`:""}</summary><div><p>${esc(x.r)}</p>${(x.liens||[]).length?`<p class="cl">Pour en savoir plus : ${x.liens.map(lien).filter(Boolean).join(" · ")}</p>`:""}</div></details>`).join("")}</div>`+
-      `<aside class="retenir card"><h2>Ce que tu sais maintenant</h2><ul>${e.retenir.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${suite?`<p class="cl">Étape suivante : <b>${esc(suite.titre)}</b>${suite.bientot?" (bientôt)":""}</p>`:""}</aside>`};
+    box.innerHTML=`<h2 class="ctit" id="ctit" tabindex="-1"><span>Étape ${i+1}</span>${esc(e.titre)}</h2><p class="cintro">${esc(e.intro)}</p><div class="cq">${e.questions.map((x,k)=>`<details class="card"${k||x.sp?"":" open"}><summary>${esc(x.q)}${x.sp?`<span class="sp">fin de branche</span>`:""}</summary><div><p>${esc(x.r)}</p>${(x.liens||[]).length?`<p class="cl">Pour en savoir plus : ${x.liens.map(lien).filter(Boolean).join(" · ")}</p>`:""}</div></details>`).join("")}</div>`+
+      `<aside class="retenir card"><h2>Ce que tu sais maintenant</h2><ul>${e.retenir.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${suite?`<p class="cl">Étape suivante : <b>${esc(suite.titre)}</b>${suite.bientot?" (bientôt)":""}</p>`:""}</aside>`};
   if(!carnetPret){carnetPret=true;
-    bar.innerHTML=E.map((e,i)=>`<button type="button" role="tab" data-id="${e.id}"${e.bientot?" disabled":""}><span class="qn">${i+1}</span><b>${esc(e.titre)}</b><small>${e.bientot?"Bientôt":esc(e.sous)}</small></button>`).join("");
+    bar.innerHTML=E.map((e,i)=>`<button type="button" data-id="${e.id}"${e.bientot?" disabled":""}><span class="qn">${i+1}</span><b>${esc(e.titre)}</b><small>${e.bientot?"Bientôt":esc(e.sous)}</small></button>`).join("");
     bar.addEventListener("click",ev=>{const b=ev.target.closest("button:not([disabled])");if(!b)return;montrer(b.dataset.id);
       // on descend jusqu'aux questions de l'étape choisie (sous l'en-tête collant)
-      const t=document.getElementById("ctit"),h=document.querySelector(".top").offsetHeight;
+      const t=document.getElementById("ctit"),h=enTete();
       window.scrollTo({top:t.getBoundingClientRect().top+scrollY-h-12,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});t.focus({preventScroll:true})});
     box.addEventListener("click",ev=>{const a=ev.target.closest("a[data-q]");if(a)ouvrirQuete(a.dataset.q)})}
   let m=null;try{m=localStorage.getItem("carnet")}catch(_){}
@@ -848,7 +866,7 @@ function showQuetes(){
       d.querySelectorAll("li").forEach(li=>{const x=ch.qs[+li.dataset.j],ok=tout||x.t.includes(v);li.hidden=!ok;li.classList.toggle("hit",ok&&!tout);if(ok){any=true;nb++}});
       d.hidden=!any;d.open=any;if(any)nc++});
     document.getElementById("qclear").hidden=!inp.value;document.getElementById("qall").hidden=v.length<2;
-    cnt.textContent=v.length<2?`${chaines.length} suites de quêtes, ${total} quêtes.`:(nb?`${nb} quête${nb>1?"s":""} dans ${nc} suite${nc>1?"s":""}.`:`Aucune quête ne correspond à « ${inp.value} ».`)};
+    cnt.textContent=v.length<2?`${chaines.length} suites de quêtes, ${total} quêtes.`:(nb?`${nb} quête${nb>1?"s":""} dans ${nc} suite${nc>1?"s":""}.`:`Aucune quête ne correspond à « ${inp.value} ».`)};
   inp.addEventListener("input",filtre);filtre();
   // Un ancien filtre ne doit pas rester sans issue : croix, lien « Voir toutes les quêtes », et remise à zéro à chaque arrivée par le menu
   quetesRaz=()=>{inp.value="";filtre()};
@@ -897,7 +915,8 @@ const Lecteur=(()=>{
     b.querySelector(".lt-bar i").style.width=segs.length?(i/segs.length*100)+"%":"0";
     b.querySelector(".lt-pp").textContent=jouer?"Pause":"Reprendre"}   // seul le libellé change (avant : aussi aria-pressed, ambigu)
   function surligner(){document.querySelectorAll("#read .lu").forEach(e=>e.classList.remove("lu"));const s=segs[i];if(!s)return;s.el.classList.add("lu");
-    const r=s.el.getBoundingClientRect(),h=document.querySelector(".top").offsetHeight;
+    const r=s.el.getBoundingClientRect(),h=enTete();
+    if(!h&&!document.getElementById("gsearch").hidden)return;   // écran bas : la recherche ouverte est en haut de la page, on ne la fait pas sortir de l'écran
     if(r.top<h+10||r.bottom>innerHeight-130)window.scrollTo({top:r.top+scrollY-h-innerHeight*.25,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
   async function lire(){
     const moi=++demande;
@@ -911,60 +930,93 @@ const Lecteur=(()=>{
     audio.play().catch(()=>{jouer=false;maj()});
   }
   function fin(){jouer=false;document.querySelectorAll("#read .lu").forEach(e=>e.classList.remove("lu"));const b=bar(),m=b.querySelector(".lt-msg");
-    if(portee==="ch")m.innerHTML=suivant?`Chapitre terminé. <a href="#ch-${suivant.n}" data-auto="1">Écouter le chapitre suivant : ${suivant.roman}. ${esc(suivant.title)}</a>`:"Chapitre terminé.";
+    if(portee==="ch")m.innerHTML=suivant?`Chapitre terminé. <a href="#ch-${suivant.n}" data-auto="1">Écouter le chapitre suivant : ${suivant.roman}. ${esc(suivant.title)}</a>`:"Chapitre terminé.";
     else if(portee==="suite")m.textContent="Suite de quêtes terminée.";
     else{const li=document.getElementById(portee),nx=li&&li.nextElementSibling&&li.nextElementSibling.matches(".grp")?li.nextElementSibling.nextElementSibling:li&&li.nextElementSibling;
-      const nb=nx&&nx.querySelector(".qplay");m.innerHTML="Quête terminée."+(nb?` <button type="button" class="lt-qsuiv" data-quete="${nb.dataset.quete}">Quête suivante : ${esc(nb.getAttribute("aria-label").replace(/^Écouter la quête : /,""))}</button>`:"")}
+      const nb=nx&&nx.querySelector(".qplay");m.innerHTML="Quête terminée."+(nb?` <button type="button" class="lt-qsuiv" data-quete="${nb.dataset.quete}">Quête suivante : ${esc(nb.getAttribute("aria-label").replace(/^Écouter la quête : /,""))}</button>`:"")}
     b.querySelector(".lt-bar i").style.width="100%";b.querySelector(".lt-pp").textContent="Réécouter";i=0}
   function arreter(){demande++;jouer=false;if(audio){audio.pause();audio=null}document.querySelectorAll("#read .lu").forEach(e=>e.classList.remove("lu"));const b=bar();if(b)b.hidden=true;fermerInvite()}
+  // Arrêt demandé (« Arrêter », Échap dans le lecteur) : le focus revient au bouton qui a lancé la lecture, sinon au titre du chapitre
+  // (avant : perdu, le Tab suivant repartait du haut). Au clavier, il est ramené à l'écran, hors de l'en-tête ; à la souris, la page ne bouge pas.
+  function arretDemande(clavier){arreter();const h1=document.querySelector("#read h1");
+    for(const c of [ancre,h1]){if(!c||!c.isConnected)continue;if(c===h1)c.tabIndex=-1;c.focus({preventScroll:true});if(document.activeElement!==c)continue;
+      if(clavier){const r=c.getBoundingClientRect();if(r.top<enTete()+8||r.bottom>innerHeight-70)c.scrollIntoView({block:"center"})}return}}
   // Invitation à télécharger les voix : un bloc dans le texte, juste sous le bouton qui l'a demandée (il ne recouvre plus rien).
-  let inv=null,ancre=null,tInv=0;   // l'invitation est plus bas dans la page : on la retrouve une fois la page lue
+  let inv=null,ancre=null,tInv=0,dl=null;   // l'invitation est plus bas dans la page : on la retrouve une fois la page lue ; dl : téléchargement en cours
   const reduit=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
   const humain=e=>{const m=String(e&&e.message||e||"");   // jamais de message technique brut (« Failed to fetch »…)
     return /empreinte|rejet/i.test(m)?"fichier abîmé, réessaie":/quota|espace/i.test(m)?"plus de place dans le navigateur, libère de l'espace puis réessaie":"connexion coupée, réessaie"};
-  const noteVoix=()=>window.VoixSite&&VoixSite.nonGardees()?"Voix prêtes pour cette visite ; ton navigateur n'a pas pu les garder (navigation privée ou disque plein).":"";
+  const noteVoix=()=>window.VoixSite&&VoixSite.nonGardees()?"Voix prêtes pour cette visite ; ton navigateur n'a pas pu les garder (navigation privée ou disque plein).":"";
+  // Messages de l'invitation : annoncés par une zone à part, toujours présente ; la progression, seulement à chaque quart (sinon une annonce par pour cent)
+  const annonce=t=>{document.getElementById("lt-annonce").textContent=t};
   function fermerInvite(){clearTimeout(tInv);if(inv){inv.hidden=true;inv.dataset.etat=""}}
-  function invite(msg,{dl=false,get="Télécharger les voix et écouter"}={}){
-    clearTimeout(tInv);inv.dataset.etat=dl?"dl":"";inv.dataset.refus="";
+  // Fin d'un téléchargement, voix trouvées au retour sur l'onglet : le focus ne bouge que s'il est resté sur la page, dans
+  // l'invitation ou sur le bouton de départ (avant : « Pause » ou « Réessayer » prenait la frappe de qui cherchait ailleurs)
+  const libre=()=>{const a=document.activeElement;return !a||a===document.body||a===ancre||inv.contains(a)};
+  function invite(msg,{get="Télécharger les voix et écouter",focus=true}={}){
+    clearTimeout(tInv);inv.dataset.refus="";
     const hote=ancre&&ancre.isConnected?(ancre.closest("h2,h3,summary")||ancre):(document.querySelector("#read .ecoute")||document.querySelector("#read header"));
     if(hote&&hote.nextElementSibling!==inv)hote.after(inv);
-    inv.querySelector(".lt-msg").textContent=msg;inv.querySelector(".lt-bar").hidden=!dl;inv.querySelector(".lt-bar i").style.width="0";
-    inv.querySelector(".lt-dl").hidden=false;inv.querySelector(".lt-no").hidden=dl;inv.querySelector(".lt-get").textContent=get;
-    inv.hidden=false;inv.querySelector(".lt-get").focus({preventScroll:true});inv.scrollIntoView({block:"nearest",behavior:reduit()?"auto":"smooth"})}
+    inv.querySelector(".lt-dl").hidden=false;inv.querySelector(".lt-get").textContent=get;inv.hidden=false;
+    if(dl)etatDl();   // téléchargement déjà en cours (lancé avant un changement de page) : on montre où il en est
+    else{inv.dataset.etat="";inv.querySelector(".lt-msg").textContent=msg;annonce(msg);inv.querySelector(".lt-bar").hidden=true;
+      inv.querySelector(".lt-get").hidden=inv.querySelector(".lt-no").hidden=false;inv.querySelector(".lt-annuler").hidden=true}
+    if(focus){inv.querySelector(dl?".lt-annuler":".lt-get").focus({preventScroll:true});inv.scrollIntoView({block:"nearest",behavior:reduit()?"auto":"smooth"})}}   // sinon : annoncée, sans focus ni défilement
+  // Pendant le téléchargement : la progression en pourcentage, et « Annuler le téléchargement » à la place du bouton doré
+  function etatDl(){inv.dataset.etat="dl";inv.querySelector(".lt-get").hidden=inv.querySelector(".lt-no").hidden=true;
+    const an=inv.querySelector(".lt-annuler");an.hidden=false;if(dl.pct>=100)an.setAttribute("aria-disabled","true");else an.removeAttribute("aria-disabled");inv.querySelector(".lt-bar").hidden=false;dl.quart=-1;progres()}
+  function progres(){const p=dl.pct,t=p>=100?"Vérification et préparation des voix…":`Téléchargement des voix : ${p} %`;
+    inv.querySelector(".lt-msg").textContent=t;inv.querySelector(".lt-bar i").style.width=p+"%";
+    const q=Math.min(4,Math.floor(p/25));if(q!==dl.quart&&!inv.hidden){dl.quart=q;annonce(t)}}
   function nonMerci(){if(inv.dataset.etat==="dl")return;clearTimeout(tInv);inv.dataset.refus="1";
-    inv.querySelector(".lt-msg").textContent="D'accord : rien n'a été téléchargé. Tu pourras écouter plus tard.";inv.querySelector(".lt-dl").hidden=true;inv.querySelector(".lt-bar").hidden=true;
+    const t="D'accord : rien n'a été téléchargé. Tu pourras écouter plus tard.";inv.querySelector(".lt-msg").textContent=t;annonce(t);inv.querySelector(".lt-dl").hidden=true;inv.querySelector(".lt-bar").hidden=true;
     if(ancre&&ancre.isConnected)ancre.focus({preventScroll:true});tInv=setTimeout(fermerInvite,6000)}
-  addEventListener("DOMContentLoaded",()=>{inv=document.getElementById("lt-invite");inv.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();nonMerci()}})});
+  addEventListener("DOMContentLoaded",()=>{inv=document.getElementById("lt-invite");inv.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();nonMerci()}});
+    const b=bar();b.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();arretDemande(true)}});   // Échap dans le lecteur : arrêt
+    // Hauteur de la barre (--lth) : un élément qui reçoit le focus s'arrête au-dessus d'elle
+    new ResizeObserver(()=>{if(b.offsetHeight)document.documentElement.style.setProperty("--lth",b.offsetHeight+"px")}).observe(b)});
   const memo=(depuis,quoi)=>{inv.dataset.depuis=depuis&&depuis.id?depuis.id:"0";inv.dataset.portee=quoi};
-  async function demarrer(depuis,quoi="ch",decl){
+  async function demarrer(depuis,quoi="ch",decl,prendre=true){   // prendre faux : démarrage seul, le focus reste où il est
     demande++;if(audio){audio.pause();audio=null}portee=quoi;if(decl)ancre=decl;
     const b=bar();memo(depuis,quoi);
     // On vérifie d'abord si les voix sont là : la barre de lecture n'apparaît que si la lecture peut vraiment démarrer.
-    try{await charger()}catch(e){b.hidden=true;invite("Lecture impossible : "+humain(e)+".",{get:"Réessayer"});return}
+    try{await charger()}catch(e){b.hidden=true;invite("Lecture impossible : "+humain(e)+".",{get:"Réessayer",focus:prendre});return}
     if(!((await VoixSite.present())||VoixSite.nonGardees())){b.hidden=true;
-      invite(`Pour écouter, télécharge les voix du lore : environ ${Math.round(VoixSite.taille/1e6)} Mo, une seule fois. Ce sont les mêmes que sur la page Voix des PNJ : tu ne les téléchargeras jamais deux fois.`);return}
+      // 85 Mo : le total réel (modèle et moteur de voix) ; VoixSite.taille ne compte que le modèle
+      invite("Pour écouter, télécharge les voix du site : environ 85 Mo, une seule fois pour le lore et la page des voix.",{focus:prendre});return}
     fermerInvite();b.hidden=false;b.querySelector(".lt-msg").textContent="";
     if(!segs.length||nCh!==cur||pPrete!==portee)prep();
     i=Math.max(0,segs.findIndex(s=>s.el===depuis||depuis&&depuis.contains&&depuis.contains(s.el)));if(i<0)i=0;
     b.querySelector(".lt-msg").textContent=segs.length?"Préparation de la voix…":"";
-    jouer=true;maj();try{await VoixSite.prepare()}catch(e){b.querySelector(".lt-msg").textContent="Les voix n'ont pas pu se charger : "+humain(e)+".";jouer=false;return}
+    jouer=true;maj();
+    if(prendre)b.querySelector(".lt-pp").focus({preventScroll:true});   // la barre est en fin de page : « Pause » sous la main, sans traverser le chapitre au clavier
+    try{await VoixSite.prepare()}catch(e){b.querySelector(".lt-msg").textContent="Les voix n'ont pas pu se charger : "+humain(e)+".";jouer=false;return}
     b.querySelector(".lt-msg").textContent=noteVoix();lire();
   }
   let cur=0;
   function prep(){segs=collecter();cache.clear();nCh=cur;pPrete=portee;i=0}
-  async function telecharger(){const btn=inv.querySelector(".lt-get"),m=inv.querySelector(".lt-msg"),pg=inv.querySelector(".lt-bar i");btn.disabled=true;inv.dataset.etat="dl";
-    inv.querySelector(".lt-bar").hidden=false;inv.querySelector(".lt-no").hidden=true;
-    try{await charger();await VoixSite.prepare((g,t)=>{m.textContent=`Téléchargement des voix : ${Math.round(g/1e6)} / ${Math.round(t/1e6)} Mo`;pg.style.width=(g/t*100)+"%"});
-      const d=inv.dataset.depuis;fermerInvite();demarrer(d==="0"?null:document.getElementById(d),inv.dataset.portee||"ch")}
-    catch(e){invite("Téléchargement impossible : "+humain(e)+".",{get:"Réessayer"})}finally{btn.disabled=false}}
+  async function telecharger(){if(dl)return;
+    const ctl=new AbortController();dl={ctl,pct:0,quart:-1};etatDl();inv.querySelector(".lt-annuler").focus({preventScroll:true});
+    try{await charger();await VoixSite.prepare((g,t)=>{const p=Math.min(100,Math.floor(g/t*100));if(!dl||p===dl.pct)return;dl.pct=p;
+        if(p>=100)inv.querySelector(".lt-annuler").setAttribute("aria-disabled","true");   // modèle reçu : plus rien à annuler (aria-disabled : le focus reste sur le bouton)
+        progres()},ctl.signal);
+      dl=null;
+      // Lecture seulement si l'invitation attend toujours : après un changement de page ou de chapitre, les voix restent prêtes pour le prochain « Écouter ».
+      if(inv.hidden||inv.dataset.etat!=="dl")return;
+      const d=inv.dataset.depuis,ici=libre();fermerInvite();demarrer(d==="0"?null:document.getElementById(d),inv.dataset.portee||"ch",null,ici)}
+    catch(e){dl=null;if(inv.hidden||inv.dataset.etat!=="dl")return;const ici=libre();
+      if(ctl.signal.aborted)invite("Téléchargement annulé : il recommencera depuis le début.",{focus:ici});
+      else invite("Téléchargement impossible : "+humain(e)+".",{get:"Réessayer",focus:ici})}
+    finally{inv.querySelector(".lt-annuler").removeAttribute("aria-disabled")}}
   document.addEventListener("click",e=>{
     const go=e.target.closest(".ecoute,.h2play");if(go){const id=go.dataset.lire;demarrer(id==="0"?null:document.getElementById(id),"ch",go);return}
     const sp=e.target.closest(".suiteplay");if(sp){e.preventDefault();const d=sp.closest("details");d.open=true;demarrer(null,"suite",sp);return}
     const qp=e.target.closest(".qplay,.lt-qsuiv");if(qp){const d=document.querySelector("#read details.parcours");if(d)d.open=true;demarrer(null,qp.dataset.quete,qp.classList.contains("lt-qsuiv")?document.querySelector(`.qplay[data-quete="${qp.dataset.quete}"]`):qp);return}
     const b=e.target.closest("#lecteur button,#lt-invite button");if(b){
       if(b.classList.contains("lt-pp")){if(jouer){jouer=false;demande++;if(audio)audio.pause();maj()}else if(audio&&audio.paused&&audio.currentTime>0){jouer=true;const moi=++demande;audio.onended=()=>{audio=null;if(moi!==demande)return;i++;lire()};audio.play();maj()}else{jouer=true;bar().querySelector(".lt-msg").textContent=noteVoix();lire()}}
-      if(b.classList.contains("lt-stop"))arreter();
+      if(b.classList.contains("lt-stop"))arretDemande(e.detail===0);   // detail 0 : Entrée ou Espace
       if(b.classList.contains("lt-get"))telecharger();
+      if(b.classList.contains("lt-annuler")&&dl&&!b.hasAttribute("aria-disabled"))dl.ctl.abort();
       if(b.classList.contains("lt-no"))nonMerci();
       if(b.classList.contains("lt-prev")){demande++;if(audio){audio.pause();audio=null}i=Math.max(0,i-1);if(jouer)lire();else{surligner();maj()}}
       if(b.classList.contains("lt-next")){demande++;if(audio){audio.pause();audio=null}i=Math.min(segs.length-1,i+1);if(jouer)lire();else{surligner();maj()}}
@@ -974,7 +1026,7 @@ const Lecteur=(()=>{
   document.addEventListener("change",e=>{if(e.target.matches("#lecteur .lt-vit")&&audio)audio.playbackRate=+e.target.value});
   // Voix téléchargées entre-temps sur la page des voix (autre onglet) : au retour sur cet onglet, la lecture démarre seule.
   async function revoir(){if(inv.hidden||inv.dataset.etat==="dl"||inv.dataset.refus||!window.VoixSite)return;
-    if(await VoixSite.present()){const d=inv.dataset.depuis;demarrer(d&&d!=="0"?document.getElementById(d):null,inv.dataset.portee||"ch")}}
+    if(await VoixSite.present()){const d=inv.dataset.depuis;demarrer(d&&d!=="0"?document.getElementById(d):null,inv.dataset.portee||"ch",null,libre())}}
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)revoir()});addEventListener("focus",revoir);
   return{chapitre(n,next){const auto=prochain===n;prochain=null;arreter();cur=n;segs=[];portee="ch";pPrete="";suivant=next||null;
       if(NOLIRE.has(n))return;
@@ -989,7 +1041,7 @@ const SPOIL={"8": "qui détient les Dofus Émeraude et Turquoise, et ce que cach
 function showChapter(n){
   const k=flat.findIndex(c=>c.n===n);if(k<0)return route("accueil");
   const c=flat[k],prev=flat[k-1],next=flat[k+1];
-  titre(`Chapitre ${c.roman} : ${c.title}`);
+  titre(`Chapitre ${c.roman} : ${c.title}`);
   const retour=depuisQ&&Date.now()-depuisQ.t<3000?depuisQ:null;depuisQ=null;   // arrivée depuis la liste des quêtes
   const places=D.markers.filter(m=>m.refs.split(/,\s*/).includes(c.roman));
   try{localStorage.setItem("sylv-last",String(n))}catch(e){}
@@ -1009,7 +1061,7 @@ function showChapter(n){
     `<nav class="pn" aria-label="Chapitres voisins">${card(prev,"pv","Chapitre précédent")}${card(next,"nx","Chapitre suivant")}</nav>`;
   const hs=[...read.querySelectorAll("h2")];hs.forEach((h3,i)=>h3.id="s"+i);
   const items=hs.map((h3,i)=>`<button data-s="${i}">${esc(h3.textContent)}</button>`).join("");
-  document.getElementById("toc").innerHTML=`<b>Dans ce chapitre</b>${items||'<span class="meta">Un seul tenant.</span>'}<p class="meta">${mins} min de lecture · chapitre ${k+1} sur ${flat.length}</p><p class="meta"><a href="#accueil">Retour au sommaire</a></p>`;
+  document.getElementById("toc").innerHTML=(items?`<b>Dans ce chapitre</b>${items}`:"")+`<p class="meta">${mins} min de lecture · chapitre ${k+1} sur ${flat.length}</p><p class="meta"><a href="#accueil">Retour au sommaire</a></p>`;
   const m=document.getElementById("mtoc");if(m)m.innerHTML=items;if(!items&&m)m.closest("details").remove();
   useIcons(read);addArt(n,read);Lecteur.chapitre(n,next);
   // Le sommaire latéral suit la lecture : la section en cours est soulignée.
@@ -1018,7 +1070,7 @@ function showChapter(n){
   if(hs.length&&"IntersectionObserver" in window){const seen=new Set();
     window.tocSpy=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));
       const top=hs.filter(h=>seen.has(h))[0]||hs.filter(h=>h.getBoundingClientRect().top<120).pop();
-      tb.forEach((b,i)=>{const on=hs[i]===top;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
+      tb.forEach((b,i)=>marquer(b,hs[i]===top));
       const cur=tb.find(b=>b.classList.contains("on")),toc=document.getElementById("toc");
       if(cur&&toc.scrollHeight>toc.clientHeight){const r=cur.getBoundingClientRect(),t=toc.getBoundingClientRect();if(r.top<t.top+40||r.bottom>t.bottom-40)toc.scrollTop+=r.top-t.top-t.height/2}},
       {rootMargin:"-80px 0px -55% 0px"});hs.forEach(h=>tocSpy.observe(h))}
@@ -1061,7 +1113,7 @@ function drawGraph(g){
   return s+"</svg>";
 }
 const DIAG={
- 3:{cap:"Les lignées de dragons, d'après les récits et les wikis de fans (pointillés : rattachement discuté entre les sources).",w:1000,h:560,
+ 3:{cap:"Les lignées de dragons, d'après les récits et les wikis de fans (pointillés : rattachement discuté entre les sources).",w:1000,h:560,
   nodes:[{id:"gd",t:"Grand Dragon",s:"avec la Grande Déesse",x:500,y:40,c:"dr"},
    {id:"pr",t:"Prysmaradoth",s:"porte Incarnam",x:290,y:160,c:"dr"},{id:"th",t:"Thanatena",s:"la Mort",x:720,y:160,c:"dr"},
    {id:"dc",t:"Draconiros",s:"Maître des rêves",x:120,y:285,c:"dr"},{id:"sp",t:"Spiritia",s:"dragon d'Osamodas",x:460,y:285,c:"dr"},
@@ -1133,20 +1185,30 @@ function buildSearch(){
     if(!hits.length&&qh.length+sh.length+fh.length){res.innerHTML=qhtml;return}
     res.innerHTML=qhtml+(hits.length?hits.slice(0,12).map(({p,i})=>{const a=Math.max(0,i-70),s=p.t.slice(a,i+v.length+90);
       const j=i-a;return `<a href="#ch-${p.c.n}"><b>${p.c.roman}.</b> ${esc(p.c.title)}<small>…${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+v.length))}</mark>${esc(s.slice(j+v.length))}…</small></a>`}).join("")+(hits.length>12?`<p class="note">${hits.length-12} autres chapitres contiennent ce mot.</p>`:"")
-      :`<p class="note">Aucun chapitre ne contient « ${esc(q.value)} ».</p>`);
+      :`<p class="note">Aucun chapitre ne contient « ${esc(q.value)} ».</p>`);
   });
+  // Nombre de résultats, annoncé une fois la frappe arrêtée (avant : la liste entière était relue à chaque lettre)
+  const st=res.nextElementSibling;let tSt=0;
+  q.addEventListener("input",()=>{clearTimeout(tSt);tSt=setTimeout(()=>{const n=res.querySelectorAll("a").length;
+    st.textContent=!q.value.trim()?"":n?`${n} résultat${n>1?"s":""}`:res.firstChild?"Aucun résultat":""},400)});
   };
   lier(document.getElementById("q"),document.getElementById("res"));
   // Recherche de l'en-tête, sur toutes les pages du lore
   const gb=document.getElementById("gbtn"),gp=document.getElementById("gsearch"),gq=document.getElementById("gq"),gr=document.getElementById("gres");
   lier(gq,gr);
-  const ouvrir=o=>{gp.hidden=!o;gb.setAttribute("aria-expanded",o);if(o)gq.focus();else{gq.value="";gr.innerHTML=""}};
-  if(matchMedia("(hover:hover) and (pointer:fine)").matches)gb.title="Rechercher (touche /)";   // la touche « / » n'existe pas au tactile
-  gb.addEventListener("click",()=>ouvrir(gp.hidden));
+  // Écran bas (l'en-tête ne colle plus) : la recherche est en haut de la page ; la refermer sans rien choisir ramène là où on lisait
+  let y0=null;
+  const ouvrir=o=>{if(o&&gp.hidden)y0=enTete()?null:scrollY;gp.hidden=!o;gb.setAttribute("aria-expanded",o);if(o)gq.focus();else{y0=null;gq.value="";gr.innerHTML="";gr.nextElementSibling.textContent=""}};
+  const fermer=()=>{const y=y0;ouvrir(false);gb.focus({preventScroll:y!==null});if(y!==null)scrollTo(0,y)};
+  // Raccourci Ctrl+K (Cmd+K sur Mac) au lieu de « / » : une frappe ou une dictée isolée ne déplace plus le focus
+  const mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches)gb.title=`Rechercher (${mac?"Cmd":"Ctrl"}+K)`;   // pas de raccourci au tactile
+  gb.setAttribute("aria-keyshortcuts",mac?"Meta+K":"Control+K");
+  gb.addEventListener("click",()=>gp.hidden?ouvrir(true):fermer());
   gr.addEventListener("click",e=>{if(e.target.closest("a"))ouvrir(false)});
   document.addEventListener("keydown",e=>{
-    if(e.key==="Escape"&&!gp.hidden){ouvrir(false);gb.focus()}
-    if(e.key==="/"&&!e.target.closest("input,textarea")){e.preventDefault();ouvrir(true)}});
+    if(e.key==="Escape"&&!gp.hidden)fermer();
+    if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&(e.key||"").toLowerCase()==="k"&&!e.target.closest("input,textarea,select,[contenteditable]")){e.preventDefault();ouvrir(true)}});
 }
 
 let mm=null;
@@ -1154,15 +1216,15 @@ const loadJs=src=>new Promise((ok,ko)=>{const s=document.createElement("script")
 // Fiches des personnages de la carte : « qui il est » (galerie, chapitre XXXV, ou texte des chapitres), sans dévoiler leur rôle.
 // img = identifiant d'image DofusDB déjà utilisé dans les chapitres ; ch = chapitre que la carte lui associe ; fan = source fan.
 const FICHES={
-  "Grand Dragon":{q:"Divinité associée au Feu noir ; il aurait créé le Krosmoz avec la Grande Déesse Eliatrope.",ch:1,fan:1},
+  "Grand Dragon":{q:"Divinité associée au Feu noir ; il aurait créé le Krosmoz avec la Grande Déesse Eliatrope.",ch:1,fan:1},
   "Prysmaradoth":{q:"Dragon arc-en-ciel qui porte Incarnam.",ch:2,img:[1080,"Reflet de Prysmaradoth"]},
   "Draconiros":{q:"Maître des rêves, fils de Prysmaradoth.",ch:16},
   "Thanatena":{q:"La Mort, reine des morts.",ch:7},
-  "Rathrosk":{q:"Petit-fils du Grand Dragon, surnommé « la Main Grise ».",ch:31,img:[1745,"Rathrosk"]},
+  "Rathrosk":{q:"Petit-fils du Grand Dragon, surnommé « la Main Grise ».",ch:31,img:[1745,"Rathrosk"]},
   "Spiritia":{q:"Le dragon dont viennent quatre des six dragons des Dofus primordiaux.",ch:4},
   "les quatre élémentaires":{t:"Les dragons élémentaires",q:"Aerafal, Aguabrial, Ignemikhal et Terrakourial, nés de Spiritia.",ch:4},
   "Terrakourial":{q:"Dragon de la Terre, créateur de l'Ocre.",ch:27},
-  "Feu blanc et feu noir":{q:"Les deux lignées de dragons : Hélioboros, le feu blanc, associé à la magie blanche et à la vertu, et Ouronigride, le feu noir.",ch:3},
+  "Feu blanc et feu noir":{q:"Les deux lignées de dragons : Hélioboros, le feu blanc, associé à la magie blanche et à la vertu, et Ouronigride, le feu noir.",ch:3},
   "Dardondakal":{q:"Dragon du feu blanc, gardien du Dofus Ivoire.",ch:3},
   "Grougalorasalar":{q:"Dragon du feu noir, lié au Dofus Ébène.",ch:3,img:[1789,"Grougalorasalar"]},
   "Rushu":{q:"Seigneur des démons.",ch:5},
@@ -1214,9 +1276,9 @@ function ficheRenvois(k,nom){
   const qs=[];const ordre=D.ordre_quetes||[];Object.entries(D.parcours||{}).forEach(([c,p])=>{let g="";p.quetes.forEach((q,j)=>{if(q.groupe)g=q.groupe;if(re.test(n(q.nom+" "+q.texte)))qs.push({id:`q-${c}-${j}`,c,nom:q.nom,r:ordre.indexOf(g),j})})});
   qs.sort((a,b)=>a.r-b.r||a.j-b.j);
   let h="";
-  if(chs.length)h+=`<p><b>Dans les chapitres :</b> ${chs.map(c=>`<a href="#ch-${c.n}">${c.roman}. ${esc(c.title)}</a>`).join(" · ")}</p>`;
-  if(cq.length)h+=`<p><b>Dans le carnet de route :</b> ${cq.slice(0,3).map(x=>`<a href="#carnet" data-etape="${x.e.id}">Étape ${x.i+1} : ${esc(x.q.q)}</a>`).join(" · ")}</p>`;
-  if(qs.length)h+=`<p><b>Dans les quêtes</b> (${qs.length}) : ${qs.slice(0,5).map(x=>`<a href="#ch-${x.c}" data-q="${x.id}">${esc(x.nom)}</a>`).join(" · ")}${qs.length>5?" …":""}</p>`;
+  if(chs.length)h+=`<p><b>Dans les chapitres :</b> ${chs.map(c=>`<a href="#ch-${c.n}">${c.roman}. ${esc(c.title)}</a>`).join(" · ")}</p>`;
+  if(cq.length)h+=`<p><b>Dans le carnet de route :</b> ${cq.slice(0,3).map(x=>`<a href="#carnet" data-etape="${x.e.id}">Étape ${x.i+1} : ${esc(x.q.q)}</a>`).join(" · ")}</p>`;
+  if(qs.length)h+=`<p><b>Dans les quêtes</b> (${qs.length}) : ${qs.slice(0,5).map(x=>`<a href="#ch-${x.c}" data-q="${x.id}">${esc(x.nom)}</a>`).join(" · ")}${qs.length>5?" …":""}</p>`;
   return h?`<div class="fiche-ou">${h}</div>`:"";
 }
 function showFiche(k){const f=FICHES[k],box=document.getElementById("fiche");if(!f)return;
@@ -1268,13 +1330,22 @@ async function showPersos(){
 const BT="Le lore du Dofus Sylvestre",titre=t=>{document.title=t?t+" · "+BT:BT};
 const TITRES={carnet:"Le carnet de route",personnages:"Les personnages",quetes:"Les quêtes",frise:"La frise du Krosmoz"};
 let routeFaite=false;
+// « Aller au contenu » : focus sur le titre de la vue affichée, adresse inchangée (avant : « #app », lu comme une adresse inconnue)
+function auContenu(){const t=document.querySelector(".view:not([hidden]) h1");if(!t)return;t.tabIndex=-1;t.focus({preventScroll:true});
+  const r=t.getBoundingClientRect(),hh=enTete();if(r.top<hh||r.bottom>innerHeight)window.scrollTo({top:r.top+scrollY-hh-12})}
+document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();auContenu()});
+// --toph suit l'en-tête (polices chargées, rotation, écran bas où il ne colle plus) : les marges de défilement restent justes
+{const maj=()=>document.documentElement.style.setProperty("--toph",enTete()+8+"px"),mq=matchMedia("(max-height:30em)");
+  new ResizeObserver(maj).observe(document.querySelector(".top"));if(mq.addEventListener)mq.addEventListener("change",maj)}   // Safari 13 : pas d'addEventListener ici
 function route(v){
   let h=v||location.hash.slice(1)||"accueil";
+  // « #app » (ancien lien d'évitement, lien déjà partagé) n'est pas une page : l'accueil, sans « Page introuvable »
+  if(h==="app"){h="accueil";history.replaceState(null,"",location.pathname+location.search+"#accueil")}
   // Adresse inconnue (#ch-999, #nimporte) : on le dit au lieu d'atterrir sans explication sur l'accueil
   const connu=h.startsWith("ch-")?flat.some(c=>c.n===parseInt(h.slice(3),10)):h.startsWith("fiche=")||["accueil","carte","sommaire","frise","personnages","quetes","carnet"].includes(h);
   if(!connu){h="accueil";history.replaceState(null,"",location.pathname+location.search+"#accueil")}
   document.getElementById("introuvable").hidden=connu;
-  document.documentElement.style.setProperty("--toph",document.querySelector(".top").offsetHeight+8+"px");
+  document.documentElement.style.setProperty("--toph",enTete()+8+"px");
   let view=h.startsWith("ch-")?"ch":h.startsWith("fiche=")?"personnages":(["frise","personnages","quetes","carnet"].includes(h)?h:"accueil");
   titre(connu?TITRES[view]:"Page introuvable");
   document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+view);
@@ -1285,14 +1356,14 @@ function route(v){
   if(view!=="ch")document.getElementById("bar").style.width="0";
   if(view==="personnages"){window.scrollTo(0,0);showPersos();
     // Lien direct vers une fiche (depuis la page des voix) : #fiche=Nom
-    if(h.startsWith("fiche=")){const k=decodeURIComponent(h.slice(6));if(FICHES[k]){showFiche(k);setTimeout(()=>{const fb=document.querySelector(".fiche");window.scrollTo({top:fb.getBoundingClientRect().top+scrollY-document.querySelector(".top").offsetHeight-12})},60)}}}
+    if(h.startsWith("fiche=")){const k=decodeURIComponent(h.slice(6));if(FICHES[k]){showFiche(k);setTimeout(()=>{const fb=document.querySelector(".fiche");window.scrollTo({top:fb.getBoundingClientRect().top+scrollY-enTete()-12})},60)}}}
   if(view==="quetes"){showQuetes();
     // arrivée par le menu : tout est affiché ; arrivée par « Retour aux quêtes » : on garde le filtre et on revient à la quête
     if(garderFiltre){const id=retourId;setTimeout(()=>quetesVers&&quetesVers(id),60)}else if(quetesRaz)quetesRaz();garderFiltre=false}
   if(view==="carnet")showCarnet();
   if(view==="ch")showChapter(parseInt(h.slice(3),10));
-  else if(h==="sommaire"){const f=document.getElementById("parts-fold");f.open=true;setTimeout(()=>window.scrollTo({top:f.getBoundingClientRect().top+scrollY-document.querySelector(".top").offsetHeight-12}),30)}
-  else if(h==="carte"){document.getElementById("carte-fold").open=true;document.documentElement.style.setProperty("--toph",document.querySelector(".top").offsetHeight+8+"px");document.getElementById("carte-band").scrollIntoView();if(pendingPlace){window.pickPlace(pendingPlace);pendingPlace=null}}
+  else if(h==="sommaire"){const f=document.getElementById("parts-fold");f.open=true;setTimeout(()=>window.scrollTo({top:f.getBoundingClientRect().top+scrollY-enTete()-12}),30)}
+  else if(h==="carte"){document.getElementById("carte-fold").open=true;document.documentElement.style.setProperty("--toph",enTete()+8+"px");document.getElementById("carte-band").scrollIntoView();if(pendingPlace){window.pickPlace(pendingPlace);pendingPlace=null}}
   else window.scrollTo(0,0);
   // Le focus suit la navigation : sur le titre de la page, sans changer le défilement (lecteurs d'écran, clavier)
   if(routeFaite&&h!=="carte"&&h!=="sommaire"){const t=document.querySelector("#v-"+view+" h1");if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}
@@ -1312,9 +1383,11 @@ fetch("content.json").then(r=>r.json()).then(d=>{
   document.getElementById("load").remove();
   buildHome();buildFrise();buildSearch();useIcons();
   try{const last=+localStorage.getItem("sylv-last");const c=flat.find(x=>x.n===last);
-    if(c&&last>1){const b=document.getElementById("startbtn");b.href="#ch-"+c.n;b.innerHTML=`<b>Reprendre ma lecture</b><span>Chapitre ${c.roman} : ${esc(c.title)}</span>`}}catch(e){}
+    if(c&&last>1){const b=document.getElementById("startbtn");b.href="#ch-"+c.n;b.innerHTML=`<b>Reprendre ma lecture</b><span>Chapitre ${c.roman} : ${esc(c.title)}</span>`}}catch(e){}
   route();
-  window.addEventListener("hashchange",()=>route());
+  window.addEventListener("hashchange",e=>{
+    if(location.hash==="#app"){history.replaceState(null,"",e.oldURL);auContenu();return}   // on reste sur la vue affichée
+    route()});
 }).catch(e=>{console.error(e);const l=document.getElementById("load");if(l)l.textContent="Le contenu n'a pas pu être chargé. Recharge la page."});
 }
 </script>
@@ -1342,6 +1415,9 @@ body{padding-bottom:52px}
 #haut:active{transform:scale(.94)}
 #haut svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:700px){#haut{bottom:max(16px,env(safe-area-inset-bottom))}}
+/* Lecteur ouvert sur écran étroit : le bouton passe au-dessus de la barre de lecture (--lth), au lieu d'être caché dessous */
+@media (max-width:860px){html:has(#lecteur:not([hidden])) #haut{bottom:calc(var(--lth,76px) + 60px)}}
+@media (max-width:700px){html:has(#lecteur:not([hidden])) #haut{bottom:calc(var(--lth,124px) + 16px)}}
 </style>
 <button id="haut" type="button" aria-label="Retour en haut de la page" title="Retour en haut" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
@@ -1352,9 +1428,10 @@ body{padding-bottom:52px}
    document.querySelector(".brand")?.focus({preventScroll:true})});}
 </script>
 <div id="lt-invite" class="lt-invite" role="group" aria-label="Télécharger les voix pour écouter" hidden>
-<p class="lt-msg" aria-live="polite"></p><div class="lt-bar" aria-hidden="true" hidden><i></i></div>
-<div class="lt-dl"><button type="button" class="lt-get">Télécharger les voix et écouter</button><button type="button" class="lt-no">Pas maintenant</button></div>
+<p class="lt-msg"></p><div class="lt-bar" aria-hidden="true" hidden><i></i></div>
+<div class="lt-dl"><button type="button" class="lt-get">Télécharger les voix et écouter</button><button type="button" class="lt-no">Pas maintenant</button><button type="button" class="lt-annuler" hidden>Annuler le téléchargement</button></div>
 </div>
+<p id="lt-annonce" class="sr" role="status"></p>
 <div id="lecteur" class="lecteur" role="region" aria-label="Lecture du chapitre" hidden>
 <div class="lt-bar" aria-hidden="true"><i></i></div>
 <p class="lt-msg" aria-live="polite"></p>
@@ -1362,6 +1439,6 @@ body{padding-bottom:52px}
 <label>Vitesse <select class="lt-vit"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select></label>
 <span class="lt-pos"></span><button type="button" class="lt-stop">Arrêter</button></div>
 </div>
-<div class="contact-bar">💬 <span class="cb-long">Un souci ou une bulle non lue ? </span>Contacte-moi en jeu : <strong>/w Jojotora (Draconiros)</strong></div>
+<div class="contact-bar">💬 <span class="cb-long">Un souci ? </span>Contacte-moi en jeu : <strong>/w Jojotora (Draconiros)</strong></div>
 </body>
 </html>

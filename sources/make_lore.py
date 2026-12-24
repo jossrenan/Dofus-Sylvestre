@@ -214,39 +214,38 @@ S.append(PageBreak())
 
 # ---------------- III (ancien XXXVI) Feu blanc / feu noir ----------------
 S.append(P("III. Les dragons d'Osamodas : feu blanc et feu noir", PART))
-S.append(P(f"{FAN} Selon les récits des origines repris par les fans, Osamodas se promenait avec ses trois dragons : Hélioboros, "
-           "dragon du Feu blanc, Ouronigride, dragon du Feu noir, et Spiritia le Chatoyant. En se poursuivant autour d'un astre "
-           "inerte, le Blanc et le Noir contractèrent l'espace et le temps : le monde naquit. Les Dix l'appelèrent le Monde des "
-           "Dix, et les trois dragons y insufflèrent la magie."))
+S.append(P("Le jeu raconte la naissance du monde dans les « Fragments retrouvés », des livres que l'on peut lire en jeu. Osamodas se promenait avec ses trois dragons : Hélioboros, dragon du Feu blanc, Ouronigride, dragon du Feu noir, et Spiritia le Chatoyant. Ouronigride, le dragon noir à l'œil unique, happe des filaments du panache d'Hélioboros. Furieux, le Blanc le charge, et leur poursuite autour d'une roche inerte la chauffe jusqu'au magma : le monde est né."))
+S.append(P("Il faut encore lui trouver un nom. Les dieux se disputent : Osamodas propose « Osamodia », et Sram un nom fait des initiales des dix dieux. Ce sera le Monde des Dix. Les dieux se rangent ensuite derrière les dragons pour leurs disciples : ceux d'Ouronigride serviront la magie noire, ceux d'Hélioboros la magie blanche, et Spiritia doit unir leurs vœux."))
 S.append(tbl([
     ["Lignée", "Premiers fils", "Dans ce lore"],
-    ["Feu blanc (Hélioboros)", "Gresgaoulian, Croulakrakoss, Dardondakal ; lignée associée à la magie blanche et à la vertu", "Dardondakal, gardien du Dofus Ivoire (VIII)"],
+    ["Feu blanc (Hélioboros)", "Gresgaoulian, Croulaklakoss, Dardondakal ; lignée associée à la magie blanche et à la vertu", "Dardondakal, gardien du Dofus Ivoire (VIII)"],
     ["Feu noir (Ouronigride)", "Gargoylone, « Celui dont on tait le nom » ; Grougalorasalar autrefois rangé ici", "Grougalorasalar, Dofus Ébène (VIII)"],
     ["Élémentaire (Spiritia)", "Aerafal, Aguabrial, Ignemikhal, Terrakourial", "Quatre Dofus primordiaux (VIII, IV)"],
 ], [3.6*cm, 8.2*cm, 5.2*cm]))
+S.append(P("Les vieilles âmes", H2))
+S.append(P("Dans le livre « Le Temps des Dragons », les souffles noir et blanc portent six vieilles âmes. Dardondakal, le Sage, s'incarne dans la première lumière du matin, pour la neuvième fois de son existence céleste. Croulaklakoss et Gresgaoulian naissent au-dessus de la mer. Côté noir, Grougalorasalar partage les éléments entre les trois âmes noires. L'une d'elles, destinée aux eaux noires, désobéit et part chercher un être à dévorer."))
+S.append(P("Les deux lignées finissent par s'affronter. Selon « La Légende de Crocoburio », Croulaklakoss surveillait Grougalorasalar depuis des millénaires. Quand le dragon noir attaque Bonta avec son fils Crocoburio, Croulaklakoss en profite : il le tue pendant que Grougalorasalar regarde tomber son fils."))
+S.append(P("Chaque feu a aussi ses héritiers. Hélioboros protège l'Ordre du Cœur Vaillant, qu'il baptise lui-même, et donne la foudre blanche au centaure Ménalt (livre « L'Avènement d'Hyrkul »). Plus tard, Hyrkul détourne le feu d'Ouronigride en un dragon de foudre noire (livre « L'Aurore Pourpre »)."))
+S.append(P("Le Feu noir a même laissé sa trace sur Frigost. Un guide de l'île raconte qu'Ouronigride vint pleurer au nord, « ou se moucher, les témoignages sont vagues » : de là viendraient les geysers et les Larmes d'Ouronigride."))
+S.append(P(FAN + " " + "Selon les fans, Gresgaoulian, épris de l'Ecaflip Calypso, aurait lui aussi créé un Dofus, blanc, avant de le fossiliser sous terre après une attaque d'Ush Galesh."))
 S.append(P("Grougalorasalar, entre deux lignées", H2))
-S.append(P(f"{FAN} Les anciens récits faisaient de Grougalorasalar un fils direct d'Ouronigride ; les wikis récents notent qu'il est "
-           "désormais compté parmi les six dragons primordiaux, et que la lecture ancienne doit être nuancée. C'est l'une des "
-           "nombreuses retouches du lore au fil des années."))
+S.append(P(FAN + " " + "Les anciens récits faisaient de Grougalorasalar un fils direct d'Ouronigride ; les wikis récents notent qu'il est désormais compté parmi les six dragons primordiaux, et que la lecture ancienne doit être nuancée. C'est l'une des nombreuses retouches du lore au fil des années."))
 S.append(P("Celui dont on tait le nom", H2))
-S.append(P(f"{FAN} Selon les wikis de fans, « Celui dont on tait le nom » est l'un des premiers fils d'Ouronigride, "
-           "dragon du Feu noir. Le jeu n'en dit pas davantage.", NOTE))
+S.append(P(FAN + " " + "Selon les wikis de fans, « Celui dont on tait le nom » est l'un des premiers fils d'Ouronigride, dragon du Feu noir. Le jeu n'en dit pas davantage.", NOTE))
 S.append(PageBreak())
 
 # ---------------- IV (ancien XXXII) Spiritia ----------------
 S.append(P("IV. Spiritia et la lignée des dragons élémentaires", PART))
-S.append(P("Quatre des six dragons des Dofus primordiaux, Aerafal, Aguabrial, Ignemikhal et Terrakourial, viennent d'un même "
-           "dragon : Spiritia. Les sources ne s'accordent pourtant pas sur sa place dans l'arbre des dragons."))
+S.append(P("Quatre des six dragons des Dofus primordiaux, Aerafal, Aguabrial, Ignemikhal et Terrakourial, viennent d'un même dragon : Spiritia. Les sources ne s'accordent pourtant pas sur sa place dans l'arbre des dragons."))
 S.append(P("Le dragon d'Osamodas", H2))
-S.append(P(f"{FAN} Selon les wikis de fans, Spiritia est l'un des trois dragons du dieu Osamodas, avec Ouronigride le Noir et "
-           "Hélioboros le Blanc. Lors d'une promenade, une chamaillerie entre le Blanc et le Noir aurait créé par inadvertance un "
-           "nouveau monde, que Spiritia le Multicolore a ensuite protégé. Les dragons élémentaires auraient été conçus avec son "
-           "énergie."))
+S.append(P("Le jeu raconte ses origines dans les « Fragments retrouvés », des livres que l'on peut lire en jeu. Spiritia est l'un des trois dragons du dieu Osamodas, avec Ouronigride le Noir et Hélioboros le Blanc. Pendant que les deux autres se poursuivent, Spiritia siffle sur l'épaule du dieu. D'une pichenette, Osamodas l'envoie se lover autour de l'astre en fusion, pour le protéger."))
+S.append(P("Plus tard, pendant le chant des dragons blanc et noir, Spiritia insuffle la couleur au monde. L'eau, le feu, la terre et l'air quittent le noir et blanc, et chacun prend la couleur d'un gardien : Aguabrial bleu comme l'eau, Ignemikhal écarlate comme le feu, Terrakourial vert et ocre comme la terre, et Aerafal transparent comme l'air (livre « Le Temps des Dragons »)."))
+S.append(P("Les élémentaires et leurs Dofus", H2))
+S.append(P("Les jeunes dragons ne pondent pas tout de suite. Dans le livre « Le Temps des Dofus », Sram et Enutrof font fabriquer par Sadida dix poupées pour rendre les dragons amoureux. Six d'entre eux sont séduits, et chacun pond un Dofus primordial. Terrakourial crée le sien pour la poupée Maminala, qui avait gagné son cœur."))
+S.append(P("Spiritia reste liée à ses enfants. Dans la quête « Les raisons de la colère », le héros recueille le Souffle de Spiritia sur une flamme du temple Osamodas. L'objet la décrit comme une créature aux écailles multicolores, considérée comme la mère des quatre dragons élémentaires. Il sert à apaiser la colère de Terrakourial, dans son rêve."))
 S.append(P("La fille de Prysmaradoth ?", H2))
-S.append(P(f"{FAN} Une autre tradition fait de Spiritia l'enfant de Prysmaradoth, le dragon arc-en-ciel qui porte Incarnam. Elle "
-           "s'appuie sur un détail : dans le roman « La Pyramide ocre », Prosperus Elementor appelle Terrakourial le petit-fils "
-           "de Prysmaradoth. Le wiki anglais note que cela supposerait des générations intermédiaires entre le Grand Dragon et "
-           "les dragons d'Osamodas, sans que leur lien exact soit établi."))
+S.append(P(FAN + " " + "Une autre tradition fait de Spiritia l'enfant de Prysmaradoth, le dragon arc-en-ciel qui porte Incarnam. Elle s'appuie sur un détail : dans le livre-jeu « La Pyramide ocre », Prosperus Elementor appelle Terrakourial le petit-fils de Prysmaradoth. Le wiki anglais note que cela supposerait des générations intermédiaires entre le Grand Dragon et les dragons d'Osamodas, sans que leur lien exact soit établi."))
+S.append(P(FAN + " " + "Les fiches de fans récentes vont plus loin : Spiritia n'y est plus la mère des élémentaires, présentés comme des fils du Grand Dragon, et elle devient la demi-sœur de Draconiros, le Maître des rêves. Le jeu, lui, garde l'image de la mère."))
 S.append(tbl([
     ["Génération", "Dragons", "Dans ce lore"],
     ["1", "Le Grand Dragon (avec la Grande Déesse)", "I"],
@@ -434,24 +433,20 @@ S.append(PageBreak())
 
 # ---------------- X (ancien XXIII) Goultard ----------------
 S.append(P("X. Goultard, Médoroziam et le Dark Vlad", PART))
-S.append(P("Goultard apparaît dans le lore comme le guerrier immortel qui reporte de dix à quinze ans son duel contre Guerre. Son "
-           "histoire relie pourtant trois fils : la fratrie de Rushu, la Forêt Maléfique et la Reine cornue."))
+S.append(P("Goultard apparaît dans le lore comme le guerrier immortel qui reporte de dix à quinze ans son duel contre Guerre. Son histoire relie pourtant trois fils : la fratrie de Rushu, la Forêt Maléfique et la Reine cornue."))
 S.append(P("Le demi-dieu", H2))
-S.append(P(f"{FAN} Selon les récits d'Ankama repris par les fans (court métrage et manga), Goultard est né de la Iop Cabotine et du "
-           "dieu Iop, ce qui lui vaut une force surhumaine et l'immortalité. Il grandit dans les landes de Sidimote, fonde une "
-           "famille et cesse un temps de se battre."))
+S.append(P(FAN + " " + "Selon les récits d'Ankama repris par les fans (court métrage et manga), Goultard est né de la Iop Cabotine et du dieu Iop, ce qui lui vaut une force surhumaine et l'immortalité. Il grandit dans les landes de Sidimote, fonde une famille et cesse un temps de se battre."))
 S.append(P("Katar et la possession", H2))
-S.append(P(f"{FAN} Au service de Djaul, le Sacrieur Katar porte en lui le démon Médoroziam, qui se nourrit de la colère de son hôte. "
-           "Pour le transférer, Katar doit réveiller la rage de Goultard : il massacre sa famille. Fou de rage, Goultard le "
-           "terrasse, et Médoroziam passe dans le corps du demi-dieu. Djaul espérait en faire le remplaçant d'Hyrkul."))
+S.append(P(FAN + " " + "Au service de Djaul, le Sacrieur Katar porte en lui le démon Médoroziam, qui se nourrit de la colère de son hôte. Pour le transférer, Katar doit réveiller la rage de Goultard : il massacre sa famille. Fou de rage, Goultard le terrasse, et Médoroziam passe dans le corps du demi-dieu. Djaul espérait en faire le remplaçant d'Hyrkul."))
 S.append(P("Le Dark Vlad", H2))
-S.append(P(f"{FAN} Possédé par Médoroziam, Goultard devient le Dark Vlad, Iop sanguinaire qui règne sur la Forêt Maléfique et garde "
-           "le Dofus Émeraude. Le héros le croise dès la quête du Dofus Émeraude, puis dans le Prologue, où il tente avec Hell Mina "
-           "de libérer la Reine cornue."))
+S.append(P(FAN + " " + "Possédé par Médoroziam, Goultard devient le Dark Vlad, Iop sanguinaire qui règne sur la Forêt Maléfique et garde le Dofus Émeraude. Le héros le croise dès la quête du Dofus Émeraude, puis dans le Prologue, où il tente avec Hell Mina de libérer la Reine cornue."))
+S.append(P("Dans le jeu, Hell Mina garde au fond d'un tumulus un bloc d'ambre dont elle ne doit laisser approcher personne, et le Dark Vlad voudrait libérer ce qu'il contient (quête « Arrête-la si tu peux »). C'est la Reine cornue, sœur de Médoroziam et de Rushu. Terrakourial prévient le héros que Médoroziam verra d'un mauvais œil qu'on ait empêché sa libération (quête « La bête au bois dormant », voir chapitre IX)."))
+S.append(P("Parti retrouver ses souvenirs, le Dark Vlad confie un temps son repaire à Hell Mina. Mériana donne alors au héros un mémoriamètre pour suivre sa trace (quête « Retourner voir le Dark Vlad, toujours sans mourir »). La piste s'achève sur Incarnam, où le Dark Vlad redevient Goultard (voir chapitre II)."))
+S.append(P(FAN + " " + "Dans le manga, c'est déjà Mériana qui le libère de sa haine et le rend à Goultard, pendant qu'Oskar Khas et un aventurier le distraient. Plus tard, Médoroziam le quitte pour le corps de Katar, revenu en zombie."))
+S.append(P("Le duel avec Guerre", H2))
+S.append(P("Le jeu s'attarde sur sa promesse envers Guerre. Le Cavalier cherche un guerrier immortel à affronter, pour ne pas mettre toutes les époques à feu et à sang. Le héros retrouve Goultard à Gisgoul, devant sa propre statue, mais le duel est repoussé de dix à quinze ans. Faute de pouvoir attendre, le héros trouve un autre adversaire : Sigrid d'Astirite, le Chevalier de l'Automne, qui accepte d'affronter Guerre (quêtes « Au-delà de la gloire » et « Voyage au bout de l'Externam »)."))
 S.append(P("Les autres démons de Goultard", H2))
-S.append(P(f"{FAN} Goultard a aussi vaincu de nombreux Shushus. Rubilax, l'un des mille Shushus envoyés par Rushu en l'an 24, a été "
-           "enfermé dans une épée par Goultard, qui en est devenu le gardien ; il deviendra plus tard le compagnon de Tristepin "
-           "dans Wakfu."))
+S.append(P(FAN + " " + "Goultard a aussi vaincu de nombreux Shushus. Rubilax, l'un des mille Shushus envoyés par Rushu en l'an 24, finit enfermé dans une épée : Goultard le force à fusionner avec son épée maléfique Mashwar, puis l'offre à son disciple Tristepin, qu'il surnomme Pipoune. Rubilax devient ainsi le compagnon de Tristepin dans Wakfu."))
 S.append(PageBreak())
 
 # ---------------- XI (ancien XXVII) Sorcières ----------------
@@ -463,73 +458,47 @@ S.append(P("Trois personnalités pour supporter l'éternité", H2))
 S.append(P(FAN + " " + "Le manga donne aussi à Goultard trois personnalités dans le même corps : Goultard, Vald et le Dark Vlad. Les deux personnalités de substitution n'ont pas conscience d'être Goultard et n'ont donc pas à porter le souvenir des êtres chers disparus. C'est ainsi que l'immortel rend l'éternité supportable."))
 S.append(P("Algathe et la naissance du Dark Vlad", H2))
 S.append(P(FAN + " " + "Dans le hors-série « Les Shushus de Rushu », Goultard, devenu un danger, a été scellé dans une grotte par des chaînes magiques. Une jeune sorcière, Algathe, le libère en échange de son aide : quatre Shushus marchent sur son village. Il accepte, surtout parce qu'elle lui plaît."))
-S.append(P(FAN + " " + "Algathe meurt dans le combat. La rage de Goultard est telle qu'elle fait naître le Dark Vlad, qui massacre les Shushus et les habitants du village. C'est aussi dans cette aventure qu'il obtient le Dofus Émeraude, celui que le héros lui reprendra (voir chapitre II)."))
+S.append(P(FAN + " " + "Les Shushus réclament le Dofus de Goultard en échange de la vie d'Algathe. Pour qu'il ne cède pas, les habitants du village la tuent eux-mêmes. La rage de Goultard est telle qu'elle fait naître le Dark Vlad, qui massacre les Shushus et les habitants. C'est aussi dans cette aventure qu'il obtient le Dofus Émeraude, celui que le héros lui reprendra (voir chapitre II)."))
 S.append(P("Les sorcières du jeu", H2))
 S.append(P("Dans le jeu, les sorcières veillent plus qu'elles ne pillent. Quatre Gardiennes protégeaient autrefois Amakna, chacune d'un point cardinal : Mama Ayuto au nord, Badmorva à l'est, Mériana au sud et Furye à l'ouest. Chacune a placé une part de sa magie dans un totem. Celui de Furye, corrompu par Bolgrot, éveille une colère irrépressible chez qui le touche (voir chapitre VIII)."))
 S.append(P("Barda Yaga, la mère de Mériana, est une sorcière Enutrof amoureuse du dieu Enutrof. Le héros la retrouve près du cirque de Cania, aux prises avec une truche. C'est elle qui lui conseille ensuite de faire dissoudre par le dieu Enutrof la confrérie qui traque le phénix Aure (quête « Le silence est d'Aure », voir chapitre XXXI)."))
 S.append(P("Les sorcières du lore", H2))
-S.append(P("Plusieurs sorcières traversent ainsi ce lore : les Sœurs Sombres et Algathe dans la vie de Goultard, les quatre Gardiennes d'Amakna, Barda Yaga, et les trois sorcières du Gamakna liées au Dofus Ébène.", NOTE))
+S.append(P("Plusieurs sorcières traversent ainsi ce lore : les Sœurs Sombres et Algathe dans la vie de Goultard, les quatre Gardiennes d'Amakna et Barda Yaga.", NOTE))
 S.append(PageBreak())
 
 # ---------------- XII (ancien XXXI) Corbac ----------------
 S.append(P("XII. Le Maître Corbac, ancien Trépasseur", PART))
-S.append(P("Le Maître Corbac apparaît dans deux arcs éloignés du lore : la quête du Dofus Pourpre et l'Éliocalypse. Le fil qui les "
-           "relie est son passé de Trépasseur."))
+S.append(P("Le Maître Corbac apparaît dans deux arcs éloignés du lore : la quête du Dofus Pourpre et l'Éliocalypse. Le fil qui les relie est son passé de Trépasseur."))
 S.append(P("Le passeur devenu bibliothécaire", H2))
-S.append(P(f"{FAN} Selon les wikis de fans, le Maître Corbac était autrefois un Trépasseur, chargé de guider les âmes vers "
-           "Externam. Il a abandonné cette mission pour se consacrer à sa bibliothèque, au nord de Cania, et a changé la plupart "
-           "des membres de sa confrérie en corbacs, officiellement pour les protéger d'une folie grandissante. Il tirerait son "
-           "pouvoir d'un Crâne de Cristal mystique créé par Thanatena : tant que le crâne reste intact, il est immortel."))
-S.append(P("Dans les quêtes du lore", H2))
-S.extend(B([
-    "<b>Le Dofus Pourpre.</b> Mériana confie au héros un Os enchanté du Maître Corbac, à pointer vers le trône de pierre du "
-    "labyrinthe du Minotoror pour savoir comment obtenir le Dofus.",
-    "<b>L'Opuscule du Crépuscule.</b> C'est lui qui l'a écrit, du temps où il était Trépasseur ; il ne s'en souvient plus.",
-    "<b>L'avis de la Mort.</b> Ancien Trépasseur, il est le seul à pouvoir faire venir Thanatena sous sa forme de Grande Faucheuse. "
-    "Contre un feu dévoreur, il remet au héros le Glas du Maître Corbac.",
-]))
+S.append(P(FAN + " " + "Selon les wikis de fans, le Maître Corbac était autrefois un Trépasseur, chargé de guider les âmes vers Externam. Il a abandonné cette mission pour se consacrer à sa bibliothèque, au nord de Cania, et a changé la plupart des membres de sa confrérie en corbacs, officiellement pour les protéger d'une folie grandissante. Il tirerait son pouvoir d'un Crâne de Cristal mystique créé par Thanatena : tant que le crâne reste intact, il est immortel."))
+S.append(P("C'est à cette époque qu'il a écrit l'Opuscule du Crépuscule. Il ne s'en souvient plus."))
+S.append(P("Le Dofus Pourpre", H2))
+S.append(P("Le héros le croise d'abord en adversaire. À Astrub, le bibliothécaire Oz Dralett lui apprend que le Livre des Taures se trouve chez le Maître Corbac, et des roublards espions attaquent aussitôt. Mériana demande alors au héros de vaincre le Maître et de rapporter le livre et un os (quête « Le livre des Taures »)."))
+S.append(P("Mériana lui confie aussi un Os enchanté du Maître Corbac, à pointer vers le trône de pierre du labyrinthe du Minotoror pour savoir comment obtenir le Dofus."))
+S.append(P("D'autres quêtes passent par sa bibliothèque. La voyante Natacha Manka doit consulter ses ouvrages pour comprendre un mauvais augure, et c'est en battant le Maître qu'on obtient son Guide (quêtes « Oiseau de mauvais augure » et « Voler dans les plumes »). Sa magie protège aussi la forestière Cornelia Granpa contre une Sadida corrompue armée d'un œuf noir (quête « Les derniers d'entre nous »)."))
+S.append(P("L'avis de la Mort", H2))
+S.append(P("Dans l'Éliocalypse, le héros a besoin de lui pour une raison précise : ancien Trépasseur, il est le seul à pouvoir faire venir Thanatena sous sa forme de Grande Faucheuse. Pour l'approcher, le héros doit convaincre Virgil que c'est une question de vie ou de mort, puis s'incliner devant le Maître dans la salle du trône."))
+S.append(P("Le Maître n'aide pas gratuitement. Il exige le feu dévoreur qui consume l'âme d'Ilyzaelle, et ne promet qu'un « peut-être ». En échange, il remet le Glas du Maître Corbac, qui ne sert qu'une fois : si la Mort juge le déplacement inutile, elle ne se montre pas et tue l'imprudent."))
+S.append(P("Si le héros l'avertit que la guerre de Cania menace sa bibliothèque, il lui vend pour 2 kamas un dernier conseil : la Mort déteste être bernée. Les chachas noirs en savent quelque chose, elle leur a donné neuf vies et pas une de plus. Une fois appelée, la Faucheuse reproche d'ailleurs au héros d'avoir utilisé un glas qui ne lui appartenait pas (quête « L'avis de la Mort », voir chapitre VII)."))
+S.append(P("Le Crâne de Cristal", H2))
+S.append(P("Dans la quête « Larmes fatales », Blair demande au héros de vaincre le Maître dans son donjon et de l'interroger. Le héros doit ensuite choisir : détruire le Crâne de Cristal Mystique, ou le garder pour le rapporter au Maître."))
 S.append(PageBreak())
 
 # ---------------- XIII (ancien III) ----------------
 S.append(P("XIII. Quatre sur six : l'Éther et l'Ombre", PART))
-S.append(P("Mériana prévient le héros d'une menace. L'Éther est une dimension lointaine où les énergies s'équilibrent. "
-           "Prosperus Elemantor, le premier Huppermage, y a bâti une pyramide pour enfermer une particule de Vide, qui veut "
-           "ramener la matière au Néant. Une ombre l'a attaqué pendant qu'il l'inspectait ; il s'est sacrifié pour la "
-           "repousser, mais la victoire n'était que temporaire. Ces ombres sont le reflet d'Ombre, le Multiman, père des "
-           "Obscuranti, fasciné par le Néant."))
-S.append(P("Rimanda, doyenne des Huppermages, Otomaï et Mériana décident de piéger l'âme d'Ombre dans une pierre scellée sur la "
-           "pyramide. Seule la puissance combinée des quatre Dofus élémentaires peut contenir une telle créature. Rimanda "
-           "reconnaît le héros : c'était elle, l'inconnue croisée sur Incarnam pendant la quête de l'Émeraude."))
+S.append(P("Mériana prévient le héros d'une menace. L'Éther est une dimension lointaine où les énergies s'équilibrent. Prosperus Elementor, le premier Huppermage, y a bâti une pyramide pour enfermer une particule de Vide, qui veut ramener la matière au Néant. Une ombre l'a attaqué pendant qu'il l'inspectait ; il s'est sacrifié pour la repousser, mais la victoire n'était que temporaire. Ces ombres sont le reflet d'Ombre, le Multiman, père des Obscuranti, fasciné par le Néant."))
+S.append(P("Rimanda, doyenne des Huppermages, Otomaï et Mériana décident de piéger l'âme d'Ombre dans une pierre scellée sur la pyramide. Seule la puissance combinée des quatre Dofus élémentaires peut contenir une telle créature. Rimanda reconnaît le héros : c'était elle, l'inconnue croisée sur Incarnam pendant la quête de l'Émeraude."))
+S.append(P("Piéger une ombre", H2))
+S.append(P("Le Vide s'est réveillé, et les ombres sont encore très nombreuses. On ne peut pas tuer Ombre, car il n'est pas un être vivant ; depuis la Dimension Obscure, il cherche à détruire la pyramide. La pierre scellée sur la paroi aspirera toute ombre qui s'en approche (quête « La dernière pierre »)."))
+S.append(P("C'est le héros qui taille cette pierre d'âme chez Otomaï, avec des artefacts élémentaires pris aux Bworks et un totem confié par le mage bwork Huskul. Le sort de Capture d'âme ne suffit pas pour une telle créature. À Pandala, le héros trouve un sort plus puissant, puis parle aux esprits élémentaires en posant les quatre Dofus devant la statue du réceptacle (quête « Les coûts du sort »)."))
+S.append(P("Avant l'assaut, Joris Jurgen prive Ombre du pouvoir de créer des Obscuranti. Avec Nabrisa, le héros entre dans la Pyramide d'Ombre et affronte son âme, capturée grâce à la pierre (quête « Une ombre au tableau »)."))
 S.append(P("Kalisthe, l'archère maudite", H2))
-S.append(P("Une archère, Kalisthe, conteste au héros le droit de garder les Dofus et l'aveugle d'une flèche. Elle a été maudite par "
-           "sa propre mère, la déesse Crâ, pour s'être prétendue meilleure archère qu'elle. Elle cherche le sang des dragons "
-           "primordiaux pour lever la malédiction. Pour guérir sa vue, le héros obtient le sang d'Aguabrial, d'Aerafal, "
-           "d'Ignemikhal et de Terrakourial, puis affronte la malédiction de Crâ elle-même. Kalisthe retrouve la vue et part "
-           "se réconcilier avec son amie Kokillette ; Mériana annonce aux dragons qu'ils sont hors de danger."))
-
-# ---------------- XIV (ancien IV) ----------------
-S.append(P("XIV. Six sur six : les Nordes et le Feu primordial", PART))
-S.append(P("Dans la gueule du dragon", H2))
-S.append(P("Porteur des six Dofus, le héros est transporté dans le Destin du Monde. Trois Nordes l'y attendent : Lachandi, "
-           "Atroskulda et Clothurde. Elles lui demandent de recueillir le souffle des six dragons pour raviver le Feu primordial. "
-           "Chaque dragon met en garde à sa façon : Aerafal rappelle que le feu crée autant qu'il détruit, Grougalorasalar craint "
-           "qu'il tue le héros, Dardondakal raconte qu'autrefois ce feu brûlait en chaque être vivant. Une fois la flamme ravivée, "
-           "les trois Nordes poussent le héros à s'y jeter : Clothurde lui promet une divinité d'une demi-seconde, suivie de la mort."))
-S.append(P("Rathrosk, petit-fils du Grand Dragon, le sauve in extremis. Il n'aime pas le destin et propose plusieurs façons d'y échapper. La sienne passe par la mort et la réincarnation. Mériana, demi-dragonne et fille du dieu Enutrof, conseille de couper les fils de la tapisserie du destin. Rimanda, qui a déjà coupé ses propres fils d'argent, propose une rédemption plutôt qu'une destruction."))
-S.append(P("S'armer contre le destin, puis couper les fils", H2))
-S.append(P("Rimanda fait fabriquer au héros un Troisième Œil, pour voir les fils, et des Ciseaux du destin forgés en grithril. "
-           "Le héros coupe le fil du passé, gardé par des fantômes liés à la tombe de Menalt, le fil du présent, gardé par les "
-           "marionnettes du Destin, et le fil du futur. Septange apparaît alors : selon le Grand Chronomaître, le monde finira un "
-           "jour, mais ni maintenant ni de la main du héros. Elle propose de rejoindre les Veilleurs, gardiens du Kontinuum."))
-S.append(pov("Clothurde", "C'est la Norde qui se montre la plus menaçante. Elle ne voit "
-             "dans le héros qu'un outil pour rallumer le Feu primordial, quitte à le sacrifier : « une divinité d'une demi-seconde, "
-             "suivie de la mort ». Puis elle annonce vouloir déchaîner le Feu pour détruire le Monde des Douze."))
-S.append(P("Le choix et le combat contre les Nordes", H2))
-S.append(P("Sous la cascade, Clothurde annonce qu'elle compte déchaîner le Feu primordial pour détruire le Monde des Douze. "
-           "Le héros choisit sa voie : la liberté de Rathrosk, les dieux avec Mériana, la Balance avec Rimanda, les démons avec "
-           "Djaul, le Kontinuum avec Septange, ou le destin accepté à ses propres conditions. Il affronte ensuite les trois Nordes : "
-           "Lachandi le Fuseau, Atroskulda les Ciseaux et Clothurde la Bobine, unies dans la Colère des Nordes. Ganymède conclut : "
-           "le héros a réuni les six Dofus, mais les Douziens comptent désormais sur lui face aux menaces à venir."))
+S.append(P("À peine la victoire acquise, une archère, Kalisthe, surgit avec ses acolytes Miss Teigne et Miss Tique. Pour elle, le héros n'est pas le gardien légitime des Dofus, et ne le sera jamais. Elle l'aveugle d'une flèche, et la magie de Mériana ne le guérit que pour un temps."))
+S.append(P("Kalisthe a été maudite par sa propre mère, la déesse Crâ, pour s'être prétendue meilleure archère qu'elle. Aveuglée par cette malédiction, elle convoite les Dofus pour retrouver les dragons et se soigner avec leur sang (quête « Mississitudes »)."))
+S.append(P("C'est pourtant le héros qui va chercher ce sang, pour son propre remède. Chaque dragon a son prix. Aguabrial veut « de l'eau qui n'existe pas », Aerafal le feu du ciel, capturé dans une cage à foudre, et Ignemikhal la fin des adeptes du Dieu Cornu dans les grandes cités. Terrakourial semble mort : le héros rejoint son âme dans son rêve et trompe son gardien Polter avec un faux Dofus Ocre fourni par Otomaï."))
+S.append(P("Avec les quatre sangs, le Nectar céleste et un pépin de pomme d'or offert par Kokillette, Rosal prépare la potion qui rend la vue au héros (quête « Un remède draconien »)."))
+S.append(P("Reste Kalisthe. Changé en corbac par Kokillette, le héros suit un corbac espion jusqu'à elle. La déesse Crâ apparaît alors et lance un défi : vaincre l'« œil sombre », la Malédiction de Crâ, sinon sa fille restera aveugle pour toujours. Le héros l'emporte. Kalisthe retrouve la vue et part se réconcilier avec son amie Kokillette (quête « Le destin de Kalisthe »)."))
+S.append(P("Mériana annonce aux dragons qu'ils sont hors de danger. Le héros reçoit le titre « Ami des Dragons », et la quête des six Dofus peut reprendre (voir chapitre XIV)."))
 S.append(PageBreak())
 
 # ---------------- XV (ancien V) ----------------

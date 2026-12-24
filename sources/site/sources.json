@@ -1,0 +1,963 @@
+{
+ "_note": "Sources dans le jeu de chaque chapitre (clé = n du chapitre) : ids des quêtes (fiches DofusDB) et des livres du jeu (documents DofusDB). Les quêtes de la page Quêtes du chapitre viennent en premier. noms : noms des quêtes et titres des livres, pour l'affichage.",
+ "chapitres": {
+  "2": {
+   "quetes": [
+    1469,
+    1470,
+    1471,
+    1631,
+    1634,
+    2004
+   ],
+   "livres": []
+  },
+  "42": {
+   "quetes": [
+    1958,
+    1959,
+    2009,
+    1960,
+    1962,
+    1988,
+    1989,
+    1990,
+    1991,
+    1977,
+    2004,
+    2008
+   ],
+   "livres": [
+    361,
+    555,
+    556,
+    558,
+    559,
+    560
+   ]
+  },
+  "43": {
+   "quetes": [
+    58,
+    70,
+    78,
+    267,
+    280,
+    293,
+    294,
+    305,
+    306,
+    378,
+    390,
+    398,
+    1721,
+    1722,
+    1903,
+    1904
+   ],
+   "livres": [
+    275,
+    276,
+    503,
+    545
+   ]
+  },
+  "1": {
+   "quetes": [
+    2051
+   ],
+   "livres": [
+    21,
+    102,
+    103,
+    106,
+    113,
+    274
+   ]
+  },
+  "4": {
+   "quetes": [
+    2081,
+    2082,
+    2083
+   ],
+   "livres": [
+    90,
+    102,
+    103,
+    104,
+    113,
+    417,
+    789
+   ]
+  },
+  "3": {
+   "quetes": [
+    1905
+   ],
+   "livres": [
+    17,
+    90,
+    102,
+    103,
+    113,
+    119,
+    150,
+    219,
+    276,
+    503
+   ]
+  },
+  "8": {
+   "quetes": [
+    2192,
+    2193,
+    2194,
+    2195,
+    1462,
+    2551,
+    2552,
+    2573,
+    2574
+   ],
+   "livres": [
+    417,
+    787,
+    789
+   ]
+  },
+  "9": {
+   "quetes": [
+    1781,
+    439,
+    2442,
+    2443,
+    2444,
+    2445,
+    2450,
+    2451,
+    2447,
+    2449
+   ],
+   "livres": [
+    753
+   ]
+  },
+  "44": {
+   "quetes": [
+    1463,
+    1464,
+    1465,
+    1466,
+    1467,
+    1469,
+    1470,
+    1471
+   ],
+   "livres": [
+    379,
+    750
+   ]
+  },
+  "10": {
+   "quetes": [
+    1463,
+    1471,
+    2115,
+    2116,
+    2449,
+    2451
+   ],
+   "livres": [
+    379,
+    605,
+    657
+   ]
+  },
+  "11": {
+   "quetes": [
+    1663,
+    2051
+   ],
+   "livres": [
+    468,
+    657
+   ]
+  },
+  "45": {
+   "quetes": [
+    1653,
+    1654,
+    1656,
+    1657,
+    1658,
+    1659,
+    1663
+   ],
+   "livres": [
+    106,
+    751
+   ]
+  },
+  "46": {
+   "quetes": [
+    1521,
+    1522,
+    1523,
+    1528,
+    1529,
+    1527,
+    1789
+   ],
+   "livres": [
+    752
+   ]
+  },
+  "12": {
+   "quetes": [
+    1521,
+    1774,
+    1775,
+    2136,
+    2486
+   ],
+   "livres": []
+  },
+  "47": {
+   "quetes": [
+    2035,
+    2036,
+    2037,
+    2038,
+    2039,
+    2040,
+    2041,
+    2042,
+    2043,
+    2044
+   ],
+   "livres": [
+    17,
+    755
+   ]
+  },
+  "13": {
+   "quetes": [
+    1665,
+    1782,
+    1784,
+    1785,
+    1786,
+    1787,
+    1788,
+    1789,
+    1791,
+    1792,
+    1793
+   ],
+   "livres": [
+    449
+   ]
+  },
+  "48": {
+   "quetes": [
+    1905,
+    1906,
+    1907,
+    1908,
+    1909,
+    1915
+   ],
+   "livres": [
+    119,
+    276,
+    503,
+    754
+   ]
+  },
+  "7": {
+   "quetes": [
+    1908,
+    2116,
+    2136,
+    2138,
+    2478
+   ],
+   "livres": [
+    569,
+    744
+   ]
+  },
+  "14": {
+   "quetes": [
+    2048,
+    2049,
+    2050,
+    2051
+   ],
+   "livres": []
+  },
+  "32": {
+   "quetes": [
+    2051,
+    2136
+   ],
+   "livres": [
+    568,
+    569,
+    578
+   ]
+  },
+  "15": {
+   "quetes": [
+    2149,
+    2150,
+    2151,
+    2152,
+    2153,
+    2154,
+    2155,
+    2197,
+    2179,
+    2180,
+    2200,
+    2202,
+    2408,
+    2406
+   ],
+   "livres": [
+    642,
+    643
+   ]
+  },
+  "16": {
+   "quetes": [
+    2062,
+    2063,
+    2064,
+    2097,
+    2098,
+    2099,
+    2120,
+    2121,
+    2122,
+    2133,
+    2135,
+    2078,
+    2079,
+    2080,
+    2081,
+    2082,
+    2083,
+    2114,
+    2115,
+    2116,
+    2119,
+    2132
+   ],
+   "livres": [
+    606,
+    618,
+    649
+   ]
+  },
+  "17": {
+   "quetes": [
+    2136,
+    2137,
+    2138,
+    2421,
+    2422,
+    2423,
+    2420
+   ],
+   "livres": [
+    621,
+    649
+   ]
+  },
+  "18": {
+   "quetes": [
+    2111,
+    2115,
+    2116,
+    2112,
+    2113,
+    2114,
+    2117,
+    2118,
+    2119,
+    2130,
+    2131,
+    2132
+   ],
+   "livres": [
+    611,
+    622
+   ]
+  },
+  "19": {
+   "quetes": [
+    1906,
+    1907,
+    1908,
+    1915,
+    2135,
+    2136,
+    2137,
+    2177,
+    2452
+   ],
+   "livres": [
+    568,
+    569,
+    649
+   ]
+  },
+  "20": {
+   "quetes": [
+    2424,
+    2426,
+    2427,
+    2437,
+    2439,
+    2440,
+    2441,
+    2428,
+    2062,
+    2063,
+    2064,
+    2138,
+    2418
+   ],
+   "livres": [
+    275,
+    276,
+    587
+   ]
+  },
+  "21": {
+   "quetes": [
+    1938,
+    1939,
+    1940,
+    1943,
+    1944,
+    1945,
+    1946,
+    1947,
+    1948,
+    1949,
+    1950,
+    1955,
+    1956,
+    1954,
+    1942,
+    1951,
+    1952,
+    1953,
+    1608,
+    1609,
+    1610,
+    1612,
+    1613,
+    2114,
+    2138
+   ],
+   "livres": [
+    405,
+    406,
+    407
+   ]
+  },
+  "22": {
+   "quetes": [
+    2130,
+    2131,
+    2132
+   ],
+   "livres": [
+    341,
+    568
+   ]
+  },
+  "5": {
+   "quetes": [
+    2409,
+    2418,
+    2427,
+    2452,
+    2453
+   ],
+   "livres": [
+    105,
+    106,
+    275
+   ]
+  },
+  "23": {
+   "quetes": [
+    2411,
+    2412,
+    2418,
+    2413,
+    2422,
+    2423
+   ],
+   "livres": [
+    449,
+    649
+   ]
+  },
+  "24": {
+   "quetes": [
+    2413,
+    2409,
+    2418,
+    2422,
+    2427
+   ],
+   "livres": []
+  },
+  "25": {
+   "quetes": [
+    2420,
+    2133,
+    2135,
+    2138
+   ],
+   "livres": [
+    621,
+    622,
+    625,
+    651
+   ]
+  },
+  "26": {
+   "quetes": [
+    2409,
+    2418,
+    2420,
+    2448,
+    2449
+   ],
+   "livres": [
+    483
+   ]
+  },
+  "27": {
+   "quetes": [
+    2446,
+    2447,
+    2448,
+    2449,
+    2452
+   ],
+   "livres": []
+  },
+  "28": {
+   "quetes": [
+    2150,
+    2198,
+    2409,
+    2420,
+    2424
+   ],
+   "livres": [
+    628
+   ]
+  },
+  "29": {
+   "quetes": [
+    2463,
+    2464,
+    2465,
+    2466,
+    2468,
+    2471,
+    2472,
+    2473,
+    2474,
+    2475,
+    2477,
+    2478,
+    2479,
+    2480,
+    2481
+   ],
+   "livres": [
+    567,
+    662,
+    663,
+    667
+   ]
+  },
+  "30": {
+   "quetes": [
+    1618,
+    1619,
+    1620,
+    1621,
+    2486,
+    2487,
+    2488,
+    2489
+   ],
+   "livres": [
+    108,
+    178,
+    241
+   ]
+  },
+  "31": {
+   "quetes": [
+    1959,
+    1960,
+    1991,
+    2038,
+    2051,
+    2115,
+    2122,
+    2131,
+    2135,
+    2136,
+    2452,
+    2475,
+    2478
+   ],
+   "livres": [
+    555,
+    556,
+    560,
+    568,
+    569
+   ]
+  },
+  "6": {
+   "quetes": [
+    1793,
+    1945,
+    1953,
+    2051,
+    2081,
+    2083,
+    2114,
+    2131,
+    2137,
+    2200,
+    2418,
+    2426,
+    2452,
+    2517
+   ],
+   "livres": [
+    102,
+    103,
+    104,
+    105,
+    569,
+    578
+   ]
+  },
+  "39": {
+   "quetes": [
+    1613,
+    2114,
+    2136,
+    2420,
+    2452
+   ],
+   "livres": []
+  }
+ },
+ "noms": {
+  "quetes": {
+   "58": "Ned le dentiste",
+   "70": "D'égouts temps",
+   "78": "Corvée de patate",
+   "267": "Le carnage des plaines",
+   "280": "Le port salue",
+   "293": "Une rumeur intéressante",
+   "294": "Investigations à Moon",
+   "305": "Une rumeur alléchante",
+   "306": "Enquête à Moon",
+   "378": "Le dentiste dément",
+   "390": "D'égout pillé",
+   "398": "Le dur travail d'éplucheur de patates",
+   "439": "L'éternelle moisson",
+   "1462": "La magicienne des marécages",
+   "1463": "Retourner voir le Dark Vlad, toujours sans mourir",
+   "1464": "Qui botte le cul des Culs Bottés ?",
+   "1465": "Le voleur d'âmes",
+   "1466": "L'amour perdu de Nabur",
+   "1467": "Naissance d'une vocation",
+   "1469": "Les bandits de Cania",
+   "1470": "Draconanthropie",
+   "1471": "Ultime réminiscence",
+   "1521": "Le livre des Taures",
+   "1522": "Taures et détours",
+   "1523": "Le trésor de Totankama",
+   "1527": "Comment perdre ses plumes",
+   "1528": "Une âme en peine",
+   "1529": "Le pouvoir derrière le trône",
+   "1608": "Le disparu de Sufokia",
+   "1609": "Rendez-vous avec la mort",
+   "1610": "Secret de fabrication",
+   "1612": "C'est dans la boîte",
+   "1613": "Crise d'identité",
+   "1618": "C'est tout Simple",
+   "1619": "Arak-haï en pagaille",
+   "1620": "Munster lève le mystère",
+   "1621": "L'art de la langue de bois",
+   "1631": "Réponses à tout",
+   "1634": "Espoirs et tragédies",
+   "1653": "Plongeon et dragon",
+   "1654": "Extinction des feux",
+   "1656": "On dirait le Sud",
+   "1657": "La méchante sorcière de l'Est",
+   "1658": "Autel du Nord",
+   "1659": "Il était une foi dans l'Ouest",
+   "1663": "Une âme en colère",
+   "1665": "L'ombre et la proie",
+   "1721": "L'ascension de Qu'Tan",
+   "1722": "L'essor de Qu'Tan",
+   "1774": "Oiseau de mauvais augure",
+   "1775": "Voler dans les plumes",
+   "1781": "Le Dofus et l'alchimiste",
+   "1782": "La dernière pierre",
+   "1784": "Les coûts du sort",
+   "1785": "Une ombre au tableau",
+   "1786": "Un remède draconien",
+   "1787": "Le dragon des eaux",
+   "1788": "Le dragon des vents",
+   "1789": "Le dragon des flammes",
+   "1791": "Le dragon des forêts",
+   "1792": "Mississitudes",
+   "1793": "Le destin de Kalisthe",
+   "1903": "L'exorciste",
+   "1904": "La danse macabre",
+   "1905": "Le dragon blanc",
+   "1906": "Examen de passage",
+   "1907": "Le Pays Gris",
+   "1908": "Casse en Enutrosor",
+   "1909": "Nordalie",
+   "1915": "Il est temps de mourir",
+   "1938": "La colère des dieux",
+   "1939": "L'arme fatale",
+   "1940": "La guerre des Marches",
+   "1942": "Algue au rythme",
+   "1943": "Au-delà de la Côte",
+   "1944": "La croisière, ça m'use",
+   "1945": "Toucher le fond",
+   "1946": "La mort de ma vie",
+   "1947": "Krobe en bourg",
+   "1948": "Cœur de pierre",
+   "1949": "Les pierres à feu",
+   "1950": "Du feu de dieu",
+   "1951": "Plantes contre Trépamorts",
+   "1952": "Le héros de Plantes contre Trépamorts",
+   "1953": "Battre le fer tant qu'il est chaud",
+   "1954": "Les cœurs livides",
+   "1955": "La quête sous l'eau",
+   "1956": "Craquements de cœur",
+   "1958": "Les principes d'Archie m'aident",
+   "1959": "On marche sur des œufs",
+   "1960": "Ça sent le gaz",
+   "1962": "Balade en forêt",
+   "1977": "Tel est pris qui croyait prendre",
+   "1988": "L'histoire en mouvement",
+   "1989": "Restauration rapide",
+   "1990": "De vrais rats de bibliothèque",
+   "1991": "Légende d'automne",
+   "2004": "Destination Astrub",
+   "2008": "Le repos est dans le champ",
+   "2009": "Conseil de classe",
+   "2035": "L'épée du rocher",
+   "2036": "Le forgeur de légende",
+   "2037": "Jusqu'au bout du rêve",
+   "2038": "À la recherche de Crocoburio",
+   "2039": "Le creuset de Mériana",
+   "2040": "Une douloureuse séparation",
+   "2041": "Le dragon noir",
+   "2042": "La vengeance du dernier empereur",
+   "2043": "L'œuf de Crocabulia",
+   "2044": "Un nouvel héritier",
+   "2048": "Dans la gueule du Dragon",
+   "2049": "S'armer contre le destin",
+   "2050": "La fin... ou le commencement",
+   "2051": "Le silence est d'Aure",
+   "2062": "Chaque chose en son temps",
+   "2063": "Aux frontières du réel",
+   "2064": "Ce sera mieux avant",
+   "2078": "Amaknanomalie",
+   "2079": "La mère des Dragoeufs",
+   "2080": "Cauchemar infini",
+   "2081": "La Nuit-qui-rugit",
+   "2082": "Les raisons de la colère",
+   "2083": "Le temps des secrets",
+   "2097": "Cauchemars prémonitoires",
+   "2098": "Partie de chasse",
+   "2099": "Quatre contre un",
+   "2111": "Le jour le plus long",
+   "2112": "Le navire aux esclaves",
+   "2113": "Briser ses chaines",
+   "2114": "Une boite pour les asservir tous",
+   "2115": "Au-delà de la gloire",
+   "2116": "Voyage au bout de l'Externam",
+   "2117": "Le vent se lève",
+   "2118": "Tournent les vents",
+   "2119": "Avis de tempête",
+   "2120": "Rêves translucides",
+   "2121": "Les sentiers de la guerre",
+   "2122": "Les quatre volontés",
+   "2130": "Les racines du mal",
+   "2131": "Un pouvoir mérydique",
+   "2132": "Mort et renouveau",
+   "2133": "Veilleur sous surveillance",
+   "2135": "La source de tous les maux",
+   "2136": "L'avis de la Mort",
+   "2137": "La guerre de Cania n'aura pas lieu",
+   "2138": "Prise de conscience",
+   "2149": "Le réveil de Pandala",
+   "2150": "À la croisée des mondes",
+   "2151": "Sous le bois de sa colère",
+   "2152": "Au nom de l'Art",
+   "2153": "La jetée des enfants perdus",
+   "2154": "Le festival de la lanterne",
+   "2155": "L'équilibre des forces",
+   "2177": "Questions existentielles",
+   "2179": "Maudite disparition",
+   "2180": "Requiem pour un Yokai",
+   "2192": "Le réceptacle des Dofus",
+   "2193": "Un sage parmi les sages",
+   "2194": "Protection divine",
+   "2195": "Voir le Dark Vlad et mourir... ou pas",
+   "2197": "Sang d'encre",
+   "2198": "Jusqu'à leur dernier soupir",
+   "2200": "Main dans la main",
+   "2202": "En ce jardin qui nous unit",
+   "2406": "Quand l'éveil n'est qu'un songe",
+   "2408": "Par ce serment s'écrit le monde",
+   "2409": "Au détour d'un rêve perdu",
+   "2411": "Toute possession dépossède",
+   "2412": "Le chant du Pandamonium",
+   "2413": "Le début de la fin",
+   "2418": "La loi du plus faible",
+   "2420": "Entretemps, une renaissance",
+   "2421": "La danse de la dissonance",
+   "2422": "Descendre aux cendres",
+   "2423": "Un héritage tourmenté",
+   "2424": "Le poids de son regard",
+   "2426": "Leçon d'histoire",
+   "2427": "Le cauchemar du chemin de l'orme",
+   "2428": "Démongraphie galopante",
+   "2437": "Au bout du rouleau",
+   "2439": "Ancré dans nos âmes",
+   "2440": "Ce qui hante les morts",
+   "2441": "Soldats d'infortune",
+   "2442": "La raison du plus fort",
+   "2443": "Après lui, le déluge",
+   "2444": "Comme un corbac sur sa branche",
+   "2445": "Rester planté là",
+   "2446": "Pas de fumée sans feu",
+   "2447": "Quand les esprits s'échauffent",
+   "2448": "Le serment de l'ambre",
+   "2449": "La bête au bois dormant",
+   "2450": "Un pendule pour guider ses pas",
+   "2451": "Arrête-la si tu peux",
+   "2452": "Le mal qui fait bien",
+   "2453": "La campagne hallucinée",
+   "2463": "Dis, scierie ?",
+   "2464": "Colonie de vaillance",
+   "2465": "Dans la gueule du trankilou",
+   "2466": "Association de fureteurs",
+   "2468": "La complote des P.O.M.S",
+   "2471": "Un événement inattendu",
+   "2472": "L'île maudite",
+   "2473": "Chercher un Marteau-Aigri dans une galerie d'Ereboria",
+   "2474": "La fin des maningances",
+   "2475": "La sorcière exilée",
+   "2477": "Pour que la flamme vacille",
+   "2478": "La graine de la révolte",
+   "2479": "Par l'héritage qui vous lie",
+   "2480": "Une dernière volonté",
+   "2481": "L'heure des adieux",
+   "2486": "Les derniers d'entre nous",
+   "2487": "Cultures et turpitudes",
+   "2488": "Qui nous protège du Protecteur ?",
+   "2489": "Flovoraison",
+   "2517": "La proie des vérités",
+   "2551": "Open Source",
+   "2552": "La Bellaphone endormie",
+   "2573": "La mémoire de l'eau",
+   "2574": "Le nouveau gardien"
+  },
+  "livres": {
+   "17": "La Légende de Crocoburio",
+   "21": "La Famille DuCiel",
+   "90": "Le Chant du Monde",
+   "102": "Le Choix des Dieux",
+   "103": "Le Temps des Dragons",
+   "104": "Le Temps des Dofus",
+   "105": "L'Horloge Divine de Xélor",
+   "106": "Naissance de Bolgrot",
+   "108": "Les Larmes de la déesse (part. 2)",
+   "113": "Six Dofus",
+   "119": "L'Avènement d'Hyrkul",
+   "150": "Le Guide du Broutard – Visiter Frigost",
+   "178": "D comme...",
+   "219": "Le Fouet d'Osamodas",
+   "241": "Les Protecteurs des mois",
+   "274": "La Légende de Rykke Errel",
+   "275": "L'Aurore Pourpre (part. 1)",
+   "276": "L'Aurore Pourpre (part. 2)",
+   "341": "Guide de l'Effet Méryde",
+   "361": "Brutas, fondateur d'Astrub",
+   "379": "Lettre du Dark Vlad",
+   "405": "Historibus Compendium (extrait)",
+   "406": "Journal de l'agent Bloude",
+   "407": "Rapports d'espionnage",
+   "417": "Les 6 Dofus Primordiaux",
+   "449": "La Rune de l'Huppermage",
+   "468": "Archives de Sufokia",
+   "483": "La Rage d'Ouginak",
+   "503": "La Fin d'Hyrkul",
+   "545": "La Guerre des Marches",
+   "555": "Chienchiens de guerre",
+   "556": "Le dragon d'Astrub",
+   "558": "Une journée à Astrub",
+   "559": "D'or et d'argent",
+   "560": "La Bataille d'Astrub",
+   "567": "Le Nimbosium",
+   "568": "Souvenirs d'entre les mondes",
+   "569": "Souvenirs d'entre les mondes",
+   "578": "La sorcière et l'oiseau de feu",
+   "587": "Rapport de l'agent Raillasse",
+   "605": "Le Kikimaîtreur",
+   "606": "Registre des naissances d'avant l'Horloge",
+   "611": "Lettre de convocation",
+   "618": "Les bonnes et moins bonnes prophéties de Senga Egrab, scribe de son état",
+   "621": "Registre du sanctuaire",
+   "622": "Notes du conseil",
+   "625": "Notes de Pandora",
+   "628": "Le Conte du guide errant",
+   "642": "Les Mots pour le dire",
+   "643": "D'un geste sans hésitation",
+   "649": "Les bonnes et moins bonnes prophéties de Senga Egrab, scribe de son état",
+   "651": "Notes de Pandora",
+   "657": "La Jeunesse de Goultard",
+   "662": "La Légende d'Arthodan",
+   "663": "Sept lances pour une destinée",
+   "667": "Un don du ciel",
+   "744": "La Reine, le peintre et la princesse",
+   "750": "Le Dofus Émeraude",
+   "751": "Le Dofus Turquoise",
+   "752": "Le Dofus Pourpre",
+   "753": "Le Dofus Ocre",
+   "754": "Le Dofus Ivoire",
+   "755": "Le Dofus Ébène",
+   "787": "La Lignée Bellaphone",
+   "789": "LES DRAGONS PRIMORDIAUX"
+  }
+ }
+}

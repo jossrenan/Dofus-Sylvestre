@@ -206,37 +206,48 @@ S.append(PageBreak())
 
 # ---------------- III (ancien XXXVI) Feu blanc / feu noir ----------------
 S.append(P("III. Les dragons d'Osamodas : feu blanc et feu noir", PART))
-S.append(P("Le jeu raconte la naissance du monde dans les « Fragments retrouvés », des livres que l'on peut lire en jeu. Osamodas se promenait avec ses trois dragons : Hélioboros, dragon du Feu blanc, Ouronigride, dragon du Feu noir, et Spiritia le Chatoyant. Ouronigride, le dragon noir à l'œil unique, happe des filaments du panache d'Hélioboros. Furieux, le Blanc le charge, et leur poursuite autour d'une roche inerte la chauffe jusqu'au magma : le monde est né."))
-S.append(P("Il faut encore lui trouver un nom. Les dieux se disputent : Osamodas propose « Osamodia », et Sram un nom fait des initiales des dix dieux. Ce sera le Monde des Dix. Les dieux se rangent ensuite derrière les dragons pour leurs disciples : ceux d'Ouronigride serviront la magie noire, ceux d'Hélioboros la magie blanche, et Spiritia doit unir leurs vœux."))
+S.append(P("Le jeu raconte la naissance du monde dans les « Fragments retrouvés », des livres que l'on peut lire en jeu. Osamodas avait longtemps marché, pour se remettre de l'humour du dieu Iop, quand il trouva le vide : un panneau aux lettres de feu annonçait « Ici, il n'y a rien », près d'un astre froid. Il se promenait avec ses trois dragons : Hélioboros, dragon du Feu blanc, Ouronigride, dragon du Feu noir, et Spiritia le Chatoyant, qui sifflait sur son épaule. Ouronigride, le dragon noir à l'œil unique, happe des filaments du panache d'Hélioboros. Furieux, le Blanc le charge, et leur poursuite autour de la roche inerte la chauffe jusqu'au magma : le monde est né."))
+S.append(P("Il faut encore lui trouver un nom. Les dieux se disputent : Osamodas propose « Osamodia », et Sram un nom fait des initiales des dix dieux. Ce sera le Monde des Dix. Les dieux se partagent ensuite entre les deux feux, cinq pour la magie noire et cinq pour la magie blanche, ce que Iop tient pour une garantie d'équilibre. Sadida, Xélor, Enutrof et Sram suivent les disciples d'Osamodas vers le noir ; Eniripsa, Féca, Iop, Crâ et Ecaflip vont vers le blanc. Ceux d'Ouronigride serviront la magie noire, ceux d'Hélioboros la magie blanche, et Spiritia doit unir leurs vœux."))
 S.append(tbl([
     ["Lignée", "Premiers fils", "Dans ce lore"],
-    ["Feu blanc (Hélioboros)", "Gresgaoulian, Croulaklakoss, Dardondakal ; lignée associée à la magie blanche et à la vertu", "Dardondakal, gardien du Dofus Ivoire (VIII)"],
-    ["Feu noir (Ouronigride)", "Gargoylone, « Celui dont on tait le nom » ; Grougalorasalar autrefois rangé ici", "Grougalorasalar, Dofus Ébène (VIII)"],
+    ["Feu blanc (Hélioboros)", "Gresgaoulian, Croulaklakoss, Dardondakal ; lignée de la magie blanche", "Dardondakal, gardien du Dofus Ivoire (VIII)"],
+    ["Feu noir (Ouronigride)", "« Celui dont on tait le nom » ; Grougalorasalar autrefois rangé ici", "Grougalorasalar, Dofus Ébène (VIII)"],
     ["Élémentaire (Spiritia)", "Aerafal, Aguabrial, Ignemikhal, Terrakourial", "Quatre Dofus primordiaux (VIII, IV)"],
 ], [3.6*cm, 8.2*cm, 5.2*cm]))
 S.append(P("Les vieilles âmes", H2))
-S.append(P("Dans le livre « Le Temps des Dragons », les souffles noir et blanc portent six vieilles âmes. Dardondakal, le Sage, s'incarne dans la première lumière du matin, pour la neuvième fois de son existence céleste. Croulaklakoss et Gresgaoulian naissent au-dessus de la mer. Côté noir, Grougalorasalar partage les éléments entre les trois âmes noires. L'une d'elles, destinée aux eaux noires, désobéit et part chercher un être à dévorer."))
-S.append(P("Les deux lignées finissent par s'affronter. Selon « La Légende de Crocoburio », Croulaklakoss surveillait Grougalorasalar depuis des millénaires. Quand le dragon noir attaque Bonta avec son fils Crocoburio, Croulaklakoss en profite : il tue Crocoburio sous les yeux de son père."))
-S.append(P("Chaque feu a aussi ses héritiers. Hélioboros protège l'Ordre du Cœur Vaillant, qu'il baptise lui-même, et donne la foudre blanche au centaure Ménalt (livre « L'Avènement d'Hyrkul »). Plus tard, Hyrkul détourne le feu d'Ouronigride en un dragon de foudre noire (livre « L'Aurore Pourpre »)."))
+S.append(P("Dans le livre « Le Temps des Dragons », les souffles noir et blanc portent six vieilles âmes. Dardondakal, le Sage, s'incarne dans la première lumière du matin, pour la neuvième fois de son existence céleste. Croulaklakoss et Gresgaoulian naissent au-dessus de la mer. Côté noir, Grougalorasalar partage entre les trois âmes noires les parts de nuit, de profondeur souterraine et d'abysses. L'une d'elles, destinée aux eaux noires, désobéit et part chercher un être à dévorer."))
+S.append(P("Les deux lignées finissent par s'affronter. Dardondakal était proche de Bonta, et l'on soupçonne les dragons noirs de l'avoir assassiné ; Croulaklakoss vint secourir la cité pour venger ce frère. Selon « La Légende de Crocoburio », il surveillait Grougalorasalar depuis des millénaires. Quand le dragon noir attaque Bonta avec son fils Crocoburio, les archers de la cité percent Crocoburio de leurs flèches. Grougalorasalar hésite devant le corps de son fils, et Croulaklakoss profite de cette hésitation pour lui porter un coup fatal. Les témoins virent alors un dragon pleurer au moment de sa mort, chose jamais vue d'une créature si sombre. Il s'est réincarné depuis, au moins deux cents ans avant la quête du Dofus Ébène, en restant discret."))
+S.append(P("Chaque feu a aussi ses héritiers. Hélioboros protège l'Ordre du Cœur Vaillant, qu'il baptise lui-même, et donne la foudre blanche au centaure Ménalt (livre « L'Avènement d'Hyrkul »). Plus tard, Hyrkul détourne le feu d'Ouronigride en un dragon de foudre noire, et Ménalt l'accuse de sacrilège : « Tu souilles le feu d'Ouronigride ! » (livre « L'Aurore Pourpre »)."))
+S.append(P("Le culte des trois dragons dure encore. Au temple d'Osamodas, les fidèles allument une bougie draconique pour solliciter les trois dragons divins et tous leurs descendants (quête « Le dragon blanc »). Trois statues gardent le temple, blanche, noire et multicolore à l'origine ; selon un livre du jeu, elles sont devenues rouges après une course qui dégénéra en bataille de Tofus et de Bouftous."))
 S.append(P("Le Feu noir a même laissé sa trace sur Frigost. Un guide de l'île raconte qu'Ouronigride vint pleurer au nord, « ou se moucher, les témoignages sont vagues » : de là viendraient les geysers et les Larmes d'Ouronigride."))
 S.append(P(FAN + " " + "Selon les fans, Gresgaoulian, épris de l'Ecaflip Calypso, aurait lui aussi créé un Dofus, blanc, avant de le fossiliser sous terre après une attaque d'Ush Galesh."))
 S.append(P("Grougalorasalar, entre deux lignées", H2))
-S.append(P(FAN + " " + "Les anciens récits faisaient de Grougalorasalar un fils direct d'Ouronigride ; les wikis récents notent qu'il est désormais compté parmi les six dragons primordiaux, et que la lecture ancienne doit être nuancée. C'est l'une des nombreuses retouches du lore au fil des années."))
+S.append(P("Le jeu range Grougalorasalar parmi les six dragons des Dofus primordiaux, et « Le Temps des Dragons » en fait l'une des trois âmes noires."))
+S.append(P(FAN + " " + "Les anciens récits faisaient de lui un fils direct d'Ouronigride ; les wikis récents notent que cette lecture doit être nuancée. C'est l'une des nombreuses retouches du lore au fil des années."))
 S.append(P("Celui dont on tait le nom", H2))
-S.append(P(FAN + " " + "Selon les wikis de fans, « Celui dont on tait le nom » est l'un des premiers fils d'Ouronigride, dragon du Feu noir. Le jeu n'en dit pas davantage.", NOTE))
+S.append(P("Le jeu en dit plus qu'on ne croit. « Celui dont on tait le nom » est un dragon noir : la légende veut que prononcer son vrai nom attire la malédiction, d'où cette formule. Il possédait déjà Hyrkul avant la première Aurore Pourpre, et après la défaite de celui-ci contre Ulgrude, il l'a maintenu en vie par le Feu Noir, resserrant ainsi son emprise. Il a fini par l'abandonner, et Hyrkul est devenu une liche."))
+S.append(P("Les dragons noirs ne sont pourtant pas foncièrement maléfiques : c'est le Feu Noir qui les pousse vers la destruction, et Grougalorasalar, lui, savait contrôler ses pulsions. Les deux feux peuvent même s'unir : les Trépamorts sont faits de feu noir et de feu blanc à la fois."))
+S.append(P(FAN + " " + "Selon les wikis de fans, « Celui dont on tait le nom » est l'un des premiers fils d'Ouronigride."))
 S.append(PageBreak())
 
 # ---------------- IV (ancien XXXII) Spiritia ----------------
 S.append(P("IV. Spiritia et la lignée des dragons élémentaires", PART))
 S.append(P("Quatre des six dragons des Dofus primordiaux, Aerafal, Aguabrial, Ignemikhal et Terrakourial, viennent d'un même dragon : Spiritia. Les sources ne s'accordent pourtant pas sur sa place dans l'arbre des dragons."))
 S.append(P("Le dragon d'Osamodas", H2))
-S.append(P("Le jeu raconte ses origines dans les « Fragments retrouvés », des livres que l'on peut lire en jeu. Spiritia est l'un des trois dragons du dieu Osamodas, avec Ouronigride le Noir et Hélioboros le Blanc. Pendant que les deux autres se poursuivent, Spiritia siffle sur l'épaule du dieu. D'une pichenette, Osamodas l'envoie se lover autour de l'astre en fusion, pour le protéger."))
-S.append(P("Plus tard, pendant le chant des dragons blanc et noir, Spiritia insuffle la couleur au monde. L'eau, le feu, la terre et l'air quittent le noir et blanc, et chacun prend la couleur d'un gardien : Aguabrial bleu comme l'eau, Ignemikhal écarlate comme le feu, Terrakourial vert et ocre comme la terre, et Aerafal transparent comme l'air (livre « Le Temps des Dragons »)."))
+S.append(P("Le jeu raconte ses origines dans les « Fragments retrouvés », des livres que l'on peut lire en jeu. Spiritia est l'un des trois dragons du dieu Osamodas, avec Ouronigride le Noir et Hélioboros le Blanc. Pendant que les deux autres se poursuivent, Spiritia siffle sur l'épaule du dieu un air très connu des dragons prismatiques. D'une pichenette, Osamodas l'envoie se lover autour de l'astre en fusion, pour le protéger."))
+S.append(P("Plus tard, pendant le chant des dragons blanc et noir, Spiritia insuffle la couleur au monde. L'eau, le feu, la terre et l'air quittent le noir et blanc, et chacun prend la couleur d'un gardien : Aguabrial bleu comme l'eau, Ignemikhal écarlate comme le feu, Terrakourial vert et ocre comme la terre, et Aerafal transparent comme l'air (livre « Le Temps des Dragons »). Un autre livre leur donne leurs surnoms : Aerafal le Venteux, Aguabrial le Coulant, Ignemikhal le Téméraire et Terrakourial le Boueux."))
 S.append(P("Les élémentaires et leurs Dofus", H2))
-S.append(P("Les jeunes dragons ne pondent pas tout de suite. Dans le livre « Le Temps des Dofus », Sram et Enutrof font fabriquer par Sadida dix poupées pour rendre les dragons amoureux. Six d'entre eux sont séduits, et chacun pond un Dofus primordial. Terrakourial crée le sien pour la poupée Maminala, qui avait gagné son cœur."))
-S.append(P("Spiritia reste liée à ses enfants. Dans la quête « Les raisons de la colère », le héros recueille le Souffle de Spiritia sur une flamme du temple Osamodas. L'objet la décrit comme une créature aux écailles multicolores, considérée comme la mère des quatre dragons élémentaires. Il sert à apaiser la colère de Terrakourial, dans son rêve."))
+S.append(P("Les jeunes dragons ne pondent pas tout de suite. Dans le livre « Le Temps des Dofus », Enutrof prévient qu'un monde sans Dofus finira dans le chaos. Or les dragons élémentaires « ne pensent qu'à s'amuser ». Sram et Enutrof font donc fabriquer par Sadida dix poupées, qui sont des miroirs d'amour : le dragon s'éprend d'une part de lui-même, et cet amour se condense en un œuf. Six dragons sont séduits, et chacun pond un Dofus primordial. Terrakourial crée le sien pour la poupée Maminala, qui avait gagné son cœur."))
+S.append(P("Ce feu compte encore pour eux. Ignemikhal le dit au héros : sans le feu des Dofus, le monde ne serait qu'une roche froide et grise."))
+S.append(P("La mère des élémentaires", H2))
+S.append(P("Au temple, on dit que le souffle de Spiritia a donné naissance aux élémentaires et qu'elle commande au vent, au feu, à l'eau et à la terre ; on la prie à genoux devant un brasier éternel. Dans la quête « Les raisons de la colère », le héros y recueille le Souffle de Spiritia. L'objet la décrit comme une créature aux écailles multicolores, considérée comme la mère des quatre dragons élémentaires, et il sert à apaiser la colère de Terrakourial, dans son rêve."))
+S.append(P("Les dragons eux-mêmes parlent d'elle ainsi. Pour Terrakourial, la dragonne prismatique est « un peu comme notre mère », et elle n'a jamais quitté ses enfants des yeux. Aguabrial bénit le héros de la même façon : « Puisse la Prismatique veiller sur toi comme elle veille sur nous. »"))
+S.append(P("Les descendants des élémentaires", H2))
+S.append(P("La lignée continue. Dans les quêtes du Dofus Vulbis, Terrakourial apprend qu'il a une fille, Tylezia, une dragonne de rubis, quand le héros lui porte un rubis, reflet de son âme. Tylezia a eu un fils, Tyzerion, né du Vulbis, tué par Crocabulia avant d'avoir pu créer son propre Dofus. La rancune de Terrakourial vient d'ailleurs de loin : Osamodas dit avoir créé un Dofus avec une infime part de son essence, avant même l'apparition des Primordiaux."))
+S.append(P("Les Bellaphones, eux, se réclament des lignées des dragons : Elil pour celle d'Aerafal, Tiama, la doyenne, pour Aguabrial, Guira pour Ignemikhal et Ninma pour Terrakourial, et encore Utu et Eresh pour les dragons blanc et noir. Les premiers Bellaphones apprirent à combattre auprès de la première née de la lignée d'Ignemikhal."))
+S.append(P("Terrakourial, enfin, réveillé en songe, donne de son sang et demande qu'on replante la forêt primordiale dans des terres désertes, gelées et stériles : « La forêt primordiale renaîtra en ces endroits... si le destin le veut. »"))
 S.append(P("La fille de Prysmaradoth ?", H2))
-S.append(P(FAN + " " + "Une autre tradition fait de Spiritia l'enfant de Prysmaradoth, le dragon arc-en-ciel qui porte Incarnam. Elle s'appuie sur un détail : dans le livre-jeu « La Pyramide ocre », Prosperus Elementor appelle Terrakourial le petit-fils de Prysmaradoth. Le wiki anglais note que cela supposerait des générations intermédiaires entre le Grand Dragon et les dragons d'Osamodas, sans que leur lien exact soit établi."))
+S.append(P(FAN + " " + "Une autre tradition fait de Spiritia l'enfant de Prysmaradoth, le dragon aux mille couleurs. Elle s'appuie sur un détail : dans le livre-jeu « La Pyramide ocre », Prosperus Elementor appelle Terrakourial le petit-fils de Prysmaradoth. Le wiki anglais note que cela supposerait des générations intermédiaires entre le Grand Dragon et les dragons d'Osamodas, sans que leur lien exact soit établi."))
 S.append(P(FAN + " " + "Les fiches de fans récentes vont plus loin : Spiritia n'y est plus la mère des élémentaires, présentés comme des fils du Grand Dragon, et elle devient la demi-sœur de Draconiros, le Maître des rêves. Le jeu, lui, garde l'image de la mère."))
 S.append(tbl([
     ["Génération", "Dragons", "Dans ce lore"],
@@ -280,7 +291,7 @@ S.extend(B([
 ]))
 S.append(P("La Reine cornue a même ses fidèles : la secte du Haut-Sectateur Ouilbur la vénère sous le nom de Shushub-Niggrath. Selon Crâ, Terrakourial avait promis de l'épargner tant qu'elle restait dans la forêt. La Main Grise l'a marquée, et cette réincarnation était sa dernière : Terrakourial l'accueille alors dans son rêve pour lui éviter le Néant."))
 S.append(P("Médoroziam", H2))
-S.append(P("À Grobe, le héros croise une Rage de Médoroziam : « Mon cher frère t'a devancé, je suis déjà mort. » Le démon dit s'être emparé du corps « du barbare », juge que le héros n'est pas à son goût, et l'envoie vers « l'une de mes sœurs », la Mère des Ravageurs (quête « Au détour d'un rêve perdu »)."))
+S.append(P("À Grobe, le héros croise une Rage de Médoroziam : « Mon cher frère t'a devancé, je suis déjà mort. » Le démon dit s'être emparé du corps « du barbare », juge que le héros n'est pas à son goût, et l'envoie vers « l'une de mes sœurs », la Mère des Ravageurs (quêtes « Au détour d'un rêve perdu » et « La loi du plus faible »)."))
 S.append(P(FAN + " " + "Pour les fans, ce barbare est Goultard (chapitre X). Selon une fiche de fans, Médoroziam finit dévoré par Bilby, le familier en gelée de Goultard, en voulant revenir dans son corps."))
 S.append(P("Rushu et le Monde des Douze", H2))
 S.append(P("Les livres du jeu racontent le reste. Dans « L'Horloge Divine de Xélor », Rushu, privé de sa part de temps, griffe les gemmes de l'horloge et y glisse des larves noires, jusqu'à imposer un douzième mois, confié à son fidèle Djaul. Dans « Naissance de Bolgrot », il indique à Djaul le chemin de l'antre d'Aguabrial pour trouver son Dofus. Et selon « L'Aurore Pourpre », Djaul et Rushu construisent Brâkmar en une nuit."))
@@ -289,24 +300,34 @@ S.append(PageBreak())
 
 # ---------------- VI (ancien XVIII) Dieux ----------------
 S.append(P("VI. Les dieux dans le récit", PART))
-S.append(P("Les Douze ne sont pas de simples décors : plusieurs agissent, souvent en coulisses, et leurs choix pèsent sur l'histoire "
-           "du Sylvestre."))
+S.append(P("Les Douze ne sont pas de simples décors : plusieurs agissent, souvent en coulisses, et leurs choix pèsent sur l'histoire du Sylvestre. Au commencement, ils étaient dix, réunis autour d'Osamodas pour faire chacun un don au nouveau monde (chapitre III)."))
 S.append(tbl([
     ["Divinité", "Ce qu'elle fait dans le récit", "Chap."],
-    ["Crâ", "Traque la Reine cornue avec Rathrosk ; l'épargne par promesse à Terrakourial ; affronte Kalisthe au tir.", "XIII, XXVI"],
-    ["Sram", "Aide la Reine cornue à échapper à sa sentence pendant des siècles, puis la trahit ; selon les récits des origines, convoite les Dofus avec Enutrof.", "I, XXVI"],
-    ["Xélor", "Veut que la boîte à douze faces soit fabriquée ; possède Pandora pour effacer la mémoire de Servitude ; dirige Septange et les Veilleurs.", "XIV, XVI"],
-    ["Sadida", "Crée les poupées et s'inquiète, avec Rathrosk, des grands arbres menacés par la Corruption.", "I, XVI"],
-    ["Eniripsa", "Veille avec Sadida sur la Sylve céleste où renaît le Sylvestre.", "XXIX"],
+    ["Crâ", "Traque la Reine cornue avec Rathrosk ; l'épargne par promesse à Terrakourial ; aveugle sa fille Kalisthe pour la punir, et lui rend la vue quand le héros prend sa place.", "XIII, XXVI"],
+    ["Sram", "Aide la Reine cornue à échapper à sa sentence pendant des siècles, puis la trahit ; selon les récits des origines, veut avec Enutrof que naissent les Dofus, pour protéger le monde.", "I, XXVI"],
+    ["Xélor", "Veut que la boîte à douze faces soit fabriquée ; possède Pandora pour effacer la mémoire de Servitude ; charge le héros de briser le pacte des Cavaliers.", "XIV, XVI"],
+    ["Sadida", "Crée les poupées ; ne peut défaire seul la Corruption, trop proche de sa propre essence, et fabrique une idole nourrie par les Mérydes.", "I, XVI"],
+    ["Eniripsa", "Se retire avec Sadida dans un « coin de paradis », loin du vacarme des autres dieux.", "XXIX"],
     ["Enutrof", "Aimé de Barda Yaga ; dissout la confrérie des Enutrofors qui traque Aure.", "XXXI"],
     ["Osamodas", "Envoie les dragons dans le monde, ce qui rend les Dofus possibles.", "I"],
     ["Thanatena", "Reine d'Externam, mère de Rathrosk ; refuse de devenir le cinquième Cavalier.", "XVI, XXX"],
-    ["Rushu", "Démon rival des Dieux ; ajoute le mois de Djaul ; guide Djaul vers les Dofus.", "I, V"],
+    ["Rushu", "Démon rival des Dieux ; ajoute le mois de Djaul.", "I, V"],
 ], [2.6*cm, 12*cm, 2.4*cm]))
+S.append(P("Ce que les dieux disent au héros", H2))
+S.extend(B([
+    "Enutrof est lui-même un dragon doré, et le plus âgé des dix dieux. Il défend d'abord ses disciples chasseurs d'étoiles (« l'appât du gain est une qualité »), puis dissout leur confrérie et veut parler du bon vieux temps avec Barda Yaga (chapitre XXXI).",
+    "Osamodas a créé un Dofus avec une part de l'essence de Terrakourial, avant les Primordiaux. Il dit n'avoir pas voulu la mort du dragon des forêts, a adopté sa petite-fille Tylezia, lui propose d'en faire une déesse, puis impose au héros le silence sur ce secret (chapitre IV).",
+    "Crâ a changé en bête l'un des meilleurs veneurs de sa Chasse Sauvage, qui avait outrepassé ses prérogatives (quête « La proie des vérités »).",
+    "Iop a démoli à coups de poing l'une des tours de la Fratrie des Oubliés, et les Douze ont décidé de suivre son exemple ; Sram raconte avoir découvert que Raval avait créé les Trépamorts, et avoir dû ruser pour forcer les dieux à réagir (chapitre XX).",
+    "Ouginak affirme être intervenu lui-même pendant ces événements, pour éprouver ses fidèles (quête « Battre le fer tant qu'il est chaud »).",
+    "La boîte à douze faces renfermerait la mémoire et une partie du pouvoir de chacun des dieux. Xélor parle par Pandora, assez puissante pour rester consciente pendant qu'il occupe son corps ; après l'Éliocalypse, le monde se meurt, et il charge le héros de briser l'union des Cavaliers.",
+    "Féca dit n'avoir aucun goût pour l'ostentatoire, contrairement à ses pairs, et protège ses fidèles, gardiens et bergers (quête « Leçon d'histoire »).",
+    "Sacrieur juge l'allégeance du héros à Rushu de façade : il reste avant tout un disciple des Douze (chapitre XXV).",
+    "Ecaflip se montre sous une autre apparence, sous le nom de Chester : il serait malvenu, dit-il, de paraître sous sa véritable apparence.",
+    "Pandawa garde le jardin où Imagirorukam a mis son Dofus à l'abri (quête « Main dans la main », voir chapitre XV).",
+]))
 S.append(P("Ce que ce tableau révèle", H2))
-S.append(P("Les dieux ne sont ni bons ni mauvais en bloc. Crâ fait passer une promesse avant une sentence ; Sram protège puis trahit ; "
-           "Xélor veut qu'un objet capable d'asservir ses pairs soit fabriqué, puis efface les mémoires pour le protéger. Le héros n'agit jamais "
-           "« au nom des dieux » : il compose avec eux, comme Rathrosk a fini par le faire."))
+S.append(P("Les dieux ne sont ni bons ni mauvais en bloc. Crâ fait passer une promesse avant une sentence, mais punit sa propre fille ; Sram protège puis trahit ; Xélor veut qu'un objet capable d'asservir ses pairs soit fabriqué, puis efface les mémoires pour le protéger. Le héros n'agit jamais « au nom des dieux » : il compose avec eux, comme Rathrosk a fini par le faire."))
 S.append(PageBreak())
 
 # ---------------- VII (ancien XXI) Thanatena ----------------
@@ -372,7 +393,7 @@ S.append(P("Le Dofus Pourpre : Ignemikhal et le labyrinthe du Minotot", H2))
 S.append(P("Le Pourpre est l'œuf d'Ignemikhal, le dragon des flammes, surnommé le Téméraire. Le livre que le jeu lui consacre cite ceux qui l'ont possédé : Crail, Goultard et le Minotoror."))
 S.append(P("Avant d'affronter le Minotoror, Mériana veut un ancien grimoire dont une formule pourrait servir. Le héros fait le tour des savants et des libraires, jusqu'à Oz Dralett, à Astrub : la piste mène au Maître Corbac, à qui il faut voler le Livre des Taures. Mériana lui confie aussi un os enchanté du Maître, à pointer vers le trône de pierre du labyrinthe."))
 S.append(P("Lorkos, un archéologue qui connaît les vingt-cinq salles du labyrinthe du Minotoror, guide le héros jusqu'au Refuge des Cent Détours, où Apisaphé soigne les aventuriers blessés avec un lait doré. Le Minotoror vaincu, le sortilège de vérité lancé sur le trône de l'antichambre révèle le vrai maître des lieux et gardien de l'œuf : le Minotot, un magicien taure qui regardait les combats, caché par sa magie."))
-S.append(P("Le Minotot propose un marché : le Dofus contre le masque de Totankama, sculpté par l'un de ses ancêtres. Protégé de la malédiction des pilleurs par une perle de lait doré, l'anneau de Tot et de la poudre d'éternaile, et aidé par Tatine, qui organise les chasses aux trésors pour Enutrof, le héros rapporte le masque. Mais le Minotot n'honore jamais ses promesses : toucher le Dofus laisse l'âme du héros prisonnière du labyrinthe, gardée par le Minogolem séculaire."))
+S.append(P("Le Minotot propose un marché : le Dofus contre le masque de Totankama, sculpté par l'un de ses ancêtres. Protégé de la malédiction des pilleurs par une perle de lait doré, l'anneau de Tot et de la poudre d'éternaile, et aidé par Tatine, qui organise les chasses aux trésors pour Enutrof, le héros rapporte le masque. Mais le Minotot le trompe : son âme reste prisonnière du labyrinthe, gardée par le Minogolem séculaire."))
 S.append(P("Furieuse d'une tromperie de plus, Apisaphé confie au héros une clef qui ouvre, derrière le trône de pierre, un passage vers la vraie salle du Dofus. Seul un Taure peut s'en servir : Gavroch, un jeune Taure parti explorer le monde, accepte d'aider le héros, à condition de le voir à l'œuvre. Ils vainquent ensemble le Royalmouth, puis Soun Rinos, un Roublard lui aussi sur la piste du Dofus. Gavroch ouvre l'escalier, et le héros devient le nouveau gardien du Dofus Pourpre."))
 S.append(P("Un Tofu le suit depuis le labyrinthe. Selon Mériana, il est maudit, et il faut le libérer sans violence. Rendu à sa forme, c'est Éner Brelloq, un chasseur de trésors qui avait voulu marchander avec le Minotot, et qui a erré des années sous forme de tofu."))
 S.append(P("Le Dofus Ébène : Grougalorasalar et Crocoburio", H2))
@@ -471,8 +492,6 @@ S.append(P("L'avis de la Mort", H2))
 S.append(P("Dans l'Éliocalypse, le héros a besoin de lui pour une raison précise : ancien Trépasseur, il est le seul à pouvoir faire venir Thanatena sous sa forme de Grande Faucheuse. Pour l'approcher, le héros doit convaincre Virgil que c'est une question de vie ou de mort, puis s'incliner devant le Maître dans la salle du trône."))
 S.append(P("Le Maître n'aide pas gratuitement. Il exige le feu dévoreur qui consume l'âme d'Ilyzaelle, et ne promet qu'un « peut-être ». En échange, il remet le Glas du Maître Corbac, qui ne sert qu'une fois : si la Mort juge le déplacement inutile, elle ne se montre pas et tue l'imprudent."))
 S.append(P("Si le héros l'avertit que la guerre de Cania menace sa bibliothèque, il lui vend pour 2 kamas un dernier conseil : la Mort déteste être bernée. Les chachas noirs en savent quelque chose, elle leur a donné neuf vies et pas une de plus. Une fois appelée, la Faucheuse reproche d'ailleurs au héros d'avoir utilisé un glas qui ne lui appartenait pas (quête « L'avis de la Mort », voir chapitre VII)."))
-S.append(P("Le Crâne de Cristal", H2))
-S.append(P("Dans la quête « Larmes fatales », Blair demande au héros de vaincre le Maître dans son donjon et de l'interroger. Le héros doit ensuite choisir : détruire le Crâne de Cristal Mystique, ou le garder pour le rapporter au Maître."))
 S.append(PageBreak())
 
 # ---------------- XIII (ancien III) ----------------
@@ -610,14 +629,18 @@ S.append(P("XVIII. Le Néant et les Fléaux", PART))
 S.append(P("Le Néant", H2))
 S.append(P(FAN + " " + "Selon les wikis de fans, Externam, parfois appelé le Pays Gris, juge les âmes. Celle qui n'a pas accompli sa destinée est renvoyée vers Incarnam pour une nouvelle vie ; celle dont le cycle est terminé est bannie dans le Néant, un vide infini entre les univers. Certaines âmes refusent de quitter leur passé et deviennent des fantômes."))
 S.append(P("Le jeu montre que le Néant n'est pas seulement une fin. Sur Pandala, le sage Seijin Zena révèle au héros que son âme vient du Néant : elle s'est incarnée sur Incarnam en attendant d'accomplir une destinée extraordinaire (quête « Questions existentielles »)."))
-S.append(P("Ce Néant donne tout son poids à plusieurs scènes du lore. La Reine cornue vit sa dernière réincarnation : si Terrakourial la libérait, elle finirait dans le Néant. Sigrid, en refusant de se réincarner, a choisi l'errance plutôt que l'oubli. Et la malédiction de Valonia condamne ses morts à ne jamais atteindre Externam."))
+S.append(P("Ce Néant donne tout son poids à plusieurs scènes du lore. La Reine cornue vit sa dernière réincarnation : si Terrakourial la libérait, elle finirait dans le Néant. Rathrosk, après la mort d'Aure, en sent l'attraction plus que jamais, et seul le souvenir de la phénix le retient (chapitre XXXI). La malédiction de Valonia, enfin, condamne ses morts à ne jamais atteindre Externam. Et sans la reine d'Externam, qui protège la nécropole contre le Feu Noir, les âmes elles-mêmes seraient détruites et disparaîtraient dans le néant."))
 S.append(P("Le pays gris", H2))
-S.append(P("Externam a ses lois, et même son administration. Les âmes des morts, les Mânes, attendent leur audience dans une citadelle tenue par un huissier. Une balance pèse chaque âme : si elle reste en équilibre, le Mâne peut espérer revivre (quête « Le pays gris »)."))
-S.append(P("Pour y entrer vivant, il faut franchir la Blessure d'Erazal, gardée par Ilyzaelle. C'est Oskar Khas, le fantôme d'Incarnam, qui souffle au héros l'idée d'un masque mortuaire (quête « Examen de passage »). Le héros vient plaider la réincarnation du dragon blanc Dardondakal. Thanatena refuse d'abord : le dragon a été trop crédule et s'est fait berner par un Douzien (quête « Casse en Enutrosor », voir chapitre VIII)."))
+S.append(P("Externam a sa géographie : un livre du jeu y place la Mer de Poussière, l'Archipel des Ravageurs, les Dents du Krokmor, la Nécropole, le Pont des Derniers Soupirs et les Marches Funèbres. Il a aussi ses lois, et même son administration, avec ses scribes, ses huissiers, ses magistrats, ses Trépasseurs et ses Faucheurs. Les âmes des morts, les Mânes, attendent leur audience dans une citadelle tenue par un huissier, et une balance pèse chaque âme (quête « Le pays gris »). Pour être reçu par la reine, il faut offrir une relique à la nécropole."))
+S.append(P("Pour y entrer vivant, il faut franchir la Blessure d'Erazal, gardée par Ilyzaelle. C'est Oskar Khas, le fantôme d'Incarnam, qui souffle au héros l'idée d'un masque mortuaire (quête « Examen de passage »). Le héros vient plaider la réincarnation du dragon blanc Dardondakal. Thanatena refuse d'abord : le dragon a été trop crédule et s'est fait berner par un Douzien (quête « Casse en Enutrosor »)."))
+S.append(P("La Mort a deux visages : la souveraine du Pays Gris, et la Grande Faucheuse, la forme qu'elle prend dans le monde des vivants."))
 S.append(P("Les Fléaux", H2))
-S.append(P("Dans les quêtes de l'Éliocalypse, les « Fléaux » désignent les quatre Cavaliers. Quand Servitude demande à Thanatena de devenir le cinquième, la Mort, c'est au héros de l'en dissuader. Deux de ses arguments portent : les Fléaux sont esclaves de leur nature et ne sont pas plus libres qu'elle, et Externam a besoin de sa reine (quête « L'avis de la Mort », voir chapitre VII)."))
-S.append(P(FAN + " " + "Les fans y voient des manifestations des peurs les plus profondes et des actes les plus égoïstes des Douziens. Ils seraient nés du Cauchemar des Ravageurs, le cauchemar du Dieu mort provoqué par la dissonance des Dofus."))
-S.append(P("Le jeu donne sa propre version. Dans « Descendre aux cendres », le Cauchemar des Ravageurs affirme être né des peurs inconscientes du héros, avant que la Mère des Ravageurs ne l'offre aux Fléaux. Si le héros est le Dieu mort, les deux récits se rejoignent (voir chapitre XXV)."))
+S.append(P("Dans les quêtes de l'Éliocalypse, les « Fléaux » désignent les quatre Cavaliers. Ils affirment exister depuis que des âmes sont descendues peupler le Krosmoz : seule leur incarnation est récente. Ils disent même au héros qu'il est lui-même leur source, comme tous les Douziens : « Tu es à nous... Tu es nous. » Selon Xélor, les Fléaux influencent les âmes depuis des éons, mais ils ont rarement fait cause commune ; une fois incarnés, ils ont scellé un pacte qui asservit la conscience du monde."))
+S.append(P("Les Cavaliers proposent à Thanatena de devenir la cinquième, la Mort, et la tentation est réelle : quitter son trône pour quelques siècles, alors que des dieux ont plus d'influence qu'elle. C'est au héros de l'en dissuader. Deux de ses arguments portent : les Fléaux sont esclaves de leur nature et ne sont pas plus libres qu'elle, et Externam a besoin de sa reine (quête « L'avis de la Mort », voir chapitre VII)."))
+S.append(P("La Mère des Ravageurs et le Cauchemar", H2))
+S.append(P("Une prophétie du jeu annonçait déjà les Ravageurs semant le chaos et préparant l'avènement des Cavaliers. Les Cavaliers le confirment : la Mère des Ravageurs a permis leur venue et les a guidés jusqu'au Cauchemar. Selon Draconiros, c'est elle, la Mère des sept mers, qui guide les Ravageurs et qui a enfanté ce cauchemar. Sa sœur n'est autre que la Reine cornue, échouée en Externam quand Rushu s'est débarrassé de sa famille (chapitre V)."))
+S.append(P(FAN + " " + "Les fans voient dans les Fléaux des manifestations des peurs les plus profondes et des actes les plus égoïstes des Douziens. Ils seraient nés du Cauchemar des Ravageurs, le cauchemar du Dieu mort provoqué par la dissonance des Dofus."))
+S.append(P("Le jeu donne sa propre version. Le Cauchemar des Ravageurs affirme être né des peurs inconscientes du héros, et lui dit : « Par ta main, j'ai péri... mais par ta volonté, je suis né. » La Mère des Ravageurs a fait un sacrifice pour qu'il rejoigne les Ravageurs, puis l'a offert aux Cavaliers. Si le héros est le Dieu mort, les deux récits se rejoignent (voir chapitre XXV)."))
 S.append(PageBreak())
 
 # ---------------- XIX (ancien XXXV) Pierre tourmentée ----------------
@@ -851,26 +874,27 @@ S.append(P("Portraits et repères", TITLE))
 S.append(PageBreak())
 # ---------------- XXX (ancien XIV) Rathrosk ----------------
 S.append(P("XXX. Rathrosk, le dragon paradoxal", PART))
-S.append(P("Aucun personnage ne traverse autant d'arcs que Rathrosk, et aucun n'y joue des rôles aussi opposés. Il est tour à tour "
-           "le bourreau et le sauveur, le chasseur et le protecteur. Ce chapitre rassemble ses visages."))
+S.append(P("Rathrosk traverse une grande partie du lore, et il y joue des rôles opposés : tour à tour le bourreau et le sauveur, le chasseur et le protecteur. Ce chapitre rassemble ses visages."))
 S.append(tbl([
     ["Visage", "Ce qu'il fait", "Arc"],
     ["Fils de la Mort", "Né en Externam, fils de Thanatena et petit-fils du Grand Dragon ; il entend la voix des morts.", "I, XXVIII"],
-    ["Ami d'Aure", "Sans nom, il est nommé par la phénix Aure ; à sa mort, il crée l'œuf qui la ramène à la vie (Argenté Scintillant).", "I"],
+    ["Ami d'Aure", "Sans nom, il est nommé par la phénix Aure ; à sa mort, il crée l'œuf qui la ramène à la vie (le Dofus Argenté, ravivé aujourd'hui en Argenté Scintillant).", "I"],
     ["Bourreau des Dieux", "Parti en Ingloriom pour devenir un dieu, il devient la Main Grise ; Aure désapprouve et ils se séparent.", "XXVIII"],
     ["Chasseur", "Avec Crâ, il traque la Reine cornue et manque de tuer Terrakourial.", "XXVI"],
     ["Exterminateur", "Il fait tomber Valonia et Arthodan ; une malédiction condamne les âmes de l'île à errer.", "XXVIII"],
     ["Sauveur", "Il arrache le héros aux Nordes et lui propose de s'affranchir du destin.", "XIV"],
-    ["Protecteur", "Protecteur d'Astrub, seul dragon qui ne soit pas l'ennemi des Nimbos ; il s'inquiète des grands arbres.", "I, XVI"],
+    ["Protecteur", "Protecteur d'Astrub, seul dragon qui ne soit pas l'ennemi des Nimbos ; il a veillé sur Astrub plus de deux siècles.", "I, XVI"],
 ], [3.2*cm, 11.2*cm, 2.6*cm]))
-S.append(P("Karon s'en souvient très bien : quand Rathrosk a anéanti le peuple de Valonia, la Grande Faucheuse a vu d'un très "
-           "mauvais œil l'excès de zèle de son fils, qui arrachait tant d'âmes au cycle des réincarnations. La relation entre la Mort "
-           "et son fils est donc houleuse, ce qui éclaire le paradoxe : même la Mort trouve qu'il est allé trop loin."))
-S.append(pov("Rathrosk", "Il propose au héros de mourir pour s'affranchir du destin, mais lui laisse une chance s'il prouve qu'il "
-             "peut tenir tête aux trois Nordes. Pour lui, la liberté vaut plus que la vie : c'est le choix qu'il a fait lui-même en "
-             "quittant le service des dieux."))
-S.append(pov("Sigrid, le chevalier de l'Automne", "Elle a refusé de se réincarner pour ne pas oublier, notamment Rathrosk. Que "
-             "la plus grande guerrière d'Astrub préfère l'errance à l'oubli du dragon dit beaucoup de ce qu'il a été pour la cité."))
+S.append(P("Le Vagabond devenu la Main Grise", H2))
+S.append(P("Avant Aure, on l'appelait le Vagabond. Les « Souvenirs d'entre les mondes » racontent que « Rathrosk » fut le premier mot prononcé par la phénix, née d'une florétoile. À sa mort, il erre, tenté par l'oubli que promet le Néant ; il parcourt le Pays Gris malgré sa mère, menace les dieux et implore les Nordes, qui refusent. C'est alors qu'Enutrof lui vante la divinité et l'informe qu'Osamodas cherche un représentant pour infliger les punitions : ainsi naît la Main Grise. Comme bourreau, il exécute même un petit dieu traître, sachant que les immortels peuvent mourir. Enutrof lui en veut encore d'avoir quitté ce rôle : « Il s'est détourné des Douze en abandonnant tous ses privilèges. » Face à la confrérie qui menace Aure, Rathrosk répond qu'il n'est plus la Main Grise, et qu'il peut pardonner (chapitre XXXI)."))
+S.append(P("Le protecteur d'Astrub", H2))
+S.append(P("Un livre du jeu raconte la légende d'Astrub : pendant une épidémie, le chevalier de l'automne défie les dieux ; Rathrosk, venu le condamner, est impressionné par son courage, et il décide de l'épargner, lui et toute la ville. Il a ensuite veillé sur Astrub pendant plus de deux siècles. À la bataille d'Astrub, le Saigneur de jade foudroie le chevalier et le dragon ; le chevalier revient en fantôme arrêter le coup porté à la reine nimbo Tressa, puis Rathrosk revient lui aussi honorer son serment. Son souffle anéantit l'empire crocodaille en moins d'une journée, et il maudit jusqu'aux femelles, aux enfants et aux œufs : la Main Grise ne faisait pas de prisonniers."))
+S.append(P("Dans les quêtes d'Astrub, on le découvre pourtant prisonnier des Sidoas, amnésique, forcé de souffler son feu pour leur machine ; il se change en écureuil (quête « Ça sent le gaz »)."))
+S.append(P("Rathrosk et les siens", H2))
+S.append(P("Sa mère, Thanatena, a créé l'Externam à la demande des Nordes, qui lui ont permis en échange de ne pas quitter son frère Prysmaradoth ; Rathrosk, lui, ne partage pas son respect pour elles. Elle dit seulement : « Les choix de mon fils lui appartiennent. » Karon s'en souvient très bien : quand Rathrosk a anéanti le peuple de Valonia, la Grande Faucheuse a vu d'un très mauvais œil l'excès de zèle de son fils, qui arrachait tant d'âmes au cycle des réincarnations. Karon le traite de vagabond ingrat, mais c'est un vieil ami, peut-être le premier guide d'Externam, dont Rathrosk appréciait les conversations."))
+S.append(P("Au temps de l'Éliocalypse, la corruption tente d'entrer dans sa tête depuis le Grand Arbre, et il craint de tomber sous son emprise. Après le chaos d'Ogrest, il a cherché le héros et n'a retrouvé que son Dofus ; avec son amie, il a restauré le Grand Arbre (chapitre XXI)."))
+S.append(pov("Rathrosk", "Il propose au héros de mourir pour s'affranchir du destin, mais l'épreuve est un combat contre lui-même : « Défends-toi, ami. Si tu gagnes, Rathrosk saura que tu peux l'emporter contre les Nordes. » Pour lui, la liberté vaut plus que la vie : c'est le choix qu'il a fait lui-même en quittant le service des dieux."))
+S.append(pov("chevalier de l'automne", "Il attend au Hall des Valeureux. Sans corps pour recevoir son âme, il ne serait guère plus qu'un spectre errant ; il tient à garder son savoir martial et le souvenir de Rathrosk, puis accepte un nouveau corps. Aisling pense que ce chevalier est Sigrid, sans en être sûre."))
 S.append(PageBreak())
 
 # ---------------- XXXI (ancien XVII) Aure ----------------

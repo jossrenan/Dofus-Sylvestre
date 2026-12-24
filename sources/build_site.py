@@ -29,6 +29,9 @@ def assembler():
     content["ordre_quetes"] = parcours.get("ordre", [])
     # Carnet de route : le lore à l'étape où en est le joueur
     content["carnet"] = json.loads((ROOT / "sources/site/carnet.json").read_text(encoding="utf-8"))["etapes"]
+    # Sources dans le jeu : quêtes (fiches DofusDB) et livres de chaque chapitre, noms des quêtes citées par le carnet
+    src = json.loads((ROOT / "sources/site/sources.json").read_text(encoding="utf-8"))
+    content["sources"] = {"chapitres": src["chapitres"], "noms": src["noms"]}
 
     FETCH = 'fetch("content.json").then(r=>r.json()).then(d=>{'
     assert page.count(FETCH) == 1, "chargement du contenu introuvable dans la page"

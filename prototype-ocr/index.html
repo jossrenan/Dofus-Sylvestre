@@ -348,14 +348,14 @@ button.lien:hover{color:#fff}
   <details id="faqJeu" class="sansEnvoi"><summary>Un souci ? Une bulle n'est pas lue ? Un mot sonne mal ?</summary>
     <p>Écris-moi en jeu : <b>/w Jojotora</b> (Draconiros), avec le nom du PNJ et la phrase. Bulle non lue : dis-moi aussi où tu étais.</p></details>
   <details id="faqSignal" class="siEnvoi" hidden><summary>Un souci ? Une bulle n'est pas lue ? Un mot sonne mal ?</summary>
-    <p>Signale-le depuis cette page. Bulle non lue : clique sur « Bulle non lue », puis sur « Envoyer le signalement » (l'image du jeu part seulement si tu coches la case). Mot mal prononcé : clique sur « Signaler » et choisis la réplique. Autre souci : clique sur <button type="button" id="faqMsg" class="lien">Écrire un message</button>. Ça arrive dans un dépôt privé que je suis seul à lire.</p></details>
+    <p>Signale-le depuis cette page. Bulle non lue : clique sur « Bulle non lue », puis sur « Envoyer le signalement » (l'image du jeu part seulement si tu coches la case). Mot mal prononcé : clique sur « Signaler » et choisis la réplique. Autre souci : clique sur <button type="button" id="faqMsg" class="lien">Écrire un message</button>. Tout arrive dans un dépôt privé que je suis seul à lire.</p></details>
   <details><summary>D'où viennent les voix ?</summary>
     <p>Elles ont été entraînées pour ce site, à partir d'enregistrements de voix sous licence libre (lecteurs français de livres audio, dons de voix, voix de recherche). Aucune voix réelle n'a été copiée sans accord. Détails et crédits dans « Sécurité » (jeux de données CML-TTS, Kyutai et VCTK).</p></details>
 </div>
 
 <section class="sub" aria-labelledby="h-confiance" id="securite">
   <h3 id="h-confiance">Sécurité</h3>
-  <p class="intro"><b>En clair :</b> rien n'est installé, seuls des fichiers de voix vérifiés sont téléchargés, et la page ne regarde que la fenêtre que tu partages ; l'image reste sur ton ordinateur, seul le nom du PNJ part vers DofusDB<span class="siEnvoi" hidden>, plus ce que tu m'envoies toi-même</span>.</p>
+  <p class="intro"><b>En clair :</b> rien n'est installé, seuls des fichiers de voix vérifiés sont téléchargés, et la page ne regarde que la fenêtre que tu partages. L'image reste sur ton ordinateur : seul le nom du PNJ part vers DofusDB<span class="siEnvoi" hidden>, plus ce que tu m'envoies toi-même</span>.</p>
   <details class="tools">
     <summary>Voir le détail des garanties</summary>
   <ul class="facts garanties">
@@ -373,7 +373,7 @@ button.lien:hover{color:#fff}
     <div class="cmp-wrap" role="region" aria-label="Fichiers de voix téléchargés" tabindex="0"><table id="fichiersVoix">
       <thead><tr><th scope="col">Voix</th><th scope="col">Provenance</th><th scope="col">Taille du modèle</th><th scope="col">Licence</th><th scope="col">Empreinte SHA-256 du modèle</th></tr></thead>
       <tbody></tbody></table></div>
-    <p class="stats">S'y ajoutent trois bibliothèques de fonctionnement (faire parler les voix, passer du texte aux sons, lire l'image : onnxruntime-web 1.22.0, piper-phonemize et tesseract.js) et les polices Cinzel et Inter : toutes hébergées sur ce site (licences libres, détail sur <a href="https://github.com/jossrenan/Dofus-Sylvestre/blob/main/prototype-ocr/lib/LISEZ-MOI.md" target="_blank" rel="noopener">GitHub</a>).</p>
+    <p class="stats">En plus des voix, la page utilise trois bibliothèques de fonctionnement (faire parler les voix, passer du texte aux sons, lire l'image : onnxruntime-web 1.22.0, piper-phonemize et tesseract.js) et les polices Cinzel et Inter : toutes hébergées sur ce site (licences libres, détail sur <a href="https://github.com/jossrenan/Dofus-Sylvestre/blob/main/prototype-ocr/lib/LISEZ-MOI.md" target="_blank" rel="noopener">GitHub</a>).</p>
     <p class="stats"><b>Crédits des voix</b> (CC BY 4.0) : modèle de départ SIWIS (Piper, rhasspy) ; lecteurs du jeu de données CML-TTS (via kyutai/tts-voices) ; voix VCTK (Centre for Speech Technology Research, université d'Édimbourg) ; voix Javert (dons de voix Kyutai, CC0) ; voix de départ (Pocket TTS, Kyutai, CC BY 4.0). Modèle entraîné par le projet Dofus Sylvestre.</p>
   </details>
 </section>

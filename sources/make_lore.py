@@ -48,7 +48,7 @@ from reportlab.graphics.shapes import Drawing, Rect, String, Line, Circle
 BOX = ParagraphStyle("BOX", parent=BODY, fontSize=9.8, leading=13.5)
 BOXT = ParagraphStyle("BOXT", parent=BODY, fontName=fb, fontSize=10, textColor=BROWN, spaceAfter=2)
 def pov(name, text):
-    t = Table([[P(f"Le point de vue de {name}", BOXT)], [P(text, BOX)]], colWidths=[16.4*cm])
+    t = Table([[P(("Le point de vue d'" if name[:1] in "AEIOUYÂÉÈÊÎÔÛ" else "Le point de vue de ")+name, BOXT)], [P(text, BOX)]], colWidths=[16.4*cm])
     t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F4EEDF")),
                            ("BOX", (0, 0), (-1, -1), 0.8, GOLD), ("LEFTPADDING", (0, 0), (-1, -1), 8),
                            ("RIGHTPADDING", (0, 0), (-1, -1), 8), ("TOPPADDING", (0, 0), (-1, -1), 4),
@@ -517,10 +517,7 @@ S.append(P("Porteur des six Dofus, le héros est transporté dans le Destin du M
            "Chaque dragon met en garde à sa façon : Aerafal rappelle que le feu crée autant qu'il détruit, Grougalorasalar craint "
            "qu'il tue le héros, Dardondakal raconte qu'autrefois ce feu brûlait en chaque être vivant. Une fois la flamme ravivée, "
            "les trois Nordes poussent le héros à s'y jeter : Clothurde lui promet une divinité d'une demi-seconde, suivie de la mort."))
-S.append(P("Rathrosk, petit-fils du Grand Dragon, le sauve in extremis. Il n'aime pas le destin et propose plusieurs façons d'y "
-           "échapper : la sienne, qui passe par la mort et la réincarnation ; celle de Mériana, demi-dragonne et fille du dieu "
-           "Enutrof, qui conseille de couper les fils de la tapisserie du destin ; et celle de Rimanda, qui a déjà coupé ses propres "
-           "fils d'argent et propose une rédemption plutôt qu'une destruction."))
+S.append(P("Rathrosk, petit-fils du Grand Dragon, le sauve in extremis. Il n'aime pas le destin et propose plusieurs façons d'y échapper. La sienne passe par la mort et la réincarnation. Mériana, demi-dragonne et fille du dieu Enutrof, conseille de couper les fils de la tapisserie du destin. Rimanda, qui a déjà coupé ses propres fils d'argent, propose une rédemption plutôt qu'une destruction."))
 S.append(P("S'armer contre le destin, puis couper les fils", H2))
 S.append(P("Rimanda fait fabriquer au héros un Troisième Œil, pour voir les fils, et des Ciseaux du destin forgés en grithril. "
            "Le héros coupe le fil du passé, gardé par des fantômes liés à la tombe de Menalt, le fil du présent, gardé par les "
@@ -694,8 +691,7 @@ S.append(P("Ce Néant donne tout son poids à plusieurs scènes du lore. La Rein
            "que l'oubli. Et la malédiction de Valonia condamne ses morts à ne jamais atteindre Externam."))
 S.append(P("Les Fléaux", H2))
 S.append(P("Quand Thanatena interroge le héros, l'une des bonnes réponses porte sur « la nature des Fléaux ». "
-           f"{FAN} Les fans désignent ainsi les quatre Cavaliers : des manifestations des peurs les plus profondes et des actes les "
-           "plus égoïstes des Douziens, incarnées à partir du Cauchemar des Ravageurs, le cauchemar du dieu mort provoqué par la "
+           f"{FAN} Les fans désignent ainsi les quatre Cavaliers : des manifestations des peurs les plus profondes et des actes les plus égoïstes des Douziens. Ils sont nés du Cauchemar des Ravageurs, le cauchemar du dieu mort provoqué par la "
            "dissonance des Dofus."))
 S.append(PageBreak())
 
@@ -818,8 +814,7 @@ S.extend(B([
     "Son frère est Rushu, et c'est probablement lui qui l'a tuée.",
     "Elle dit se soucier des Douziens : elle leur donne des cauchemars pour les rendre plus forts face à ce qui les dépasse.",
     "Elle reconnaît que le cauchemar ne vient pas entièrement d'elle. Sur le plan astral, dans le froid du Long Descendre, le "
-    "Cauchemar des Ravageurs révèle que le héros en est le véritable créateur, né de ses peurs inconscientes, et qu'il est mort "
-    "de sa main dans le futur.",
+    "Cauchemar des Ravageurs révèle qu'il est né des peurs inconscientes du héros, qui en est donc le véritable créateur. Il ajoute que, dans le futur, il est mort de la main du héros.",
     "Elle dit avoir connu le héros depuis très longtemps et l'avoir trahi dans un passé dont il ne se souvient pas. Bloquée en "
     "Externam, elle veut se réincarner en le possédant, deux consciences partageant un même corps, et propose en échange des "
     "indices sur son identité.",
@@ -869,13 +864,11 @@ S.append(P("Les deux quêtes qui précèdent directement « La bête au bois dor
 S.append(P("Au détour d'un rêve perdu : la marque de l'enfer", H2))
 S.append(P("Devant le réceptacle des Dofus, Draconiros demande si les six Dofus réunis et leur gardien pourraient arrêter une "
            "invasion démoniaque : selon lui, ils peuvent accomplir presque tous les miracles, à condition de le vouloir vraiment. "
-           "Le personnage qui a guidé la destinée du héros, selon la voie choisie (Mériana, Rathrosk, Djaul, Lachandi, Septange "
-           "ou Rimanda), lui demande s'il est prêt à se tourner vers ce qui a été oublié, et lui confie un coffret que lui seul "
+           "Selon la voie choisie, c'est Mériana, Rathrosk, Djaul, Lachandi, Septange ou Rimanda qui a guidé la destinée du héros. Ce personnage lui demande s'il est prêt à se tourner vers ce qui a été oublié, et lui confie un coffret que lui seul "
            "pourra ouvrir, au bon moment."))
 S.append(P("La déesse Sacrieur perçoit dans son aura une part sombre, la marque de l'enfer, et l'accuse de faire allégeance à "
            "Rushu. Après le combat contre la Douleur persistante, un Onigori diabolique révèle que « la Mère » veille sur lui, car "
-           "il fait partie de ses rangs. Enfin, la Rage de Médoroziam, part d'ombre du Dark Vlad, affirme qu'il pourrait être un "
-           "démon lui aussi, mais refuse d'en dire plus, car trop de regards se posent sur lui ; la Mère des Ravageurs, dit-elle, "
+           "il fait partie de ses rangs. Enfin, la Rage de Médoroziam, part d'ombre du Dark Vlad, affirme que le héros pourrait être un démon lui aussi, mais refuse d'en dire plus : trop de regards se posent sur lui. La Mère des Ravageurs, dit-elle, "
            "brûle de le rencontrer."))
 S.append(P("Entretemps, une renaissance : la révélation", H2))
 S.append(P("La baleine de Grobe entend une voix qui appelle le héros, celle d'une personne qui n'existe pas encore : Allisterine, "
@@ -897,7 +890,7 @@ S.extend(B([
     "réincarnation du dieu mort. Le jeu montre qu'elle veut se réincarner en possédant le héros : les deux affirmations "
     "désignent la même personne.",
     f"<b>Médoroziam.</b> {FAN} Un os de dieu mort, « mort avant le début des temps », aurait été trouvé par Médoroziam et enterré "
-    "sur le Monde des Douze avant que Rushu ne le tue ; le dieu Ouginak l'aurait ensuite brisé entre ses crocs. Aucune source ne "
+    "sur le Monde des Douze avant que Rushu ne tue Médoroziam. Le dieu Ouginak aurait ensuite brisé l'os entre ses crocs. Aucune source ne "
     "dit s'il s'agit du même dieu.",
 ]))
 S.append(P("Note sur Senga Egrab : les sources récentes désignent ainsi une prophétesse dont le songe a laissé échapper "
@@ -994,8 +987,7 @@ S.append(P("Le véritable ennemi est ailleurs : Gidrud rappelle que l'ennemi com
            "Thorbjarn le suivit et le gêna ; Magni dut choisir entre sauver l'enfant et sauver le Grand Arbre de la corruption. "
            "Il abattit l'arbre contaminé. Thorbjarn s'en sent encore responsable."))
 S.append(P("Le Serment renouvelé", H2))
-S.append(P("Le héros réunit les sept porteurs des Lances du Serment, jusqu'à Namuna, qui reforge Jormun dans la Forge astrale du "
-           "Wukin et du Wukang, et Ilyzaelle, gardienne de la Blessure d'Erazal, que le roi Beldarion remplace à son poste. Les "
+S.append(P("Le héros réunit les sept porteurs des Lances du Serment. Les deux derniers sont Namuna, qui reforge Jormun dans la Forge astrale du Wukin et du Wukang, et Ilyzaelle, gardienne de la Blessure d'Erazal : le roi Beldarion la remplace à son poste. Les "
            "Forgelances renouvellent leur serment ; dans la conscience d'Heimër, le héros repousse l'Avatar du Reliquaire, qui "
            "voulait ramener la Lance en Externam. La Lance n'est plus menacée."))
 S.append(P("Le Dom de Pin", H2))
@@ -1013,8 +1005,7 @@ S.append(P("Les signes", H2))
 S.append(P("Tout commence par un enfant perdu : Simple, le fils de Saule, caché dans le Bois des Arak-haï, que le héros ramène au "
            "temple Sadida. Les Arak-haï se multiplient ; leur reine Nyée a été ensorcelée. Silvosse, protecteur du mois de Flovor, "
            "n'arrive plus à se faire comprendre des plantes de la Forêt Sombre. Le héros les interroge à sa place et découvre que "
-           "le Chêne Mou a été manipulé par une poupée envoyée par le Dieu Feuillu, qui l'a poussé à se méfier de Silvosse : on "
-           "l'accuse d'avoir conclu un pacte avec les Bontariens."))
+           "le Chêne Mou a été manipulé par une poupée envoyée par le Dieu Feuillu. Cette poupée l'a poussé à se méfier de Silvosse, accusé d'avoir conclu un pacte avec les Bontariens."))
 S.append(P("Cornelia Granpa, prisonnière des ronces, mène le héros vers un œuf noir confié à une Sadida corrompue, adepte de la "
            "Fonge Noire. La secte est démasquée, la fanatique vaincue, et l'œuf remis au Maître Corbac. Silvosse demande ensuite au "
            "héros de méditer dans la forêt de Plantala pour apaiser les esprits, et de ramener chez lui la pousse d'un bûcheron "
@@ -1103,7 +1094,7 @@ S.append(pov("Aure", "Elle ne pardonne pas à Rathrosk ce qu'il a fait, mais ell
              "final du dragon, épargner un ennemi, est la réponse qu'elle attendait."))
 S.append(P("Ce que cela change pour la suite", H2))
 S.append(P("Ces retrouvailles ouvrent la porte d'Externam. Dans « L'avis de la Mort », c'est Rathrosk qui conseille au héros de ne pas "
-           "sous-estimer Externam, la création de sa mère pour les trois Nordes, avant qu'il ne convainque Thanatena de ne pas "
+           "sous-estimer Externam, la création de sa mère pour les trois Nordes. Le héros convainc ensuite Thanatena de ne pas "
            "devenir le cinquième Cavalier. Sans le phénix, le fils n'aurait sans doute pas parlé pour sa mère."))
 S.append(PageBreak())
 

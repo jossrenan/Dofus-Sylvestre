@@ -20,7 +20,7 @@
     },
     {
      "q": "Astrub, c'est quoi ?",
-     "r": "Une ville bâtie par des mercenaires. Avec le temps, beaucoup sont devenus marchands et artisans, et c'est le Conseil d'Astrub, dirigé par Fallanster, qui défend leurs intérêts. Chaque classe y a un représentant, sauf les Roublards, qui en sont exclus. La conseillère Archie, à la Tour du Conseil, accueille les nouveaux venus.",
+     "r": "Une ville bâtie par des mercenaires. Avec le temps, beaucoup sont devenus marchands et artisans, et c'est le Conseil d'Astrub, dirigé par Fallanster, qui défend leurs intérêts. La conseillère Archie, à la Tour du Conseil, accueille les nouveaux venus.",
      "liens": [
       [
        "ch",
@@ -58,7 +58,7 @@
     },
     {
      "q": "Qui est cet écureuil gris ?",
-     "r": "Tu l'as libéré dans les mines, où les Sidoas l'obligeaient à souffler son feu dans leur machine. Sous ses airs d'écureuil, c'est un dragon : Rathrosk, le dragon gris. Les archives de la ville racontent qu'il a protégé Astrub pendant plusieurs guerres, il y a très longtemps, aux côtés du chevalier de l'automne. C'est aussi lui qui a créé le Dofus Argenté.",
+     "r": "Tu l'as libéré dans les mines, où les Sidoas l'obligeaient à souffler son feu dans leur machine. Sous ses airs d'écureuil, c'est un dragon : Rathrosk, le dragon gris. Les archives de la ville racontent qu'il a protégé Astrub pendant plusieurs guerres, il y a très longtemps, aux côtés du chevalier de l'Automne. C'est aussi lui qui a créé le Dofus Argenté.",
      "liens": [
       [
        "q",
@@ -164,6 +164,11 @@
        "ch",
        3,
        "Feu blanc et feu noir"
+      ],
+      [
+       "ch",
+       8,
+       "Le réceptacle et les six Dofus primordiaux"
       ]
      ]
     }
@@ -192,6 +197,17 @@
      ]
     },
     {
+     "q": "Qui a eu les Dofus avant moi ?",
+     "r": "Le jeu consacre un livre à chaque Dofus, avec la liste de ceux qui l'ont possédé. L'Ocre est passé par le Kralamoure Géant, Vil Smisse et Otomaï ; l'Émeraude par le Dark Vlad, Kerubim et Nomekop le Crapoteur ; le Turquoise par le Dragon Cochon, Dodge et le Chêne Mou ; le Pourpre par Crail, Goultard et le Minotoror ; l'Ébène par Julith, Joris et Zabelle ; l'Ivoire par Jahash, Welsh et Léorictus.",
+     "liens": [
+      [
+       "ch",
+       8,
+       "Le réceptacle et les six Dofus primordiaux"
+      ]
+     ]
+    },
+    {
      "q": "Pourquoi Otomaï me demande-t-il des âmes ?",
      "r": "Otomaï est un célèbre alchimiste et le gardien du Dofus Ocre, qui étudie les Dofus depuis longtemps. Son aide a un prix : une collection d'âmes de gardiens de donjon. Surtout, il s'inquiète d'un mal ancien que Terrakourial, le dragon de l'Ocre, a enfermé sous la forêt Maléfique : il t'envoie chercher trois morceaux d'ambre pour renforcer sa prison.",
      "liens": [
@@ -208,24 +224,50 @@
       [
        "ch",
        9,
-       "Hell Mina et le mal sous le tumulus"
+       "Le Dofus Ocre"
+      ]
+     ]
+    },
+    {
+     "q": "Pourquoi la boussole de Mériana m'envoie-t-elle partout ?",
+     "r": "Parce que le Dark Vlad a laissé des traces partout où il est passé. Bowisse a volé ses bottes, l'esprit d'un vieux chaman le suit sur la côte, et à Bonta la tombe de maître Nabur est vide : ce maître d'armes, tué jadis par le Dark Vlad, a été réveillé par son passage. L'éleveur Hogias, lui, ne lui pardonne pas d'avoir tué un roi de Bonta. La boussole te fait suivre ses pas, un à un.",
+     "liens": [
+      [
+       "q",
+       "q-44-2",
+       "Quête : Le voleur d'âmes"
+      ],
+      [
+       "q",
+       "q-44-3",
+       "Quête : L'amour perdu de Nabur"
+      ],
+      [
+       "ch",
+       44,
+       "Le Dofus Émeraude"
       ]
      ]
     },
     {
      "q": "Le Dark Vlad, c'est qui finalement ?",
      "sp": 1,
-     "r": "Pour l'affronter, Mériana te fait réunir le talisman de Prysmaradoth, qui te donne le courage, l'endurance et la férocité d'un dragon. Partout, on te parle d'un grand Iop aux cheveux de feu qui réveille les morts sur son passage. Au bout de la traque, sur Incarnam, tu découvres sa vraie nature : le Dark Vlad est l'une des personnalités de Goultard, le légendaire guerrier iop. Une fois vaincu, Goultard est libéré de son double.",
+     "r": "Pour l'affronter, Mériana te fait réunir le talisman de Prysmaradoth, qui te donne le courage, l'endurance et la férocité d'un dragon. Partout, on te parle d'un grand Iop aux cheveux de feu qui réveille les morts sur son passage. Au bout de la traque, sur Incarnam, tu découvres sa vraie nature : le Dark Vlad est le double maléfique de Goultard, le légendaire guerrier iop. Une fois vaincu, Goultard est libéré de son double.",
      "liens": [
       [
        "q",
-       "q-10-0",
+       "q-44-0",
        "Quête : Retourner voir le Dark Vlad, toujours sans mourir"
       ],
       [
        "q",
-       "q-10-7",
+       "q-44-7",
        "Quête : Ultime réminiscence"
+      ],
+      [
+       "ch",
+       44,
+       "Le Dofus Émeraude"
       ],
       [
        "ch",
@@ -241,13 +283,18 @@
      "liens": [
       [
        "q",
-       "q-8-15",
+       "q-45-0",
        "Quête : Plongeon et dragon"
       ],
       [
        "q",
-       "q-8-21",
+       "q-45-6",
        "Quête : Une âme en colère"
+      ],
+      [
+       "ch",
+       45,
+       "Le Dofus Turquoise"
       ]
      ]
     },
@@ -258,13 +305,18 @@
      "liens": [
       [
        "q",
-       "q-12-0",
+       "q-46-0",
        "Quête : Le livre des Taures"
       ],
       [
        "q",
-       "q-12-4",
+       "q-46-4",
        "Quête : Le pouvoir derrière le trône"
+      ],
+      [
+       "ch",
+       46,
+       "Le Dofus Pourpre"
       ]
      ]
     },
@@ -275,18 +327,23 @@
      "liens": [
       [
        "q",
-       "q-8-5",
+       "q-47-0",
        "Quête : L'épée du rocher"
       ],
       [
        "q",
-       "q-8-9",
+       "q-47-4",
        "Quête : Le creuset de Mériana"
       ],
       [
        "q",
-       "q-8-14",
+       "q-47-9",
        "Quête : Un nouvel héritier"
+      ],
+      [
+       "ch",
+       47,
+       "Le Dofus Ébène"
       ]
      ]
     },
@@ -313,22 +370,49 @@
     },
     {
      "q": "Pourquoi aller chez les morts pour l'Ivoire ?",
-     "r": "Dardondakal, le dragon blanc, est prêt à confier son Dofus, mais il veut se réincarner, et Thanatena, la reine des morts, le retient en Externam. Il faut qu'un mortel aille plaider sa cause : tu passes par la Blessure d'Erazal et le Pont des Derniers Soupirs jusqu'à la Citadelle d'Externam. Là-bas, tu découvres aussi les Nordes, qui tissent le destin.",
+     "r": "Dardondakal, le dragon blanc, est prêt à confier son Dofus, mais il veut se réincarner, et Thanatena, la reine des morts, le retient en Externam. Il faut qu'un mortel aille plaider sa cause : tu passes par la Blessure d'Erazal et le Pont des Derniers Soupirs jusqu'à la Citadelle d'Externam. Et si la Mort refuse, il faudra aller voir celles qui tissent le destin : les Nordes.",
      "liens": [
       [
        "q",
-       "q-14-0",
+       "q-48-0",
        "Quête : Le dragon blanc"
       ],
       [
        "q",
-       "q-14-1",
+       "q-48-1",
        "Quête : Examen de passage"
+      ],
+      [
+       "ch",
+       48,
+       "Le Dofus Ivoire"
       ],
       [
        "ch",
        7,
        "Thanatena et Externam"
+      ]
+     ]
+    },
+    {
+     "q": "Pourquoi Thanatena retient-elle Dardondakal ?",
+     "sp": 1,
+     "r": "Pour elle, le dragon blanc a « mis en péril le futur du Monde des Douze » : il s'était laissé enchaîner par un roi flatteur, Léorictus, et son Dofus avec lui. Elle ne veut pas qu'il revive sans avoir compris ses erreurs. Il te faudra changer son destin chez les Nordes, puis renvoyer dans sa tombe la liche Hyrkul, son vieil ennemi.",
+     "liens": [
+      [
+       "q",
+       "q-48-4",
+       "Quête : Nordalie"
+      ],
+      [
+       "q",
+       "q-48-5",
+       "Quête : Il est temps de mourir"
+      ],
+      [
+       "ch",
+       48,
+       "Le Dofus Ivoire"
       ]
      ]
     }
@@ -351,7 +435,7 @@
      "liens": [
       [
        "q",
-       "q-14-6",
+       "q-14-0",
        "Quête : Dans la gueule du Dragon"
       ],
       [
@@ -363,11 +447,11 @@
     },
     {
      "q": "Qui sont les Nordes ?",
-     "r": "Lachandi, Atroskulda et Clothurde, trois sœurs qui tissent la tapisserie du destin. Clothurde est la plus menaçante : pour elle, tu n'es qu'un outil. Ton destin, d'après elles, est d'utiliser le Feu primordial pour détruire le Monde des Douze.",
+     "r": "Lachandi, Atroskulda et Clothurde, trois sœurs qui tissent la tapisserie du destin. Clothurde, la plus petite, choisit les fils et préfère jouer ; Lachandi les place sur le métier ; Atroskulda, la plus vieille, les coupe. D'après elles, ton destin est de te jeter dans le Feu primordial, et ce serait la fin du Monde des Douze.",
      "liens": [
       [
        "q",
-       "q-14-7",
+       "q-14-1",
        "Quête : S'armer contre le destin"
       ]
      ]
@@ -378,12 +462,12 @@
      "liens": [
       [
        "q",
-       "q-14-7",
+       "q-14-1",
        "Quête : S'armer contre le destin"
       ],
       [
        "q",
-       "q-14-8",
+       "q-14-2",
        "Quête : La fin… ou le commencement"
       ]
      ]
@@ -391,11 +475,11 @@
     {
      "q": "Et à la fin ?",
      "sp": 1,
-     "r": "Sous la cascade, Clothurde annonce qu'elle veut déchaîner le Feu pour détruire le monde. Tu choisis ta voie (la liberté de Rathrosk, les dieux avec Mériana, la Balance avec Rimanda, les démons avec Djaul, le Kontinuum avec Septange, ou le destin à tes conditions), puis tu affrontes les trois Nordes. Ta quête des Dofus est terminée, mais les Douziens comptent désormais sur toi.",
+     "r": "Une fois la flamme ravivée, Clothurde t'invite à te jeter dans le Feu pour avoir le pouvoir d'un dieu, et Atroskulda annonce la fin : la tienne et celle du Monde des Douze. Tu choisis ta voie (la liberté de Rathrosk, les dieux avec Mériana, la Balance avec Rimanda, les démons avec Djaul, le Kontinuum avec Septange, ou le destin à tes conditions), puis tu affrontes les trois Nordes. Ta quête des Dofus est terminée, mais les Douziens comptent désormais sur toi.",
      "liens": [
       [
        "q",
-       "q-14-8",
+       "q-14-2",
        "Quête : La fin… ou le commencement"
       ]
      ]
@@ -451,7 +535,7 @@
     },
     {
      "q": "Qui est Draconiros ?",
-     "r": "Le Maître des rêves, un dragon ami du Mage Ax d'Astrub. Quand les Douziens se mettent à faire d'étranges cauchemars, il te fait entrer dans leurs rêves et te demande de capturer les Horlemars, des cauchemars échappés. Il devient l'un de tes guides pour toute cette étape.",
+     "r": "Le Maître des rêves, un dragon qui veille sur le sommeil des Douziens. Quand les Douziens se mettent à faire d'étranges cauchemars, il te fait entrer dans leurs rêves et te demande de capturer les Horlemars, des cauchemars échappés. Il devient l'un de tes guides pour toute cette étape.",
      "liens": [
       [
        "q",
@@ -629,7 +713,7 @@
     },
     {
      "q": "Qui est Kabahal ?",
-     "r": "Le chef des Possédés, ceux que les Ravageurs ont pris. Une prêtresse des Douze s'inquiète de disciples disparus : ton enquête te mène sur l'atoll de Grobe, au port des Ravageurs, puis au Pandamonium, la taverne des Possédés, où tu le rencontres.",
+     "r": "Le chef des Possédés, ceux que les Ravageurs ont pris. Une prêtresse des Douze s'inquiète de disciples disparus : ton enquête te mène sur un atoll au large de Grobe, au port des Ravageurs, puis au Pandamonium, la taverne des Possédés, où tu le rencontres.",
      "liens": [
       [
        "q",
@@ -723,8 +807,37 @@
      ]
     },
     {
+     "q": "Et la déesse Crâ, dans tout ça ?",
+     "sp": 1,
+     "r": "Elle a promis à Terrakourial de ne pas tuer la Reine tant que celle-ci reste dans la forêt. Elle approuve que le serment soit tenu, mais elle aurait préféré en finir, et elle attend : « je serai patiente ». Elle voit aussi sur toi l'empreinte d'un mal.",
+     "liens": [
+      [
+       "q",
+       "q-27-3",
+       "Quête : La bête au bois dormant"
+      ],
+      [
+       "ch",
+       27,
+       "L'ambre de Terrakourial et le Prologue"
+      ]
+     ]
+    },
+    {
+     "q": "Que fait Terrakourial à la fin ?",
+     "sp": 1,
+     "r": "Il offre à la Reine de le rejoindre dans son rêve, au parfum d'automne éternel, et protège la forêt au cas où Crâ changerait d'avis. À toi, il parle comme à quelqu'un de désormais conscient de sa nature, et te met en garde : Médoroziam n'appréciera pas qu'on ait empêché la libération de sa sœur.",
+     "liens": [
+      [
+       "q",
+       "q-27-3",
+       "Quête : La bête au bois dormant"
+      ]
+     ]
+    },
+    {
      "q": "Pourquoi la déesse Sacrieur m'accuse-t-elle ?",
-     "r": "Parce qu'elle voit dans ton aura une part sombre, la « marque de l'enfer », et te soupçonne de servir Rushu. Celui qui a guidé ton destin t'a confié un coffret que toi seul pourras ouvrir, au bon moment. Des démons te disent que « la Mère » veille sur toi, comme si tu faisais partie des leurs.",
+     "r": "Parce qu'elle voit dans ton aura une part sombre, la « marque de l'enfer », et se demande si tu as libéré Goultard pour l'asservir un jour. Ton allégeance de façade à Rushu, dit-elle, importe peu : tu restes un disciple des Douze. Celui qui a guidé ton destin t'a confié un coffret que toi seul pourras ouvrir, au bon moment. Des démons te disent que « la Mère » veille sur toi, comme si tu faisais partie des leurs.",
      "liens": [
       [
        "q",
@@ -753,7 +866,7 @@
     {
      "q": "Qu'est-ce que ça change ?",
      "sp": 1,
-     "r": "Beaucoup de choses prennent un autre sens. Les quatre Cavaliers sont nés du cauchemar d'un dieu mort : si ce dieu, c'est toi, ce sont tes propres cauchemars. Et le Dofus que tu as reçu à la fin de l'Éliocalypse, né d'un cauchemar, était littéralement le tien.",
+     "r": "Beaucoup de choses prennent un autre sens. Le cauchemar par lequel les Cavaliers ont agi est né de ton inconscient : le Dofus que tu as reçu à la fin de l'Éliocalypse était littéralement le fruit de ton propre cauchemar. Et le dieu Ouginak, dont le temple garde l'un de tes os, a sans doute déjà flairé quelque chose.",
      "liens": [
       [
        "ch",
@@ -771,7 +884,7 @@
    "retenir": [
     "Sous la forêt Maléfique dort la Reine cornue, une démone de la famille de Rushu, scellée par Terrakourial.",
     "Tu portes une marque que les dieux et les démons reconnaissent.",
-    "Tu es le Dieu mort, le dieu oublié : les Cavaliers étaient nés de tes propres cauchemars."
+    "Tu es le Dieu mort, le dieu oublié, et le cauchemar de l'Éliocalypse était né de ton inconscient."
    ]
   },
   {

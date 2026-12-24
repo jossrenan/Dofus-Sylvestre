@@ -1,6 +1,44 @@
 {
+ "_note": "Parcours détaillé du héros, quête par quête (aventure principale). Écrit avec nos mots d'après les objectifs, résumés et répliques publiés par DofusDB (matière première : sources/parcours_quetes.py, en local). Clé = numéro du chapitre sous lequel le parcours s'affiche.",
+ "ordre": [
+  "Astrub et le Dofus Argenté",
+  "Le début de l'aventure",
+  "Le Dofus Ocre",
+  "Le Dofus Émeraude",
+  "La forêt Maléfique",
+  "Le Dofus Turquoise",
+  "Le Dofus Pourpre",
+  "Le Dofus Ébène",
+  "Ombre, Kalisthe et le sang des dragons",
+  "Le Dofus Ivoire",
+  "Le Feu primordial",
+  "Le Dofus Argenté Scintillant",
+  "L'Éliocalypse : les anomalies et la prophétie",
+  "Le Dofus Vulbis",
+  "La chute des Cavaliers et le Dofus cauchemardesque",
+  "Guerre",
+  "Servitude",
+  "Misère",
+  "Corruption",
+  "Pandala : le Domakuro et le Dorigami",
+  "Le Cauchemar des Ravageurs",
+  "L'Atoll des Possédés",
+  "Le nom du démon",
+  "Allisterine et le Dernier Espoir",
+  "Le héros et sa douleur",
+  "Le sceau de Terrakourial et la Reine cornue",
+  "Contre les Trépamorts",
+  "Les Submergés",
+  "Les Calcinés",
+  "Les cœurs livides",
+  "Les quêtes annexes des tours",
+  "Albuera",
+  "Ereboria",
+  "Les Lances du Serment",
+  "Le Dofus Sylvestre"
+ ],
  "8": {
-  "intro": "Les premières quêtes de la quête des Dofus, dans l'ordre du jeu, de la vision de Pandala jusqu'à Mériana ; puis deux branches : le Dofus Ébène (l'épée Crocobur et le fils de Grougalorasalar) et le Dofus Turquoise (l'esprit de Furye). Les branches Ocre, Émeraude et Pourpre sont aux chapitres VII, VIII et X.",
+  "intro": "Les premières quêtes de la quête des Dofus, dans l'ordre du jeu, de la vision de Pandala jusqu'à Mériana. Chaque Dofus a ensuite sa branche, avec son chapitre : l'Ocre (VIII), l'Émeraude (IX), le Turquoise (XII), le Pourpre (XIII), l'Ébène (XV) et l'Ivoire (XVII).",
   "quetes": [
    {
     "nom": "Le réceptacle des Dofus",
@@ -27,98 +65,11 @@
     "nom": "La magicienne des marécages",
     "niv": "40",
     "texte": "Ronald a fini par avouer qu'il y avait bien un Dofus sur Pandala, et t'a envoyé chez une puissante magicienne capable de t'aider à trouver les œufs des Dragons primordiaux : Mériana. Avec elle, la quête des six Dofus commence vraiment."
-   },
-   {
-    "groupe": "Le Dofus Ébène",
-    "nom": "L'épée du rocher",
-    "niv": "120",
-    "texte": "Selon Mériana, l'Ébène est le plus mystérieux des six Dofus, et l'âme de Grougalorasalar, le dragon noir tué devant Bonta il y a plus de cinq siècles, y vivrait encore. Pour en devenir le gardien, il fallait convaincre le Fuligineux, et il ne voulait qu'une chose : retrouver son fils, Crocoburio. Tout a commencé par une épée plantée dans un rocher des marécages. Avec une poudre fabriquée dans le creuset de Mériana, tu as découvert une rune : celle de Crocobur. Le magicien Merlan t'a envoyé dans le Xélorium vaincre la Fraktale, puis chercher du verre brisé chez les craqueleurs, et tu as enfin retiré l'épée. La Gardienne de l'épée et un livre t'ont conté la légende de Crocoburio."
-   },
-   {
-    "nom": "Le forgeur de légende",
-    "niv": "120",
-    "texte": "Pour réveiller Crocobur, il fallait celui qui l'avait forgée : Volkaragnar. Surpris que tu connaisses ce nom, il t'a appris que le dragon noir avait offert sa lame à son fils, et l'idée de contrarier Grougalorasalar ne lui déplaisait pas. Tu as trempé l'épée dans le lac gelé de Frigost, la fournaise de Feudala et un cratère acide de la Désolation. Puis il a fallu de l'eau d'une source magique des Lacs Enchantés et le sang de Crocabulia, vaincue dans son donjon. Enfin, Crocopale a serti une pierre de jade dans la garde."
-   },
-   {
-    "nom": "Jusqu'au bout du rêve",
-    "niv": "130 à 200",
-    "texte": "L'épée gardait des souvenirs. Avec Draconiros, tu es descendu dans le puits des Songes infinis, du plan astral jusqu'aux rêves les plus intenses, pour retrouver un à un les douze songes de Crocobur. L'épée éveillée, tu l'as montrée à Volkaragnar, puis à Mériana."
-   },
-   {
-    "nom": "À la recherche de Crocoburio",
-    "niv": "200",
-    "texte": "Crocoburio s'était réincarné, mais où ? Sramsara t'a envoyé affronter Bethel dans sa tour, puis chasser un fantôme crocodaille. Tu as remonté la piste d'une famille de bûcherons, puis celle de trois orphelins recueillis après leur départ : l'aîné, le plus jeune, que tu as débarrassé de ses tourmenteurs, et enfin une petite fille, Léane, cachée loin de tout. Tu l'as escortée jusqu'à Mériana."
-   },
-   {
-    "nom": "Le creuset de Mériana",
-    "niv": "200",
-    "texte": "Mériana t'a révélé le plan du dragon noir : pour retrouver son fils tel qu'il était, il comptait sacrifier Léane, en mêlant son énergie vitale au feu noir de l'Ébène. Pour l'éviter, il fallait enfermer l'âme de Crocoburio dans un réceptacle. Tu as réuni des composants rares (eau vive, alliage abyssal, pierre alchimique…), trouvé un alchimiste ayant accompli le Grand Œuvre, et accompli la transmutation dans le creuset."
-   },
-   {
-    "nom": "Une douloureuse séparation",
-    "niv": "200",
-    "texte": "Le rituel devait avoir lieu près de l'endroit où Crocoburio était mort, dans une caverne née des larmes acides de son père, sous les remparts de Bonta. Pendant ta reconnaissance, la milice bontarienne t'a jeté en cellule. Avec l'aide de Strig et de Joris, tu t'en es sorti jusqu'à la salle du trône, devant le roi Beldarion. De retour dans la caverne, tu as accompli le rituel avec Mériana, vaincu l'âme de Crocoburio, puis retrouvé Léane."
-   },
-   {
-    "nom": "Le dragon noir",
-    "niv": "200",
-    "texte": "L'âme capturée, il restait à atteindre Grougalorasalar. Tu as passé la porte du royaume des Nimbos de Frigost, gagné la confiance du roi Dazak Martegel, puis traversé la porte des marais, cachée par une illusion. Après le fort Vert-de-gris et la reine Tressa, tu as franchi la Jungle Dévorante jusqu'à un temple où se trouvait le dragon. Une magicienne nimbos aveugle, Ludrune, t'a ensuite guidé vers la cité de Tikoltenak."
-   },
-   {
-    "nom": "La vengeance du dernier empereur",
-    "niv": "200",
-    "texte": "Dans le temple de la Mère Écailleuse, une voix murmurait ton nom : celle de Crocahualpa. Avec Capacrascar, tu as suivi la piste d'un étranger masqué et d'un aventurier assoiffé de sang, des marécages des Koalaks jusqu'à Brâkmar et la tour de Gisgoul. Une prêtresse de Rushu t'a lancé sur la trace des shushus, et dans la baie de Cania, tu as trouvé le possédé : un Iop fiévreux. Tu as vaincu Bulak avant de revenir chez Capacrascar, puis chez Mériana."
-   },
-   {
-    "nom": "L'œuf de Crocabulia",
-    "niv": "200",
-    "texte": "Selon Crocahualpa, le réceptacle idéal pour l'âme de Crocoburio était le dernier œuf de Crocabulia, la mère des crocodailles. Gardé au temple d'Osamodas, il avait été volé. La piste t'a mené chez les Roublards, puis à Srambad, la cité des voleurs. Tu y as réglé le conflit entre Blak et Sissipie, passé un marché avec les Smisse et récupéré un objet chez la Reine des Voleurs. Les Smisse ont dû tenir parole : tu as rapporté l'œuf à Mériana."
-   },
-   {
-    "nom": "Un nouvel héritier",
-    "niv": "200",
-    "texte": "Restait à libérer l'âme de Crocoburio, que l'épée retenait. Tu as apaisé la soif de Crocobur contre des Calcinés, puis, avec maître Yakasi des Aigles Célestes, fait passer l'âme dans l'œuf. Tu l'as protégé jusqu'à l'éclosion. Le petit Crocoburio à tes côtés, tu as rendu l'épée à Volkaragnar et escorté le fils jusqu'à son père. Grougalorasalar a dû respecter le marché : tu es devenu le gardien du Dofus Ébène. Crocobur, elle, a goûté à l'âme de Solar."
-   },
-   {
-    "groupe": "Le Dofus Turquoise",
-    "nom": "Plongeon et dragon",
-    "niv": "100 à 140",
-    "texte": "D'après Mériana, Aguabrial, le dragon des eaux, cherchait un nouveau gardien pour le Dofus Turquoise. Pour obtenir une entrevue, il fallait deux clefs : la Clef Dentée du Dragon Cochon et la Clef Griffue du Chêne Mou. Au village des Brigandins, Mama Ayuto, qui protège ses « enfants » et fait confiance au jugement de Mériana, t'a conduit avec Girle Pylote vers une île mystérieuse. Au bout de son sanctuaire, Aguabrial t'a reçu froidement : les mortels sont obsédés par les Dofus, pourquoi te confierait-il le sien ? Son ami l'alchimiste Ereziah Melkewel t'a alors raconté l'histoire de l'œuf. Une sorcière s'en était emparée, Furye, l'ancienne gardienne, tombée sous l'influence de Bolgrot, un dragon au cœur noir né des manigances du démon Djaul. Bolgrot était le fils d'Aguabrial, renié par lui, et il avait voulu prendre le Dofus de son père. Pour l'en empêcher, Mériana avait accepté de sacrifier sa propre fille : Furye."
-   },
-   {
-    "nom": "Extinction des feux",
-    "niv": "140",
-    "texte": "Ta candidature a été retenue, mais à une condition : délivrer l'âme de Furye, toujours consumée par la colère de Bolgrot. Ereziah t'a confié une dague née d'une larme d'Aguabrial, capable de détruire cette influence. Il fallait d'abord affronter l'esprit du dragon. Avec Géo Trouvetrou et Snuffles, tu as profané une tombe du champ du repos, vaincu un feu spirituel et une gargrouille, puis attiré un obscurantus dans un temple pour faire paraître l'esprit de Bolgrot. Le Mage Ax t'a tissé un voile astral, et Mériana et Mama Ayuto t'ont donné les parchemins pour entrer dans la Dimension Abyssale, au large de Sufokia. L'esprit de Bolgrot y a reconnu sur toi l'empreinte de son « détestable géniteur »."
-   },
-   {
-    "nom": "On dirait le Sud",
-    "niv": "140",
-    "texte": "Pour obliger l'esprit de Furye à se montrer, il fallait quatre totems, un par point cardinal. Celui du Sud était enterré en Amakna : il fallait une pelle enchantée, fabriquée par Riome du clan Terra, à Bonta. Après lui avoir réuni ses matériaux, tu as suivi Pupuce jusqu'à Joris, trouvé l'autel du Sud, reçu la bénédiction de Pytch, et déterré le totem."
-   },
-   {
-    "nom": "La méchante sorcière de l'Est",
-    "niv": "150",
-    "texte": "Le totem de l'Est demandait la marque d'une sorcière, Badmorva. Sur le rivage frigostien, tu as trouvé ses cendres, puis son spectre, et tu as chassé les fantômes pirates qui la tourmentaient. Elle t'a laissé passer : bénédiction de Viti, totem de l'Est."
-   },
-   {
-    "nom": "Autel du Nord",
-    "niv": "160",
-    "texte": "Retour sur Frigost, par le village des Brigandins. Avec Chignole, Fidji Merline et Nobir, tu as récupéré quatre automates égarés et fait fonctionner un cervomotor, puis vaincu un robot expérimental. Mama Ayuto t'a ensuite mené à l'autel du Nord : bénédiction de Thomahon, totem du Nord."
-   },
-   {
-    "nom": "Il était une foi dans l'Ouest",
-    "niv": "180",
-    "texte": "Le dernier totem était sur l'île d'Otomaï. Pour la bénédiction de Foluk, tu as dû prouver ta dévotion et rapporter une lance gobeline à un pêcheur gobelin, cousin d'un disciple du dieu. Le totem de l'Ouest était bien gardé : il a fallu vaincre la « Terre d'Amakna » elle-même."
-   },
-   {
-    "nom": "Une âme en colère",
-    "niv": "180",
-    "texte": "Seul, tu n'avais aucune chance contre Furye. Avec des globes mystiques, tu as capturé cinq esprits aquatiques pour combattre à tes côtés. Mama Ayuto t'a remis la Conque des Regrets, dont le son porte jusqu'en Externam. Tu as placé les quatre totems et soufflé dans la conque : Furye est apparue, furieuse d'être arrachée à la mort, maudissant sa mère qui l'avait sacrifiée et Aguabrial qui avait renié son fils. Tu l'as vaincue. Libérée du feu de Bolgrot, son âme a enfin pu partir vers Incarnam. Aguabrial, qui voyait désormais en toi plus qu'un aventurier, t'a confié le Dofus Turquoise."
    }
   ]
  },
  "9": {
-  "intro": "La branche du Dofus Ocre : Otomaï, ses âmes de gardiens, l'enquête sur le mal enfermé dans la forêt Maléfique et la quête des trois ambres ; puis, dans la forêt, le chemin jusqu'au tumulus d'Hell Mina. La suite, devant le sceau de Terrakourial, est au chapitre XXVIII.",
+  "intro": "La branche du Dofus Ocre : Otomaï, ses âmes de gardiens, l'enquête sur le mal enfermé dans la forêt Maléfique et la quête des trois ambres ; puis, dans la forêt, le chemin jusqu'au tumulus d'Hell Mina. La suite, devant le sceau de Terrakourial, est au chapitre XXXIV.",
   "quetes": [
    {
     "nom": "Le Dofus et l'alchimiste",
@@ -161,88 +112,6 @@
     "nom": "Arrête-la si tu peux",
     "niv": "150",
     "texte": "Karnhell, la karne d'Hell Mina, s'était enfuie dans le dédale. Tu as suivi sa piste de baies, puis tu l'as amadouée avec vingt baies maléfiques jusqu'à l'apprivoiser. Tu l'as ramenée à sa maîtresse, qui garde le tumulus et fait rôtir quiconque défie l'autorité de Vlad. Après l'avoir vaincue, tu l'as suivie à l'intérieur du tumulus."
-   }
-  ]
- },
- "10": {
-  "intro": "La branche du Dofus Émeraude, quête par quête : Mériana t'envoie sur la piste du Dark Vlad.",
-  "quetes": [
-   {
-    "nom": "Retourner voir le Dark Vlad, toujours sans mourir",
-    "niv": "45",
-    "texte": "Mériana t'a convaincu de partir chercher le Dofus Émeraude. Tu as d'abord cueilli pour elle des plantes des marais (fleur des marais, trèfle putride, racines sanguines, clochettes odorantes…) et goûté la mixture de son chaudron. De retour dans la clairière du Dark Vlad, c'est Hell Mina que tu as trouvée, ensorcelée. Après l'avoir vaincue, tu as lu une lettre du Dark Vlad et tu l'as montrée à Mériana. Sa boussole t'a alors conduit chez Bowisse.",
-    "groupe": "Le Dofus Émeraude"
-   },
-   {
-    "nom": "Qui botte le cul des Culs Bottés ?",
-    "niv": "50",
-    "texte": "Bowisse avait subtilisé les bottes du Dark Vlad. Pour qu'il accepte de te les montrer, tu as dû prouver tes talents d'artisan : dix champignons ligneux, un cordonnier sombre vaincu et une paire de semelles de vent fabriquée de tes mains. La boussole de Mériana t'a ensuite envoyé chez Toungousa."
-   },
-   {
-    "nom": "Le voleur d'âmes",
-    "niv": "50 à 80",
-    "texte": "Toungousa, une apprentie de Surivitna, avait vu un Iop aux cheveux de feu passer sur la côte, et senti avec lui une présence maléfique : l'esprit de Tonam Etamwa, un chaman mort depuis plus de deux siècles. Or, pour achever sa formation de shamane, elle devait justement l'affronter, mais il refusait de se montrer. Pour le rituel d'invocation, tu lui as rapporté les âmes de cinq gardiens de donjon : Draegnerys, Boostache, Kanniboul Ebil, Nelween et Wa Wobot. L'esprit est apparu ; Toungousa n'était pas prête, et c'est toi qui l'as vaincu. La boussole de Mériana t'a ensuite mené au cimetière, où Sellia Renuf avait vu un grand Iop à l'épée ardente s'arrêter devant la tombe de Nabur, un maître d'armes des temps anciens tué jadis par le Dark Vlad. Depuis, la tombe était vide."
-   },
-   {
-    "nom": "L'amour perdu de Nabur",
-    "niv": "90",
-    "texte": "Maître Nabur, qui avait formé de nombreux héros, avait quitté sa tombe du cimetière de Bonta après plus de trois siècles, réveillé par le passage du Dark Vlad. Kerubim Crépin, qui racontait autrefois ses histoires, t'a aidé à le retrouver devant son village dévasté. Nabur voulait savoir : où reposait sa femme, Dulcenia ? Et qu'était devenue Nabura, leur fille ? Après avoir chassé des pillards qui en voulaient à ses os, tu l'as emmené au château d'Amakna. Georges de Segrob t'a ouvert les archives, qui menaient au caveau des Nabur, où tu as rencontré Una, une lointaine descendante, ravie de découvrir ce vieil ancêtre. Nabur a pu enfin reposer auprès des siens. La boussole t'a ensuite envoyé chez le capitaine Starky, à Bonta."
-   },
-   {
-    "nom": "Naissance d'une vocation",
-    "niv": "100",
-    "texte": "Quelques jours plus tôt, le Dark Vlad était passé à Bonta, et des voyous avaient couvert d'insultes la statue de Iop de la milice : le seigneur de la forêt Maléfique est un Iop, et certains accusaient le dieu d'être son complice. Tu as battu les coupables, Profana Tryss et Nikono Klaste, et rapporté un document au sceau de la famille Hogias, des éleveurs. Hogias a fini par avouer : sa famille avait jadis la charge des écuries royales, jusqu'au jour où le Dark Vlad était entré dans Bonta et avait tué le roi. Le revoir l'avait rendu fou de colère. Son autre peine : sa fille Édémaga, sa seule héritière, refusait d'entendre parler de dragodindes. Il a promis d'oublier si elle prenait sa suite. Tu lui as donc appris le métier, de l'apprivoisement à la mise bas, avec trois dragodindes, une rousse, une amande et une dorée. Au quartier des éleveurs, puis à Astrub, le prêtre Nistracolamus sentait les esprits agités par la présence du seigneur de la forêt Maléfique : la boussole t'a lancé sur sa trace, avant ton retour chez Mériana."
-   },
-   {
-    "nom": "Les bandits de Cania",
-    "niv": "100",
-    "texte": "Le Dark Vlad était bien plus coriace que prévu. Pour le vaincre, il fallait le talisman de Prysmaradoth, fait d'écailles de dragon détenues par trois bandits de Cania. Tu as récupéré auprès de Nomekop le Crapoteur, d'Edasse le Trouble-fête et d'Eratz le Revendicateur les écailles de Courage, de Férocité et d'Endurance, et tu les as montrées à Mériana."
-   },
-   {
-    "nom": "Draconanthropie",
-    "niv": "100",
-    "texte": "Il manquait encore les autres pièces du talisman : un pendentif en obsidienne, une fleur des tourmentés et une bague enchantée du Meulou, à chercher entre cimetières, chenils abandonnés et salles de rituels. Tu les as toutes rapportées à Mériana."
-   },
-   {
-    "nom": "Ultime réminiscence",
-    "niv": "120",
-    "texte": "Direction Incarnam, la terre céleste où naissent les héros. Des rumeurs y couraient : avec la milice et le capitaine des Kerubims, tu as vaincu un bandit chafer puis les Trois Crânes. Malo Crâne, qui n'avait jamais été loyal à personne, t'a tout raconté : c'était le Dark Vlad qui les avait tirés de leur sommeil éternel, il y a bien longtemps, parce qu'il avait besoin d'eux. Dans la salle de l'Orbalantyr, tu as pu parler à Mériana. Une mystérieuse inconnue t'a fait suivre Strig, depuis l'Aire de l'Envol jusqu'à la pointe de la Queue du Dragon. Là, tu as vaincu le Dark Vlad. Celui qui se tenait devant toi ensuite, c'était Goultard, enfin libéré de son double maléfique et d'une grande partie de sa haine, et il te le devait. Après avoir parlé à Mériana, tu as pris le Dofus Émeraude."
-   }
-  ]
- },
- "12": {
-  "intro": "La branche du Dofus Pourpre : le livre volé au Maître Corbac, le labyrinthe du Minotoror et le trésor de Totankama.",
-  "quetes": [
-   {
-    "nom": "Le livre des Taures",
-    "niv": "110",
-    "texte": "Avant d'affronter le Minotoror, Mériana voulait un ancien grimoire dont une formule pourrait te servir. Tu as fait le tour des savants et des libraires : Jean-Sol Patre, Marcelle Rouste, Narber à la bibliothèque, le docteur Hou, Harry Stote, puis un bouquiniste d'Astrub et Oz Dralett. La piste menait au Maître Corbac : tu lui as volé le Livre des Taures pour le remettre à Mériana.",
-    "groupe": "Le Dofus Pourpre"
-   },
-   {
-    "nom": "Taures et détours",
-    "niv": "120",
-    "texte": "Armé de cette magie, tu as pris l'escalier du labyrinthe du Minotoror. Lorkos, un archéologue qui en connaît les vingt-cinq salles, t'a guidé jusqu'au Refuge des Cent Détours, où Apisaphé soigne les aventuriers blessés avec un lait doré. Dans la salle du Minotoror, tu as vaincu le maître des lieux, puis lancé le sortilège de vérité sur le trône de l'antichambre. Il a révélé le vrai maître du labyrinthe et gardien du Dofus Pourpre, l'œuf d'Ignemikhal : le Minotot, un magicien taure qui regardait les combats, caché par sa magie."
-   },
-   {
-    "nom": "Le trésor de Totankama",
-    "niv": "130",
-    "texte": "Le Minotot t'a proposé un marché : le Dofus contre le masque de Totankama, sculpté par l'un de ses ancêtres et caché selon la légende. Avec l'aide de Mériana, tu as réuni de quoi te protéger de la malédiction qui frappe les pilleurs de trésors (une perle de lait doré, l'anneau de Tot, de la poudre d'éternaile). Tatine, qui organise les chasses aux trésors pour Enutrof, t'a aidé à lire la tablette de Totankama, et sa piste t'a mené au masque maudit. Le Minotot, qui ne te croyait pas capable de réussir, a reçu son masque, et tu as pris le Dofus Pourpre."
-   },
-   {
-    "nom": "Une âme en peine",
-    "niv": "130",
-    "texte": "Mais le Minotot n'honore jamais ses promesses : ton âme était restée prisonnière du labyrinthe, et tu étais revenu à la case départ. Pour la récupérer, tu as vaincu le minogolem séculaire, puis tu es retourné voir Lorkos et Apisaphé."
-   },
-   {
-    "nom": "Le pouvoir derrière le trône",
-    "niv": "130",
-    "texte": "Furieuse que le Minotot t'ait trompé une fois de plus, Apisaphé t'a confié une clef. Elle ouvrait un passage derrière le trône de pierre, vers la vraie salle du Dofus Pourpre, mais seul un Taure pouvait s'en servir. Tu as retrouvé Gavroch, un jeune Taure parti explorer le monde, dans la serre du Royalmouth. Il voulait d'abord voir comment tu t'y prenais : vous avez vaincu le Royalmouth, puis Soun Rinos, un Roublard lui aussi sur la piste du Dofus. Gavroch a ouvert l'escalier, et tu es devenu le nouveau gardien du Dofus Pourpre."
-   },
-   {
-    "nom": "Comment perdre ses plumes",
-    "niv": "130",
-    "texte": "Depuis le labyrinthe, un Tofu te suivait. Selon Mériana, il était maudit, et il fallait le libérer sans violence. L'enquête t'a mené à Alain Bougredegrain, captif du laboratoire secret d'Elbert Weskarre, qui voulait faire de lui le sujet de ses expériences. Tu as vaincu la Mutatruche, et Alain t'a aidé à trouver trois œufs : celui du Tofu Royal, celui du Rasboul Majeur et un œuf « surprenant ». Le Tofu a retrouvé sa forme : c'était Éner Brelloq, un chasseur de trésors qui avait voulu marchander avec le Minotot, et qui avait erré des années sous forme de tofu."
    }
   ]
  },
@@ -308,39 +177,8 @@
   ]
  },
  "14": {
-  "intro": "Le Dofus Ivoire et Dardondakal, le voyage en Externam chez Thanatena, puis le réceptacle de Pandala, le Feu primordial et la révolte contre les Nordes.",
+  "intro": "Six Dofus en main : le réceptacle de Pandala, le Feu primordial et la révolte contre les Nordes.",
   "quetes": [
-   {
-    "groupe": "Le Dofus Ivoire",
-    "nom": "Le dragon blanc",
-    "niv": "200",
-    "texte": "Selon Mériana, Dardondakal, le dragon blanc, était prêt à confier le Dofus Ivoire à un Douzien. Les rumeurs le disaient caché sur Pandala ou avalé par la Baleine de Frigost ; Joris, à Bonta, en savait plus. Tu as fabriqué une bougie draconique, l'as allumée au temple d'Osamodas et tu t'es recueilli devant le crâne de Dardondakal, malgré des miliciens trop zélés. Kerubim Crépin t'a ouvert le chemin d'Ecaflipus : après avoir battu le Chalœil, tu es entré dans la salle ivoirine. Le dragon y attendait, las de la mort après plus de cinq siècles."
-   },
-   {
-    "nom": "Examen de passage",
-    "niv": "200",
-    "texte": "Dardondakal voulait se réincarner, mais Thanatena, la reine d'Externam, le retenait au pays des morts. Il fallait qu'un mortel aille plaider sa cause. Le roi Beldarion connaissait un passage : la Blessure d'Erazal, ouverte jadis par un nécromancien et gardée par la championne Ilyzaelle. Mais seule une âme marquée par le trépas pouvait la franchir. Il a fallu un masque mortuaire, une urne et de la poussière d'âme de douze peuples, du Wabbit à l'alchimiste ailurophile. Avec la bénédiction d'un esprit psychopompe, tu étais prêt."
-   },
-   {
-    "nom": "Le Pays Gris",
-    "niv": "200",
-    "texte": "Masque sur le visage, tu as franchi la Blessure d'Erazal et traversé le Pont des Derniers Soupirs jusqu'à la Citadelle d'Externam. Après une attente au milieu des mânes, un huissier a fini par te laisser rencontrer un magistrat, l'Archonte Kebesto."
-   },
-   {
-    "nom": "Casse en Enutrosor",
-    "niv": "200",
-    "texte": "Avant d'obtenir une audience, Kebesto exigeait un geste : briser un coffret précieux dans la dimension Enutrosor. Tu y as vaincu le Roi Nidas et détruit le coffret. Thanatena t'a reçu, mais elle a refusé de libérer Dardondakal, et le dragon semblait s'y résigner."
-   },
-   {
-    "nom": "Nordalie",
-    "niv": "200",
-    "texte": "Pas toi : tu as décidé de changer son destin. Dans la caverne des Nordes, les trois sœurs qui tissent la tapisserie t'ont mis au défi. Tu as cherché ceux qui avaient défié le destin avant toi : Hem le Maudit, au fond de la Pyramide Maudite après la défaite de Tal Kasha, puis Hyrini, chef ouginak, et un oracle qui t'a mené par radeau jusqu'à Maewin et Galaethiel. Les deux déesses consultées, tu as obtenu l'accord de Clothurde, Lachandi et Atroskulda, et placé le fil de Dardondakal sur le métier à tisser. Mais Hyrkul le Tendancieux t'a attaqué au retour."
-   },
-   {
-    "nom": "Il est temps de mourir",
-    "niv": "200",
-    "texte": "Pour renvoyer Hyrkul dans sa tombe, il fallait Agonie, une nécromancienne d'Externam. Tu as vaincu Sylargh et Hyrkul, détruit son automate, puis retrouvé son phylactère grâce à la terre de sa tombe et une étoffe de Fauchalak. Thanatena a finalement cédé. Dardondakal t'a confié le Dofus Ivoire : tu avais les six."
-   },
    {
     "groupe": "Le Feu primordial",
     "nom": "Dans la gueule du Dragon",
@@ -431,7 +269,7 @@
    {
     "nom": "Quand l'éveil n'est qu'un songe",
     "niv": "200",
-    "texte": "Pour conclure ta longue aventure sur Pandala, il te restait trois choses : sceller la promesse des esprits élémentaires de protéger l'île, faire comprendre aux Pandaliens que la division mène à la ruine, et donner aux Pandawas de quoi se protéger des événements funestes. Puis Draconiros t'a orienté vers la suite : les Ravageurs (chapitre XXIV)."
+    "texte": "Pour conclure ta longue aventure sur Pandala, il te restait trois choses : sceller la promesse des esprits élémentaires de protéger l'île, faire comprendre aux Pandaliens que la division mène à la ruine, et donner aux Pandawas de quoi se protéger des événements funestes. Puis Draconiros t'a orienté vers la suite : les Ravageurs (chapitre XXV)."
    }
   ]
  },
@@ -472,7 +310,7 @@
    {
     "nom": "Rêves translucides",
     "niv": "50 à 200",
-    "texte": "La vision menaçait. Draconiros t'a envoyé consulter les prophéties d'Enga Egrab au temple des Éliotropes. Avec Aurelia, tu as lu les documents de la bibliothèque, dont celui sur l'Éliocalypse. Puis un bibliomancien de Pandala, maître Hiboukin, t'en a transcrit la prophétie. Maisial t'a fait traverser l'arche de Vili jusqu'au sanctuaire de Martalo, où un manuscrit parlait d'un conseil."
+    "texte": "La vision menaçait. Draconiros t'a envoyé consulter les prophéties de Senga Egrab au temple des Éliotropes. Avec Aurelia, tu as lu les documents de la bibliothèque, dont celui sur l'Éliocalypse. Puis un bibliomancien de Pandala, maître Hiboukin, t'en a transcrit la prophétie. Maisial t'a fait traverser l'arche de Vili jusqu'au sanctuaire de Martalo, où un manuscrit parlait d'un conseil."
    },
    {
     "nom": "Les sentiers de la guerre",
@@ -528,7 +366,7 @@
   ]
  },
  "17": {
-  "intro": "La fin de l'Éliocalypse : la Mort, la guerre de Cania, la chute des Cavaliers, puis le cauchemar d'Helzbeth et le Dofus cauchemardesque. Les quêtes de chaque Cavalier sont au chapitre XVIII.",
+  "intro": "La fin de l'Éliocalypse : la Mort, la guerre de Cania, la chute des Cavaliers, puis le cauchemar d'Helzbeth et le Dofus cauchemardesque. Les quêtes de chaque Cavalier sont au chapitre XXIV.",
   "quetes": [
    {
     "nom": "L'avis de la Mort",
@@ -800,7 +638,7 @@
   ]
  },
  "24": {
-  "intro": "La quête qui, après l'Atoll des Possédés, met un nom sur le démon : elle prépare la révélation du chapitre XXVII.",
+  "intro": "La quête qui, après l'Atoll des Possédés, met un nom sur le démon : elle prépare la révélation du chapitre XXXIII.",
   "quetes": [
    {
     "nom": "Le début de la fin",
@@ -816,18 +654,18 @@
    {
     "nom": "Entretemps, une renaissance",
     "niv": "200",
-    "texte": "Quelqu'un avait besoin de toi, mais quand le temps s'emmêle et que la mort s'en mêle, difficile de s'y retrouver. L'esprit de Bakujikera t'a fait voyager jusqu'au sanctuaire du Dernier Espoir pour en apprendre plus sur Allisterine. Après avoir parlé à Entropix et à Fallanster, tu as emprunté un médaillon sur l'autel de la chapelle royale de Féca, en résistant aux coups du bélier divin, puis rencontré la déesse Féca. Aux Portes d'Onékros, tu as guidé Allisterine, neutralisé les Cavaliers avec Entropix, et donné le médaillon à Allisteria.",
+    "texte": "Quelqu'un avait besoin de toi, mais quand le temps s'emmêle et que la mort s'en mêle, difficile de s'y retrouver. La baleine Bakujikera avait entendu une voix t'appeler, une voix qui, selon Draconiros, n'aurait jamais dû se faire entendre. Son esprit t'a fait voyager jusqu'au sanctuaire du Dernier Espoir pour en apprendre plus sur Allisterine. Après avoir parlé à Entropix et à Fallanster, tu as emprunté un médaillon sur l'autel de la chapelle royale de Féca, en résistant aux coups du bélier divin, puis rencontré la déesse Féca, qui retardait sa bénédiction parce qu'elle entendait Allisterine dériver sur l'Océan Gris. Aux Portes d'Onékros, tu as guidé Allisterine, qui a reconnu ton coffret, neutralisé les Cavaliers avec Entropix, et donné le médaillon à Allisteria.",
     "groupe": "Allisterine et le Dernier Espoir"
    }
   ]
  },
  "26": {
-  "intro": "La quête qui, juste avant « La bête au bois dormant », parle du héros lui-même.",
+  "intro": "La première des deux quêtes qui, avant « La bête au bois dormant », parlent du héros lui-même.",
   "quetes": [
    {
     "nom": "Au détour d'un rêve perdu",
     "niv": "200",
-    "texte": "Face à la menace d'une invasion démoniaque, Draconiros t'a suggéré de rencontrer d'abord celui qui avait guidé ta destinée. Un coffret mystérieux t'a mené dans les ruines des songes perdus, où tu as affronté une douleur avec l'aide des Onigori. De retour dans la caverne du réceptacle, puis au temple de Sacrieur, tu as cherché l'origine de cette douleur : il t'a fallu braver les flammes de la cime maudite, faire face au Dark Vlad et t'exposer au courroux de Médoroziam, avant de retourner voir Draconiros.",
+    "texte": "Face à la menace d'une invasion démoniaque, Draconiros t'a demandé si les six Dofus réunis pourraient l'arrêter, à condition de le vouloir vraiment, puis t'a suggéré de rencontrer d'abord celui qui avait guidé ta destinée. Ce guide t'a confié un coffret que toi seul pourrais ouvrir, au bon moment, et qui ne cède qu'après plusieurs essais. Le coffret t'a mené dans les ruines des songes perdus, ces palais oubliés dont les piliers demeurent, où tu as affronté une douleur née durant le Long Descendre, avec l'aide des Onigori. Draconiros t'avait prévenu : apprendre ton histoire coûterait cher. Au temple de Sacrieur, la déesse a vu en toi un feu aux flammes glacées, pareil à celui de la cime maudite de Grobe, et t'a demandé si tu savais seulement qui tu étais. Il t'a fallu braver ces flammes, faire face au Dark Vlad, qui a levé contre toi les morts de Grobe, et t'exposer au courroux de Médoroziam, qui a pris le corps du barbare et refuse d'en dire plus sur toi, avant de retourner voir Draconiros.",
     "groupe": "Le héros et sa douleur"
    }
   ]
@@ -1049,42 +887,219 @@
    }
   ]
  },
- "_note": "Parcours détaillé du héros, quête par quête (aventure principale). Écrit avec nos mots d'après les objectifs, résumés et répliques publiés par DofusDB (matière première : sources/parcours_quetes.py, en local). Clé = numéro du chapitre sous lequel le parcours s'affiche.",
- "ordre": [
-  "Astrub et le Dofus Argenté",
-  "Le début de l'aventure",
-  "Le Dofus Ocre",
-  "Le Dofus Émeraude",
-  "La forêt Maléfique",
-  "Le Dofus Turquoise",
-  "Le Dofus Pourpre",
-  "Le Dofus Ébène",
-  "Ombre, Kalisthe et le sang des dragons",
-  "Le Dofus Ivoire",
-  "Le Feu primordial",
-  "Le Dofus Argenté Scintillant",
-  "L'Éliocalypse : les anomalies et la prophétie",
-  "Le Dofus Vulbis",
-  "La chute des Cavaliers et le Dofus cauchemardesque",
-  "Guerre",
-  "Servitude",
-  "Misère",
-  "Corruption",
-  "Pandala : le Domakuro et le Dorigami",
-  "Le Cauchemar des Ravageurs",
-  "L'Atoll des Possédés",
-  "Le nom du démon",
-  "Allisterine et le Dernier Espoir",
-  "Le héros et sa douleur",
-  "Le sceau de Terrakourial et la Reine cornue",
-  "Contre les Trépamorts",
-  "Les Submergés",
-  "Les Calcinés",
-  "Les cœurs livides",
-  "Les quêtes annexes des tours",
-  "Albuera",
-  "Ereboria",
-  "Les Lances du Serment",
-  "Le Dofus Sylvestre"
- ]
+ "44": {
+  "intro": "La branche du Dofus Émeraude, quête par quête : Mériana t'envoie sur la piste du Dark Vlad, et sa boussole te guide jusqu'à Incarnam.",
+  "quetes": [
+   {
+    "nom": "Retourner voir le Dark Vlad, toujours sans mourir",
+    "niv": "45",
+    "texte": "Mériana t'a convaincu de partir chercher le Dofus Émeraude. Tu as d'abord cueilli pour elle des plantes des marais (fleur des marais, trèfle putride, racines sanguines, clochettes odorantes…) et goûté la mixture de son chaudron. De retour dans la clairière du Dark Vlad, c'est Hell Mina que tu as trouvée, ensorcelée. Après l'avoir vaincue, tu as lu une lettre du Dark Vlad et tu l'as montrée à Mériana. Sa boussole t'a alors conduit chez Bowisse.",
+    "groupe": "Le Dofus Émeraude"
+   },
+   {
+    "nom": "Qui botte le cul des Culs Bottés ?",
+    "niv": "50",
+    "texte": "Bowisse avait subtilisé les bottes du Dark Vlad. Pour qu'il accepte de te les montrer, tu as dû prouver tes talents d'artisan : dix champignons ligneux, un cordonnier sombre vaincu et une paire de semelles de vent fabriquée de tes mains. La boussole de Mériana t'a ensuite envoyé chez Toungousa."
+   },
+   {
+    "nom": "Le voleur d'âmes",
+    "niv": "50 à 80",
+    "texte": "Toungousa, une apprentie de Surivitna, avait vu un Iop aux cheveux de feu passer sur la côte, et senti avec lui une présence maléfique : l'esprit de Tonam Etamwa, un chaman mort depuis plus de deux siècles. Or, pour achever sa formation de shamane, elle devait justement l'affronter, mais il refusait de se montrer. Pour le rituel d'invocation, tu lui as rapporté les âmes de cinq gardiens de donjon : Draegnerys, Boostache, Kanniboul Ebil, Nelween et Wa Wobot. L'esprit est apparu ; Toungousa n'était pas prête, et c'est toi qui l'as vaincu. La boussole de Mériana t'a ensuite mené au cimetière, où Sellia Renuf avait vu un grand Iop à l'épée ardente s'arrêter devant la tombe de Nabur, un maître d'armes des temps anciens tué jadis par le Dark Vlad. Depuis, la tombe était vide."
+   },
+   {
+    "nom": "L'amour perdu de Nabur",
+    "niv": "90",
+    "texte": "Maître Nabur, qui avait formé de nombreux héros, avait quitté sa tombe du cimetière de Bonta après plus de trois siècles, réveillé par le passage du Dark Vlad. Kerubim Crépin, qui racontait autrefois ses histoires, t'a aidé à le retrouver devant son village dévasté. Nabur voulait savoir : où reposait sa femme, Dulcenia ? Et qu'était devenue Nabura, leur fille ? Après avoir chassé des pillards qui en voulaient à ses os, tu l'as emmené au château d'Amakna. Georges de Segrob t'a ouvert les archives, qui menaient au caveau des Nabur, où tu as rencontré Una, une lointaine descendante, ravie de découvrir ce vieil ancêtre. Nabur a pu enfin reposer auprès des siens. La boussole t'a ensuite envoyé chez le capitaine Starky, à Bonta."
+   },
+   {
+    "nom": "Naissance d'une vocation",
+    "niv": "100",
+    "texte": "Quelques jours plus tôt, le Dark Vlad était passé à Bonta, et des voyous avaient couvert d'insultes la statue de Iop de la milice : le seigneur de la forêt Maléfique est un Iop, et certains accusaient le dieu d'être son complice. Tu as battu les coupables, Profana Tryss et Nikono Klaste, et rapporté un document au sceau de la famille Hogias, des éleveurs. Hogias a fini par avouer : sa famille avait jadis la charge des écuries royales, jusqu'au jour où le Dark Vlad était entré dans Bonta et avait tué le roi. Le revoir l'avait rendu fou de colère. Son autre peine : sa fille Édémaga, sa seule héritière, refusait d'entendre parler de dragodindes. Il a promis d'oublier si elle prenait sa suite. Tu lui as donc appris le métier, de l'apprivoisement à la mise bas, avec trois dragodindes, une rousse, une amande et une dorée. Au quartier des éleveurs, puis à Astrub, le prêtre Nistracolamus sentait les esprits agités par la présence du seigneur de la forêt Maléfique : la boussole t'a lancé sur sa trace, avant ton retour chez Mériana."
+   },
+   {
+    "nom": "Les bandits de Cania",
+    "niv": "100",
+    "texte": "Le Dark Vlad était bien plus coriace que prévu. Pour le vaincre, il fallait le talisman de Prysmaradoth, fait d'écailles de dragon détenues par trois bandits de Cania. Tu as récupéré auprès de Nomekop le Crapoteur, d'Edasse le Trouble-fête et d'Eratz le Revendicateur les écailles de Courage, de Férocité et d'Endurance, et tu les as montrées à Mériana."
+   },
+   {
+    "nom": "Draconanthropie",
+    "niv": "100",
+    "texte": "Il manquait encore les autres pièces du talisman : un pendentif en obsidienne, une fleur des tourmentés et une bague enchantée du Meulou, à chercher entre cimetières, chenils abandonnés et salles de rituels. Tu les as toutes rapportées à Mériana."
+   },
+   {
+    "nom": "Ultime réminiscence",
+    "niv": "120",
+    "texte": "Direction Incarnam, la terre céleste où naissent les héros. Des rumeurs y couraient : avec la milice et le capitaine des Kerubims, tu as vaincu un bandit chafer puis les Trois Crânes. Malo Crâne, qui n'avait jamais été loyal à personne, t'a tout raconté : c'était le Dark Vlad qui les avait tirés de leur sommeil éternel, il y a bien longtemps, parce qu'il avait besoin d'eux. Dans la salle de l'Orbalantyr, tu as pu parler à Mériana. Une mystérieuse inconnue t'a fait suivre Strig, depuis l'Aire de l'Envol jusqu'à la pointe de la Queue du Dragon. Là, tu as vaincu le Dark Vlad. Celui qui se tenait devant toi ensuite, c'était Goultard, enfin libéré de son double maléfique et d'une grande partie de sa haine, et il te le devait. Après avoir parlé à Mériana, tu as pris le Dofus Émeraude."
+   }
+  ]
+ },
+ "45": {
+  "intro": "La branche du Dofus Turquoise : Aguabrial ne cède son œuf qu'à qui délivrera l'âme de Furye, la fille de Mériana, de l'emprise de Bolgrot. Quatre totems, un par point cardinal, puis la Conque des Regrets.",
+  "quetes": [
+   {
+    "groupe": "Le Dofus Turquoise",
+    "nom": "Plongeon et dragon",
+    "niv": "100 à 140",
+    "texte": "D'après Mériana, Aguabrial, le dragon des eaux, cherchait un nouveau gardien pour le Dofus Turquoise. Pour obtenir une entrevue, il fallait deux clefs : la Clef Dentée du Dragon Cochon et la Clef Griffue du Chêne Mou. Au village des Brigandins, Mama Ayuto, qui protège ses « enfants » et fait confiance au jugement de Mériana, t'a conduit avec Girle Pylote vers une île mystérieuse. Au bout de son sanctuaire, Aguabrial t'a reçu froidement : les mortels sont obsédés par les Dofus, pourquoi te confierait-il le sien ? Son ami l'alchimiste Ereziah Melkewel t'a alors raconté l'histoire de l'œuf. Une sorcière s'en était emparée, Furye, l'ancienne gardienne, tombée sous l'influence de Bolgrot, un dragon au cœur noir né des manigances du démon Djaul. Bolgrot était le fils d'Aguabrial, renié par lui, et il avait voulu prendre le Dofus de son père. Pour l'en empêcher, Mériana avait accepté de sacrifier sa propre fille : Furye."
+   },
+   {
+    "nom": "Extinction des feux",
+    "niv": "140",
+    "texte": "Ta candidature a été retenue, mais à une condition : délivrer l'âme de Furye, toujours consumée par la colère de Bolgrot. Ereziah t'a confié une dague née d'une larme d'Aguabrial, capable de détruire cette influence. Il fallait d'abord affronter l'esprit du dragon. Avec Géo Trouvetrou et Snuffles, tu as profané une tombe du champ du repos, vaincu un feu spirituel et une gargrouille, puis attiré un obscurantus dans un temple pour faire paraître l'esprit de Bolgrot. Le Mage Ax t'a tissé un voile astral, et Mériana et Mama Ayuto t'ont donné les parchemins pour entrer dans la Dimension Abyssale, au large de Sufokia. L'esprit de Bolgrot y a reconnu sur toi l'empreinte de son « détestable géniteur »."
+   },
+   {
+    "nom": "On dirait le Sud",
+    "niv": "140",
+    "texte": "Pour obliger l'esprit de Furye à se montrer, il fallait quatre totems, un par point cardinal. Celui du Sud était enterré en Amakna : il fallait une pelle enchantée, fabriquée par Riome du clan Terra, à Bonta. Après lui avoir réuni ses matériaux, tu as suivi Pupuce jusqu'à Joris, trouvé l'autel du Sud, reçu la bénédiction de Pytch, et déterré le totem."
+   },
+   {
+    "nom": "La méchante sorcière de l'Est",
+    "niv": "150",
+    "texte": "Le totem de l'Est demandait la marque d'une sorcière, Badmorva. Sur le rivage frigostien, tu as trouvé ses cendres, puis son spectre, et tu as chassé les fantômes pirates qui la tourmentaient. Elle t'a laissé passer : bénédiction de Viti, totem de l'Est."
+   },
+   {
+    "nom": "Autel du Nord",
+    "niv": "160",
+    "texte": "Retour sur Frigost, par le village des Brigandins. Avec Chignole, Fidji Merline et Nobir, tu as récupéré quatre automates égarés et fait fonctionner un cervomotor, puis vaincu un robot expérimental. Mama Ayuto t'a ensuite mené à l'autel du Nord : bénédiction de Thomahon, totem du Nord."
+   },
+   {
+    "nom": "Il était une foi dans l'Ouest",
+    "niv": "180",
+    "texte": "Le dernier totem était sur l'île d'Otomaï. Pour la bénédiction de Foluk, tu as dû prouver ta dévotion et rapporter une lance gobeline à un pêcheur gobelin, cousin d'un disciple du dieu. Le totem de l'Ouest était bien gardé : il a fallu vaincre la « Terre d'Amakna » elle-même."
+   },
+   {
+    "nom": "Une âme en colère",
+    "niv": "180",
+    "texte": "Seul, tu n'avais aucune chance contre Furye. Avec des globes mystiques, tu as capturé cinq esprits aquatiques pour combattre à tes côtés. Mama Ayuto t'a remis la Conque des Regrets, dont le son porte jusqu'en Externam. Tu as placé les quatre totems et soufflé dans la conque : Furye est apparue, furieuse d'être arrachée à la mort, maudissant sa mère qui l'avait sacrifiée et Aguabrial qui avait renié son fils. Tu l'as vaincue. Libérée du feu de Bolgrot, son âme a enfin pu partir vers Incarnam. Aguabrial, qui voyait désormais en toi plus qu'un aventurier, t'a confié le Dofus Turquoise."
+   }
+  ]
+ },
+ "46": {
+  "intro": "La branche du Dofus Pourpre : le livre volé au Maître Corbac, le labyrinthe du Minotoror et les marchés du Minotot.",
+  "quetes": [
+   {
+    "nom": "Le livre des Taures",
+    "niv": "110",
+    "texte": "Avant d'affronter le Minotoror, Mériana voulait un ancien grimoire dont une formule pourrait te servir. Tu as fait le tour des savants et des libraires : Jean-Sol Patre, Marcelle Rouste, Narber à la bibliothèque, le docteur Hou, Harry Stote, puis un bouquiniste d'Astrub et Oz Dralett. La piste menait au Maître Corbac : tu lui as volé le Livre des Taures pour le remettre à Mériana.",
+    "groupe": "Le Dofus Pourpre"
+   },
+   {
+    "nom": "Taures et détours",
+    "niv": "120",
+    "texte": "Armé de cette magie, tu as pris l'escalier du labyrinthe du Minotoror. Lorkos, un archéologue qui en connaît les vingt-cinq salles, t'a guidé jusqu'au Refuge des Cent Détours, où Apisaphé soigne les aventuriers blessés avec un lait doré. Dans la salle du Minotoror, tu as vaincu le maître des lieux, puis lancé le sortilège de vérité sur le trône de l'antichambre. Il a révélé le vrai maître du labyrinthe et gardien du Dofus Pourpre, l'œuf d'Ignemikhal : le Minotot, un magicien taure qui regardait les combats, caché par sa magie."
+   },
+   {
+    "nom": "Le trésor de Totankama",
+    "niv": "130",
+    "texte": "Le Minotot t'a proposé un marché : le Dofus contre le masque de Totankama, sculpté par l'un de ses ancêtres et caché selon la légende. Avec l'aide de Mériana, tu as réuni de quoi te protéger de la malédiction qui frappe les pilleurs de trésors (une perle de lait doré, l'anneau de Tot, de la poudre d'éternaile). Tatine, qui organise les chasses aux trésors pour Enutrof, t'a aidé à lire la tablette de Totankama, et sa piste t'a mené au masque maudit. Le Minotot, qui ne te croyait pas capable de réussir, a reçu son masque, et tu as pris le Dofus Pourpre."
+   },
+   {
+    "nom": "Une âme en peine",
+    "niv": "130",
+    "texte": "Mais le Minotot n'honore jamais ses promesses : ton âme était restée prisonnière du labyrinthe, et tu étais revenu à la case départ. Pour la récupérer, tu as vaincu le minogolem séculaire, puis tu es retourné voir Lorkos et Apisaphé."
+   },
+   {
+    "nom": "Le pouvoir derrière le trône",
+    "niv": "130",
+    "texte": "Furieuse que le Minotot t'ait trompé une fois de plus, Apisaphé t'a confié une clef. Elle ouvrait un passage derrière le trône de pierre, vers la vraie salle du Dofus Pourpre, mais seul un Taure pouvait s'en servir. Tu as retrouvé Gavroch, un jeune Taure parti explorer le monde, dans la serre du Royalmouth. Il voulait d'abord voir comment tu t'y prenais : vous avez vaincu le Royalmouth, puis Soun Rinos, un Roublard lui aussi sur la piste du Dofus. Gavroch a ouvert l'escalier, et tu es devenu le nouveau gardien du Dofus Pourpre."
+   },
+   {
+    "nom": "Comment perdre ses plumes",
+    "niv": "130",
+    "texte": "Depuis le labyrinthe, un Tofu te suivait. Selon Mériana, il était maudit, et il fallait le libérer sans violence. L'enquête t'a mené à Alain Bougredegrain, captif du laboratoire secret d'Elbert Weskarre, qui voulait faire de lui le sujet de ses expériences. Tu as vaincu la Mutatruche, et Alain t'a aidé à trouver trois œufs : celui du Tofu Royal, celui du Rasboul Majeur et un œuf « surprenant ». Le Tofu a retrouvé sa forme : c'était Éner Brelloq, un chasseur de trésors qui avait voulu marchander avec le Minotot, et qui avait erré des années sous forme de tofu."
+   }
+  ]
+ },
+ "47": {
+  "intro": "La branche du Dofus Ébène : l'épée Crocobur, la petite Léane et le retour de Crocoburio auprès de son père.",
+  "quetes": [
+   {
+    "groupe": "Le Dofus Ébène",
+    "nom": "L'épée du rocher",
+    "niv": "120",
+    "texte": "Selon Mériana, l'Ébène est le plus mystérieux des six Dofus, et l'âme de Grougalorasalar, le dragon noir tué devant Bonta il y a plus de cinq siècles, y vivrait encore. Pour en devenir le gardien, il fallait convaincre le Fuligineux, et il ne voulait qu'une chose : retrouver son fils, Crocoburio. Tout a commencé par une épée plantée dans un rocher des marécages. Avec une poudre fabriquée dans le creuset de Mériana, tu as découvert une rune : celle de Crocobur. Le magicien Merlan t'a envoyé dans le Xélorium vaincre la Fraktale, puis chercher du verre brisé chez les craqueleurs, et tu as enfin retiré l'épée. La Gardienne de l'épée et un livre t'ont conté la légende de Crocoburio."
+   },
+   {
+    "nom": "Le forgeur de légende",
+    "niv": "120",
+    "texte": "Pour réveiller Crocobur, il fallait celui qui l'avait forgée : Volkaragnar. Surpris que tu connaisses ce nom, il t'a appris que le dragon noir avait offert sa lame à son fils, et l'idée de contrarier Grougalorasalar ne lui déplaisait pas. Tu as trempé l'épée dans le lac gelé de Frigost, la fournaise de Feudala et un cratère acide de la Désolation. Puis il a fallu de l'eau d'une source magique des Lacs Enchantés et le sang de Crocabulia, vaincue dans son donjon. Enfin, Crocopale a serti une pierre de jade dans la garde."
+   },
+   {
+    "nom": "Jusqu'au bout du rêve",
+    "niv": "130 à 200",
+    "texte": "L'épée gardait des souvenirs. Avec Draconiros, tu es descendu dans le puits des Songes infinis, du plan astral jusqu'aux rêves les plus intenses, pour retrouver un à un les douze songes de Crocobur. L'épée éveillée, tu l'as montrée à Volkaragnar, puis à Mériana."
+   },
+   {
+    "nom": "À la recherche de Crocoburio",
+    "niv": "200",
+    "texte": "Crocoburio s'était réincarné, mais où ? Sramsara t'a envoyé affronter Bethel dans sa tour, puis chasser un fantôme crocodaille. Tu as remonté la piste d'une famille de bûcherons, puis celle de trois orphelins recueillis après leur départ : l'aîné, le plus jeune, que tu as débarrassé de ses tourmenteurs, et enfin une petite fille, Léane, cachée loin de tout. Tu l'as escortée jusqu'à Mériana."
+   },
+   {
+    "nom": "Le creuset de Mériana",
+    "niv": "200",
+    "texte": "Mériana t'a révélé le plan du dragon noir : pour retrouver son fils tel qu'il était, il comptait sacrifier Léane, en mêlant son énergie vitale au feu noir de l'Ébène. Pour l'éviter, il fallait enfermer l'âme de Crocoburio dans un réceptacle. Tu as réuni des composants rares (eau vive, alliage abyssal, pierre alchimique…), trouvé un alchimiste ayant accompli le Grand Œuvre, et accompli la transmutation dans le creuset."
+   },
+   {
+    "nom": "Une douloureuse séparation",
+    "niv": "200",
+    "texte": "Le rituel devait avoir lieu près de l'endroit où Crocoburio était mort, dans une caverne née des larmes acides de son père, sous les remparts de Bonta. Pendant ta reconnaissance, la milice bontarienne t'a jeté en cellule. Avec l'aide de Strig et de Joris, tu t'en es sorti jusqu'à la salle du trône, devant le roi Beldarion. De retour dans la caverne, tu as accompli le rituel avec Mériana, vaincu l'âme de Crocoburio, puis retrouvé Léane."
+   },
+   {
+    "nom": "Le dragon noir",
+    "niv": "200",
+    "texte": "L'âme capturée, il restait à atteindre Grougalorasalar. Tu as passé la porte du royaume des Nimbos de Frigost, gagné la confiance du roi Dazak Martegel, puis traversé la porte des marais, cachée par une illusion. Après le fort Vert-de-gris et la reine Tressa, tu as franchi la Jungle Dévorante jusqu'à un temple où se trouvait le dragon. Une magicienne nimbos aveugle, Ludrune, t'a ensuite guidé vers la cité de Tikoltenak."
+   },
+   {
+    "nom": "La vengeance du dernier empereur",
+    "niv": "200",
+    "texte": "Dans le temple de la Mère Écailleuse, une voix murmurait ton nom : celle de Crocahualpa. Avec Capacrascar, tu as suivi la piste d'un étranger masqué et d'un aventurier assoiffé de sang, des marécages des Koalaks jusqu'à Brâkmar et la tour de Gisgoul. Une prêtresse de Rushu t'a lancé sur la trace des shushus, et dans la baie de Cania, tu as trouvé le possédé : un Iop fiévreux. Tu as vaincu Bulak avant de revenir chez Capacrascar, puis chez Mériana."
+   },
+   {
+    "nom": "L'œuf de Crocabulia",
+    "niv": "200",
+    "texte": "Selon Crocahualpa, le réceptacle idéal pour l'âme de Crocoburio était le dernier œuf de Crocabulia, la mère des crocodailles. Gardé au temple d'Osamodas, il avait été volé. La piste t'a mené chez les Roublards, puis à Srambad, la cité des voleurs. Tu y as réglé le conflit entre Blak et Sissipie, passé un marché avec les Smisse et récupéré un objet chez la Reine des Voleurs. Les Smisse ont dû tenir parole : tu as rapporté l'œuf à Mériana."
+   },
+   {
+    "nom": "Un nouvel héritier",
+    "niv": "200",
+    "texte": "Restait à libérer l'âme de Crocoburio, que l'épée retenait. Tu as apaisé la soif de Crocobur contre des Calcinés, puis, avec maître Yakasi des Aigles Célestes, fait passer l'âme dans l'œuf. Tu l'as protégé jusqu'à l'éclosion. Le petit Crocoburio à tes côtés, tu as rendu l'épée à Volkaragnar et escorté le fils jusqu'à son père. Grougalorasalar a dû respecter le marché : tu es devenu le gardien du Dofus Ébène. Crocobur, elle, a goûté à l'âme de Solar."
+   }
+  ]
+ },
+ "48": {
+  "intro": "La branche du Dofus Ivoire : Dardondakal veut renaître, et il faut aller plaider sa cause jusqu'en Externam, puis devant les Nordes.",
+  "quetes": [
+   {
+    "groupe": "Le Dofus Ivoire",
+    "nom": "Le dragon blanc",
+    "niv": "200",
+    "texte": "Selon Mériana, Dardondakal, le dragon blanc, était prêt à confier le Dofus Ivoire à un Douzien. Les rumeurs le disaient caché sur Pandala ou avalé par la Baleine de Frigost ; Joris, à Bonta, en savait plus. Tu as fabriqué une bougie draconique, l'as allumée au temple d'Osamodas et tu t'es recueilli devant le crâne de Dardondakal, malgré des miliciens trop zélés. Kerubim Crépin t'a ouvert le chemin d'Ecaflipus : après avoir battu le Chalœil, tu es entré dans la salle ivoirine. Le dragon y attendait, las de la mort après plus de cinq siècles."
+   },
+   {
+    "nom": "Examen de passage",
+    "niv": "200",
+    "texte": "Dardondakal voulait se réincarner, mais Thanatena, la reine d'Externam, le retenait au pays des morts. Il fallait qu'un mortel aille plaider sa cause. Le roi Beldarion connaissait un passage : la Blessure d'Erazal, ouverte jadis par un nécromancien et gardée par la championne Ilyzaelle. Mais seule une âme marquée par le trépas pouvait la franchir. Il a fallu un masque mortuaire, une urne et de la poussière d'âme de douze peuples, du Wabbit à l'alchimiste ailurophile. Avec la bénédiction d'un esprit psychopompe, tu étais prêt."
+   },
+   {
+    "nom": "Le Pays Gris",
+    "niv": "200",
+    "texte": "Masque sur le visage, tu as franchi la Blessure d'Erazal et traversé le Pont des Derniers Soupirs jusqu'à la Citadelle d'Externam. Après une attente au milieu des mânes, un huissier a fini par te laisser rencontrer un magistrat, l'Archonte Kebesto."
+   },
+   {
+    "nom": "Casse en Enutrosor",
+    "niv": "200",
+    "texte": "Avant d'obtenir une audience, Kebesto exigeait un geste : briser un coffret précieux dans la dimension Enutrosor. Tu y as vaincu le Roi Nidas et détruit le coffret. Thanatena t'a reçu, mais elle a refusé de libérer Dardondakal, et le dragon semblait s'y résigner."
+   },
+   {
+    "nom": "Nordalie",
+    "niv": "200",
+    "texte": "Pas toi : tu as décidé de changer son destin. Dans la caverne des Nordes, les trois sœurs qui tissent la tapisserie t'ont mis au défi. Tu as cherché ceux qui avaient défié le destin avant toi : Hem le Maudit, au fond de la Pyramide Maudite après la défaite de Tal Kasha, puis Hyrini, chef ouginak, et un oracle qui t'a mené par radeau jusqu'à Maewin et Galaethiel. Les deux déesses consultées, tu as obtenu l'accord de Clothurde, Lachandi et Atroskulda, et placé le fil de Dardondakal sur le métier à tisser. Mais Hyrkul le Tendancieux t'a attaqué au retour."
+   },
+   {
+    "nom": "Il est temps de mourir",
+    "niv": "200",
+    "texte": "Pour renvoyer Hyrkul dans sa tombe, il fallait Agonie, une nécromancienne d'Externam. Tu as vaincu Sylargh et Hyrkul, détruit son automate, puis retrouvé son phylactère grâce à la terre de sa tombe et une étoffe de Fauchalak. Thanatena a finalement cédé. Dardondakal t'a confié le Dofus Ivoire : tu avais les six."
+   }
+  ]
+ }
 }

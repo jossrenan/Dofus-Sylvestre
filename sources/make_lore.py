@@ -97,7 +97,7 @@ _items = ["<b>Première partie — Aux origines</b>",
     "&nbsp;&nbsp;&nbsp;VII. Thanatena et Externam",
     "<b>Deuxième partie — La quête des Dofus</b>",
     "&nbsp;&nbsp;&nbsp;VIII. Les six Dofus primordiaux et leurs gardiens",
-    "&nbsp;&nbsp;&nbsp;IX. Hell Mina et le mal sous le tumulus",
+    "&nbsp;&nbsp;&nbsp;IX. Le Dofus Ocre : Otomaï, Hell Mina et le mal sous le tumulus",
     "&nbsp;&nbsp;&nbsp;X. Goultard, Médoroziam et le Dark Vlad",
     "&nbsp;&nbsp;&nbsp;XI. Les sorcières de Goultard",
     "&nbsp;&nbsp;&nbsp;XII. Le Maître Corbac, ancien Trépasseur",
@@ -149,35 +149,27 @@ S.append(PageBreak())
 # ---------------- I (ancien I) ----------------
 S.append(P("I. Aux origines : les dragons et les Dofus", PART))
 S.append(P("Le Krosmoz et les dragons divins", H2))
-S.append(P("Au commencement, la rencontre de deux énergies contraires, le Wakfu et la Stasis, engendre l'univers : le Krosmoz. "
-           "Osamodas découvre ce qui deviendra le Monde des Douze, entouré de ses trois dragons : Ouronigride le noir, "
-           "Hélioboros le blanc et Spiritia, le dragon multicolore surnommé « le Chatoyant ». Hélioboros et Ouronigride forment "
-           "une masse d'énergie, et Spiritia achève la création du monde."))
-S.append(P("De cette énergie naissent dix dragons. Les dragons blancs, guidés par Hélioboros, comptent Dardondakal le Sage. "
-           "Les dragons noirs, attisés par Ouronigride, comptent Grougalorasalar le Fuligineux et « Celui dont on tait le nom ». "
-           "Spiritia donne naissance aux quatre dragons élémentaires : Aerafal (l'Air), Aguabrial (l'Eau), Ignemikhal (le Feu) "
-           "et Terrakourial (la Terre)."))
+S.append(P("Au commencement, la rencontre de deux énergies contraires, le Wakfu et la Stasis, engendre l'univers : le Krosmoz. Un livre du jeu raconte la suite comme une promenade. Osamodas découvre un astre froid, où un panneau en lettres de feu annonce : « Ici, il n'y a rien. » Il s'y promène avec ses trois dragons : Ouronigride le noir, Hélioboros le blanc et Spiritia, le dragon multicolore surnommé « le Chatoyant »."))
+S.append(P("La naissance du monde est un jeu qui dégénère. Ouronigride arrache des filaments au panache d'Hélioboros, et les deux dragons se poursuivent autour de la roche jusqu'à en faire jaillir le magma. D'une pichenette, Osamodas envoie Spiritia se lover autour de l'astre pour le protéger : Spiritia achève ainsi la création du monde. Les dix dieux forment ensuite un cercle et lui donnent les quatre éléments. Reste à le nommer : Osamodas propose « Osamodia », Sram un nom fait des initiales des dieux, et l'on s'accorde sur le Monde des Dix. Osamodas, lui, veut « Ordre et Méthode » : un monde précédent, petit et bleu, abandonné par Iop, a été rasé par une météorite."))
+S.append(P("Le chant des dragons porte de grandes et vieilles âmes, et dix dragons naissent de cette énergie. Les dragons blancs, guidés par Hélioboros, comptent Dardondakal le Sage, qui s'incarne pour la neuvième fois dans la première lumière du matin. Les dragons noirs, attisés par Ouronigride, comptent Grougalorasalar le Fuligineux, Croulaklakoss, Gresgaoulian et « Celui dont on tait le nom » : l'une des âmes noires désobéit au partage et part dévorer l'esprit d'un être vivant. Spiritia donne naissance aux quatre dragons élémentaires : Aerafal (l'Air), Aguabrial (l'Eau), Ignemikhal (le Feu) et Terrakourial (la Terre)."))
 S.append(P("Les poupées de Sadida et la naissance des Dofus", H2))
-S.append(P("« Dofus » signifie « œuf de dragon » dans la langue des dragons. Un dragon pond lorsqu'il ressent de l'amour, et la "
-           "coutume veut qu'il offre son œuf à l'être aimé. Pour faire naître ces œufs, le dieu Sadida façonne une dizaine de "
-           "poupées destinées à séduire les colosses. Seules six réussissent : six Dofus voient le jour. Leur pulsation répand "
-           "l'Harmonie sur le monde et met fin à l'Âge primitif."))
+S.append(P("Dans la langue des dragons, un livre du jeu le dit, « Dofus » signifie « œuf de dragon ». Un dragon pond lorsqu'il ressent de l'amour, et la coutume veut qu'il offre son œuf à l'être aimé. Sans Dofus, prévient Enutrof, le monde finira par sombrer dans le chaos : Sram et Enutrof poussent donc Sadida à agir. Le dieu façonne dix poupées en peau de kralamoure, munies de bâtons d'amour et de « miroirs d'amour » : le dragon tombe amoureux de son propre reflet. Seules six réussissent : six Dofus voient le jour, et leur pulsation répand l'Harmonie sur le monde."))
 S.append(P("« Les DOFUS émettent des pulsations et diffusent l'harmonie sur le Monde. » — Six Dofus, Fragments retrouvés, tome V", QUOTE))
+S.append(P("Les Dofus attirent aussitôt Rushu et ses démons, tenus à distance par un pacte. Iop réclame une horloge pour compter les pulsations, et Xélor la fabrique."))
 S.append(P("Le piège de Djaul et le dragon Bolgrot", H2))
-S.append(P("Le dieu démon Djaul veut s'emparer d'un Dofus. Il façonne une femme avec de l'eau de pluie pour tromper Aguabrial et "
-           "lui voler son œuf. Le plan est découvert, mais de ce Dofus naît un dragon : Bolgrot. Bien plus tard, Bolgrot se lie "
-           "d'amitié avec un jeune paysan iop, Rykke Errel. Quand Rykke lui présente la chanteuse Helséphine, le dragon devient fou "
-           "d'amour, la tue et ravage tout sur son passage. Rykke le combat, le terrasse, et meurt de ses blessures. Dans les "
-           "entrailles du dragon, les sages d'Amakna découvrent six œufs aux couleurs étranges : les Dofus primordiaux."))
-
+S.append(P("Djaul, le démon gardien du mois de Descendre, guidé par Rushu, veut un Dofus. Il se cache dans l'antre d'Aguabrial et ensorcelle l'eau des pluies : il en sort une ondine d'une grande beauté, qui séduit le dragon bleu. Elle obtient de lui un œuf, et pendant un mois Djaul veille, à travers elle, à ce que sa magie grandisse. L'alchimiste Ereziah Melkewel, venu demander conseil au dragon, flaire le subterfuge. Il offre à l'ondine « les têtes à clic et à clac », des bracelets qui sont en réalité des menottes et la privent de son énergie. Démasqué, Djaul attaque, blesse Ereziah, puis abandonne le Dofus et s'enfuit. L'ondine n'était qu'un succube ; Aguabrial l'achève dans un torrent."))
+S.append(P("Honteux, le dragon s'apprête à détruire l'œuf, preuve de sa faute. C'est alors qu'il éclot : Bolgrot est né, fruit des artifices de Djaul. Au même instant, sous l'or gris accumulé par Aguabrial, le Dofus Turquoise primordial frémit. Sa pulsation devient irrégulière : les Dofus ne battent plus en rythme, et l'Harmonie cesse de s'écouler sur le monde."))
+S.append(P("Bien plus tard, Bolgrot rencontre Rykke Errel, un jeune paladin iop entraîné depuis l'enfance à tuer des dragons. Au lieu de le réduire en poussière, le dragon se prosterne devant lui et lui jure fidélité ; les deux amis se promènent dans les champs et boivent des bières en terrasse. Quand Rykke lui présente sa compagne, la magicienne Helséphine, le dragon devient fou, « de colère ou de jalousie ? » dit le livre, la tue et ravage tout sur son passage. Rykke le combat, le terrasse, et meurt de ses blessures. Dans les entrailles du dragon, les sages d'Amakna découvrent six œufs aux couleurs étranges : les Dofus primordiaux. Persuadés qu'ils feraient de leur porteur l'égal des dieux, ils décident de les cacher."))
+S.append(P("La peur de Bolgrot ne s'est jamais éteinte. Un livre raconte qu'un sorcier osamodas, Bethel Akarna, se vantait de pouvoir le ramener ; en 492, une tempête éclate, un dragon est aperçu, et les quatre Gardiennes d'Amakna l'affrontent."))
+S.append(P("Un autre livre du jeu, « La Famille DuCiel », donne une légende différente : Noël y trouve des Dofus dans une grotte, et dix d'entre eux éclosent en ancêtres des classes. Ce lore suit le récit des livres sur Osamodas et Bolgrot.", NOTE))
 S.append(PageBreak())
 S.append(P("L'arbre des dragons et des Dofus", H2))
 S.append(P(f"{FAN} Selon le wiki de fans, les premiers dragons seraient les enfants du Grand Dragon, divinité associée au Feu "
            "Noir, qui créa le Krosmoz avec la Grande Déesse Eliatrope. Parmi ses enfants figurent Thanatena, la Mort, et "
-           "Prysmaradoth ; Rathrosk est le fils de Thanatena, Draconiros celui de Prysmaradoth.", NOTE))
+           "Prysmaradoth ; Rathrosk est le fils de Thanatena, Draconiros celui de Prysmaradoth. Le jeu confirme au moins que Rathrosk est le petit-fils du Grand Dragon.", NOTE))
 S.append(tbl([
     ["Dragon", "Lignée", "Dofus", "Gardien(s) dans le récit"],
-    ["Aerafal", "Élémentaire (Air), fils de Spiritia", "Émeraude", "Dark Vlad (Gúltar), qui l'aurait volé aux Shushus de Rushu"],
+    ["Aerafal", "Élémentaire (Air), fils de Spiritia", "Émeraude", "Le Dark Vlad"],
     ["Ignemikhal", "Élémentaire (Feu)", "Pourpre", "Le Minotot, dans le labyrinthe du Minotoror"],
     ["Aguabrial", "Élémentaire (Eau)", "Turquoise", "Le Dragon Cochon et le Chêne Mou, puis Aguabrial lui-même"],
     ["Terrakourial", "Élémentaire (Terre)", "Ocre", "Otomaï l'alchimiste"],
@@ -186,7 +178,7 @@ S.append(tbl([
     ["Imagiro et Orukam (Imagirorukam)", "Dragons de papier et d'encre de Pandala", "Dorigami, Domakuro, Tacheté", "La famille Lenald (Dorigami)"],
     ["Rathrosk", "Petit-fils du Grand Dragon, fils de Thanatena", "Argenté, Argenté Scintillant", "Créé pour ramener la phénix Aure à la vie"],
     ["Draconiros", "Fils de Prysmaradoth, Maître des rêves", "Un Dofus où il se repose", "Enchaîné un temps par Servitude"],
-    ["Bolgrot", "Né du Dofus volé d'Aguabrial", "—", "A englouti les six Dofus primordiaux"],
+    ["Bolgrot", "Né d'un œuf d'Aguabrial, par la ruse de Djaul", "—", "A englouti les six Dofus primordiaux"],
 ], [3.6*cm, 4.2*cm, 2.6*cm, 6.6*cm]))
 S.append(Spacer(1, 10))
 S.append(KeepTogether([P("Carte des lieux de l'histoire", H2), world_map()]))
@@ -352,51 +344,65 @@ S.append(P("La quête des Dofus", TITLE))
 S.append(PageBreak())
 # ---------------- VIII (ancien II) ----------------
 S.append(P("VIII. Les six Dofus primordiaux et leurs gardiens", PART))
-S.append(P("Le Dofus Émeraude — Aerafal et Dark Vlad", H2))
-S.append(P("L'Émeraude est l'œuf d'Aerafal, le dragon des vents. Il est tombé entre les mains de Dark Vlad, l'une des personnalités "
-           "de Goultard, qui l'aurait dérobé aux Shushus de Rushu avant de le perdre face à Crail. Dans la quête, Mériana guide le "
-           "héros contre ce démon. La traque s'achève sur Incarnam, à la Pointe de la Queue du Dragon, où le héros arrache enfin "
-           "le Dofus au Dark Vlad."))
-S.append(P("Le Dofus Pourpre — Ignemikhal et le Minotot", H2))
-S.append(P("L'œuf d'Ignemikhal repose dans le labyrinthe du Minotoror. Le Minotot promet de le donner en échange du trésor de "
-           "Totankama. Quand le héros le lui rapporte, le Minotot révèle sa duplicité : toucher le Dofus envoie dans un labyrinthe "
-           "gardé par le Minogolem séculaire. Il faut encore vaincre un roublard dans la pièce même du Dofus pour l'emporter."))
-S.append(P("Le Dofus Turquoise — Aguabrial, Furye et le spectre de Bolgrot", H2))
-S.append(P("Le Turquoise était gardé par le Dragon Cochon et le Chêne Mou, jusqu'à ce qu'une sorcière s'en empare pour ressusciter "
-           "un monstre du passé. Cette sorcière est Furye, la propre fille de Mériana, manipulée par l'esprit de Bolgrot. Mériana "
-           "et Furye étaient autrefois des Gardiennes d'Amakna, et chacune a enfermé une part de son pouvoir dans un totem. Le héros "
-           "réunit les quatre totems des points cardinaux, appelle l'âme de Furye au Rocher des Sacrifiés et la libère de "
-           "l'emprise de Bolgrot. Aguabrial lui confie alors son œuf."))
-S.append(P("Le Dofus Ocre — Terrakourial, Otomaï et la Reine cornue", H2))
-S.append(P("Otomaï, l'alchimiste de l'arbre Hakam, garde le Dofus Ocre et le promet à qui capturera les âmes de toutes les créatures "
-           "du monde : c'est l'Éternelle Moisson. L'histoire de l'Ocre se prolonge dans le succès « Ocre d'ambre » : Terrakourial "
-           "a scellé dans l'ambre de la Forêt Maléfique une démone, la Reine cornue (voir chapitre XXVI)."))
-S.append(P("Le Dofus Ivoire — Dardondakal, Hyrkul et la reine des morts", H2))
-S.append(P("Dardondakal, le dragon blanc, est mort depuis longtemps, mais son esprit veille encore sur son œuf dans la dimension "
-           "d'Ecaflipus. Son grand ennemi est Hyrkul le Tendancieux. Hyrkul était autrefois Lukryh, un jeune homme manipulé par "
-           "« Celui dont on tait le nom », un dragon noir allié à Djaul. Devenu le plus fervent serviteur de Djaul, Hyrkul a mené "
-           "l'Aurore Pourpre contre Bonta, tué Ménalt, puis traqué Dardondakal pendant huit ans pour l'abattre."))
-S.append(P("Pour rendre la vie au dragon blanc, le héros descend jusqu'au Royaume des morts. Il obtient l'aide d'Agonie, détruit "
-           "le phylactère d'Hyrkul et terrasse la liche. Thanatena, la reine des morts, apprend alors que les Nordes ont changé "
-           "le destin de Dardondakal : elle cesse de s'opposer à sa réincarnation. Le dragon renaît sous les yeux du héros et lui "
-           "remet son Dofus."))
-S.append(P("Le Dofus Ébène — Grougalorasalar et le petit Crocoburio", H2))
-S.append(P("Grougalorasalar, le dragon noir, a créé l'Ébène pour se tenir compagnie, oubliant qu'un œuf ne parle pas. Selon le "
-           "Gamakna, le Dofus fut confié à l'Huppermage Julith de Brâkmar ; un jour, le Dofus attaqua Bonta de lui-même. Les Bontariens "
-           "crurent à un ordre de Julith, et son époux Jahash, gardien de l'Ivoire, tenta de contenir le dragon au péril de sa vie."))
-S.append(P("Dans la quête, Mériana confie au héros l'épée Crocobur, scellée dans un rocher. Le forgeron-dragon Volkaragnar la "
-           "réveille, le héros la fait redevenir une légende dans les Songes Infinis, puis retrouve la réincarnation de "
-           "Crocoburio, le fils de Grougalorasalar, liée à une petite fille, Léane. Mériana sépare leurs âmes. L'âme de "
-           "Crocoburio entre dans l'œuf de Crocabulia, renaît à Incarnam, et le héros l'escorte jusqu'à son père. "
-           "Grougalorasalar tient parole : le héros devient le gardien du Dofus Ébène."))
+S.append(P("Le réceptacle des Dofus", H2))
+S.append(P("Tout commence à Astrub, chez Fallanster. Le héros porte un message du conseil d'Astrub à la Daimya Hikomi, sur Pandala, et entend parler d'un lieu sacré de l'île lié à la légende des six Dofus primordiaux. Le Pandarin Sudopong l'envoie chez Surivitna, le chaman du village, chargé par le Grandapan d'évaluer les candidats à la « grande réunification des Dofus ». Surivitna lui parle d'une idole en forme de dragon, présente sur l'île depuis toujours : que se passera-t-il quand les Dofus seront réunis dans ses six mains griffues ? Pour le savoir, il faut « ouvrir les yeux ». Une pinte du visionnaire bue devant le réceptacle, une vision apparaît, et le héros doit l'affronter."))
+S.append(P("Surivitna le met ensuite sur la piste de Ronald le Lenald. Il faut prouver qu'on est « folt et lusé » comme un Lenald, traverser l'île des Wabbits et tirer le vieux sage des souterrains pour qu'il parle enfin des six Dofus. Avant l'expédition, le héros reçoit au temple la bénédiction des Douze, puis tente de parler au seigneur de la Forêt Maléfique, le Dark Vlad, qui ne répond qu'en lâchant ses monstres. Ronald finit par avouer qu'il y a bien un Dofus sur Pandala, et l'envoie chez une magicienne capable de trouver les œufs des dragons primordiaux : Mériana. Avec elle, la quête commence vraiment."))
+S.append(P("Six dragons, six œufs", H2))
+S.append(P("Chaque dragon primordial a son surnom et son précepte, selon un livre du jeu. Aerafal le Venteux : « Tu ne seras pas tête en l'air. » Aguabrial le Coulant : « Tu n'hésiteras jamais à te jeter à l'eau. » Ignemikhal le Téméraire ne cuit ses aliments qu'à la flamme. Terrakourial le Boueux prend chaque premier dimanche du mois un bain de boue. Dardondakal le Sage évite les nuits blanches, et Grougalorasalar le Fuligineux ne craint ni les ombres ni les ténèbres. Qui désobéit doit servir de grattoir aux six dragons."))
+S.append(P("Le Dofus Ocre", H2))
+S.append(P("L'Ocre est l'œuf de Terrakourial, le dragon des forêts, surnommé le Boueux. Le livre que le jeu lui consacre cite ceux qui l'ont possédé : le Kralamoure Géant, Vil Smisse, puis Otomaï. Selon une légende, Terrakourial aurait d'ailleurs été tué par le kralamoure géant, dont un énorme crâne repose dans la tourbière. L'œuf a connu peu de gardiens, car peu de Douziens sont capables de contrôler une force qui peut faire trembler la terre."))
+S.append(P("Mériana envoie le héros sur l'île d'Otomaï, auprès du plus célèbre alchimiste du Monde des Douze. Otomaï étudie les Dofus depuis longtemps : leur forme, leur poids, tout ce qui se mesure, sans avoir percé ce qui les rend vivants. Le prix de son aide est une collection d'âmes : c'est l'Éternelle Moisson. Son assistante remet au héros une liste de créatures, et il doit capturer l'âme de dizaines de gardiens de donjon, du Bouftou Royal au Minotoror, de Hell Mina au Maître Corbac, jusqu'à celle du Kralamoure."))
+S.append(P("Le Dofus Émeraude : Aerafal, le Dark Vlad et Goultard", H2))
+S.append(P("L'Émeraude est l'œuf d'Aerafal, le dragon des vents, surnommé le Venteux. Sa description dans le jeu ne l'épargne pas : il a « la même couleur qu'un tofu malade », et le dragon qui en est sorti devait avoir le mal de l'air. Le livre que le jeu lui consacre cite ceux qui l'ont possédé : le Dark Vlad, Kerubim et Nomekop le Crapoteur."))
+S.append(P("L'œuf est tombé entre les mains du Dark Vlad, le double maléfique de Goultard, seigneur de la Forêt Maléfique. Pour Mériana, c'est un « gardien illégitime ». Il avait perdu le Dofus et a réveillé les morts pour le reprendre. Mériana convainc le héros de partir le chercher : après quelques plantes des marais et une mixture de son chaudron, il retourne dans la clairière du Dark Vlad et n'y trouve qu'Hell Mina, ensorcelée. Une lettre du Dark Vlad et la boussole de Mériana le lancent sur sa trace."))
+S.append(P("La boussole mène d'abord chez Bowisse, qui a subtilisé les bottes du Dark Vlad, puis chez Toungousa, une apprentie de Surivitna. Elle a vu passer sur la côte un Iop aux cheveux de feu, accompagné d'une présence maléfique : l'esprit de Tonam Etamwa, un chaman mort depuis plus de deux siècles. Au cimetière de Bonta, la tombe de maître Nabur est vide. Ce maître d'armes des temps anciens, qui avait formé de nombreux héros, a été tué par le Dark Vlad après lui avoir soustrait un Dofus ; le passage de son meurtrier l'a réveillé après plus de trois siècles. Avec l'aide de Kerubim Crépin, le héros retrouve sa famille, et Nabur peut enfin reposer auprès des siens."))
+S.append(P("À Bonta, le passage du Dark Vlad a laissé d'autres traces. Des voyous ont insulté la statue de Iop, accusé d'être le complice du seigneur de la Forêt Maléfique, lui-même un Iop. L'éleveur Hogias, lui, n'a pas oublié : sa famille avait la charge des écuries royales, jusqu'au jour où le Dark Vlad est entré dans Bonta et a tué le roi."))
+S.append(P("Le Dark Vlad est bien plus coriace que prévu. Pour le vaincre, il faut le talisman de Prysmaradoth, fait d'écailles de dragon détenues par trois bandits de Cania : Nomekop le Crapoteur, Edasse le Trouble-fête et Eratz le Revendicateur, qui gardent les écailles de Courage, de Férocité et d'Endurance. S'y ajoutent un pendentif en obsidienne, une fleur des tourmentés et une bague enchantée du Meulou."))
+S.append(P("La traque s'achève sur Incarnam, la terre céleste où naissent les héros. Malo Crâne avoue que c'est le Dark Vlad qui a tiré les Trois Crânes de leur sommeil éternel, parce qu'il avait besoin d'eux. Une mystérieuse inconnue fait suivre au héros le chemin de l'Aire de l'Envol jusqu'à la Pointe de la Queue du Dragon. Là, il vainc le Dark Vlad. Celui qui se tient ensuite devant lui, c'est Goultard, libéré de son double. Il lui cède l'œuf, lié à trop de mauvais souvenirs : avec le Dark Vlad, dit-il, une grande partie de sa haine l'a quitté."))
+S.append(pov("Goultard", "Pour lui, l'œuf est lié à trop de mauvais souvenirs : ceux de ce que son double a fait en son nom. Le confier au héros, c'est déposer un fardeau qu'il a porté trop longtemps."))
+S.append(P("Le Dofus Turquoise : Aguabrial, Furye et Bolgrot", H2))
+S.append(P("Le Turquoise est l'œuf d'Aguabrial, le dragon des eaux, surnommé le Coulant. Le livre que le jeu lui consacre cite ceux qui l'ont possédé : le Dragon Cochon, Dodge et le Chêne Mou."))
+S.append(P("D'après Mériana, Aguabrial cherche un nouveau gardien. Pour obtenir une entrevue, il faut deux clefs : la Clef Dentée du Dragon Cochon et la Clef Griffue du Chêne Mou. Au village des Brigandins, Mama Ayuto, qui protège ses « enfants » et se fie au jugement de Mériana, conduit le héros vers une île mystérieuse. Au bout de son sanctuaire, Aguabrial le reçoit froidement : les mortels sont obsédés par les Dofus, pourquoi lui confierait-il le sien ?"))
+S.append(P("Son ami l'alchimiste Ereziah Melkewel raconte alors l'histoire de l'œuf. Une sorcière s'en était emparée : Furye, l'ancienne gardienne, tombée sous l'influence de Bolgrot. Ce dragon au cœur noir, né des manigances du démon Djaul, était le fils d'Aguabrial, renié par lui, et il avait voulu prendre le Dofus de son père. Pour l'en empêcher, Mériana avait accepté de sacrifier sa propre fille. Mériana et Furye étaient autrefois des Gardiennes d'Amakna, et chacune avait enfermé une part de son pouvoir dans un totem."))
+S.append(P("La candidature du héros est retenue à une condition : délivrer l'âme de Furye, toujours consumée par la colère de Bolgrot. Ereziah lui confie une dague née d'une larme d'Aguabrial, capable de détruire cette influence. Il faut d'abord faire paraître l'esprit du dragon : avec Géo Trouvetrou et Snuffles, le héros profane une tombe, attire un obscurantus dans un temple, puis le Mage Ax lui tisse un voile astral. Muni des parchemins de Mériana et de Mama Ayuto, il entre dans la Dimension Abyssale, au large de Sufokia. L'esprit de Bolgrot reconnaît sur lui l'empreinte de son « détestable géniteur »."))
+S.append(P("Pour obliger l'esprit de Furye à se montrer, il faut quatre totems, un par point cardinal, chacun béni par un disciple. Celui du Sud est enterré en Amakna et demande une pelle enchantée forgée à Bonta. Celui de l'Est exige la marque d'une sorcière, Badmorva, dont le spectre hante le rivage frigostien. Celui du Nord passe par les automates des Brigandins. Celui de l'Ouest, sur l'île d'Otomaï, est gardé par la « Terre d'Amakna » elle-même."))
+S.append(P("Mama Ayuto remet au héros la Conque des Regrets, dont le son porte jusqu'en Externam. Les totems placés, il souffle dans la conque, au Rocher des Sacrifiés. Furye apparaît, furieuse d'être arrachée à la mort : elle maudit sa mère, qui l'a sacrifiée, et Aguabrial, qui a renié son fils. Vaincue et libérée du feu de Bolgrot, son âme peut enfin partir. Aguabrial, qui voit désormais dans le héros plus qu'un aventurier, lui confie le Dofus Turquoise."))
+S.append(pov("Furye", "Elle n'a pas choisi sa chute : sa mère l'a sacrifiée pour garder l'œuf hors de portée de Bolgrot. Sa colère contre Mériana et contre le dragon qui renia son fils est celle d'une gardienne trahie par ceux qu'elle servait."))
+S.append(P("Le Dofus Pourpre : Ignemikhal et le labyrinthe du Minotot", H2))
+S.append(P("Le Pourpre est l'œuf d'Ignemikhal, le dragon des flammes, surnommé le Téméraire. Le livre que le jeu lui consacre cite ceux qui l'ont possédé : Crail, Goultard et le Minotoror."))
+S.append(P("Avant d'affronter le Minotoror, Mériana veut un ancien grimoire dont une formule pourrait servir. Le héros fait le tour des savants et des libraires, jusqu'à Oz Dralett, à Astrub : la piste mène au Maître Corbac, à qui il faut voler le Livre des Taures. Mériana lui confie aussi un os enchanté du Maître, à pointer vers le trône de pierre du labyrinthe."))
+S.append(P("Lorkos, un archéologue qui connaît les vingt-cinq salles du labyrinthe du Minotoror, guide le héros jusqu'au Refuge des Cent Détours, où Apisaphé soigne les aventuriers blessés avec un lait doré. Le Minotoror vaincu, le sortilège de vérité lancé sur le trône de l'antichambre révèle le vrai maître des lieux et gardien de l'œuf : le Minotot, un magicien taure qui regardait les combats, caché par sa magie."))
+S.append(P("Le Minotot propose un marché : le Dofus contre le masque de Totankama, sculpté par l'un de ses ancêtres. Protégé de la malédiction des pilleurs par une perle de lait doré, l'anneau de Tot et de la poudre d'éternaile, et aidé par Tatine, qui organise les chasses aux trésors pour Enutrof, le héros rapporte le masque. Mais le Minotot n'honore jamais ses promesses : toucher le Dofus laisse l'âme du héros prisonnière du labyrinthe, gardée par le Minogolem séculaire."))
+S.append(P("Furieuse d'une tromperie de plus, Apisaphé confie au héros une clef qui ouvre, derrière le trône de pierre, un passage vers la vraie salle du Dofus. Seul un Taure peut s'en servir : Gavroch, un jeune Taure parti explorer le monde, accepte d'aider le héros, à condition de le voir à l'œuvre. Ils vainquent ensemble le Royalmouth, puis Soun Rinos, un Roublard lui aussi sur la piste du Dofus. Gavroch ouvre l'escalier, et le héros devient le nouveau gardien du Dofus Pourpre."))
+S.append(P("Un Tofu le suit depuis le labyrinthe. Selon Mériana, il est maudit, et il faut le libérer sans violence. Rendu à sa forme, c'est Éner Brelloq, un chasseur de trésors qui avait voulu marchander avec le Minotot, et qui a erré des années sous forme de tofu."))
+S.append(P("Le Dofus Ébène : Grougalorasalar et Crocoburio", H2))
+S.append(P("L'Ébène est l'œuf de Grougalorasalar, le dragon noir, surnommé le Fuligineux. Selon sa description, le dragon en est né et le considère comme son bien le plus précieux ; dans sa solitude, il a oublié qu'un œuf, aussi magique soit-il, ne parle pas. Le livre que le jeu lui consacre cite ceux qui l'ont possédé : Julith, Joris et Zabelle."))
+S.append(P("Selon le Gamakna, le Dofus fut confié à l'Huppermage Julith de Brâkmar ; un jour, il attaqua Bonta de lui-même. Les Bontariens crurent à un ordre de Julith, et son époux Jahash, gardien de l'Ivoire, tenta de contenir le dragon au péril de sa vie. Grougalorasalar, père de Crocoburio, finit tué devant Bonta, il y a plus de cinq siècles, par le dragon blanc Croulaklakoss, venu venger la mort de son frère Dardondakal. Selon Mériana, son âme vivrait encore dans l'Ébène, le plus mystérieux des six Dofus."))
+S.append(P("Pour devenir le gardien de l'œuf, il faut convaincre le Fuligineux, qui ne veut qu'une chose : retrouver son fils, Crocoburio. Tout commence par une épée plantée dans un rocher des marécages : Crocobur, que le dragon noir avait offerte à son fils. Le forgeron-dragon Volkaragnar, qui l'a forgée, accepte de la réveiller, et l'idée de contrarier Grougalorasalar ne lui déplaît pas. L'épée est trempée dans le lac gelé de Frigost, la fournaise de Feudala et un cratère acide de la Désolation. Elle garde des souvenirs : avec Draconiros, le héros descend dans le puits des Songes Infinis pour retrouver un à un ses douze songes."))
+S.append(P("Crocoburio s'est réincarné, mais où ? La piste mène à une famille de bûcherons, puis à trois orphelins, et enfin à une petite fille, Léane, cachée loin de tout. Mériana révèle alors le plan du dragon noir : pour retrouver son fils tel qu'il était, il compte sacrifier Léane, en mêlant son énergie vitale au feu noir de l'Ébène. Pour l'éviter, il faut enfermer l'âme de Crocoburio dans un réceptacle, préparé dans le creuset de Mériana. Le rituel a lieu près de l'endroit où Crocoburio est mort, dans une caverne née des larmes acides de son père, sous les remparts de Bonta ; Mériana sépare leurs âmes, et Léane est sauvée."))
+S.append(P("Le héros rejoint Grougalorasalar au-delà du royaume des Nimbos de Frigost et de la Jungle Dévorante, dans un temple où le dragon l'attend. Dans le temple de la Mère Écailleuse, Crocahualpa désigne le réceptacle idéal pour l'âme de Crocoburio : le dernier œuf de Crocabulia, la mère des crocodailles, volé au temple d'Osamodas. La piste mène à Srambad, la cité des voleurs, d'où le héros rapporte l'œuf."))
+S.append(P("Avec maître Yakasi des Aigles Célestes, il fait passer l'âme de l'épée dans l'œuf, le protège jusqu'à l'éclosion, et escorte le petit Crocoburio jusqu'à son père. Grougalorasalar tient parole : le héros devient le gardien du Dofus Ébène."))
+S.append(pov("Grougalorasalar", "Le dragon noir ne veut pas d'un gardien : il veut son fils. Qu'il accepte de céder l'Ébène, son bien le plus précieux, dit ce que valait pour lui le retour de Crocoburio."))
+S.append(P("Le Dofus Ivoire : Dardondakal, Hyrkul et la reine des morts", H2))
+S.append(P("L'Ivoire est l'œuf de Dardondakal, le dragon blanc, surnommé le Sage. Sa description dans le jeu dit que son éclat vient de Dardondakal, qui polit la coquille en soufflant dessus chaque matin, un vieux truc du Grand Dragon. Le livre que le jeu lui consacre cite ceux qui l'ont possédé : Jahash, Welsh et Léorictus."))
+S.append(P("Dardondakal le Sage était l'un des trois dragons blancs primordiaux, proche de la ville de Bonta. Il s'est fait berner par un mortel, le roi Léorictus, qui à force de compliments a enchaîné le Dofus Ivoire, et avec lui le dragon. Un porteur de Dofus a brisé ces chaînes. On soupçonne les dragons noirs de l'avoir ensuite assassiné, à la fin de la guerre des cités. Sa dépouille est exposée comme un trophée à Brâkmar."))
+S.append(P("Son grand ennemi est Hyrkul. Un livre du jeu raconte sa naissance. Lukryh Leuk était un jeune berger féca, devenu un chasseur célèbre, qui rêvait d'entrer dans l'ordre du Cœur Vaillant de Ménalt. Parti chercher un trophée, il rencontra un fantôme pareil à un dragon noir, « Celui dont on tait le nom », qui lui offrit la puissance : « Lukryh était mort. Hyrkul était né. » Devenu le champion de Brâkmar et le plus fervent serviteur de Djaul, Hyrkul a mené l'Aurore Pourpre contre Bonta, cette nuit qui ne finissait plus, et tué Ménalt. Terrassé par Ulgrude, il fut maintenu en vie par le Feu Noir du dragon, et devint une liche."))
+S.append(P("Selon Mériana, Dardondakal est prêt à confier son œuf à un Douzien. Les rumeurs le disent caché sur Pandala ou avalé par la Baleine de Frigost ; Joris, à Bonta, en sait plus. Le héros allume une bougie draconique au temple d'Osamodas et se recueille devant le crâne du dragon. Kerubim Crépin lui ouvre ensuite le chemin d'Ecaflipus : après avoir battu le Chalœil, il entre dans la salle ivoirine, où le dragon l'attend, las de la mort après plus de cinq siècles."))
+S.append(P("Dardondakal veut se réincarner, mais Thanatena, la reine d'Externam, le retient au pays des morts : il a, dit-elle, « mis en péril le futur du Monde des Douze ». Il faut qu'un mortel aille plaider sa cause. Le roi Beldarion connaît un passage, la Blessure d'Erazal, gardée par la championne Ilyzaelle, mais seule une âme marquée par le trépas peut la franchir : un masque mortuaire, une urne et de la poussière d'âme de douze peuples y pourvoient. Le héros traverse le Pont des Derniers Soupirs jusqu'à la Citadelle d'Externam, où l'Archonte Kebesto exige un geste avant toute audience : briser un coffret précieux dans la dimension Enutrosor. Thanatena le reçoit enfin, mais refuse de libérer le dragon, qui semble s'y résigner."))
+S.append(P("Pas le héros. Dans la caverne des Nordes, les trois sœurs qui tissent la tapisserie le mettent au défi. Il cherche ceux qui ont défié le destin avant lui, de Hem le Maudit jusqu'aux déesses Maewin et Galaethiel, obtient l'accord de Clothurde, Lachandi et Atroskulda, et place le fil de Dardondakal sur le métier à tisser. Au retour, Hyrkul l'attaque. Pour le renvoyer dans sa tombe, il faut Agonie, une nécromancienne d'Externam : le héros détruit le phylactère d'Hyrkul et terrasse la liche."))
+S.append(P("Thanatena apprend que les Nordes ont changé le destin de Dardondakal, et cesse de s'opposer à sa réincarnation. Le dragon renaît sous les yeux du héros et lui remet son Dofus : il a les six."))
+S.append(pov("Dardondakal", "Après des siècles de mort, il ne demande qu'à revivre, et c'est un mortel qui plaide pour lui devant la reine des morts. Le Sage qui s'était laissé enchaîner par des compliments doit cette fois sa liberté à quelqu'un qui n'attendait rien de lui."))
 S.append(P("La Source : le Lac originel et les Bellaphones", H2))
-S.append(P("Au sud-est du Monde des Douze s'étend la Source, un lac sacré nommé le Lac originel. Les quêtes de la Source en font le berceau des Dragons primordiaux. Six barrages magiques et le Temple Bellaphone le protègent, et une fresque du lac représente les six Dofus primordiaux."))
-S.append(P("Ses gardiennes sont les Bellaphones, chacune liée à l'une des six couleurs primordiales : Turquoise, Pourpre, Émeraude, Ocre, Ébène et Ivoire. La première, Tiama, a reçu d'Aguabrial, le dragon des eaux, la garde du lac ; une fresque montre une Bellaphone sortant de l'eau pour tendre un objet bleu au dragon. Tiama a créé Zuhul, le gardien de la Source. Mais ses cinq sœurs, Guira, Elil, Ninma, Eresh et Utu, ont corrompu Zuhul et vaincu Tiama : les eaux se sont taries, et Zuhul a été scellé au fond du lac."))
-S.append(P("Le héros y entre par un portail du village d'Amakna, guidé par Joris, de la confrérie des Maîtres des Zaap. Joris doute que les sœurs se soient retournées sans une influence extérieure. Tiama, endormie dans le lac, leur parle par l'esprit. Avec Joris, le héros purifie Zuhul au Temple Bellaphone ; l'histoire se conclut auprès des dragons, avec la création du Dofus de la Source (quête « Le nouveau gardien »)."))
+S.append(P("Au sud-est du Monde des Douze s'étend la Source, un lac sacré nommé le Lac originel. Les quêtes de la Source en font le berceau des Dragons primordiaux. Six barrages magiques et le Temple Bellaphone le protègent, et une fresque du lac représente les six Dofus primordiaux. Six Auspices, un par dragon, annoncent ces quêtes ; celui de l'Ivoire dit : « La Source apparaît, tel un miracle. »"))
+S.append(P("Ses gardiennes sont les Bellaphones, chacune liée à l'une des six couleurs primordiales : Turquoise, Pourpre, Émeraude, Ocre, Ébène et Ivoire. Elles naissent d'une métamorphose, près des éclats de coquille des six Primordiaux, au fond du lac. La première, Tiama, a reçu d'Aguabrial, le dragon des eaux, la garde du lac ; une fresque montre une Bellaphone sortant de l'eau pour tendre un objet bleu au dragon. Tiama a créé Zuhul, le gardien de la Source. Mais ses cinq sœurs, Guira, Elil, Ninma, Eresh et Utu, ont corrompu Zuhul et vaincu Tiama : les eaux se sont taries, et Zuhul a été scellé au fond du lac."))
+S.append(P("Aguabrial, lui, a été tué par les Dixiens. Réincarné, il ne s'en souvient pas et n'en garde aucune haine ; Tiama, elle, ne pardonne pas. Le héros entre dans la Source par un portail du village d'Amakna, guidé par Joris, de la confrérie des Maîtres des Zaap. Joris doute que les sœurs se soient retournées sans une influence extérieure. Tiama, endormie dans le lac, leur parle par l'esprit. Avec Joris, le héros purifie Zuhul au Temple Bellaphone ; l'histoire se conclut auprès des dragons, avec la création du Dofus de la Source (quête « Le nouveau gardien »)."))
 S.append(PageBreak())
 
 # ---------------- IX (ancien XXVI) Hell Mina ----------------
-S.append(P("IX. Hell Mina et le mal sous le tumulus", PART))
+S.append(P("IX. Le Dofus Ocre : Otomaï, Hell Mina et le mal sous le tumulus", PART))
+S.append(P("Le Dofus Ocre", H2))
+S.append(P("L'Ocre est l'œuf de Terrakourial, le dragon des forêts, surnommé le Boueux. Le livre que le jeu lui consacre cite ceux qui l'ont possédé : le Kralamoure Géant, Vil Smisse, puis Otomaï. Selon une légende, Terrakourial aurait d'ailleurs été tué par le kralamoure géant, dont un énorme crâne repose dans la tourbière. L'œuf a connu peu de gardiens, car peu de Douziens sont capables de contrôler une force qui peut faire trembler la terre."))
+S.append(P("Mériana envoie le héros sur l'île d'Otomaï, auprès du plus célèbre alchimiste du Monde des Douze. Otomaï étudie les Dofus depuis longtemps : leur forme, leur poids, tout ce qui se mesure, sans avoir percé ce qui les rend vivants. Le prix de son aide est une collection d'âmes : c'est l'Éternelle Moisson. Son assistante remet au héros une liste de créatures, et il doit capturer l'âme de dizaines de gardiens de donjon, du Bouftou Royal au Minotoror, de Hell Mina au Maître Corbac, jusqu'à celle du Kralamoure."))
 S.append(P("Le récit d'Otomaï", H2))
 S.append(P("Gardien du Dofus Ocre, Otomaï explique qu'être gardien d'un Dofus, c'est aussi respecter les volontés du dragon qui l'a créé. Le Dofus lui a été confié, dit-il, « dans des circonstances qu'il m'est interdit de révéler ». Terrakourial avait une grande influence sur les forêts, et elle persiste après sa mort. Il y a deux mille ans, il a enfermé un mal ancien sous un tumulus, dans une forêt peuplée d'esprits : la Forêt Maléfique."))
 S.append(P("À la mort du dragon, le mal s'est endormi. Les esprits ont quitté la forêt, remplacés par des Bworks et des créatures de la nuit, et le lieu est devenu le fief du Dark Vlad, même si la magie du dragon s'y maintient. Récemment, les Bworks ont été chassés et les esprits sont revenus. Otomaï demande au héros de veiller à ce que le mal ne soit jamais libéré."))
@@ -425,7 +431,7 @@ S.append(P(FAN + " " + "Au service de Djaul, le Sacrieur Katar porte en lui le d
 S.append(P("Le Dark Vlad", H2))
 S.append(P(FAN + " " + "Possédé par Médoroziam, Goultard devient le Dark Vlad, Iop sanguinaire qui règne sur la Forêt Maléfique et garde le Dofus Émeraude. Le héros le croise dès la quête du Dofus Émeraude, puis dans le Prologue, où il tente avec Hell Mina de libérer la Reine cornue."))
 S.append(P("Dans le jeu, Hell Mina garde au fond d'un tumulus un bloc d'ambre dont elle ne doit laisser approcher personne, et le Dark Vlad voudrait libérer ce qu'il contient (quête « Arrête-la si tu peux »). C'est la Reine cornue, sœur de Médoroziam et de Rushu. Terrakourial prévient le héros que Médoroziam verra d'un mauvais œil qu'on ait empêché sa libération (quête « La bête au bois dormant », voir chapitre IX)."))
-S.append(P("Parti retrouver ses souvenirs, le Dark Vlad confie un temps son repaire à Hell Mina. Mériana donne alors au héros un mémoriamètre pour suivre sa trace (quête « Retourner voir le Dark Vlad, toujours sans mourir »). La piste s'achève sur Incarnam, où le Dark Vlad redevient Goultard (voir chapitre II)."))
+S.append(P("Parti retrouver ses souvenirs, le Dark Vlad confie un temps son repaire à Hell Mina. La boussole de Mériana permet au héros de suivre sa trace (quête « Retourner voir le Dark Vlad, toujours sans mourir »). La piste s'achève sur Incarnam, où le Dark Vlad redevient Goultard (voir chapitre II)."))
 S.append(P(FAN + " " + "Dans le manga, c'est déjà Mériana qui le libère de sa haine et le rend à Goultard, pendant qu'Oskar Khas et un aventurier le distraient. Plus tard, Médoroziam le quitte pour le corps de Katar, revenu en zombie."))
 S.append(P("Le duel avec Guerre", H2))
 S.append(P("Le jeu s'attarde sur sa promesse envers Guerre. Le Cavalier cherche un guerrier immortel à affronter, pour ne pas mettre toutes les époques à feu et à sang. Le héros retrouve Goultard à Gisgoul, devant sa propre statue, mais le duel est repoussé de dix à quinze ans. Faute de pouvoir attendre, le héros trouve un autre adversaire : Sigrid d'Astirite, le Chevalier de l'Automne, qui accepte d'affronter Guerre (quêtes « Au-delà de la gloire » et « Voyage au bout de l'Externam »)."))
@@ -533,87 +539,43 @@ S.append(PageBreak())
 # ---------------- XVI (ancien VI) ----------------
 S.append(P("XVI. L'Éliocalypse : le cauchemar du Dieu mort", PART))
 S.append(P("Les anomalies et la dissonance", H2))
-S.append(P("Tout commence par des anomalies temporelles. L'Envoyée de Xélor enrôle le héros dans l'enquête, qui mène au Xélorium, "
-           "à la Fraktale et à Draconiros. Ces anomalies annoncent une catastrophe venue du futur : l'Éliocalypse."))
+S.append(P("Tout commence par des anomalies temporelles. L'Envoyée de Xélor enrôle le héros dans l'enquête, qui mène au Xélorium, à la Fraktale et à Draconiros. Ces anomalies annoncent une catastrophe venue du futur : l'Éliocalypse."))
+S.append(P("Un livre du jeu, les prophéties de Senga Egrab, l'avait annoncé. Le Long Descendre, ce mois d'hiver interminable, n'en serait qu'une infime conséquence : la dissonance des Dofus provoquée par Djaul bouleverserait l'ordre du monde, puis un cauchemar hanterait le sommeil des Douziens. Helzbeth, la Mère des Ravageurs, s'en empare. Les Fléaux, eux, ne sont pas nés de ce cauchemar : « Nous existons depuis toujours... mais nous avons été appelés », dit l'un d'eux. La Mère des Ravageurs a permis leur venue et les a guidés jusqu'au cauchemar, qui décuple leur influence sur les mortels. Leur alliance est un pacte."))
 S.append(P("Draconiros, Maître des rêves", H2))
-S.append(P("Draconiros est le Maître des rêves, qui veille sur le sommeil des Douziens. Il a créé le Puits des Songes Infinis pour "
-           "que le Rêve continue de se rêver lui-même :"))
-S.append(P("« Un puits où les mondes, matériel et onirique, se mélangent, où les rêveurs se confrontent à leurs craintes et à leurs "
-           "espoirs. » — Draconiros, maître des Songes", QUOTE))
-S.append(P(f"{FAN} Le wiki de fans en fait le fils du dragon Prysmaradoth, vivant dans le Rêve du Dragon, au cœur du plan astral. "
-           "Persuadé qu'un jour les mortels ne rêveront plus, il aurait créé le Puits en 648, puis enquêté en 649 sur les cauchemars "
-           "inhabituels des Douziens, ce qui le mène sur la piste de l'Éliocalypse."))
-S.append(P(f"{FAN} Selon le wiki de fans, dans le froid du Long Descendre, Djaul provoque une rupture de l'harmonie des Dofus "
-           "primordiaux. Cette dissonance bouleverse l'ordre du monde et fait naître le cauchemar d'un dieu mort. "
-           "Helzbeth, la Mère des Ravageurs, s'en empare pour l'offrir à ses protégés, et la dimension devient le Cauchemar des "
-           "Ravageurs. De ce cauchemar naissent quatre Fléaux, qui se lient par un pacte."))
+S.append(P("Draconiros est le Maître des rêves, qui veille sur le sommeil des Douziens. Il a créé le Puits des Songes Infinis pour que le Rêve continue de se rêver lui-même :"))
+S.append(P("« Un puits où les mondes, matériel et onirique, se mélangent, où les rêveurs se confrontent à leurs craintes et à leurs espoirs. » — Draconiros, maître des Songes", QUOTE))
+S.append(P("Il a tenté d'empêcher la catastrophe. Il est allé voir les quatre Cavaliers pour leur expliquer que sans les Douziens, ils pourraient disparaître eux-mêmes ; ils n'ont rien voulu entendre. Reparti dans le plan astral pour limiter les dégâts, il a vu son Puits, conçu pour résister au Chaos d'Ogrest, céder sous le déferlement des Fléaux. Les Cavaliers, dit-il, font écho à un rêve perdu, aux pages de verre qui se brisent sous le regard."))
+S.append(P(FAN + " " + "Le wiki de fans en fait le fils du dragon Prysmaradoth, vivant dans le Rêve du Dragon, au cœur du plan astral. Persuadé qu'un jour les mortels ne rêveront plus, il aurait créé le Puits en 648, puis enquêté en 649 sur les cauchemars inhabituels des Douziens, ce qui le mène sur la piste de l'Éliocalypse."))
 S.append(P("Les quatre Cavaliers", H2))
-S.append(P("Guerre, Misère, Corruption et Servitude sont des consciences anciennes, nourries des peurs, des ambitions et de "
-           "l'égoïsme des Douziens. Guerre règne sur la Blessure de Guerre, Misère sur un désert de privation, Corruption sur "
-           "un royaume rongé par la décadence, et Servitude sur sa Galère. Helzbeth leur confie la Pierre tourmentée, grâce à "
-           "laquelle ils asservissent la conscience du Monde des Douze."))
+S.append(P("Guerre, Misère, Corruption et Servitude sont des consciences anciennes, nourries des peurs, des ambitions et de l'égoïsme des Douziens. Guerre règne sur la Blessure de Guerre, Misère sur un désert de privation, Corruption sur un royaume rongé par la décadence, et Servitude sur sa Galère. Selon Draconiros, la pierre tourmentée, que le héros a arrachée au futur, a été vidée de sa substance pour nourrir les Cavaliers avant même qu'ils s'incarnent."))
 S.append(P("L'Opuscule du Crépuscule et la cinquième monture", H2))
-S.append(P("Maisial cherche un livre de prophéties, l'Opuscule du Crépuscule, qui pourrait révéler l'issue de l'Éliocalypse. Son "
-           "auteur est le Maître Corbac, qui l'a écrit du temps où il était un Trépasseur et ne s'en souvient plus. La piste mène à "
-           "la tour des Chants Pétrifiés, au cœur de la montagne, où les quatre Cavaliers sont réunis. Servitude y sacrifie du "
-           "sang de Kanigs pour appeler Thanatena, reine d'Externam, et lui demande de devenir le cinquième Cavalier : la Mort. "
-           "Pour la rallier, les Cavaliers veulent déclencher une guerre à Cania."))
+S.append(P("Maisial cherche un livre de prophéties, l'Opuscule du Crépuscule, qui pourrait révéler l'issue de l'Éliocalypse. Son auteur est le Maître Corbac, qui l'a écrit du temps où il était un Trépasseur et ne s'en souvient plus. La piste mène à la tour des Chants Pétrifiés, au cœur de la montagne, où les quatre Cavaliers sont réunis. Le héros y voit un avenir possible : devant le puits, le rituel proclame que « le sang de la Matriarche a coulé » et que les Kanigs ont été massacrés jusqu'au dernier. En échange, Servitude demande à Thanatena, reine d'Externam, de devenir le cinquième Cavalier : la Mort. Pour la rallier, les Cavaliers veulent donc déclencher une guerre à Cania."))
 S.append(P("Guerre et le chevalier de l'Automne", H2))
-S.append(P("Guerre veut embraser toutes les époques pour trouver un guerrier immortel à sa mesure. Pour l'en empêcher, le héros "
-           "lui promet un champion. Goultard, le plus puissant guerrier du Krosmoz, accepte de l'affronter… mais dans dix à quinze "
-           "ans. Le héros découvre alors que le mystérieux chevalier de l'Automne, maître d'armes légendaire d'Astrub, est en "
-           "réalité une femme, Sigrid d'Astirite. Elle ne s'est jamais réincarnée pour garder ses souvenirs, y compris ceux de "
-           "Rathrosk, et attend au Hall des Valeureux, en Externam."))
-S.append(P("Dans la Blessure de Guerre, les Lyéros, soldats qui ont commis des crimes sous l'emprise de Guerre avant de se "
-           "retourner contre elle, aident le héros. Il donne au chevalier un nouveau corps d'armure. Sigrid accepte de rester "
-           "combattre Guerre pour canaliser ses pulsions, et Guerre, amusée, limite ses actions sur le Monde des Douze."))
-S.append(pov("Guerre", "Elle n'écrase pas les Lyéros parce qu'elle apprécie leur façon de faire la guerre : réfléchir plutôt que "
-             "foncer tête baissée. Elle ne cherche pas la destruction pour elle-même, mais un adversaire digne d'elle ; tant "
-             "qu'elle s'amuse, elle se tient tranquille."))
+S.append(P("Guerre veut embraser toutes les époques pour trouver un guerrier immortel à sa mesure. Dans les Trois-Ruisseaux en flammes, elle tue chaque jour le même homme, Denn Kratz, et commence à s'en lasser. Pour l'arrêter, le héros lui promet un champion. Goultard, le plus puissant guerrier du Krosmoz, accepte de l'affronter… mais dans dix à quinze ans. Le héros découvre alors que le mystérieux chevalier de l'Automne, maître d'armes légendaire d'Astrub, est en réalité une femme, Sigrid d'Astirite. Elle ne s'est jamais réincarnée pour garder ses souvenirs, y compris ceux de Rathrosk, et attend au Hall des Valeureux, en Externam."))
+S.append(P("Dans la Blessure de Guerre, les Iyéros aident le héros. Ce sont d'anciens Douziens devenus soldats de Guerre pendant l'Éliocalypse, qui ont commis des crimes sous son emprise avant de se retourner contre elle. Leurs yeux ont changé de couleur ; ils ont peint leurs casques en blanc et voient leur combat comme une pénitence. Grâce à eux, le héros atteint l'Externam. Pour Sigrid, Ralag, un artisan nimbos de la Forgesang, forge un corps sur mesure. Elle accepte de rester combattre Guerre pour canaliser ses pulsions, et Guerre, amusée, limite ses actions sur le Monde des Douze, aussi longtemps que l'ennui ne la guette pas."))
+S.append(pov("Guerre", "Elle n'a pas écrasé les Iyéros parce qu'elle apprécie leur façon de faire la guerre : réfléchir plutôt que foncer tête baissée. Elle ne cherche pas la destruction pour elle-même, mais un adversaire digne d'elle ; tant qu'elle s'amuse, elle se tient tranquille."))
 S.append(P("Misère et la sacoche d'Allisterine", H2))
-S.append(P("Dans le désert de Misère, les ressources sont rares et des collecteurs d'impôts gardent l'oasis. Le héros aide Mazaithe "
-           "à en sortir et à libérer sa sœur Cozaithe. Misère se dit volée par une étrangère : Allisterine lui a dérobé un sac lumineux qui absorbait sa vie. C'est une relique, dont la nature est révélée au chapitre XXV. Allisterine a disparu, et seule sa sacoche reste. "
-           "C'est elle que le héros retrouvera plus tard, perdue dans l'océan de poussière."))
+S.append(P("Dans le désert de Misère, les ressources sont rares et des collecteurs d'impôts gardent l'oasis. Le héros aide Mazaithe à en sortir et à libérer sa sœur Cozaithe. Misère se dit volée par une étrangère, une « menteuse » à qui elle promet son vautour et les chaînes de Servitude : Allisterine lui a dérobé un sac lumineux qui absorbait sa vie. Un témoin raconte que plus le sac irradiait, plus elle pâlissait, jusqu'à devenir transparente ; elle a disparu dans un éclair, en laissant le sac vide. La relique venait d'Externam. C'est Allisterine que le héros retrouvera plus tard, perdue dans l'océan de poussière."))
 S.append(P("Servitude, Draconiros et la boîte à douze faces", H2))
-S.append(P("Dans la Galère de Servitude, le héros trouve un « artefact enchaîné » : Draconiros lui-même. Épuisé d'avoir réparé le "
-           "plan astral et le Puits des Songes, il s'était reposé dans son Dofus ; Servitude en a profité pour l'enchaîner et puiser "
-           "sa force. Le dragon-forgeron Volkaragnar aide le héros à briser les chaînes. Draconiros révèle alors le vrai dessein de "
-           "Servitude : asservir les Douze dieux."))
-S.append(P("Pour cela, Servitude veut la boîte à douze faces du « projet Méthée », qui contient la mémoire et une partie du pouvoir de "
-           "chacun des Douze. Septange en avait la garde, mais elle a disparu avec la boîte. Grâce à la montre de Martalo, le héros "
-           "remonte le temps jusqu'à Pandora. Xélor la possède pour effacer de la mémoire de Servitude tout ce qu'il savait de la "
-           "boîte."))
-S.append(pov("Servitude", "Draconiros explique que Servitude est une conscience ancienne, incarnée lors de l'Éliocalypse, qui n'a "
-             "jamais rêvé. Quand le dragon a tenté de lui faire faire un rêve, Servitude n'y a vu qu'un projet : asservir les Douze "
-             "dieux."))
+S.append(P("La Galère de Servitude semble vivante : selon un esclave, elle aurait craché le feu comme un dragon sur un village rebelle, et ses nouveaux esclaves sont pris après une nuit de cauchemars collectifs, quand elle arrive au large. Le héros y trouve un « artefact enchaîné » : Draconiros lui-même. Épuisé d'avoir réparé le plan astral et le Puits des Songes, il s'était reposé dans son Dofus ; Servitude en a profité pour l'enchaîner et puiser sa force. Enchaîné, il avait oublié qui il était, et ce sont les rêves des morts qui lui ont rendu la mémoire. Le dragon-forgeron Volkaragnar aide le héros à briser les chaînes. Draconiros révèle alors le vrai dessein de Servitude : asservir les Douze dieux. Il demande aussi au héros, une fois revenu à son époque, de ne rien lui dire de son avenir."))
+S.append(P("Pour cela, Servitude veut la boîte à douze faces du « projet Méthée », qui contient la mémoire et une partie du pouvoir de chacun des Douze. Septange l'avait confiée à Pandora avant de quitter les Veilleurs, et Martalo ignorait où elle se trouvait. Grâce à la montre de Martalo, le héros remonte le temps jusqu'à Pandora. Xélor parle par sa bouche, elle seule étant assez puissante pour le supporter ; il refuse qu'on déplace la boîte, et efface de la mémoire de Servitude tout ce qu'il savait d'elle."))
+S.append(pov("Servitude", "Draconiros explique que Servitude est une conscience ancienne, incarnée lors de l'Éliocalypse, qui n'a jamais rêvé. Prisonnier de la Galère, le dragon a d'abord tenté de l'effrayer par un cauchemar, en lui montrant la puissance des Douze réunis : c'est ce qui lui a donné l'envie de les dominer. Le rêve qu'il a essayé ensuite n'y a rien changé."))
 S.append(P("Corruption et les grands arbres", H2))
-S.append(P("Pour Corruption, la branche « Mort et renouveau » montre Rathrosk et le dieu Sadida inquiets pour les grands arbres du "
-           "monde. La Corruption les menace. Avec les cinq mérydes, le héros crée une idole pour détruire les bourgeons parasites. "
-           "C'est cette même Corruption qui gagnera Silvosse (chapitre XXIX)."))
+S.append(P("Pour Corruption, la branche « Mort et renouveau » montre Rathrosk et le dieu Sadida inquiets pour les grands arbres du monde. La Corruption les menace. Avec les cinq mérydes, le héros crée une idole pour détruire les bourgeons parasites. C'est cette même Corruption qui gagnera Silvosse."))
 S.append(P("Prise de conscience", H2))
-S.append(P("Maisial et Xélor envoient le héros empêcher deux catastrophes : la guerre de Cania, déclenchée par l'empoisonnement "
-           "d'un ambassadeur kanig, et l'alliance de Thanatena, la Mort, avec les Cavaliers. Il découvre le pacte des Cavaliers, "
-           "le rôle de Pandora et la clé du rituel, affronte les Cavaliers et le Tourment éliocalyptique, puis réveille l'esprit "
-           "du Monde des Douze."))
-S.append(P("Le Pandamonium, Helzbeth et le Dofus cauchemardesque", H2))
-S.append(P("Draconiros envoie le héros vérifier les prophéties d'Eliotrope : elles révèlent que Djaul et la Mère des sept mers "
-           "sont liés aux Ravageurs et à l'Éliocalypse. Kabahal guide le héros jusqu'à Helzbeth, qui l'éprouve dans le combat des "
-           "Peurs, révèle que le cauchemar est lié aux Cavaliers et veut se réincarner en le possédant. Kabahal, de son côté, "
-           "a créé un Dofus né du Cauchemar des Ravageurs."))
-S.append(P("Dans « Un héritage tourmenté », il faut opposer l'Harmonie à la Dissonance pour maîtriser ce Dofus. Rimanda, le "
-           "démonologue Kro'Li et le grimoire de Rewona fournissent le sortilège ; Entropix combat aux côtés du héros contre les "
-           "quatre Cavaliers. Maïmane, protecteur d'Octolliard, apporte le Totem de l'équilibre : des siècles plus tôt, il aurait "
-           "capturé les émotions des Douziens dans des statuettes pour mettre fin à la guerre des cités. Helzbeth apparaît, "
-           "furieuse. À la fin, le héros reçoit un Dofus fait de l'essence de son propre cauchemar, dont il doit désormais veiller "
-           "le songe."))
+S.append(P("Maisial et Xélor envoient le héros empêcher deux catastrophes : la guerre de Cania et l'alliance de Thanatena, la Mort, avec les Cavaliers. L'ambassadeur kanig Markofiel est mort, tout bleu, à la première bouchée d'un gâteau, au banquet donné en son honneur par le roi Allister, et c'est un boulanger, Hulos Spek, qui est accusé. Le vrai coupable est Deverar, un ancien Gardien du Kontinuum passé au service de Guerre ; une prophétie l'annonçait d'ailleurs, futur aide de camp de « la terrible Zénoubie » après des années dans le domaine de Guerre. Pour faire venir la Faucheuse, le Maître Corbac exige le feu noir qui consume l'âme d'Ilyzaelle."))
+S.append(P("Le héros découvre le pacte des Cavaliers, le rôle de Pandora et la clé du rituel. Les Fléaux ont rarement fait cause commune, explique Xélor, et leur pacte puise dans toutes les vies de la planète ; ils tiennent l'esprit du monde sous leur emprise. Au cœur du monde, ils préviennent que les détruire, ce serait détruire les Douziens eux-mêmes : ils sont l'héritage que les mortels ont légué. Le héros affronte les Cavaliers et le Tourment éliocalyptique, puis réveille l'esprit du Monde des Douze. Martalo prévient pourtant : les Cavaliers reviendront, car ils sont immortels."))
+S.append(P("Le futur qu'il a vu dit ce qui était en jeu. Lors de la dernière Aurore Pourpre, le roi de Bonta et le prince de Brâkmar s'y sont entretués, l'Arbre de Vie est corrompu et les zaaps sont contaminés."))
+S.append(P("Le Pandamonium et Helzbeth", H2))
+S.append(P("Draconiros envoie le héros vérifier les prophéties, qui relient l'Éliocalypse à Djaul et aux Ravageurs. Kabahal, qui tourmente l'âme de la baleine Bakujikera, envoie le héros vers Helzbeth et lui donne une étoile de corail. C'est cette baleine qui porte le héros à travers l'Océan Gris jusqu'à l'archipel des Ravageurs. Sur le navire d'Helzbeth, il n'y a pas de chef, seulement « la démoncratie » ; qui travaille mal passe par-dessus bord. Pour entrer dans le cauchemar sans descendre les 770 marches du sommeil, il faut jeter un rêve d'harmonie, pris dans les Songes Infinis, au puits du Pandamonium."))
+S.append(P("Helzbeth l'éprouve dans le combat des Peurs et veut se réincarner en le possédant. Elle se défend d'être un monstre : son seul crime serait de vouloir libérer les mortels du joug des Puissances, et elle veut un monde qui bouillonne de vie, ni désert ni océan de larmes. Elle raille Draconiros, qui aurait pris goût à la captivité, et l'accuse d'être l'esclave de sa sœur Nihile. Le cauchemar, lui, appelle le héros « notre créateur » : il est né de ses peurs inconscientes, avant que la Mère ne l'intègre aux Ravageurs, puis offre son essence aux Cavaliers. Il garde des souvenirs plus anciens : « Nous avons leurré le grand ver turquoise », un Dofus fut conçu, un dragon brûlant de haine en est né, et ce fut la fin de l'Harmonie. Le récit rappelle la naissance de Bolgrot. Au cœur du cauchemar, « la cité blanche et la cité sombre ne font qu'un » : seule compte la discorde."))
+S.append(P("Un héritage tourmenté", H2))
+S.append(P("Le Dofus de Kabahal vient d'un rituel de Dissonance, « et non un miracle accompli par un dragon », dit Draconiros. Pour le maîtriser, il faut lui opposer l'Harmonie. Rimanda, le démonologue Kro'Li et le grimoire de Rewona fournissent le sortilège. Rewona était une sorcière de premier ordre, avant de ployer sous sa mégalomanie ; Kro'Li accepte d'aider sans contrat, contre une faveur à venir. Une fois tracée, la rune de l'Harmonie s'efface de la mémoire du héros, car son dessin mènerait à la folie. Entropix combat à ses côtés contre les quatre Cavaliers."))
+S.append(P("Il faut aussi le Totem de l'équilibre, que sculpte Maïmane. Il exige six émotions arrachées à des êtres redoutables : la joie, la tristesse, la peur, la colère, la surprise et le dégoût. Maïmane, qui répugne à la violence, prévient qu'avec le totem il ne faut pas trembler, sous peine de perdre plus que sa main ; il dit avoir enfoui autrefois des statuettes, sans en dire plus. Helzbeth apparaît, furieuse. À la fin, le héros reçoit un Dofus fait de l'essence de son propre cauchemar, dont il doit désormais veiller le songe, et ramène Entropix au temps du rêve."))
 S.append(P("Entretemps, une renaissance", H2))
-S.append(P("La baleine de Grobe entend une voix qui appelle le héros depuis l'océan de poussière : celle d'Allisterine, membre "
-           "disparue du dernier conseil d'espoir. Le héros la guide hors de ces eaux grâce au médaillon de Fallanster, puis "
-           "affronte les quatre Cavaliers. C'est dans cette quête qu'Allisterine lui révèle sa vraie nature : le chapitre XXV "
-           "lui est entièrement consacré."))
-S.append(P(f"{FAN} Le wiki de fans situe la suite dans l'Ère du Wakfu : le conseil du dernier espoir tente de stopper "
-           "l'Éliocalypse, les Cavaliers placent l'esprit du monde sous leur emprise, le Panthéon chute, puis l'Éliocalypse "
-           "prend fin et l'ère du Waven commence.", NOTE))
+S.append(P("La baleine de Grobe entend une voix qui appelle le héros depuis l'océan de poussière : celle d'Allisterine, membre disparue du conseil du Dernier Espoir. La déesse Féca refuse d'abord de bénir le médaillon de Fallanster, car elle entend Allisterine dériver dans l'Entretemps. Le héros guide Allisterine hors de ces eaux grâce au médaillon, puis affronte les quatre Cavaliers. C'est dans cette quête qu'Allisterine lui révèle sa vraie nature : un chapitre lui est entièrement consacré."))
+S.append(P("Selon Septange, l'Ère du Wakfu s'est achevée avec l'Éliocalypse."))
+S.append(P(FAN + " " + "Le wiki de fans ajoute que le Panthéon chute, puis que l'ère du Waven commence."))
 S.append(PageBreak())
 
 # ---------------- XVII (ancien XXVIII) Cavaliers ----------------
@@ -622,7 +584,7 @@ S.append(tbl([
     ["", "Guerre", "Misère", "Servitude", "Corruption"],
     ["Royaume", "Blessure de Guerre", "Désert de Misère, Sentence de la Balance", "Galère de Servitude, Fers de la Tyrannie", "Royaume corrompu, Arbre de mort"],
     ["Ce qu'il veut", "Un guerrier immortel à sa mesure", "Retrouver le sac lumineux volé", "Asservir les Douze grâce à la boîte", "Contrôler tous les arbres via le Grand Arbre"],
-    ["Ses victimes", "Les Lyéros, désinhibés", "Les habitants de l'oasis, sous l'impôt", "Les esclaves de la Galère ; Draconiros", "Les Sadidas, faits « élus » ; l'arbre torturé"],
+    ["Ses victimes", "Les Iyéros, désinhibés", "Les habitants de l'oasis, sous l'impôt", "Les esclaves de la Galère ; Draconiros", "Les Sadidas, faits « élus » ; l'arbre torturé"],
     ["L'allié du héros", "Sigrid, le chevalier de l'Automne", "Mazaithe et Cozaithe", "Draconiros, Volkaragnar, Xélor", "Rathrosk, Dogabah, Kernuros"],
     ["L'issue", "Sigrid reste le combattre ; Guerre se modère", "Il libère Cozaithe ; la relique retourne au Reliquaire", "Xélor efface sa mémoire de la boîte", "Kernuros scelle l'arbre en se sacrifiant"],
     ["Succès", "La guerre éternelle", "Jugement dernier", "Prisonniers de la mer", "Je suis malade, complètement malade"],
@@ -795,100 +757,45 @@ S.append(P("Le Prologue : le Dieu mort et la Reine cornue", TITLE))
 S.append(PageBreak())
 # ---------------- XXV (ancien XXXIV) Le héros ----------------
 S.append(P("XXV. Qui est le héros ? Le Dieu mort", PART))
-S.append(P("Les deux quêtes qui précèdent directement « La bête au bois dormant » dans la chaîne du Sylvestre ne parlent plus des "
-           "Dofus : elles parlent du héros lui-même. Ce chapitre en est le cœur."))
+S.append(P("Deux quêtes de la chaîne du Sylvestre ne parlent plus des Dofus : elles parlent du héros lui-même. « Au détour d'un rêve perdu » ouvre la voie à « Entretemps, une renaissance », qui mène, avec « Le serment de l'ambre », à « La bête au bois dormant ». Ce chapitre en est le cœur."))
 S.append(P("Au détour d'un rêve perdu : la marque de l'enfer", H2))
-S.append(P("Devant le réceptacle des Dofus, Draconiros demande si les six Dofus réunis et leur gardien pourraient arrêter une "
-           "invasion démoniaque : selon lui, ils peuvent accomplir presque tous les miracles, à condition de le vouloir vraiment. "
-           "Selon la voie choisie, c'est Mériana, Rathrosk, Djaul, Lachandi, Septange ou Rimanda qui a guidé la destinée du héros. Ce personnage lui demande s'il est prêt à se tourner vers ce qui a été oublié, et lui confie un coffret que lui seul "
-           "pourra ouvrir, au bon moment."))
-S.append(P("La déesse Sacrieur perçoit dans son aura une part sombre, la marque de l'enfer, et l'accuse de faire allégeance à "
-           "Rushu. Après le combat contre la Douleur persistante, un Onigori diabolique révèle que « la Mère » veille sur lui, car "
-           "il fait partie de ses rangs. Enfin, la Rage de Médoroziam, part d'ombre du Dark Vlad, affirme que le héros pourrait être un démon lui aussi, mais refuse d'en dire plus : trop de regards se posent sur lui. La Mère des Ravageurs, dit-elle, "
-           "brûle de le rencontrer."))
+S.append(P("Devant le réceptacle des Dofus, Draconiros demande si les six Dofus réunis et leur gardien pourraient arrêter une invasion démoniaque. Selon lui, ils peuvent accomplir presque tous les miracles, à condition de le vouloir vraiment : « Mais le désires-tu vraiment ? »"))
+S.append(P("Selon la voie choisie, c'est Mériana, Rathrosk, Djaul, Lachandi, Septange ou Rimanda qui a guidé la destinée du héros. Ce personnage lui confie un coffret que lui seul pourra ouvrir, au bon moment, et qui ne s'ouvre qu'après plusieurs essais. Dans la voie de Rathrosk, le dragon a rêvé d'un temps sans Dofus, où les Dix marchaient parmi les peuples, et s'est réveillé le coffret à la main. Dans celle des dieux, le guide va jusqu'à lui faire miroiter un siège en Ingloriom : les Douze seraient disposés à lui accorder une place parmi eux."))
+S.append(P("Draconiros explique ce que sont les songes perdus : des palais oubliés dont les piliers demeurent, comme un défi au temps et à la mort. Le héros est lié à celui ou celle qui les a créés. Il le prévient aussi : apprendre son histoire coûtera cher, et il n'y aura pas de retour en arrière."))
+S.append(P("La Douleur persistante, née durant le Long Descendre, tente de lui arracher ses Dofus. La déesse Sacrieur perçoit ensuite dans son aura une part sombre, la marque de l'enfer. Elle voit en lui un feu aux flammes glacées, semblables à celles qui brûlent au sommet de la cime maudite de Grobe, et se demande s'il n'a libéré Goultard que pour l'asservir : « Sais-tu seulement qui tu es ? » Son allégeance de façade à Rushu, dit-elle, importe peu : il reste avant tout un disciple des Douze. Elle l'envoie au brasier maudit éprouver sa nature, car le monde a besoin de héros, pas d'un nouvel adversaire."))
+S.append(P("Un Onigori diabolique révèle que « la Mère » veille sur lui, car il fait partie des siens. Sur la cime de Grobe, le Dark Vlad réclame le Dofus Émeraude et lève les morts contre le héros. Puis la Rage de Médoroziam se montre : le démon a pris le corps du barbare. Même les Dofus, dit-elle, ne peuvent éteindre le feu qui domine Grobe, et son « cher frère » l'a déjà tuée. Elle affirme que le héros pourrait être un démon lui aussi, mais refuse d'en dire plus : trop de regards se posent sur lui. La Mère des Ravageurs, dit-elle, brûle de le rencontrer."))
 S.append(P("Entretemps, une renaissance : la révélation", H2))
-S.append(P("La baleine de Grobe entend une voix qui appelle le héros, celle d'une personne qui n'existe pas encore : Allisterine, "
-           "membre du conseil du Dernier Espoir, perdue dans l'océan gris de l'entretemps. La déesse Féca explique que ce qui la "
-           "retient n'est pas son médaillon, mais une relique convoitée par Misère. Allisterine est donc la voleuse du sac "
-           "lumineux du chapitre XVI."))
-S.append(P("En Externam, Allisterine parle au héros comme à un dieu. Il n'a pas besoin des Dofus pour être l'égal d'un dieu, dit-elle, "
-           "car il en est un : le Dieu de la mort. Quand elle lui fait toucher la relique du Dieu mort, sa véritable apparence se "
-           "révèle. Le coffret reçu au début contient un os identique à la relique ; les deux fusionnent. Le héros comprend qu'il "
-           "possédait depuis le début une relique de lui-même, datant de l'époque où il était un dieu, et que d'autres fragments "
-           "de son corps sont dispersés sur le Monde des Douze. Grâce à ce pouvoir, il affronte seul les quatre Cavaliers. "
-           "Allisterine part sans regrets, heureuse d'avoir rencontré « le dieu oublié »."))
+S.append(P("La baleine de Grobe, Bakujikera, entend une voix qui appelle le héros, une voix qui, selon Draconiros, n'aurait jamais dû se faire entendre : celle d'une personne qui n'existe pas encore. C'est Allisterine, membre du conseil du Dernier Espoir, perdue dans l'océan gris de l'entretemps. La déesse Féca retarde exprès sa bénédiction du médaillon, car elle entend Allisterine dériver. Ce qui la retient n'est pas son médaillon, explique-t-elle, mais une relique très ancienne. Allisterine est donc la voleuse du sac lumineux de Misère."))
+S.append(P("En Externam, Allisterine parle au héros comme à un dieu. Il n'a pas besoin des Dofus pour être l'égal d'un dieu, dit-elle, car il en est un : le Dieu de la mort. Elle reconnaît le coffret, qui « rayonne du même feu » que sa relique, un os de forme étrange qui l'a protégée dans les tourbillons du temps. Quand elle lui fait toucher la relique du Dieu mort, sa véritable apparence se révèle. Le coffret contient un os identique. Le héros comprend qu'il possédait depuis le début une relique de lui-même, datant de l'époque où il était un dieu ; selon la description du coffret, ce n'est qu'une relique parmi beaucoup d'autres. Grâce à ce pouvoir, il affronte seul les quatre Cavaliers."))
+S.append(P("Avant de partir, Allisterine lui demande de ne pas laisser gagner les Fléaux, au nom du conseil qui a tout sacrifié. Elle espère que la balance des archontes d'Externam lui sera plus favorable que celle de Misère, et part sans regrets, heureuse d'avoir rencontré « le dieu oublié ». Draconiros, lui, refuse de trancher : Allisterine a livré son intime conviction, et le héros n'est pas le seul acteur de son histoire. Les immortels vont s'en mêler, prévient-il : le dieu Ouginak a déjà dû flairer quelque chose, car l'un des os du héros trône dans son temple."))
 S.append(P("Ce que cela change", H2))
-S.extend(B([
-    "<b>Les Cavaliers.</b> Ils sont nés du cauchemar d'un dieu mort. Si le héros est ce dieu, les Fléaux sont ses propres "
-    "cauchemars, et le Dofus qu'il reçoit à la fin de l'Éliocalypse, « né de son propre cauchemar », prend un sens littéral.",
-    "<b>Misère.</b> Le sac lumineux qui absorbait sa vie contenait une relique du Dieu mort : un fragment du héros.",
-    f"<b>Helzbeth.</b> {FAN} Selon le wiki de fans, bloquée en Externam, elle veut se réincarner en prenant possession de la "
-    "réincarnation du Dieu mort. Le jeu montre qu'elle veut se réincarner en possédant le héros : les deux affirmations "
-    "désignent la même personne.",
-    f"<b>Médoroziam.</b> {FAN} Médoroziam aurait trouvé un os de dieu mort, « mort avant le début des temps », et l'aurait enterré sur le Monde des Douze avant d'être tué par Rushu. Le dieu Ouginak aurait ensuite brisé l'os entre ses crocs. Aucune source ne "
-    "dit s'il s'agit du même dieu.",
-]))
-S.append(P("Note sur Senga Egrab : les sources récentes désignent ainsi une prophétesse dont le songe a laissé échapper "
-           "Entropix, et non le Dieu mort.", NOTE))
-S.append(pov("Allisterine", "Elle a volé une relique à Misère, s'est perdue entre les époques, et n'a tenu que pour rendre au "
-             "héros ce qu'il avait oublié. Pour elle, le porteur des Dofus n'a jamais été un simple mortel."))
+S.append(P("Les Cavaliers. Le jeu dit que le cauchemar est né de l'inconscient du héros (chapitre XVIII). S'il est le Dieu mort, les Fléaux sont ses propres cauchemars, et le Dofus qu'il reçoit à la fin de l'Éliocalypse prend un sens littéral."))
+S.append(P("Misère. Le sac lumineux qui absorbait sa vie contenait une relique du Dieu mort : un fragment du héros."))
+S.append(P(FAN + " " + "Helzbeth. Selon le wiki de fans, bloquée en Externam, elle veut se réincarner en prenant possession de la réincarnation du Dieu mort. Le jeu montre qu'elle veut se réincarner en possédant le héros : les deux affirmations désignent la même personne."))
+S.append(P("L'os d'Ouginak. Une légende racontée dans le jeu parle d'un os venu de la carcasse d'un dieu mort « bien avant l'aube des temps ». Un puissant démon l'aurait enterré loin de la convoitise des autres démons, avant de périr des mains de son propre frère. Le dieu Ouginak l'aurait ensuite brisé entre ses mâchoires, et les premiers Ouginaks seraient nés de ses fragments. D'après Draconiros, c'est l'un des os du héros."))
+S.append(P(FAN + " " + "Les fans reconnaissent dans ce démon Médoroziam, tué par son frère Rushu ; le jeu ne le nomme pas."))
+S.append(P("Note sur Senga Egrab : les sources récentes désignent ainsi une prophétesse dont le songe a laissé échapper Entropix, et non le Dieu mort.", NOTE))
+S.append(pov("Allisterine", "Elle a volé une relique à Misère, s'est perdue entre les époques, et n'a tenu que pour rendre au héros ce qu'il avait oublié. Pour elle, le porteur des Dofus n'a jamais été un simple mortel."))
 S.append(PageBreak())
 
 # ---------------- XXVI (ancien VII) ----------------
 S.append(P("XXVI. L'ambre de Terrakourial et le Prologue", PART))
-S.append(P("Dans la Forêt Maléfique, le sceau de Terrakourial est menacé. Un feu s'y est déclaré, puis des flammes glaciales "
-           "alimentées par l'Esprit boutefeu, qui refuse de s'arrêter ; avec l'aide de Surivitna, de Koumiho et d'Inali, le héros "
-           "finit par l'éteindre. Grâce à l'Anneau Ocre d'Otomaï, il fusionne ensuite avec le bloc d'ambre et découvre ce qu'il "
-           "retient : la Reine cornue, une démone. La prison tient."))
+S.append(P("Il y a plus de deux mille ans, le dragon ocre a enterré un mal très ancien sous un tumulus de pierre et de racines, dans un bois hanté par des esprits. À la disparition de Terrakourial, ce mal s'est endormi ; les Bworks, les créatures de la nuit puis le Dark Vlad ont occupé la forêt, devenue la Forêt Maléfique, mais la magie du dragon tient toujours. Le Tertre du Long Sommeil, dit un habitant, « a longtemps été la prison d'une belle endormie »."))
+S.append(P("Le sceau menacé", H2))
+S.append(P("L'ambre a été pétrifié par le souffle du dragon, un souffle qui met des siècles à se dissiper. Pour refaire le sceau, il faut trois ambres : l'antédiluvien, l'enchanté des Abraknydes et le spirituel de Plantala, « force, volonté et intuition ». L'Anneau Ocre, qui permet d'entrer dans l'ambre, a été créé par Terrakourial quand il était encore jeune. L'alerte dépasse le héros : Hécate est nerveuse, et les Forestiers renforcent leurs patrouilles à la demande des prêtres de Crâ."))
+S.append(P("Hell Mina, gardienne du tertre, a juré au Dark Vlad de réduire le bloc d'ambre à néant par les bûchers. Un feu se déclare, puis des flammes glaciales alimentées par l'Esprit boutefeu, qui parle en comptines et nargue le héros. Koumiho refuse qu'un Yokai s'allie au mal et demande à la déesse Inali d'intervenir, contre du tofu frit pour ses Kitsous ; avec l'aide de Surivitna, le héros finit par éteindre le feu. Grâce à l'Anneau Ocre d'Otomaï, il fusionne ensuite avec le bloc d'ambre et découvre ce qu'il retient : la Reine cornue, une démone. Prisonnière, elle ordonne qu'on la libère et sent sur le héros un souffle ancien. La prison tient."))
 S.append(P("Qui est la Reine cornue ?", H2))
-S.append(P("La Reine cornue est la sœur d'Helzbeth et de Rushu. Quand Rushu décida d'éliminer toute sa famille, elle fut envoyée "
-           "en Externam, comme sa sœur. Mais contrairement à Helzbeth, elle se réincarna dans le Monde des Dix, à l'Âge primitif. "
-           "Souveraine sans royaume, discrète, elle chassait dans la forêt de Terrakourial."))
+S.append(P("La Reine cornue est la sœur d'Helzbeth et de Rushu. Quand Rushu décida d'éliminer toute sa famille, elle fut envoyée en Externam, comme sa sœur. Mais contrairement à Helzbeth, elle se réincarna dans le monde, bien avant la création de l'Horloge. Exilée sortie d'Externam, souveraine sans royaume, elle évitait d'attirer l'attention des Dix et chassait discrètement dans la forêt de Terrakourial."))
 S.append(P("Le rêve du dragon", H2))
-S.append(P("Terrakourial ne se souvient plus pourquoi il l'a scellée, et trouve ce choix paradoxal : elle ne lui avait fait aucun "
-           "tort. Il rêve souvent d'une époque où la Main Grise écrasait ceux qui s'opposaient aux Dix. Une reine revenue d'entre "
-           "les morts chassait dans sa forêt ; il la menaçait, elle l'ignorait. Il aurait pu la vaincre, mais elle mettait fin à sa "
-           "solitude. Ils ont vécu ainsi des années, immortels, sans compter le temps."))
+S.append(P("Terrakourial ne se souvient plus pourquoi il l'a scellée, et trouve ce choix paradoxal : elle ne lui avait fait aucun tort. Il rêve souvent d'une époque où la Main Grise écrasait ceux qui s'opposaient aux Dix, un songe qui, dit-il, ne lui appartient pas : il vient d'un temps où les dieux attendaient un miracle. Une reine revenue d'entre les morts chassait dans sa forêt ; il la menaçait, elle l'ignorait. Il aurait pu l'affronter, et sans doute la vaincre, mais il n'en fit rien : « Son outrance rompt mon ennui. » Elle mettait fin à sa solitude. Ils ont vécu ainsi des années, immortels, sans compter le temps. Il sait qu'il renaîtra de son Dofus, mais que son monde, lui, est perdu."))
 S.append(P("La traque", H2))
-S.append(P("Selon le Vieux moussu, la rencontre avec Terrakourial donna de l'assurance à la Reine, qui commit des massacres pour "
-           "impressionner le dragon. Crâ et Rathrosk la traquèrent pendant des mois. Pour la défendre, Terrakourial affronta "
-           "Rathrosk et faillit mourir ; il dut la vie à l'intervention de la Reine. Folle de rage, elle faillit vaincre Crâ, mais "
-           "Terrakourial l'arrêta au moment où la déesse allait dévorer le cœur d'un dieu. De longues négociations suivirent, avec "
-           "la vie de la démone en jeu, et aboutirent au sceau d'ambre."))
-S.append(P("Selon Crâ, la Main Grise avait marqué la Reine du signe des archontes pour avoir enfreint la plupart des lois de "
-           "Thanatena ; sa réincarnation était la dernière. Crâ ne l'épargne que parce qu'elle a promis à Terrakourial de ne pas la "
-           "tuer tant que la démone reste dans la forêt. Sram, lui, l'aurait aidée à échapper à sa sentence pendant des siècles, "
-           "avant de la trahir."))
+S.append(P("Le Vieux moussu, un champignon géant qui prend d'abord le héros pour le dragon, est né quand le domaine de Terrakourial se morcelait et que les adeptes des dieux se multipliaient. Selon lui, la rencontre avec le dragon donna de l'assurance à la Reine, qui commit des massacres pour l'impressionner. Crâ et Rathrosk la traquèrent pendant des mois. Les deux dragons s'affrontèrent, et Terrakourial aurait rejoint ses ancêtres si la démone ne s'en était pas mêlée. Elle prit tous les risques et faillit dévorer le cœur de Crâ, mais Terrakourial l'en empêcha : il ne voulait pas la mort de la déesse. De longues négociations suivirent, avec la vie de la démone en jeu. Leur issue, selon le Vieux moussu : « une Reine emprisonnée à jamais, une forêt sacrifiée »."))
+S.append(P("Au temple de Crâ, le héros doit d'abord vaincre l'épreuve d'un champion avant que la déesse lui parle. Selon Crâ, la Main Grise avait marqué la Reine du signe des archontes pour avoir enfreint la plupart des lois de Thanatena ; sa réincarnation était la dernière. Crâ ne l'épargne que parce qu'elle a promis à Terrakourial de ne pas la tuer tant que la démone reste dans la forêt. Elle approuve que le serment soit respecté, mais aurait préféré en finir : « mais je serai patiente ». Elle voit aussi sur le héros l'empreinte d'un mal, et lui conseille de rester loin des querelles d'immortels. Sram, lui, aurait aidé la Reine à échapper à sa sentence pendant des siècles, avant de la trahir."))
 S.append(P("Le second sceau", H2))
-S.append(P("Le héros empêche Dark Vlad et Hell Mina de libérer la Reine. Dans l'ambre, elle le hait : Terrakourial l'a enfermée deux "
-           "fois, la seconde grâce au sceau renouvelé par le héros. Le dragon dit n'avoir aucun regret, mais reconnaît une dette "
-           "envers elle. La libérer romprait sa promesse et la condamnerait au Néant ; il lui propose donc de rejoindre son rêve. "
-           "Il met en garde contre Médoroziam, qui verra mal qu'on ait empêché la libération de sa sœur."))
-S.append(pov("Terrakourial", "Il a choisi l'enfermement plutôt que la mort pour celle qui avait brisé sa solitude. Il ne regrette "
-             "rien, mais il sait qu'il lui doit la vie : le rêve qu'il lui offre est sa seule façon de tenir à la fois sa promesse "
-             "à Crâ et sa dette envers elle."))
-S.append(P("C'est sur cette histoire d'amour scellée dans l'ambre que s'ouvre le Prologue des Dofus, « La bête au bois dormant », "
-           "porte d'entrée vers l'histoire du Dom de Pin."))
-
-# ---------------- XXVII (ancien XXXIX) Akeranzu ----------------
-S.append(P("XXVII. L'Akeranzu et les passages entre les mondes", PART))
-S.append(P("La route des âmes", H2))
-S.append(P(FAN + " " + "Selon le wiki de fans, l'Akeranzu est la route des âmes de Pandala : un fleuve qui prend sa source sur le plan matériel et coule jusqu'à l'Éther, en traversant la mer de poussière, le rêve des morts et les songes oubliés. L'élixir des Trépasseurs permet de le voir ; Karon, le plus vieux des Trépasseurs, propose de le remonter."))
-S.append(P("Le jeu fait réellement descendre le fleuve au héros. Après avoir bu l'élixir des Trépasseurs, il reçoit la bénédiction « Je vois des gens qui sont morts » et peut suivre la route des âmes jusqu'au ponton brumeux de Karon. La traversée coûte 4 444 kamas, et qui marchande y laisse la vie (quête « Jusqu'à leur dernier soupir »)."))
-S.append(P("Sur la jonque fantôme, des Lémures attaquent pour voler le fluide spirituel des passagers. Une halte mène dans le rêve des morts, une version rêvée de l'ancienne Grobe, où les Pandawas venaient honorer leurs ancêtres."))
-S.append(P("La quête raconte aussi l'histoire du Guide errant, un samouraï qui avait trahi un maître sans doute cruel. Toute sa vie, la Kitsoune Koumiho l'avait suivi. Après sa mort sur Grobe, il est devenu gardien de la grande traversée (voir chapitre XV)."))
-S.append(P("Un fleuve au cœur du lore", H2))
-S.extend(B([
-    "Les Ravageurs quittent le Cauchemar en traversant l'Akeranzu, puis se laissent porter jusqu'à l'atoll des Possédés.",
-    "La mer de poussière qu'il traverse est celle où la baleine de Grobe entend la voix d'Allisterine. Grâce à un médaillon, le héros sort Allisterine de ces eaux poussiéreuses et la guide vers les portes d'Onékros (quête « Entretemps, une renaissance », voir chapitre XXV).",
-    "Dans « Au détour d'un rêve perdu », Draconiros explique que le héros a déjà traversé une contrée onirique pendant son voyage sur l'Akeranzu, et qu'il est lié à celui ou celle qui l'a créée. Il pense à la Mère des Douleurs.",
-]))
-S.append(P("Les autres passages", H2))
-S.append(P("L'Akeranzu n'est pas la seule porte entre les mondes. Pour entrer dans le Cauchemar des Ravageurs, il faut jeter un Rêve d'harmonie dans un puits démoniaque et placer les douze classes sur un pentacle. La statue du Ch'Tyx ouvre alors les yeux, et le héros doit soutenir son regard (quête « Le poids de son regard »)."))
-S.append(P("À la Taverne du Pandazaap, un bocal posé sur le comptoir mène à l'Éther, à la croisée des mondes : une route sinueuse entre le monde des esprits et le Monde des Douze. Le héros y croise le Grandapan et les dragons Imagiro et Orukam, protecteurs de Pandala (quête « À la croisée des mondes »)."))
-S.append(P("La brèche de Médoroziam", H2))
-S.append(P(FAN + " " + "Selon un récit humoristique repris par les fans, Médoroziam, démon à tête de canidé, voulut enterrer un os en plein dans l'univers : en creusant, il déchira la trame de l'Univers et ouvrit une brèche vers le monde des démons."))
-S.append(P(FAN + " " + "Rushu exploite aussi ces failles. Selon les fans, en l'an 24, Karibd et Silar ouvrent un portail vers la Shukrute, et sa première invasion du Monde des Douze échoue face à Goultard."))
+S.append(P("Le héros empêche le Dark Vlad et Hell Mina de libérer la Reine. Dans l'ambre, elle le hait et lui promet des supplices ; au nom de Terrakourial, elle se crispe, car elle avait reconnu son souffle, et ne peut détacher son regard du dragon ocre. Terrakourial l'a enfermée deux fois, la seconde grâce au sceau renouvelé par le héros. Le dragon dit n'avoir aucun regret, mais reconnaît une dette envers elle. La libérer romprait sa promesse et la condamnerait au Néant. Il lui offre donc de rejoindre son rêve, au parfum d'automne éternel : « Je n'ai pu te donner ce que tu voulais. » Il a aussi protégé la forêt, au cas où Crâ changerait d'avis. Dans le rêve, la Reine menace encore le héros, coupable d'avoir une bonne influence sur le dragon."))
+S.append(P("En adieu, Terrakourial parle au héros comme à quelqu'un désormais conscient de sa nature (chapitre XXV), et le met en garde contre Médoroziam, qui verra mal qu'on ait empêché la libération de sa sœur. Draconiros, lui, se dit simple spectateur de « cette divine comédie »."))
+S.append(pov("Terrakourial", "Il a choisi l'enfermement plutôt que la mort pour celle qui avait brisé sa solitude. Il ne regrette rien, mais il sait qu'il lui doit la vie : le rêve qu'il lui offre est sa seule façon de tenir à la fois sa promesse à Crâ et sa dette envers elle."))
+S.append(P("C'est sur cette histoire d'amour scellée dans l'ambre que s'ouvre le Prologue des Dofus, « La bête au bois dormant », porte d'entrée vers l'histoire du Dom de Pin."))
 S.append(PageBreak())
 
 # ---------------- PARTIE 5 ----------------
@@ -899,84 +806,42 @@ S.append(PageBreak())
 # ---------------- XXVIII (ancien VIII) ----------------
 S.append(P("XXVIII. Valonia : la lance, le roi et l'arbre", PART))
 S.append(P("Le roi Arthodan et la Main Grise", H2))
-S.append(P("Il y a longtemps, Valonia était une seule île, gouvernée par le roi Arthodan. Monté sur le trône à dix-huit ans, juste "
-           "et aimé, il ne croyait pas aux Dieux : ils ne protégeaient pas son peuple lors des mauvaises récoltes, alors que leurs "
-           "prêtres vivaient dans l'abondance. Il décida d'affranchir son peuple de la croyance divine. Un dragon terrorisait "
-           "Valonia ; Arthodan le combattit sept jours et sept nuits, armé de la lance Heimër, et le vainquit, ce qui fit de lui "
-           "l'ennemi des Dieux. Rathrosk, appelé la Main Grise, se présenta alors comme l'exécuteur de la sentence divine. Il "
-           "réduisit en poussière le roi et ses douze gardes, puis maudit l'île : les âmes qui y meurent y errent sans repos."))
-S.append(P(f"La lance Heimër a brisé Valonia en trois îles : Albuera, Ereboria et Ephedrya. {FAN} Le wiki de fans situe cette "
-           "fracture il y a environ mille ans."))
+S.append(P("Il y a longtemps, Valonia était une seule île, gouvernée par le roi Arthodan. Selon la légende que le jeu rapporte, il s'imposa par son charisme : seul face à douze chevaliers lors d'une joute, il les désarçonna tous avec la lance Heimër, puis les nomma à la tête de sa garde. Heimër avait été forgée une nuit d'orage par un ancien aventurier devenu forgeron ; l'épée qu'Arthodan avait tirée d'une enclume, il la délaissait. Monté sur le trône à dix-huit ans, juste et aimé, il ne croyait pas aux Dieux : ils ne protégeaient pas son peuple lors des mauvaises récoltes, alors que leurs prêtres vivaient dans l'abondance. Il décida d'affranchir son peuple de la croyance divine."))
+S.append(P("Un dragon terrorisait Valonia ; Arthodan le combattit sept jours et sept nuits, armé d'Heimër, et le vainquit, ce qui fit de lui l'ennemi des Dieux. Ses derniers mots appellent un peuple libre, libre aussi de s'incarner dans des corps qui reflètent ses convictions : « Mon héritage perdurera dans le cœur des Valoniens. » Rathrosk, appelé la Main Grise, se présenta alors comme l'exécuteur de la sentence divine. Le dragon tué par Arthodan était son ami, et la destruction des temples lui donna le prétexte qu'il attendait pour le venger. Il réduisit en poussière le roi et ses douze gardes, puis maudit l'île : les âmes qui y meurent y errent sans repos. Selon Karon, la Grande Faucheuse a vu d'un très mauvais œil l'excès de zèle de son fils, et le roi est mort sans trembler. Rathrosk, amnésique, retrouve ce souvenir sur Ereboria, avec une pointe de regret : « Les choses éphémères sont précieuses. »"))
+S.append(P("En s'écrasant sur Valonia, la lance Heimër l'a brisée en trois îles : Albuera, Ereboria et Ephedrya. Nascherite situe l'apparition de la Lance il y a plus de mille ans, alors que Rathrosk parle d'une malédiction vieille de deux millénaires : le jeu ne les accorde pas."))
 S.append(P("Les sept Forgelances", H2))
-S.append(P("Des émissaires douziens débarquent sur l'archipel pour une mission inconnue. Beaucoup meurent ; une vision de fin du "
-           "monde fait fuir les autres. Sept atteignent le sommet du mont d'Albuera, où une lance immense est plantée dans la roche. "
-           "Au lever du soleil, ils frappent ensemble un feu de leurs marteaux, et chaque coup forge une Lance du Serment : Noa, "
-           "Sigel, Jormun, Elding, Ydra, Muspel et Mani. Ils redescendent Forgelances, liés au serment de transmettre la prophétie "
-           "et de s'affranchir des Dieux. Mais la Lance Originelle, façonnée par les souvenirs des anciens Valoniens, s'épuise à "
-           "mesure que ces souvenirs disparaissent."))
+S.append(P("Un livre du jeu, « Sept lances pour une destinée », raconte la suite. Des émissaires douziens débarquent sur l'île brisée, au bout d'une tempête. Plusieurs meurent en chemin ; onze entament l'ascension du mont d'Albuera, l'un se jette dans le vide, trois dévots rebroussent chemin. Restent sept, de peuples différents, dont une Nimbos, « fille du Forgeur ». Au sommet, où une lance immense est plantée dans la roche, elle capture sept feux dans les rayons de l'aube, frappe le sol d'un marteau d'airain et invite ses compagnons à faire de même. Chaque coup forge une Lance du Serment, chacune avec sa valeur : Noa l'indépendance et l'abnégation, Sigel l'autorité et la fraternité, Jormun l'ordre et le chaos, Elding la flamme sage et passionnée, Ydra la tradition et le changement, Muspel l'espoir et la fatalité, Mani l'imagination et le secret."))
+S.append(P("Nascherite le confirme : c'est elle qui a créé Mani et aidé ses six compagnons à forger leur lance, en extrayant pour chacune un fragment du pouvoir de la Lance Originelle. Elle est la seule encore en vie. Les sept redescendent Forgelances, liés au serment de transmettre la prophétie et de s'affranchir des Dieux. Mais la Lance Originelle, façonnée par les souvenirs des anciens Valoniens, s'affaiblit : les Forgelances d'aujourd'hui, de plus en plus nombreux, ont dénaturé ces souvenirs."))
 S.append(P("La colonie, la forêt et la corruption", H2))
-S.append(P("Sur Albuera, la colonie de la Nouvelle Albuera exploite la forêt. Les animaux, menés par le Rakoopeur, roi de la "
-           "Futaie enneigée, s'organisent en rebelles pour la défendre. Sur Ephedrya, la sorcière exilée Belladone enlève des enfants "
-           "et les enferme dans des livres menant à l'Imaginarium ; certains, restés là-bas une quinzaine d'années, en reviennent "
-           "vieillis. Sur Ereboria, la reine nimbo Nascherite doit inhumer le roi Skori avec toutes ses armes pour que les âmes "
-           "nimbos puissent enfin rejoindre l'Externam avec Karon le Trépasseur."))
-S.append(P("Le véritable ennemi est ailleurs : la Jarl Gidrud rappelle que l'ennemi commun est la corruption de la forêt, pas les animaux. "
-           "Il y a dix-sept ans, le Forgelance Magni, porteur de la lance Muspel, vint éradiquer une menace dans la forêt. Le jeune "
-           "Thorbjarn le suivit et le gêna ; Magni dut choisir entre sauver l'enfant et sauver le Grand Arbre de la corruption. "
-           "Il abattit l'arbre contaminé. Thorbjarn s'en sent encore responsable."))
+S.append(P("Sur Albuera, la colonie de la Nouvelle Albuera exploite la forêt. Sa fondatrice, la Jarl Gidrud, donne la parole à chacun à la hutte du Ginth. Les animaux, menés par le Rakoopeur, maître de la Futaie enneigée, s'organisent en rebelles pour défendre la forêt. La guerre vient d'un malentendu : le Rakoopeur croit que le Refuge, le grand arbre, a été abattu sans le moindre motif, et les Albuerans sont accusés d'avoir empoisonné l'eau. Gidrud, elle, voit dans les animaux des victimes : l'ennemi commun est la corruption de la forêt."))
+S.append(P("Sur Ephedrya, la sorcière exilée Belladone enlève des enfants et les enferme dans des livres menant à l'Imaginarium ; certains, restés là-bas une quinzaine d'années, en reviennent vieillis. Sur Ereboria règne la reine nimbo Nascherite, née Boutefeu, reine des Blanchebière. Épouse du roi Skori, elle a été bannie de sa cour pour avoir choisi les Forgelances, et tous deux se sont évités pendant des siècles. Pour que les âmes nimbos puissent enfin rejoindre l'Externam avec Karon le Trépasseur, elle doit inhumer Skori avec toutes ses armes, dont sa lance Gnugnir, retrouvée dans le trésor que garde Cire Momore. « Adieu mon roi, adieu mon amour », lui dit-elle."))
+S.append(P("Des années plus tôt, le Forgelance Magni, alors Chevalier de la Montagne et porteur de la lance Muspel, vint éradiquer une menace dans la forêt. Thorbjarn, qui n'avait que quinze ans, le suivit et le gêna ; Magni dut choisir entre sauver l'enfant et sauver le Grand Arbre de la corruption. Il trancha le tronc du Refuge, qui s'élevait là depuis plus de mille ans, puis veilla toute la nuit et garda le secret pour porter seul la faute. Mourant, il légua Muspel à Gidrud. Thorbjarn s'en sent encore responsable."))
 S.append(P("Le Serment renouvelé", H2))
-S.append(P("Le héros réunit les sept porteurs des Lances du Serment. Les deux derniers sont Namuna, qui reforge Jormun dans la Forge astrale du Wukin et du Wukang, et Ilyzaelle, gardienne de la Blessure d'Erazal : le roi Beldarion la remplace à son poste. Les "
-           "Forgelances renouvellent leur serment ; dans la conscience d'Heimër, le héros repousse l'Avatar du Reliquaire, qui "
-           "voulait ramener la Lance en Externam. La Lance n'est plus menacée."))
+S.append(P("Nascherite décide qu'il est temps de rassembler les sept porteurs des Lances du Serment, et c'est le héros qui va les chercher. Les deux derniers sont Namuna, qui reforge Jormun dans la Forge astrale du Wukin et du Wukang, et Ilyzaelle, gardienne de la Blessure d'Erazal, qui avait reçu Noa de la Centorore Khironi au sommet du mont : le roi Beldarion la remplace à son poste. Lors de la cérémonie, Nascherite propose un nouveau serment, coopérer avec les dieux plutôt que les affronter, et chacun pose la main sur la Lance. Dans la conscience d'Heimër, le héros repousse l'Avatar du Reliquaire, qui voulait ramener la Lance en Externam. La Lance n'est plus menacée."))
 S.append(P("Le Dom de Pin", H2))
-S.append(P("Sur Albuera vit Gobdepin, un gobelin collectionneur de Dofus. Après la rencontre avec Grunob, directeur d'école, et son ancien élève, le "
-           "scribe Gobalden, Gobdepin confie au héros l'un de ses trésors pour le protéger des rebelles de la Futaie : une pomme de "
-           "pin qu'un gobelin prétend être un œuf de dragon. C'est le Dom de Pin."))
-S.append(P(f"{FAN} D'après le wiki de fans, ce n'est pas une simple pomme de pin : le Dofus Sylvestre serait né de l'amitié entre "
-           "Silvosse et un arbre ancien, le père des pins d'Albuera. À la disparition de l'arbre, ses pouvoirs se seraient éteints "
-           "jusqu'à ce qu'il redevienne un simple réceptacle, le Dom de Pin."))
+S.append(P("Sur Albuera vit Gobdepin, un gobelin collectionneur de Dofus. Après la rencontre avec Grunob, directeur d'école, et son ancien élève, le scribe Gobalden, Gobdepin reconnaît dans le héros « le gardien des Dofus » et, par peur des rebelles du Rakoopeur, lui confie l'un de ses trésors : une pomme de pin qu'un gobelin prétend être un œuf de dragon. C'est le Dom de Pin."))
+S.append(P("Silvosse en dira plus tard l'origine (chapitre XXIX) : le Dom de Pin est le fruit de son amitié avec un arbre ancien, le père des pins d'Albuera. Ce n'est pas un véritable œuf de dragon, mais son énergie dépend de l'harmonie créée par les Primordiaux. Au fil du temps, il a perdu une grande partie de sa magie et changé plusieurs fois de mains."))
 S.append(PageBreak())
 
 # ---------------- XXIX (ancien IX) ----------------
 S.append(P("XXIX. Silvosse et la naissance du Sylvestre", PART))
 S.append(P("Les signes", H2))
-S.append(P("Tout commence par un enfant perdu : Simple, le fils de Saule, caché dans le Bois des Arak-haï, que le héros ramène au "
-           "temple Sadida. Les Arak-haï se multiplient ; leur reine Nyée a été ensorcelée. Silvosse, protecteur du mois de Flovor, "
-           "n'arrive plus à se faire comprendre des plantes de la Forêt Sombre. Le héros les interroge à sa place et découvre que "
-           "le Chêne Mou a été manipulé par une poupée envoyée par le Dieu Feuillu. Cette poupée l'a poussé à se méfier de Silvosse, accusé d'avoir conclu un pacte avec les Bontariens."))
-S.append(P("Cornelia Granpa, prisonnière des ronces, mène le héros vers un œuf noir confié à une Sadida corrompue, adepte de la "
-           "Fonge Noire. La secte est démasquée, la fanatique vaincue, et l'œuf remis au Maître Corbac. Silvosse demande ensuite au "
-           "héros de méditer dans la forêt de Plantala pour apaiser les esprits, et de ramener chez lui la pousse d'un bûcheron "
-           "pandawa ; l'ambre spirituel est purifié."))
+S.append(P("Tout commence par un enfant perdu : Simple, le fils de Saule, caché dans le Bois des Arak-haï, que le héros ramène au temple Sadida. Les Arak-haï se multiplient, et leur reine Nyée a été transformée par accident : elle a interrompu un rituel de l'Abraknyde Ancestral, dont la malédiction l'a atteinte. Silvosse, protecteur du mois de Flovor, n'arrive plus à se faire comprendre des plantes de la Forêt Sombre. Il apprend au héros « la langue de bois » en lui touchant le front, et le héros les interroge à sa place. Les plantes accusent Silvosse d'avoir passé un accord avec les Bontariens pour piller la forêt, et le Chêne Mou se méfie de lui, influencé par une poupée qu'on dit envoyée par le Dieu Feuillu. Silvosse, lui, est formel : « Le Chêne Mou a été dupé. » Quelqu'un d'autre tire les ficelles."))
+S.append(P("Le livre des Protecteurs le décrit comme le Maître des boutures, rude et délicat à la fois : il veille l'hiver sur les âmes des végétaux, déteste les bûcherons, et le Chêne Mou est son ami. Un autre livre raconte qu'il a corrigé Djaul, marteau massif en main, parce que le démon abîmait ses arbres gelés."))
+S.append(P("Cornelia Granpa, prisonnière des ronces, mène le héros vers un œuf noir, pondu par un corbac, qui hâte la décrépitude de tout ce qui l'entoure. Son adepte, une fanatique de la Fonge Noire, invoque la divinité-champignon Kordispec. La secte est démasquée, la fanatique vaincue, et l'œuf remis au Maître Corbac (chapitre XII)."))
 S.append(P("La trahison", H2))
-S.append(P("Au château d'Amakna, des champs pourrissent et des paysans disparaissent, parfois changés en Abraknydes. Simple, devenu "
-           "disciple sadida, tente de protéger les champs avec des grigris et un terreau magique venu de Grobe. Un esprit "
-           "malfaisant se révèle, puis Silvosse en personne. Le héros l'accuse d'être lié au Cavalier Corruption, mais Silvosse prend la "
-           "défense du Cavalier : pour lui, les Douziens menacent la nature, et les maladies des céréales sont une arme contre eux. Simple lui "
-           "reproche de sacrifier inutilement les plantes. Silvosse le tue, avec son Abraknyde, et disparaît."))
-S.append(pov("Silvosse", "Il ne se voit pas comme un traître. Pour lui, ce sont les Douziens qui menacent la nature, et les "
-             "maladies des céréales ne sont qu'une arme pour la défendre. Simple, en lui "
-             "reprochant de sacrifier inutilement les plantes, touche précisément ce qu'il croit protéger, et Silvosse "
-             "le tue."))
+S.append(P("Au château d'Amakna, la conseillère Nansgriz s'alarme : des champs pourrissent, des ronces poussent, des paysans disparaissent, parfois changés en Abraknydes. Simple, devenu disciple sadida, a appris le chant des champs et bénit les cultures ; il a, dit Epuop Tik, un véritable don de guérisseur. Il tente de protéger les champs avec des grigris et un terreau magique venu de Grobe. Un esprit malfaisant se révèle, puis Silvosse en personne. Le héros l'accuse d'être lié au Cavalier Corruption, mais Silvosse prend la défense du Cavalier : pour lui, les Douziens sont la plus grande menace qui pèse sur le monde, et les maladies des céréales sont une arme contre eux."))
+S.append(P("Simple le supplie de ne pas sacrifier les gens et les pousses « à une cause injuste ». Silvosse le fixe avec un sourire amer : « La mort est la finalité de la vie. » Il tue l'enfant, laisse tomber la tige noircie d'une fleur, et disparaît."))
+S.append(pov("Silvosse", "Il oppose aux Douziens des siècles de nature outragée, et pour lui, l'adversaire, c'est le héros. Guéri, il retrouvera la voix des arbres, et le souvenir de l'enfant qu'il a tué : « Il restera gravé dans l'écorce de ma mémoire. »"))
 S.append(P("Qui nous protège du Protecteur ?", H2))
-S.append(P("Au temple Sadida, Epuop Tik comprend que Corruption influence Silvosse. Au temple Xélor, Amine révèle comment appeler "
-           "les Protecteurs des mois. Maïmane apparaît : il faut l'aide des Dieux pour arrêter Silvosse, et reforger le Ménologium, "
-           "un bouclier qui protège de la corruption. Le héros rassemble les Sigils des douze Protecteurs, de Jiva à Djaul, puis "
-           "les douze morceaux du Ménologium dans l'Horloge de Xélor. Le bouclier, reforgé, reçoit la bénédiction des quatre saisons "
-           "et celle de Mahiya."))
+S.append(P("Au temple Sadida, Epuop Tik comprend que Corruption influence Silvosse. Au temple Xélor, Amine révèle comment appeler les Protecteurs des mois. Maïmane apparaît : il faut l'aide des Dieux pour arrêter Silvosse, et reforger le Ménologium, un bouclier qui protège de la corruption. Autrefois, le Gardien de javian l'avait porté pour protéger un disciple de Mahiya, entré dans l'Horloge divine, contre les larves démoniaques de Rushu."))
+S.append(P("Le héros rassemble les sigils des onze Protecteurs, de Jiva à Djaul, et celui de Maïmane. Chacun pose ses conditions. Silvosse ne donnera pas le sien, mais la mère des Gnauls peut le faire pousser. Djaul prend pour garant Solar, qu'il a assassiné : « La mort, c'est mauvais pour la mémoire. » Jiva demande qu'on allège le fardeau d'Ilyzaelle en renvoyant des Brûlâmes en Externam. Les douze morceaux du Ménologium réunis dans l'Horloge de Xélor, le bouclier reforgé reçoit la bénédiction des quatre saisons."))
 S.append(P("Flovoraison : le réceptacle", H2))
-S.append(P("Au temple Eniripsa, Elya Wood explique qu'il faut un réceptacle pour soigner Silvosse : le Dom de Pin. Dans la sylve "
-           "céleste, la déesse Eniripsa et le dieu Sadida expliquent le rituel. Le héros retrouve quatre graines du grand arbre "
-           "d'Albuera, renoue le pacte avec les champignons de Valonia et dompte les esprits sauvages. Il dépose le Dom de Pin et "
-           "les graines dans la grande fleur de la sylve. Le Dom de Pin se régénère en Dofus Sylvestre, puis devient le Dofus "
-           "Verdoyant."))
+S.append(P("Au temple Eniripsa, Elya Wood explique qu'il faut un réceptacle pour soigner Silvosse : le Dom de Pin (XXVIII). Dans la sylve céleste, la déesse Eniripsa et le dieu Sadida expliquent le rituel. Le sacrifice du grand pin d'Albuera, dit Eniripsa, n'a fait que retarder l'inévitable ; il faut unir ses mots, les rites de Sadida et les Dofus du héros. Celui-ci retrouve, avec les vents de l'Émeraude, quatre graines du grand arbre dispersées sur Albuera, renoue l'ancien pacte avec les champignons de Valonia et dompte les esprits sauvages de la ronceraie. Il dépose le Dom de Pin et les graines dans la grande fleur de la sylve. Le Dom de Pin se régénère en Dofus Sylvestre, puis devient le Dofus Verdoyant."))
 S.append(P("Le soin et la graine", H2))
-S.append(P("Le héros affronte Silvosse, non pour le vaincre mais pour le libérer. Le fantôme de Simple, l'enfant qu'il a tué, "
-           "demande qu'on lui donne le Dofus Verdoyant. Silvosse est soigné et se libère de la corruption. Il offre au héros le "
-           "Dofus Sylvestre et lui demande de planter une graine, avec l'aide des six Dofus primordiaux, à l'endroit où Magni avait abattu "
-           "le Grand Arbre d'Albuera. Un petit pin y apparaît."))
-S.append(P("L'histoire se referme ainsi sur elle-même : l'arbre que Magni dut abattre pour arrêter la corruption repousse grâce "
-           "au gardien des six Dofus, et le protecteur de la nature, corrompu, est sauvé par l'enfant qu'il avait tué.", QUOTE))
+S.append(P("Maïmane enterre des totems qui ouvrent un passage vers le plan astral, pour que Corruption ne puisse pas s'enfuir. Le héros affronte Silvosse, non pour le vaincre mais pour le libérer. Le fantôme de Simple, l'enfant qu'il a tué, demande qu'on lui donne le Dofus Verdoyant, et lui pardonne : « Maître des boutures... Je te pardonne. » Puis son âme s'élève. Silvosse, soigné, se libère de la corruption et entend de nouveau les arbres ; son Abraknyde reste à ses côtés. Il prévient que Corruption guette toujours, dans l'ombre."))
+S.append(P("Silvosse a porté le Dofus Sylvestre avant de devenir Protecteur de Flovor, puis guide de l'Œil Attentif, un ordre d'espions bontarien. Il l'offre au héros et lui demande de planter une graine, avec l'aide des six Dofus primordiaux, à l'endroit où Magni avait abattu le Grand Arbre d'Albuera. Un petit pin y apparaît, et les pins malades de l'île guérissent. Sur la tombe de l'enfant, on lit : « Ici repose Simple, trop tôt disparu ; il a sauvé les printemps à venir. » Saule, son père, reste enraciné à ce monde par la peur et la colère."))
+S.append(P("L'histoire se referme ainsi sur elle-même : l'arbre que Magni dut abattre pour arrêter la corruption repousse grâce au gardien des six Dofus, et le protecteur de la nature, corrompu, est sauvé par l'enfant qu'il avait tué.", QUOTE))
 S.append(PageBreak())
 
 # ---------------- PARTIE 6 ----------------
@@ -1238,7 +1103,7 @@ LIEUX = [
     ("dimension", "Externam", "Royaume des morts de Thanatena ; Hall des Valeureux, Reliquaire.", "XVI, XXXI"),
     ("dimension", "Plan astral", "Rêve du Dragon et Puits des Songes de Draconiros.", "XVI"),
     ("dimension", "Galère de Servitude", "Navire où Draconiros est enchaîné.", "XVI"),
-    ("dimension", "Blessure de Guerre", "Champ de bataille de Guerre et des Lyéros.", "XVI"),
+    ("dimension", "Blessure de Guerre", "Champ de bataille de Guerre et des Iyéros.", "XVI"),
     ("dimension", "Shukrute", "Plan des démons, laissé par les Dieux à Rushu.", "V"),
     ("dimension", "Sylve céleste", "Jardin d'Eniripsa et de Sadida où renaît le Sylvestre.", "XXIX"),
 ]

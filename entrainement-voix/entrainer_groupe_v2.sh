@@ -60,7 +60,9 @@ N=$(echo $VOIX | wc -w)
 
 # 3. Entraînement. Premier lancement : départ du modèle v1 (--model.warmstart_ckpt : tous les poids, voix comprises,
 #    optimiseur neuf, taux d'apprentissage ramené de 2e-4 à 5 % sur EPOCHS époques). Relance : reprise de last.ckpt.
-LAST=$(ls -t "$R"/run/lightning_logs/*/checkpoints/last.ckpt 2>/dev/null | head -1 || true)
+# pause.ckpt : écrit toutes les PAS étapes (~20 min) en plus de last.ckpt (fin d'époque, ~1 h 45) : une pause ne perd
+# que les 20 dernières minutes. On reprend du plus récent des deux.
+LAST=$(ls -t "$R"/run/lightning_logs/*/checkpoints/last.ckpt "$R"/run/lightning_logs/*/checkpoints/pause.ckpt 2>/dev/null | head -1 || true)
 if [ -n "$LAST" ]; then DEPART=(--ckpt_path "$LAST"); else DEPART=(--model.warmstart_ckpt "$V1CK"); fi
 echo "Entraînement : $N voix sur 16 places, $EPOCHS époques, ${LAST:+reprise de $LAST}${LAST:-départ de $V1CK} $(date '+%d/%m %T')"
 "$VENV" -m piper_tts.train fit \
@@ -68,6 +70,8 @@ echo "Entraînement : $N voix sur 16 places, $EPOCHS époques, ${LAST:+reprise d
   --model.sample_rate 22050 --model.num_speakers 16 --data.espeak_voice fr --data.cache_dir "$R/cache" \
   --data.config_path "$R/config.json" --data.batch_size 6 --data.num_workers 0 --data.num_test_examples "$N" \
   ${LR:+--model.learning_rate "$LR"} --trainer.max_epochs "$EPOCHS" --trainer.check_val_every_n_epoch 1 \
+  --trainer.callbacks+=ModelCheckpoint --trainer.callbacks.filename=pause --trainer.callbacks.every_n_train_steps="${PAS:-500}" \
+  --trainer.callbacks.save_top_k=1 --trainer.callbacks.enable_version_counter=false \
   --trainer.default_root_dir "$R/run" "${DEPART[@]}" >> "$R/entrainement.log" 2>&1
 
 # 4. Export (v1 reste dans modeles/v1 et sur le site tant que v2 n'a pas passé les bancs d'écoute).

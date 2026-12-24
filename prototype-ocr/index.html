@@ -1031,9 +1031,21 @@ function grabFrame() {
 // Ne garde que les lignes qui contiennent de vrais mots (au moins 3 lettres à la suite).
 // Les lignes vides sont gardées : elles séparent les paragraphes (une didascalie forme le sien).
 function cleanText(raw) {
-  return raw.split("\n")
+  // « Il » en début de phrase lu « I! », « 1! », « 1l » par l'OCR (vu avec Arial et Verdana) : la voix disait « un ! faut… »
+  // ou « i faut ». Pas dans un compte à rebours (« 3! 2! 1! partez »), ni devant « et » (« 1! et 2! »).
+  const debut = "(?<=(?:^|[.!?…:«»\"“”*])\\s*)";
+  return raw
+    .replace(new RegExp(debut + "(?<!(?:2|deux)\\s*[!….,]+\\s*)(?:[1I|]!|II!|1l)(?=\\s+(?!et\\s)\\p{Ll})", "gu"), "Il")
+    .replace(new RegExp(debut + "(?:[1I|]|II)(?=\\s+(?:faut|n['’](?:a|y|en|est|ont|avait|était|aura|aurait)|y\\s+(?:a|avait|aura|aurait)|est|paraît|semble)(?![\\p{L}-]))", "gu"), "Il")
+    // « ? » ou « ! » seul à la ligne : rattaché au mot précédent (sinon la réplique perdait son intonation)
+    .replace(/(\p{L})[ \t]*\n[ \t]*([?!]+)[ \t]*(?=\n|$)/gu, "$1 $2")
+    // « penses-\ntu ? » : recollé ici, avant le tri des lignes qui garde maintenant « tu ? » seul
+    .replace(/-[ \t]*\n(?=[ \t]*(?:tu|il|on|je|ce)[ \t]*[?!])/gi, "-")
+    .split("\n")
     .map(l => l.trim())
-    .filter(l => l === "" || /[A-Za-zÀ-ÿ]{3,}/.test(l))
+    // fin de phrase courte seule à la ligne (« par\nlà. », « de\nlà ! », « hein\n? ») : gardée, alors qu'elle n'a pas
+    // 3 lettres de suite ; la ponctuation finale est exigée pour ne pas reprendre le bruit du bord de la bulle (« a. », « ee »)
+    .filter(l => l === "" || /[A-Za-zÀ-ÿ]{3,}/.test(l) || /^(?:(?:à|y|en|de|du|la|le|là|et|ou|où|ça|ce|me|te|se|ma|ta|sa|je|tu|il|on|un|ne|si|va|au|as|ai|eu|vu|su|lu|bu|pu|dû|né|os|an|hé|ha|ah|eh|oh|ok|y\s+a)(?:[\s'’-]+|(?=[.!?…]))){1,4}[.!?…]+["»*]*$/iu.test(l))
     .join("\n")
     .replace(/\n{3,}/g, "\n\n")
     // « des » en fin de ligne lu « de: » ou « de; » (le s coupé ressemble à deux points) : faux arrêt dans la phrase
@@ -1316,20 +1328,28 @@ function forSpeech(t) {
     // nombres : « 100 000 » ou « 100.000 » -> 100000 ; 1er/1re ; décimales ; entiers
     .replace(/(\d)[\s  .](?=\d{3}\b)/g, "$1")
     .replace(/#\d+/g, " ")                                    // code du nom du joueur resté dans le texte
+    // position sur la carte « [-2,5] » : deux nombres, pas une décimale (« moins deux virgule cinq ») ; lue « moins deux, cinq »
+    .replace(/\[\s*([−-]?\d{1,3})\s*[,;]\s*([−-]?\d{1,3})\s*\]/g, " $1, $2 ")
     // années négatives du lore (« −211 à 789 ») : le signe moins était lu « maïnusse » (anglais) ou sauté (« -211 »)
     .replace(/(?<![\p{L}\d])[−-](?=\d)/gu, "moins ")
     // intervalles « An 24–26 » : « vingt-quatre à vingt-six » ; versions « 3.8 » : « trois point huit »
     .replace(/(\d)\s*[–—]\s*(?=\d)/g, "$1 à ").replace(/\b(\d+)\.(\d{1,2})\b/g, "$1 point $2")
     // heures, multiplicateurs, abréviations courantes du jeu
-    .replace(/\b(\d{1,2}) ?h ?(\d{2})\b/g, "$1 heures $2").replace(/\b(\d{1,2}) ?h\b/g, "$1 heures")
+    // « 10 héros » : sans le drapeau u, \b voyait une fin de mot entre « h » et « é » (« dix heureséros »)
+    .replace(/\b(\d{1,2}) ?h ?(\d{2})\b/g, "$1 heures $2").replace(/\b(\d{1,2}) ?h(?![\p{L}\d])/gu, "$1 heures")
+    // « 1 h », « 21 heures », « 1 fois » : « une », pas « un » (le son change) ; pas après une virgule ni « point » (« 3,1 fois »)
+    .replace(/(?<![\d,.])(?<!point )\b(\d*1)(?= (?:heures?|fois)(?!\p{L}))/gu, m => frNumber(+m).replace(/un$/, "une"))
     .replace(/(?<!\p{L})[x×](\d+)\b/gu, "fois $1")
     .replace(/\bniv\. ?/g, "niveau ").replace(/\bM\. (?=\p{Lu})/gu, "Monsieur ").replace(/\bMme (?=\p{Lu})/gu, "Madame ").replace(/\bMlle (?=\p{Lu})/gu, "Mademoiselle ")
+    // « François Ier », « Ière », « Ie siècle » : premier, première (la règle suivante disait « unième »)
+    .replace(/(?<![\p{L}\d])I(er|re|ère|e)(?![\p{L}\d])/gu, (m, s) => (s === "re" || s === "ère" ? "première" : "premier"))
     // chiffres romains : « XXe siècle » -> vingtième ; « Louis XIV » -> Louis quatorze
     .replace(/\b([IVXLC]{2,7}|[IVX])(?:ème|e)(?![\p{L}\d])/gu, (m, r) => (romain(r) ? frOrdinal(romain(r)) : m))   // pas « Le », « Ce »
     .replace(/(?<=\p{Lu}\p{Ll}+ )([IVXLC]{2,7})\b/gu, (m, r) => (romain(r) ? frNumber(romain(r)) : m))
-    .replace(/\b1(er|re)\b/g, (m, s) => (s === "er" ? "premier" : "première"))
+    .replace(/\b1(er|re|ère)(?![\p{L}\d])/gu, (m, s) => (s === "er" ? "premier" : "première"))   // « 1ère » : pas « unère »
     .replace(/\b(\d+)(?:ème|eme|e|è)(?![\p{L}\d])/gu, (m, n) => frOrdinal(+n))   // « 3ème » : « ème » avant « è » (sinon « troisièmeme »)
-    .replace(/\b(\d+),(\d+)\b/g, (m, a, b) => frNumber(+a) + " virgule " + frNumber(+b))
+    // « 0,05 » : les zéros après la virgule étaient perdus (« zéro virgule cinq », autre valeur)
+    .replace(/\b(\d+),(\d+)\b/g, (m, a, b) => frNumber(+a) + " virgule " + "zéro ".repeat(b.length - b.replace(/^0+(?=\d)/, "").length) + frNumber(+b))
     .replace(/\b\d{1,9}\b/g, m => frNumber(+m))
     // rires : « hahaha », « mouhahaha », « hihihi » -> « ha ha ha »
     .replace(/(?<!\p{L})(mou(?:a|wa)?|mwa)?((?:h[aiéeo]){2,}|(?:[aiéo]h){2,}h?)(?!\p{L})/giu, (m, mou, r) => {

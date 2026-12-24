@@ -276,28 +276,23 @@ def demon_tree():
     return d
 
 S.append(P("V. La famille démoniaque", PART))
-S.append(P("Trois figures de ce lore, Helzbeth, la Reine cornue et Médoroziam, appartiennent à une même fratrie : celle de Rushu, "
-           "le seigneur des démons. Le jeu le dit lui-même : Terrakourial met en garde le héros contre Médoroziam, qui verra mal "
-           "qu'on ait empêché la libération de sa sœur, la Reine cornue."))
+S.append(P("Trois figures de ce lore, Helzbeth, la Reine cornue et Médoroziam, appartiennent à une même fratrie : celle de Rushu, le seigneur des démons. Le jeu le dit lui-même : Terrakourial met en garde le héros contre Médoroziam, qui verra mal qu'on ait empêché la libération de sa sœur, la Reine cornue."))
 S.append(demon_tree())
 S.append(P("Le fratricide de Rushu", H2))
-S.append(P(f"{FAN} Selon les wikis de fans, dix démons s'incarnèrent dans le Krosmoz en même temps que les dix premiers Dieux. "
-           "Quand les Dieux s'installèrent dans l'Inglorium, ils laissèrent aux démons le plan inférieur, la Shukrute. Lassé de "
-           "partager la vedette, Rushu élimina ses frères et sœurs et devint le seul roi des démons ; c'est pourquoi sa puissance "
-           "rivalise avec celle des Dieux. Seul Médoroziam lui aurait échappé, avant que Rushu ne le retrouve."))
+S.append(P("Helzbeth le dit au héros : « mon cher frère » a éradiqué sa famille, et le tour de Rushu viendra. Elle rappelle aussi que les âmes infernales peuvent se réincarner, et qu'elle existait bien avant l'Horloge de Xélor."))
+S.append(P(FAN + " " + "Selon les wikis de fans, dix démons s'incarnèrent dans le Krosmoz en même temps que les dix premiers Dieux. Quand les Dieux s'installèrent dans l'Inglorium, ils laissèrent aux démons le plan inférieur, la Shukrute. Lassé de partager la vedette, Rushu élimina ses frères et sœurs et devint le seul roi des démons ; c'est pourquoi sa puissance rivalise avec celle des Dieux."))
 S.append(P("Ce que deviennent les sœurs", H2))
 S.extend(B([
-    "<b>Helzbeth</b> finit en Externam, puis, devenue la Mère des Ravageurs, donne naissance aux Cavaliers de l'Éliocalypse "
-    "dans son Cauchemar (chapitre XVI).",
-    "<b>La Reine cornue</b> finit elle aussi en Externam, mais se réincarne dans le Monde des Dix : sa vie avec Terrakourial et "
-    "sa prison d'ambre font l'objet du chapitre XXVI.",
-    f"<b>Médoroziam</b> {FAN} se serait réfugié dans le corps de Goultard le barbare (chapitre X).",
+    "Helzbeth finit en Externam, puis, devenue la Mère des Ravageurs, donne naissance aux Cavaliers de l'Éliocalypse dans son Cauchemar. Elle propose même au héros de réunir leurs deux consciences dans un seul corps pour se réincarner. Draconiros la condamne à un sommeil sans rêve : « Dors, Helzbeth. »",
+    "La Reine cornue finit elle aussi en Externam quand Rushu se débarrasse de sa famille, puis se réincarne dans le Monde des Dix avant l'Horloge, comme le confirme Draconiros. Sa vie avec Terrakourial et sa prison d'ambre font l'objet du chapitre XXVI.",
 ]))
+S.append(P("La Reine cornue a même ses fidèles : la secte du Haut-Sectateur Ouilbur la vénère sous le nom de Shushub-Niggrath. Selon Crâ, Terrakourial avait promis de l'épargner tant qu'elle restait dans la forêt. La Main Grise l'a marquée, et cette réincarnation était sa dernière : Terrakourial l'accueille alors dans son rêve pour lui éviter le Néant."))
+S.append(P("Médoroziam", H2))
+S.append(P("À Grobe, le héros croise une Rage de Médoroziam : « Mon cher frère t'a devancé, je suis déjà mort. » Le démon dit s'être emparé du corps « du barbare », juge que le héros n'est pas à son goût, et l'envoie vers « l'une de mes sœurs », la Mère des Ravageurs (quête « Au détour d'un rêve perdu »)."))
+S.append(P(FAN + " " + "Pour les fans, ce barbare est Goultard (chapitre X). Selon une fiche de fans, Médoroziam finit dévoré par Bilby, le familier en gelée de Goultard, en voulant revenir dans son corps."))
 S.append(P("Rushu et le Monde des Douze", H2))
-S.append(P(f"{FAN} Selon le récit des origines repris par JOL, Rushu, jaloux de ne pas avoir été invité à la création du monde, "
-           "s'empara de l'horloge de Xélor et la griffa jusqu'à ajouter un douzième mois, confié à Djaul, son bras droit. C'est "
-           "encore lui qui guida Djaul vers les Dofus, puis éleva Brâkmar en une nuit."))
-S.append(pov("Médoroziam", "Dernier frère vivant de la Reine cornue, il a toutes les raisons d'en vouloir au héros qui a renouvelé le sceau."))
+S.append(P("Les livres du jeu racontent le reste. Dans « L'Horloge Divine de Xélor », Rushu, privé de sa part de temps, griffe les gemmes de l'horloge et y glisse des larves noires, jusqu'à imposer un douzième mois, confié à son fidèle Djaul. Dans « Naissance de Bolgrot », il indique à Djaul le chemin de l'antre d'Aguabrial pour trouver son Dofus. Et selon « L'Aurore Pourpre », Djaul et Rushu construisent Brâkmar en une nuit."))
+S.append(pov("Médoroziam", "Frère de la Reine cornue, il a toutes les raisons d'en vouloir au héros qui a renouvelé le sceau, même s'il se dit déjà mort."))
 S.append(PageBreak())
 
 # ---------------- VI (ancien XVIII) Dieux ----------------
@@ -502,6 +497,29 @@ S.append(P("Mériana annonce aux dragons qu'ils sont hors de danger. Le héros r
 S.append(PageBreak())
 
 # ---------------- XV (ancien V) ----------------
+S.append(P("XIV. Six sur six : les Nordes et le Feu primordial", PART))
+S.append(P("Dans la gueule du dragon", H2))
+S.append(P("Porteur des six Dofus, le héros est transporté dans le Destin du Monde. Trois Nordes l'y attendent : Lachandi, "
+           "Atroskulda et Clothurde. Elles lui demandent de recueillir le souffle des six dragons pour raviver le Feu primordial. "
+           "Chaque dragon met en garde à sa façon : Aerafal rappelle que le feu crée autant qu'il détruit, Grougalorasalar craint "
+           "qu'il tue le héros, Dardondakal raconte qu'autrefois ce feu brûlait en chaque être vivant. Une fois la flamme ravivée, "
+           "les trois Nordes poussent le héros à s'y jeter : Clothurde lui promet une divinité d'une demi-seconde, suivie de la mort."))
+S.append(P("Rathrosk, petit-fils du Grand Dragon, le sauve in extremis. Il n'aime pas le destin et propose plusieurs façons d'y échapper. La sienne passe par la mort et la réincarnation. Mériana, demi-dragonne et fille du dieu Enutrof, conseille de couper les fils de la tapisserie du destin. Rimanda, qui a déjà coupé ses propres fils d'argent, propose une rédemption plutôt qu'une destruction."))
+S.append(P("S'armer contre le destin, puis couper les fils", H2))
+S.append(P("Rimanda fait fabriquer au héros un Troisième Œil, pour voir les fils, et des Ciseaux du destin forgés en grithril. "
+           "Le héros coupe trois fils : celui du passé, gardé par des fantômes liés à la tombe de Menalt ; celui du présent, gardé par les "
+           "marionnettes du Destin ; et celui du futur. Septange apparaît alors : selon le Grand Chronomaître, le monde finira un "
+           "jour, mais ni maintenant ni de la main du héros. Elle propose de rejoindre les Veilleurs, gardiens du Kontinuum."))
+S.append(pov("Clothurde", "C'est la Norde qui se montre la plus menaçante. Elle ne voit "
+             "dans le héros qu'un outil pour rallumer le Feu primordial, quitte à le sacrifier : « une divinité d'une demi-seconde, "
+             "suivie de la mort ». Puis elle annonce vouloir déchaîner le Feu pour détruire le Monde des Douze."))
+S.append(P("Le choix et le combat contre les Nordes", H2))
+S.append(P("Sous la cascade, Clothurde annonce qu'elle compte déchaîner le Feu primordial pour détruire le Monde des Douze. "
+           "Le héros choisit sa voie : la liberté de Rathrosk, les dieux avec Mériana, la Balance avec Rimanda, les démons avec "
+           "Djaul, le Kontinuum avec Septange, ou le destin accepté à ses propres conditions. Il affronte ensuite les trois Nordes : "
+           "Lachandi le Fuseau, Atroskulda les Ciseaux et Clothurde la Bobine, unies dans la Colère des Nordes. Ganymède conclut : "
+           "le héros a réuni les six Dofus, mais les Douziens comptent désormais sur lui face aux menaces à venir."))
+S.append(PageBreak())
 S.append(P("XV. Pandala : les dragons d'encre et de papier", PART))
 S.append(P("Le réveil de Pandala et le Domakuro", H2))
 S.append(P("Pour approcher le Grandapan, le héros doit d'abord gagner la confiance de la Daimya Hikomi, princesse de Pandala. "
@@ -689,49 +707,41 @@ S.append(PageBreak())
 
 # ---------------- XX (ancien XXII) Veilleurs ----------------
 S.append(P("XX. Les Veilleurs, les Voyageurs et la Fratrie des Oubliés", PART))
-S.append(P("La boîte à douze faces que Servitude convoite a une histoire plus ancienne, racontée dans les quêtes du Dofus des "
-           "Veilleurs."))
+S.append(P("La boîte à douze faces que Servitude convoite a une histoire plus ancienne, racontée dans les quêtes du Dofus des Veilleurs."))
 S.append(P("L'Explorancienne et la Fratrie", H2))
-S.append(P("L'Ordre des Voyageurs explore les dimensions divines. Son chef, l'Explorancienne, s'appelle en réalité Écho : elle dirige "
-           "la Fratrie des Oubliés, qui vole de l'Orichor pour fabriquer une boîte magique. Gein le Silencieux, qui agit pour le "
-           "dieu Sram et ne parle que par bouts de papier, enrôle le héros pour la démasquer."))
+S.append(P("L'Ordre des Voyageurs explore les dimensions divines. Tout commence par une disparition : l'archéologue Vardo, parti chercher une relique pour l'Explorancienne, chef de l'Ordre, est retrouvé prisonnier sous l'océan. Il révèle que l'Explorancienne s'appelle en réalité Écho, et qu'elle dirige une guilde secrète, la Fratrie des Oubliés (quête « Le disparu de Sufokia »)."))
+S.append(P("Un messager invisible, dont on ne voit que les pieds, attire ensuite le héros au temple Sram. Gein le Silencieux sort d'un cercueil. Il agit pour le dieu Sram et ne parle que par bouts de papier : le premier dit « Belle journée pour mourir ! », le second qu'il a besoin d'aide (quête « Rendez-vous avec la mort »)."))
+S.append(P("L'enquête mène en Enutrosor. L'agente Bloude y montre le trafic : la Fratrie vole de l'orichor raffiné. Il en faut énormément de brut pour en obtenir très peu, et selon elle l'Ordre n'a été créé que pour le collecter (quête « Secret de fabrication »). Son journal ajoute qu'Écho a falsifié un rapport au Major Qiu et envoyé les chercheurs en missions périlleuses. En Srambad, un imposteur déguisé en Gein vole même au héros les rapports qui prouvent qu'Écho surveille ses propres gradés."))
 S.append(P("La légende de Méthée", H2))
-S.append(P("L'histoire de la boîte est contée dans l'Historibus Compendium, au Xélorium. Méthée a eu l'idée d'une boîte capable de "
-           "contenir la mémoire et une partie du pouvoir de chacun des Douze. Gein en tire la conclusion : Écho veut prendre le "
-           "pouvoir de tous les Dieux."))
+S.append(P("L'histoire de la boîte est contée dans l'Historibus Compendium, au Xélorium. Méthée, une magicienne mortelle, grava les runes du « Dodécariam » et sculpta la boîte aux douze faces, capable de contenir la mémoire et une partie du pouvoir de chacun des Douze. Elle fut dénoncée avant d'y enfermer les dieux et, par la volonté de Xélor, enchaînée à un rocher pour l'éternité. La page suivante du livre est arrachée."))
+S.append(P("En cherchant la page manquante, le héros suit la Voyageuse Olivie Frange jusqu'à un mégalithe où Méthée est toujours enchaînée. Olivie récite la page, comme absente. Secouée, elle quitte les Voyageurs pour chercher des réponses (quête « C'est dans la boîte »). Gein en tire la conclusion : Écho veut prendre le pouvoir de tous les Dieux."))
 S.append(P("Crise d'identité", H2))
-S.append(P("Devant les Voyageurs, Écho reprend sa vraie forme et fige tout le monde dans le temps ; le héros et Gein la combattent. "
-           "Mais la guide des Veilleurs, Septange, révèle qu'elle n'est autre qu'Olivie Frange. Sur ordre de Xélor, elle efface "
-           "les mémoires : Écho doit rester à la tête de l'Ordre, et la boîte doit être fabriquée, car Xélor la récupérera en "
-           "temps voulu. Seul le héros s'en souviendra."))
+S.append(P("Devant les Voyageurs, Écho reprend sa vraie forme et fige tout le monde dans le temps ; le héros et Gein la combattent. Mais la guide des Veilleurs, Septange, révèle qu'elle n'est autre qu'Olivie Frange. Sur ordre de Xélor, elle efface les mémoires : Écho doit rester à la tête de l'Ordre, et la boîte doit être fabriquée, car Xélor la récupérera en temps voulu. Seul le héros s'en souviendra."))
+S.append(P(FAN + " " + "Selon les biographies de fans, le vrai chef de la Fratrie serait Oropo, l'amant d'Écho, qui en serait la stratège."))
 S.append(P("Le fil jusqu'à l'Éliocalypse", H2))
-S.append(P("Bien plus tard, dans le Sanctuaire du dernier espoir, Martalo apprend au héros que Septange avait la garde de la boîte "
-           "et a disparu avec elle. Le héros remonte le temps jusqu'à Pandora, que Xélor possède pour effacer la boîte de la "
-           "mémoire de Servitude. Deux fois, Xélor protège la boîte en effaçant des souvenirs : celui des Voyageurs, puis celui "
-           "d'un Cavalier."))
-S.append(pov("Xélor", "Il laisse une conspiratrice fabriquer une arme capable d'asservir ses pairs, parce qu'il compte s'en "
-             "emparer. Le « but noble » qu'invoque Septange n'est jamais précisé."))
+S.append(P("Bien plus tard, dans le Sanctuaire du dernier espoir, Martalo apprend au héros que Septange avait la garde de la boîte et qu'elle a disparu. Le jeu révèle aussi que Septange est la mère de Pandora (quête « Prise de conscience »). Le héros remonte le temps jusqu'à Pandora, que Xélor possède pour effacer la boîte de la mémoire de Servitude."))
+S.append(P("Draconiros explique pourquoi le Cavalier la convoite : Servitude n'avait jamais rêvé, et c'est grâce à lui qu'elle a rêvé d'asservir les Douze. Pour l'approcher, le héros l'attire en prétendant que son chien Bavdur est blessé, puis lui rend le chien une fois sa mémoire effacée (quête « Une boîte pour les asservir tous »). Deux fois, Xélor protège la boîte en effaçant des souvenirs : celui des Voyageurs, puis celui d'un Cavalier."))
+S.append(pov("Xélor", "Il laisse une conspiratrice fabriquer une arme capable d'asservir ses pairs, parce qu'il compte s'en emparer. Le « but noble » qu'invoque Septange n'est jamais précisé."))
 S.append(PageBreak())
 
 # ---------------- XXI (ancien XXX) Mage Ax ----------------
 S.append(P("XXI. Le Mage Ax et l'Arbre des vagabonds", PART))
-S.append(P("Le Mage Ax est l'alchimiste d'Astrub, ami de Draconiros. Il apparaît à deux moments clés de l'Éliocalypse, toujours "
-           "lié à l'Arbre des vagabonds, un grand kaliptus que l'on atteint grâce à une potion de Bivoak."))
+S.append(P("Le Mage Ax est l'alchimiste d'Astrub. Il apparaît à deux moments clés de l'Éliocalypse, toujours lié à l'Arbre des vagabonds, un grand kaliptus."))
+S.append(P("L'auteur de l'Almanax", H2))
+S.append(P("Le Mage Ax a écrit l'Almanax avec la bénédiction de la déesse Mahiya. Son frère cadet Théodoran et sa nièce, qui a travaillé avec lui, veillent sur le sanctuaire. Il a ses manies : c'est après son omelette qu'il envoie le héros dans le puits des Songes infinis, où erre un fragment de son subconscient."))
 S.append(P("La corruption par les racines", H2))
-S.append(P("Dans un futur imprévu, Rathrosk demande au héros de vérifier l'état de l'Arbre des vagabonds et des grands arbres "
-           "dans son présent, pendant que lui retourne dans le Grand Arbre pour ralentir la corruption. Selon lui, l'Arbre des "
-           "vagabonds n'est qu'un lieu de passage : le mal vient de la dimension de Corruption. Dans l'arbre du présent, un "
-           "bourgeon parasite a déjà pris racine, et la Forme astrale du Mage Ax y apparaît."))
-S.append(P("Avec la puissance du dieu Sadida et des mérydes, le héros éradique l'influence de Corruption à son époque, puis la Forme "
-           "astrale l'envoie sceller l'Arbre de mort. C'est aussi par l'Arbre des vagabonds que passe le messager de Prosperus "
-           "Elementor ; le Mage Ax y conduit le héros pour maîtriser le Dofus créé par Kabahal dans le cauchemar."))
+S.append(P("Dans un futur imprévu, Rathrosk demande au héros de vérifier l'état de l'Arbre des vagabonds et des grands arbres dans son présent. Lui retourne dans le Grand Arbre pour ralentir la corruption, et doit vite repartir : la voix de Corruption cherche à entrer dans sa tête, alors que le héros semble immunisé. Selon Rathrosk, l'Arbre des vagabonds n'est qu'un lieu de passage, et le mal vient de la dimension de Corruption."))
+S.append(P("Pour atteindre l'arbre, il faut une potion de Bivoak, du nom de son inventeur koalak, faite de feuilles de kaliptus « pour ancrer la téléportation ». Sur l'arbre, un certain Bivoak dit que ce kaliptus est devenu son foyer. Dans l'arbre du présent, un bourgeon parasite a déjà pris racine, et la Forme astrale du Mage Ax y apparaît (quête « Un pouvoir mérydique »)."))
+S.append(P("Le dieu Sadida ne peut pas défaire seul l'œuvre de Corruption, trop proche de sa propre essence. Il forge une idole, et les mérydes Dek, Jébédaï, Grüg, Inkola et Eidnas y versent leur pouvoir. Avec elle, le héros éradique l'influence de Corruption à son époque."))
+S.append(P("L'Arbre de mort", H2))
+S.append(P("Dans la dimension de Corruption, des Sadidas se sont ralliés au « grand Putride ». L'ermite Dogabah, exilée pour s'être opposée à leur chef Orobranche, change le héros en plante pour qu'il entre dans l'Arbre de mort, né d'une bouture de l'arbre de vie (quête « Les racines du mal »)."))
+S.append(P("Au retour, le héros trouve Kernuros, très affaibli, qui se présente comme le dieu du Renouveau. Le héros arrose ses fleurs et lui amène des fidèles. Kernuros juge que l'Arbre de mort n'est pas foncièrement mauvais. Il se sacrifie et disparaît en une boule d'énergie, avec laquelle le héros scelle l'arbre (quête « Mort et renouveau »)."))
+S.append(P("C'est aussi sous les frondaisons de l'arbre que passe le messager de Prosperus Elementor. Rimanda remet au héros une bague à lui montrer, pour joindre son père, qui monte la garde dans l'Éther, et obtenir la rune originelle contre le Dofus créé par Kabahal dans le cauchemar."))
 S.append(P("Rathrosk dans le futur", H2))
-S.append(P("Dans ce futur, Rathrosk confie qu'il a passé des années à restaurer le Grand Arbre avec son amie, avec succès. Au moment "
-           "du Chaos d'Ogrest, il a cherché le héros, mais n'a trouvé que son Dofus ; depuis, il se tient à l'écart des affaires "
-           "des mortels. C'est l'une des rares fois où le jeu laisse entrevoir le destin du héros après l'Âge des Dofus."))
-S.append(P("Rathrosk dit avoir restauré le Grand Arbre « avec son amie », sans la nommer.", NOTE))
-S.append(pov("Rathrosk, dans le futur", "Il ne reconnaît pas d'abord le héros, puis le Dofus Argenté le convainc qu'il vient d'une "
-             "autre époque. Le bourreau des Dieux est devenu jardinier : son dernier combat est pour un arbre."))
+S.append(P("Dans ce futur, Rathrosk confie qu'il a passé des années à restaurer le Grand Arbre avec son amie, avec succès. Au moment du Chaos d'Ogrest, il a cherché le héros, mais n'a trouvé que son Dofus ; depuis, il se tient à l'écart des affaires des mortels. C'est l'une des rares fois où le jeu laisse entrevoir le destin du héros après l'Âge des Dofus."))
+S.append(P("Le livre « Souvenirs d'entre les mondes » rappelle d'où vient son surnom de Vagabond : c'est la phénix Aure, née d'une florétoile sur une branche du Grand Arbre, qui le lui a donné."))
+S.append(P(FAN + " " + "Rathrosk ne nomme pas l'amie avec qui il a restauré le Grand Arbre. Le lien d'Aure avec cet arbre fait d'elle une candidate, mais rien ne le confirme."))
+S.append(pov("Rathrosk, dans le futur", "Il ne reconnaît pas d'abord le héros, puis le Dofus Argenté le convainc qu'il vient d'une autre époque. Le bourreau des Dieux est devenu jardinier : son dernier combat est pour un arbre."))
 S.append(PageBreak())
 
 # ---------------- XXII (ancien XXXIII) Kabahal ----------------
@@ -794,28 +804,26 @@ S.append(PageBreak())
 
 # ---------------- XXIV (ancien XXXVIII) Dernier Espoir ----------------
 S.append(P("XXIV. Le conseil du Dernier Espoir", PART))
-S.append(P(f"{FAN} Selon les wikis de fans, dans le futur où l'Éliocalypse a eu lieu, huit héros forment le conseil du Dernier "
-           "Espoir : un dragon (Draconiros), le Duc d'Amakna, la Veilleuse Pandora, Allisterine, Frida Mofette pour Sufokia, et "
-           "les généraux Denn Kratz, Krysaor et Krâ Kleure. Au prix de nombreux sacrifices, ils découvrent que les Cavaliers "
-           "tirent leur puissance d'un pacte et de la pierre tourmentée. Ils empruntent un tunnel temporel pour remonter à la "
-           "création du pacte, mais échouent : tous sont éliminés, sauf Draconiros, fait prisonnier par Servitude."))
+S.append(P("Dans le futur où l'Éliocalypse a eu lieu, une poignée de dirigeants a tenté d'arrêter les Cavaliers. Le jeu raconte leur histoire dans les livres du Sanctuaire du dernier espoir."))
+S.append(P("Huit dirigeants", H2))
+S.append(P("Le « Registre du sanctuaire » est écrit par Pandora, l'Explorancienne. Bonta et Brâkmar ont été rayées de la carte, et la reine Dayatsu a été assassinée. Le lieu, protégé des Cavaliers, devient le Sanctuaire du dernier espoir, et ils ne sont plus que huit. Frida Mofette de Sufokia et le duc d'Amakna représentent leurs nations. Astrub a envoyé Allisterine, la descendante de Fallanster. Denn Kratz, Krâ Kleure et Krysaor commandent les armées des Sacrieurs, des Crâs et des Iops. Un seul dragon a répondu à l'appel, et il y a Pandora elle-même."))
+S.append(P("La première bataille est un désastre. Des soldats se retournent les uns contre les autres, et le duc meurt parmi ses troupes. Krysaor défie Guerre pour que Denn Kratz puisse organiser la retraite. Les morts serviront à la forge de Guerre, et les survivants deviennent esclaves de Servitude."))
+S.append(P("À quatre voix contre une, le conseil décide d'explorer les domaines des Cavaliers. Frida et le dragon rapportent l'orichor des portails. Allisterine prend le désert de Misère, Frida le monde de Guerre, Kleure, à contrecœur, le domaine de Corruption, et le dragon la galère de Servitude. Un « Historique des exécutions » aligne ensuite, date après date, la mort de Denn Kratz."))
+S.append(P("Pandora laisse aussi des notes plus intimes. Allisterine, âgée, a perdu tous ses proches et contemple souvent son médaillon, son seul lien avec le monde d'avant. Pandora, à qui Xélor a épargné le passage des ans, s'amuse de penser qu'elle pourrait être sa grand-mère. Le portail vers la création du pacte fonctionne grâce à Otomaï, aux six Dofus et à Joullier, un Veilleur que Pandora ne pardonne pas d'avoir trahi Xélor."))
+S.append(P(FAN + " " + "Selon les wikis de fans, le conseil découvre que les Cavaliers tirent leur puissance d'un pacte et de la pierre tourmentée. Il emprunte un tunnel temporel pour remonter à la création du pacte, mais échoue : tous sont éliminés, sauf Draconiros, fait prisonnier par Servitude."))
 S.append(P("Ce que le jeu en montre", H2))
 S.extend(B([
-    "<b>Draconiros</b> est le seul survivant du conseil : c'est le dragon enchaîné sur la Galère de Servitude (chapitre XVI).",
-    "<b>Pandora</b> a laissé au Sanctuaire des notes sur Allisterine et son médaillon, son seul lien avec le monde d'avant.",
-    "<b>Krâ Kleure</b> est le général venu trop tard aider les Sadidas du Royaume corrompu (chapitre XVII).",
-    "<b>Allisterine</b>, descendante de Fallanster et fille d'Allisteria, a volé à Misère la relique du Dieu mort ; c'est elle "
-    "qui révèle au héros sa nature (chapitre XXV).",
+    "Draconiros est le dragon du conseil et son seul survivant : c'est lui qui est enchaîné sur la Galère de Servitude.",
+    "Au présent, le héros délivre Joullier, prisonnier sur la galère, qui raconte avoir assisté à la défaite du conseil (quête « Veilleur sous surveillance »). Dans la caverne de la source, le héros découvre que le pouvoir des Cavaliers vient des Douziens eux-mêmes (quête « La source de tous les maux »).",
+    "Le héros finit le travail du conseil : Septange vient avec sa fille Pandora, obtient grâce à lui un fragment de l'Esprit du Monde, puis il dresse les quatre Cavaliers les uns contre les autres pour fragiliser le pacte (quête « Prise de conscience »).",
+    "Krâ Kleure est le général venu trop tard aider les Sadidas du Royaume corrompu (chapitre XVII).",
+    "Allisterine a volé à Misère la relique du Dieu mort ; c'est elle qui révèle au héros sa nature (chapitre XXV).",
 ]))
 S.append(P("Le grand débordement", H2))
-S.append(P("Dans un récit officiel publié en 2020, le Veilleur Martalo, réfugié au Sanctuaire du dernier espoir, voit apparaître "
-           "les silhouettes des membres du conseil, qu'il reconnaît grâce aux prophéties. Une seule manque : Allisterine. Ce récit "
-           "prépare sa réapparition dans l'océan de poussière."))
+S.append(P("Dans un récit officiel publié en 2020, le Veilleur Martalo, réfugié au Sanctuaire du dernier espoir, voit apparaître les silhouettes des membres du conseil, qu'il reconnaît grâce aux prophéties. Une seule manque : Allisterine. Ce récit prépare sa réapparition dans l'océan de poussière."))
 S.append(P("Une famille unie", H2))
-S.append(P("À la fin d'« Entretemps, une renaissance », le héros remet le médaillon à Allisteria, à Astrub. Elle y découvre une "
-           "mèche de cheveux de sa mère, qu'elle n'a jamais connue. Les généalogies des fans ne s'accordent pas toutes (fille ou "
-           "petite-fille d'Allisteria), mais le sens est le même : une famille réunie à travers les époques, au moment même où le "
-           "héros apprend qu'il a, lui, oublié la sienne."))
+S.append(P("Pour sauver Allisterine, perdue dans l'entretemps, le héros va chercher son médaillon, béni dans la chapelle Féca et gardé par un Bélier divin. Le médaillon brille à l'entrée d'Externam comme un phare et la guide hors de l'océan de poussière. À la fin d'« Entretemps, une renaissance », le héros le remet à Allisteria, la fille de Fallanster, à Astrub : c'est à elle qu'il était destiné à l'origine."))
+S.append(P(FAN + " " + "Les généalogies ne s'accordent pas toutes : le guide de la quête fait d'Allisteria la grand-mère d'Allisterine, d'autres sources sa mère. Le sens reste le même : une famille réunie à travers les époques, au moment même où le héros apprend qu'il a, lui, oublié la sienne."))
 S.append(PageBreak())
 
 # ---------------- PARTIE 4 ----------------

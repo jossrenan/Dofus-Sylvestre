@@ -1,4 +1,4 @@
-# Usage : python poids8.py modele.onnx modele8.onnx (paquet onnx). Version servie par le site : fr_FR-sylvestre_groupe8-medium.onnx.
+# Usage : python poids8.py modele.onnx modele8.onnx (paquet onnx). Essayé le 25/12/2026 puis écarté : pas meilleur que le modèle complet.
 # Ne pas utiliser onnxruntime.quantization.quantize_dynamic : modèle plus petit aussi, mais 1,7 fois plus lent dans le navigateur.
 # Poids rangés en 8 bits (par canal) + DequantizeLinear : téléchargement réduit, calcul toujours en 32 bits.
 import sys, numpy as np, onnx

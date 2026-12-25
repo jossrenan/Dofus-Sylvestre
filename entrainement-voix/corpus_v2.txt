@@ -13,7 +13,7 @@ Le héros retrouve quatre graines du grand arbre d'Albuéra, renoue le pacte ave
 Le Mage Ax est l'alchimiste d'Astrube, ami de Draconiross.
 Le « but noble » qu'invoque Septange n'est jamais précisé.
 Ils redescendent Forgelances, liés au serment de transmettre la prophétie et de s'affranchir des Dieux.
-Le héro empêche Darque Vlad et Hell Mina de libérer la Reine.
+Le héro empêche Darque Vlad et Hèl Mina de libérer la Reine.
 Le héros rassemble les Sigils des douze Protecteurs, de Jiva à Djaul, puis les douze morceaux du Ménologium dans l'Horloge de Xélor.
 Une légende raconte aussi que le dragon de Pandala libéra les mots empoisonnés d'une Pandawa muette grâce à un souffle mêlant Oukine et Ououkang.
 Il façonne une femme avec de l'eau de pluie pour tromper Agouabrial et lui voler son œuf.
@@ -42,7 +42,7 @@ Son grand ennemi est Hyrkul le Tendancieux.
 Allisterine part sans regrets, heureuse d'avoir rencontré « le dieu oublié ».
 Elle lui demande de rapporter les souffles des dragons d'encre et de papier, Orukam et Imagiro, qui ont tous deux perdu la mémoire.
 Sigrid, en refusant de se réincarner, a choisi l'errance plutôt que l'oubli.
-Hell Mina règne sur le Tertre du long sommeil ; son âme est l'une de celles que réclame L'éternelle moisson, l'arche d'âmes d'Otomaï.
+Hèl Mina règne sur le Tertre du long sommeil ; son âme est l'une de celles que réclame L'éternelle moisson, l'arche d'âmes d'Otomaï.
 La lance Heimër a brisé Valonia en trois îles : Albuéra, Ereboria et Ephédrya.
 Il laisse une conspiratrice fabriquer une arme capable d'asservir ses pairs, parce qu'il compte s'en emparer.
 Corruption et les grands arbres.
@@ -92,7 +92,7 @@ De longues négociations suivirent, avec la vie de la démone en jeu, et aboutir
 Au château d'Amakna, des champs pourrissent et des paysans disparaissent, parfois changés en Abraknydes.
 Le dragon crée alors un œuf d'où elle revient à la vie, et depuis, le phénix meurt et renaît de ses cendres.
 Torbiarne s'en sent encore responsable.
-Le Bwodigardh révèle la suite : le Darque Vlad voudrait libérer le mal, et sa disciple Hell Mina l'aurait déjà réveillé en brûlant une grosse pierre rouge.
+Le Bwodigardh révèle la suite : le Darque Vlad voudrait libérer le mal, et sa disciple Hèl Mina l'aurait déjà réveillé en brûlant une grosse pierre rouge.
 Seule la puissance combinée des quatre Dofuss élémentaires peut contenir une telle créature.
 Le passeur devenu bibliotécaire.
 Le dragon-forgeron Volkarag-nar aide le héro à briser les chaînes.
@@ -597,7 +597,7 @@ Des millénaire à me repaître de l'essence de Gargandiass m'ont procuré une f
 Vous ne comprenez pas ?
 Émi Nansgriz espère que tu vas résoudre son problème ?
 Ama-yiro veut encore plus de preuves, prend ces aveux cela paraîtra plus crédible…
-Yeu vous laiche prévenir Uknotteallag.
+Yeu vous laiche prévenir Ouk-Notte-Allag.
 Je déteste les imprévus…
 Tu as amplement gagné ce droit…
 Du moins, cela nous semble hautement improbable…
@@ -1687,7 +1687,7 @@ Un Bus Nain deux mille ?
 Mes préférés, ce sont les concombres sauvages.
 Évidemment, cela exige une alimentation stricte comprenant l'ingestion de mes potions miracles.
 Sur Albuéra, la colonie de la Nouvelle Albuéra exploite la forêt.
-Le héros le croise dès la quête du Dofuss Émeraude, puis dans le Prologue, où il tente avec Hell Mina de libérer la Reine cornue.
+Le héros le croise dès la quête du Dofuss Émeraude, puis dans le Prologue, où il tente avec Hèl Mina de libérer la Reine cornue.
 Mais la Lance Originelle, façonnée par les souvenirs des anciens Valoniens, s'épuise à mesure que ces souvenirs disparaissent.
 C'est l'une des rares fois où le jeu laisse entrevoir le destin du héro après l'Âge des Dofuss.
 Si le héro est ce dieu, les Fléaux sont ses propres cauchemars, et le Dofuss qu'il reçoit à la fin de l'Éliocalypse, « né de son propre cauchemar », prend un sens littéral.
@@ -1730,7 +1730,7 @@ Le Dorigami, Dofuss de papier, était confié à la famille Lenald.
 Avec la puissance du dieu Sadida et des mérydes, le héro éradique l'influence de Corruption à son époque, puis la Forme astrale l'envoie sceller l'Arbre de mort.
 Le jeu le dit lui-même : Terrakourial met en garde le héros contre Médoroziam, qui verra mal qu'on ait empêché la libération de sa sœur, la Reine cornue.
 Elle ne voit dans le héros qu'un outil pour rallumer le Feu primordial, quitte à le sacrifier : « une divinité d'une demi-seconde, suivie de la mort ».
-Le mal ancien enterré par Terrakourial, que le Darque Vlad et Hell Mina voulaient libérer, c'est elle.
+Le mal ancien enterré par Terrakourial, que le Darque Vlad et Hèl Mina voulaient libérer, c'est elle.
 Rattrosque dit avoir restauré le Grand Arbre « avec son amie », sans la nommer.
 Le Maître Corbac en fut un : c'est à cette époque qu'il écrivit l'Opuscule du Crépuscule, dont il ne se souvient plus.
 Les dragons élémentaires auraient été conçus avec son énergie.
@@ -1800,7 +1800,7 @@ Pourquoi n'iwais-tu pas mangé dans l'un de mes établissements ?
 le chemin d'Osavora.
 Bienvenue à la taverne de la Bagrutte !
 Ma truffe ne m'avait pas trompée.
-Pour augmenter tes chances de la soumettre à ta volonté, le mieux est que tu appliques la même stratégie qu'Alistère a employée pour neutraliser le démon Uknotteallag'.
+Pour augmenter tes chances de la soumettre à ta volonté, le mieux est que tu appliques la même stratégie qu'Alistère a employée pour neutraliser le démon Ouk-Notte-Allag'.
 Se goinfre
 Ce que j'aime, c'est briser des dô, tordre des bra et faire éclater des crânes devant une foule en délire.
 À l'ouest sur le flanc de la montagne se trouve une porte à peu près semblable aux précédentes.

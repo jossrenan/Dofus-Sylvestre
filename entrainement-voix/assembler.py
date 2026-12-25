@@ -13,6 +13,15 @@ from pathlib import Path
 
 ICI = Path(__file__).parent / "donnees"
 SOURCE = os.environ.get("SOURCE", "")             # sous-dossier de donnees/ où sont les voix ("" : v1)
+# Garde du 25/12 : entrainer_groupe_v2.sh enchaîne seul génération, réunion et entraînement. Les sons d'entraînement
+# de la v2 doivent être ceux que la page envoie (outil du navigateur, docs/etude-voix-2026-12-25.md), pas ceux que
+# l'entraînement tirerait du texte : la réunion v2 s'arrête donc ici, sauf SONS_PAGE=1. La ligne « === pause »
+# du journal (sortie de ce script) dit à la fenêtre « suivi » de ne rien relancer.
+if SOURCE == "v2" and os.environ.get("SONS_PAGE") != "1":
+    import datetime
+    print("=== pause " + datetime.datetime.now().strftime("%d/%m %H:%M:%S") + " : génération finie, entraînement retenu "
+          "jusqu'à ce que les sons de la page soient prêts (SONS_PAGE=1 pour le lancer).", flush=True)
+    sys.exit(3)
 nom, voix = sys.argv[1], sys.argv[2:]
 NOMS = dict(x.split("=", 1) for x in os.environ.get("NOMS", "").split() if "=" in x)
 lignes, compte = [], {}

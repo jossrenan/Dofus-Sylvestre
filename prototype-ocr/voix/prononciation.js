@@ -189,6 +189,15 @@
     // « le héros est là », « un héros aussi généreux » : l'outil disait « le héroz est », liaison interdite au singulier.
     // Au pluriel (« des héros en herbe ») elle est rare à l'oral : le s est retiré dans les deux cas.
     .replace(/(?<![\p{L}'-])([Hh]éro)s(?= [aàâeéèêiîoôuùœh])/gu, "$1")
+    // Nom au pluriel devant une voyelle : l'outil faisait toujours la liaison en z (« les Bouftou-z-ont », « les
+    // monstre-z-attaquent »), rare à l'oral (signalé le 25/12). Le s (ou x) est retiré : « les Bouftou ont ». Gardée :
+    // après un adjectif placé avant le nom (« les petits-z-enfants », « les autres-z-amis ») ; les mots dont le s se dit
+    // (Dofus, fils, os, ours, six, phénix…) ; ceux qui sonnent autrement sans s (œufs, gens, temps, corps, pays, gars,
+    // chose, rose, cheville : vérifié mot par mot sur 15 000 textes du jeu) ; « les » complément (« je les vois arriver »).
+    .replace(/(?<![\p{L}'-])(?<!(?:[Jj]e|[Tt]u|[Ii]l|[Ee]lle|[Oo]n|[Nn]ous|[Vv]ous|[Ii]ls|[Ee]lles|[Nn]e|[Mm]e|[Tt]e|[Ss]e|[Jj]'|[Nn]') )((?:[LlDdCcMmTtSs]es|[Nn]os|[Vv]os|[Ll]eurs|[Aa]ux) )(\p{L}+?)(s|x)(?= [aàâeéèêiîoôuùœy])/gu,
+      (m, det, mot, fin) => /^(?:autre|petit|petite|grand|grande|bon|bonne|beau|belle|vieu|vieille|nouveau|nouvelle|premier|première|dernier|dernière|même|ancien|ancienne|jeune|gro|grosse|long|longue|mauvai|vrai|vraie|fau|fausse|haut|haute|meilleur|meilleure|pire|brave|cher|chère|saint|sainte|différent|différente|diver|nombreu|nombreuse|quelque|plusieur|certain|certaine|seul|seule|prochain|prochaine|rare|fameu|fameuse|simple|pauvre|drôle|propre|vrai|tou|toute|deu|troi|cent|vingt|mille|fil|o|bu|our|a|li|mai|maï|vi|iri|sen|mœur|virus|ca|Dofu|Dofus)$/i.test(mot) ||
+        /^(?:gen|temp|printemp|corp|pay|gar|samouraï|palai|frai|leur|un|véritable|uns)$/i.test(mot) ||
+        /(?:[^o]u|s|œuf|oeuf|ose|ille)$/i.test(mot) || (fin === "x" && !/ou$/i.test(mot)) || mot.length < 2 ? m : det + mot)
     // « nez à nez » : locution figée, sans liaison (l'outil disait « nez-z-à-nez »).
     .replace(/(?<!\p{L})([Nn])ez à nez(?!\p{L})/gu, "$1é à né")
     .replace(reMuets, muet)
@@ -222,6 +231,25 @@
     let o = 0, from = 0;
     for (const [a, b] of cuts) { out.set(pcm.subarray(from, a), o); o += a - from; from = b; }
     out.set(pcm.subarray(from), o);
+    return out;
+  };
+
+  // Volume : le modèle ne sort pas toutes les voix au même niveau (javert ~8 dB sous fr-21, mesuré). Chaque phrase
+  // est ramenée à ~-19 dBFS sur ses passages parlés, sans dépasser 0,95 en crête ni multiplier par plus de 4.
+  window.egaliser = pcm => {
+    const win = 512, nb = Math.floor(pcm.length / win);
+    let s = 0, n = 0, pic = 0;
+    for (let k = 0; k < nb; k++) {
+      let e = 0;
+      for (let i = k * win; i < (k + 1) * win; i++) e += pcm[i] * pcm[i];
+      e /= win; if (e > 1e-4) { s += e; n++; }
+    }
+    for (let i = 0; i < pcm.length; i++) { const a = Math.abs(pcm[i]); if (a > pic) pic = a; }
+    if (!n || !pic) return pcm;
+    const g = Math.min(0.112 / Math.sqrt(s / n), 0.95 / pic, 4);
+    if (Math.abs(g - 1) < 0.06) return pcm;
+    const out = new Float32Array(pcm.length);
+    for (let i = 0; i < pcm.length; i++) out[i] = pcm[i] * g;
     return out;
   };
 })();

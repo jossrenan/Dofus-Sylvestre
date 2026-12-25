@@ -104,7 +104,7 @@
       scales: new ort.Tensor("float32", Float32Array.from([config.inference.noise_scale, config.inference.length_scale, config.inference.noise_w])),
       sid: new ort.Tensor("int64", BigInt64Array.from([BigInt(config.speaker_id_map[voix] ?? 0)])),
     };
-    const sr = config.audio.sample_rate, pcm = (window.resserrer || (x => x))((await session.run(feeds)).output.data, sr);
+    const sr = config.audio.sample_rate, pcm = (window.egaliser || (x => x))((window.resserrer || (x => x))((await session.run(feeds)).output.data, sr));
     const b = new ArrayBuffer(44 + pcm.length * 2), v = new DataView(b), w = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
     w(0, "RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
     v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);

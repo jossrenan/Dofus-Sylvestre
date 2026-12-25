@@ -1939,7 +1939,7 @@ async function synthWeb(text, voice, item = null) {
   let pcm = (window.resserrer || (x => x))(out.output.data, c.audio.sample_rate);
   if (item && (item.coupeDebut || item.coupeFin))
     pcm = rognerBords(pcm, c.audio.sample_rate, item.coupeDebut && BORDS[item.coupeDebut][1], item.coupeFin && BORDS[item.coupeFin][0]);
-  return pcmToWav(pcm, Math.round(c.audio.sample_rate * r));
+  return pcmToWav((window.egaliser || (x => x))(pcm), Math.round(c.audio.sample_rate * r));
 }
 // Active les voix dans le navigateur : bibliothèques, puis le modèle (barre de progression), puis le découpage en sons.
 // Le texte visible ne change qu'à chaque pour cent ; la lecture d'écran n'annonce que le début, chaque quart,

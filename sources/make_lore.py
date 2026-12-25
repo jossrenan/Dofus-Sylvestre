@@ -997,7 +997,7 @@ S.append(P("La dernière colonne renvoie aux chapitres où le personnage appara�
 S.append(tbl([
     ["Personnage", "Qui il est", "Rôle dans l'histoire", "Chapitres"],
     ['Mériana', "Sorcière des marécages, demi-dragonne, fille d'Enutrof", 'Guide la quête des Dofus ; mère de Furye', 'II, VIII, XI, XII, XIII, XIV, XXV, XXXI'],
-    ['Furye', "Fille de Mériana, ancienne Gardienne d'Amakna", 'Sorcière manipulée par Bolgrot ; libérée par le héros', 'VIII'],
+    ['Furye', "Fille de Mériana, ancienne Gardienne de l'Ouest d'Amakna", 'Sorcière manipulée par Bolgrot ; libérée par le héros', 'VIII'],
     ['Rimanda', 'Doyenne des Huppermages, Dame de Rok', "A coupé ses fils d'argent ; montre comment couper ceux du héros", 'XIII, XIV, XVI, XXV, XXXII'],
     ['Otomaï', "Alchimiste de l'arbre Hakam", "Gardien de l'Ocre ; confie l'Anneau Ocre", 'I, VIII, IX, XIII, XXVI'],
     ['Rathrosk', 'Petit-fils du Grand Dragon ; « la Main Grise »', 'A exécuté Arthodan ; sauve le héros des Nordes ; lié au Dofus Argenté', 'I, IV, VI, VII, XIV, XVI, XVII, XXI, XXV …'],

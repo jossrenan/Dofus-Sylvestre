@@ -80,6 +80,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.
   .top nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:space-between}.top nav::-webkit-scrollbar{display:none}
   .top nav{min-width:0}.top nav a{flex:none;padding:0 6px;white-space:nowrap;font-size:15.5px}.top nav a[data-v=accueil]{display:none}
   .top nav .lg{display:none}.top nav .ct{display:inline}.top nav a.vx{padding:0 11px;margin-left:2px}}
+@media(max-width:400px){.top nav a{padding:0 4px}.top nav a.vx{padding:0 9px}}   /* 375 px : « Voix » ne déborde plus du bord droit */
 @media(max-width:360px){.top nav a{padding:0 3px;font-size:14.5px}.top nav a.vx{padding:0 8px}}
 #bar{height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;transition:width .3s}
 
@@ -529,16 +530,18 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
   - avec la Grande Déesse Eliatrope ([IV](#ch-1))
 - Prysmaradoth
   - porte Incarnam ([I](#ch-2))
-  - Draconiros, Maître des rêves ([XXIII](#ch-16), [XXXI](#ch-23))
 - Thanatena, la Mort
   - reine d&#x27;Externam ([XVIII](#ch-7))
   - Rathrosk, son fils ([XXXIX](#ch-31))
-- Spiritia
-  - les quatre élémentaires ([V](#ch-4))
+- Spiritia, la Prismatique ([V](#ch-4))
+  - Aerafal, l&#x27;Air ([IX](#ch-44))
+  - Aguabrial, l&#x27;Eau ([XII](#ch-45))
+  - Ignemikhal, le Feu ([XIII](#ch-46))
   - Terrakourial, geôlier de l&#x27;ambre ([XXXV](#ch-27))
 - Feu blanc et feu noir ([VI](#ch-3))
   - Dardondakal, Dofus Ivoire
   - Grougalorasalar, Dofus Ébène
+- Imagirorukam, dragon de Pandala ([XXII](#ch-15))
 
 ## Les démons
 - Rushu, seigneur des démons ([XXX](#ch-5))
@@ -552,8 +555,9 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 - Kabahal, chaman possédé ([XXXI](#ch-23))
 
 ## Le héros et ses guides
-- Le héros, le Dieu mort ([XXXIV](#ch-26))
+- Le héros, peut-être le Dieu mort ([XXXIV](#ch-26))
 - Mériana, la sorcière ([VII](#ch-8))
+- Draconiros, Maître des rêves ([XXIII](#ch-16), [XXXI](#ch-23))
 - Rathrosk
   - bourreau devenu protecteur ([XXXIX](#ch-31))
   - Aure, le phénix ([XXI](#ch-32))
@@ -582,6 +586,10 @@ footer{border-top:1px solid #c9a24a40;background:#0b0f14;color:var(--mute);font-
 - Maître Corbac, ancien Trépasseur ([XIV](#ch-12))
 - Mage Ax, l&#x27;Arbre des vagabonds ([XXIX](#ch-22))
 - Septange et Écho ([XXVIII](#ch-21))
+  - Pandora, fille de Septange
+- Joris, à Bonta ([XX](#ch-49))
+- Ilyzaelle, gardienne de la Blessure d&#x27;Erazal ([XXVI](#ch-19))
+- Karon, le plus vieux des Trépasseurs ([XXXVI](#ch-28))
 
 ## Valonia et le Sylvestre
 - Arthodan, roi de Valonia ([XXXVII](#ch-29))
@@ -1157,16 +1165,16 @@ const DIAG={
    {id:"en",t:"Entropix",s:"paradoxe né d'un songe",x:720,y:285,c:"ne"},
    {id:"ab",t:"Le Monde des Douze",s:"sa conscience asservie",x:720,y:150,c:"ne"}],
   edges:[["dj","di"],["di","hz"],["hz","pi"],["pi","ca"],["ca","el"],["pi","en","crée"],["ca","ab","asservissent"]]},
- 26:{cap:"Ce que les quêtes révèlent du héros, le Dieu mort.",w:1000,h:560,
-  nodes:[{id:"h",t:"Le héros",s:"le Dieu mort",x:500,y:285,c:"he"},
-   {id:"ca",t:"Les quatre Cavaliers",s:"nés de son cauchemar",x:170,y:70,c:"ev"},
+ 26:{cap:"Ce que les quêtes laissent entendre du héros : serait-il le Dieu mort ?",w:1000,h:560,
+  nodes:[{id:"h",t:"Le héros",s:"peut-être le Dieu mort",x:500,y:285,c:"he"},
+   {id:"ca",t:"Les quatre Cavaliers",s:"liés à son cauchemar",x:170,y:70,c:"ev"},
    {id:"hz",t:"Helzbeth",s:"l'a trahi, veut le posséder",x:500,y:60,c:"de"},
    {id:"al",t:"Allisterine",s:"lui révèle sa nature",x:830,y:70,c:"ne"},
    {id:"re",t:"Relique volée à Misère",s:"un fragment de lui",x:830,y:285,c:"ev"},
    {id:"co",t:"Le coffret",s:"un os identique",x:830,y:495,c:"ev"},
    {id:"dr",t:"Draconiros",s:"lui confie le Dofus du Cauchemar",x:450,y:490,c:"dr",d:"cauchemar"},
    {id:"sa",t:"Déesse Sacrieur",s:"voit la marque de l'enfer",x:160,y:400,c:"ne"}],
-  edges:[["h","ca","a rêvé"],["hz","h"],["al","h"],["re","h"],["co","h"],["dr","h"],["sa","h"]]},
+  edges:[["h","ca","son cauchemar"],["hz","h"],["al","h"],["re","h"],["co","h"],["dr","h"],["sa","h"]]},
 };
 
 
@@ -1193,17 +1201,22 @@ function buildSearch(){
     const v=norm(q.value.trim());if(v.length<3){res.innerHTML="";return}
     const hits=plain.map(p=>{const i=p.n.indexOf(v);return i<0?null:{p,i}}).filter(Boolean).sort((a,b)=>(a.i<a.p.c.title.length?0:1)-(b.i<b.p.c.title.length?0:1));
     const qh=quests.map(x=>{const i=x.n.indexOf(v);return i<0?null:{x,i}}).filter(Boolean).sort((a,b)=>(a.i<a.x.nom.length?0:1)-(b.i<b.x.nom.length?0:1));
-    let qhtml=qh.slice(0,8).map(({x,i})=>{const a=Math.max(0,i-60),s=x.t.slice(a,i+v.length+80),j=i-a;
-      return `<a href="#ch-${x.c.n}" data-q="q-${x.c.n}-${x.k}"><b>Quête</b> ${esc(x.nom)}<small>${esc(x.g)}, chapitre ${x.c.roman} · …${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+v.length))}</mark>${esc(s.slice(j+v.length))}…</small></a>`}).join("")+(qh.length>8?`<p class="note">${qh.length-8} autres quêtes contiennent ce mot.</p>`:"");
+    // Quêtes dont le NOM contient le mot d'abord ; celles qui ne le citent que dans leur récit passent après les chapitres
+    const qn=qh.filter(({x,i})=>i<x.nom.length),qa=qh.filter(({x,i})=>i>=x.nom.length);
+    const qcarte=({x,i})=>{const a=Math.max(0,i-60),s=x.t.slice(a,i+v.length+80),j=i-a;
+      return `<a href="#ch-${x.c.n}" data-q="q-${x.c.n}-${x.k}"><b>Quête</b> ${esc(x.nom)}<small>${esc(x.g)}, chapitre ${x.c.roman} · …${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+v.length))}</mark>${esc(s.slice(j+v.length))}…</small></a>`};
+    const qa8=qa.slice(0,Math.max(0,8-qn.length));
+    let qhtml=qn.slice(0,8).map(qcarte).join("");
+    const qrest=qa8.map(qcarte).join("")+(qh.length>8?`<p class="note">${qh.length-8} autres quêtes contiennent ce mot.</p>`:"");
     const sh=Object.values(suites).filter(x=>x.n.includes(v)).map(x=>`<a href="#quetes" data-suite="${esc(x.g)}"><b>Suite de quêtes</b> ${esc(x.g)}<small>${x.nb} quête${x.nb>1?"s":""}, chapitre ${x.c.roman} · voir toute la suite, dans l'ordre</small></a>`).join("");
     // Personnages (fiches de la carte) : par leur nom, en tête des résultats
     const fh=Object.keys(FICHES).filter(k=>norm((FICHES[k].t||"")+" "+k).includes(v)).slice(0,5).map(k=>
       `<a href="#fiche=${encodeURIComponent(k)}"><b>Personnage</b> ${esc(FICHES[k].t||k)}<small>${esc(FICHES[k].q)}</small></a>`).join("");
     qhtml=fh+sh+qhtml;
-    if(!hits.length&&qh.length+sh.length+fh.length){res.innerHTML=qhtml;return}
+    if(!hits.length&&qh.length+sh.length+fh.length){res.innerHTML=qhtml+qrest;return}
     res.innerHTML=qhtml+(hits.length?hits.slice(0,12).map(({p,i})=>{const a=Math.max(0,i-70),s=p.t.slice(a,i+v.length+90);
       const j=i-a;return `<a href="#ch-${p.c.n}"><b>${p.c.roman}.</b> ${esc(p.c.title)}<small>…${esc(s.slice(0,j))}<mark>${esc(s.slice(j,j+v.length))}</mark>${esc(s.slice(j+v.length))}…</small></a>`}).join("")+(hits.length>12?`<p class="note">${hits.length-12} autres chapitres contiennent ce mot.</p>`:"")
-      :`<p class="note">Aucun chapitre ne contient « ${esc(q.value)} ».</p>`);
+      :`<p class="note">Aucun chapitre ne contient « ${esc(q.value)} ».</p>`)+qrest;
   });
   // Nombre de résultats, annoncé une fois la frappe arrêtée (avant : la liste entière était relue à chaque lettre)
   const st=res.nextElementSibling;let tSt=0;
@@ -1277,7 +1290,15 @@ const FICHES={
   "Arthodan":{q:"Roi de Valonia.",ch:29},
   "Les Forgelances d'Albuera":{t:"Les Forgelances",q:"Des guerriers liés au serment de transmettre la prophétie et de s'affranchir des Dieux.",ch:29},
   "Silvosse":{q:"Protecteur de Flovor.",ch:30,img:[2408,"Silvosse"]},
-  "Simple":{q:"Fils de Saule, jeune disciple sadida.",ch:30,img:[2385,"Simple"]}};
+  "Simple":{q:"Fils de Saule, jeune disciple sadida.",ch:30,img:[2385,"Simple"]},
+  "Aerafal":{q:"Dragon de l'Air, le Venteux, créateur de l'Émeraude.",ch:44},
+  "Aguabrial":{q:"Dragon des eaux, le Coulant, créateur du Turquoise.",ch:45},
+  "Ignemikhal":{q:"Dragon des flammes, le Téméraire, créateur du Pourpre.",ch:46},
+  "Imagirorukam":{q:"Dragon de Pandala, endormi dans un songe.",ch:15},
+  "Pandora":{q:"Fille de Septange, Explorancienne puis Maître des Veilleurs.",ch:21},
+  "Joris":{q:"Joris Jurgen, à Bonta, l'un des porteurs du Dofus Ébène.",ch:49},
+  "Ilyzaelle":{q:"Championne de Jiva, gardienne de la Blessure d'Erazal.",ch:19},
+  "Karon":{q:"Le plus vieux des Trépasseurs, qui se dit le représentant de la Faucheuse.",ch:28}};
 const ROMAN=n=>{let r="",v=[[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];for(const[a,b]of v)while(n>=a){r+=b;n-=a}return r};
 const foldTxt=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/['’]/g,"'").trim();
 // Texte d'un nom de la carte -> fiche : le nom commence par une clé ; sinon (« porte Incarnam »…) la fiche du parent.

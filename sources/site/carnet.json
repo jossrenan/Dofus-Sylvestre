@@ -30,6 +30,22 @@
      ]
     },
     {
+     "q": "Qui sont ces esprits qui traînent sur Incarnam ?",
+     "r": "Des âmes qui ne sont pas pressées de revivre. La milice les pousse à sauter le pas.",
+     "liens": [
+      [
+       "ch",
+       2,
+       "Prysmaradoth, Incarnam et Externam"
+      ],
+      [
+       "q",
+       "q-2-2",
+       "Quête : Des vestiges de légende"
+      ]
+     ]
+    },
+    {
      "q": "Réunir les Dofus, ça causerait la fin du monde ?",
      "r": "Le vieux Lykhen te le dira d'abord, sur Incarnam. Écoute-le jusqu'au bout avant de le croire.",
      "liens": [
@@ -166,22 +182,6 @@
        "q",
        "q-8-0",
        "Quête : Le réceptacle des Dofus"
-      ]
-     ]
-    },
-    {
-     "q": "Qui sont ces esprits qui traînent sur Incarnam ?",
-     "r": "Des âmes qui ne sont pas pressées de revivre. La milice les pousse à sauter le pas.",
-     "liens": [
-      [
-       "ch",
-       2,
-       "Prysmaradoth, Incarnam et Externam"
-      ],
-      [
-       "q",
-       "q-2-2",
-       "Quête : Des vestiges de légende"
       ]
      ]
     }

@@ -537,7 +537,7 @@ if (location.hash) ouvrirCible(decodeURIComponent(location.hash.slice(1)));
     io.disconnect();
     fetch("https://abacus.jasoncameron.dev/get/voix-pnj-dofus/telechargements", { referrerPolicy: "no-referrer", credentials: "omit" })
       .then(r => (r.ok ? r.json() : null)).then(d => {
-        if (!d || !(d.value > 0)) return;
+        if (!d || !(d.value >= 50)) return;   // un tout petit chiffre de lancement ferait croire à un site abandonné
         el.textContent = " Voix téléchargées " + d.value.toLocaleString("fr-FR") + " fois.";
         el.hidden = false;
       }).catch(() => {});
@@ -2621,7 +2621,7 @@ function boutonExemple(actif) {
   b.lastChild.textContent = actif ? "Arrêter l'exemple" : "Écouter un exemple";
   b.querySelector("path").setAttribute("d", actif ? "M7 7h10v10H7z" : "M8 5.5v13l11-6.5z");   // carré « stop », ou triangle « lecture »
 }
-function echecExemple() { const t = "L'exemple n'a pas pu être lu par ce navigateur."; demoErreur = true; demoAffiche(t); annonceExemple(t); }
+function echecExemple() { const t = "L'exemple n'a pas pu être lu par ce navigateur (aucune voix utilisable). Pour jouer, télécharge les voix du site."; demoErreur = true; demoAffiche(t); annonceExemple(t); }
 // Fin de l'exemple : plus aucune de ses répliques, ni en cours ni en attente. Sans un seul son : on le dit.
 function finExemple() {
   if (!exempleActif || (currentItem && currentItem.exemple) || queue.some(it => it.exemple)) return;
@@ -3277,6 +3277,7 @@ function boiteVoix(ouvrir) {
 }
 $("watch").addEventListener("click", () => {
   if (stream) return stopWatch();
+  if (demoErreur) { demoErreur = false; demoAffiche(""); annonceExemple(""); }   // le message d'échec de l'exemple ne doit pas rester sous « Surveiller »
   // Voix du site ni prêtes ni gardées : on demande, plutôt que de lire avec les voix de l'ordinateur sans l'avoir choisi.
   if (HOSTED && $("engine").value === "web" && !webReady && !webLoading && !webPresent && PEUT_PARTAGER) return boiteVoix(true);
   surveiller();

@@ -386,7 +386,7 @@
    {
     "nom": "Quand l'éveil n'est qu'un songe",
     "niv": "200",
-    "texte": "Pour conclure ta longue aventure sur Pandala, il te restait trois choses : sceller la promesse des esprits élémentaires de protéger l'île, faire comprendre aux Pandaliens que la division mène à la ruine, et donner aux Pandawas de quoi se protéger des événements funestes. Puis Draconiros t'a orienté vers la suite : les Ravageurs (chapitre XXVI).",
+    "texte": "Pour conclure ta longue aventure sur Pandala, il te restait trois choses : sceller la promesse des esprits élémentaires de protéger l'île, faire comprendre aux Pandaliens que la division mène à la ruine, et donner aux Pandawas de quoi se protéger des événements funestes. Puis Draconiros t'a orienté vers la suite : les Ravageurs (chapitre XXXI).",
     "id": 2406
    }
   ]
@@ -555,7 +555,7 @@
     "groupe": "Guerre",
     "nom": "Le jour le plus long",
     "niv": "200",
-    "texte": "Denn Kratz avait été vaincu à la bataille des Trois-Ruisseaux, dont le village avait disparu dans la dimension de Guerre. Sur place, tu as dégagé Filco Norse des décombres et retrouvé le corps de sa fiancée, puis tu as empêché l'exécution de Denn Kratz. Avec Martalo, la docteure Emiette Borgne et le major Qiu, tu as obtenu un prisme temporel. Grâce à lui, tu as protégé Grita Hamson dans le passé et vaincu les généraux de Guerre, puis Guerre lui-même.",
+    "texte": "Denn Kratz avait été vaincu à la bataille des Trois-Ruisseaux, dont le village avait disparu dans la dimension de Guerre. Sur place, tu as dégagé Filco Norse des décombres et retrouvé le corps de sa fiancée, puis tu as empêché l'exécution de Denn Kratz. Avec Martalo, la docteure Emiette Borgne et le major Qiu, tu as obtenu un prisme temporel. Grâce à lui, tu as protégé Grita Hamson dans le passé et vaincu les généraux de Guerre, puis Guerre elle-même.",
     "id": 2111
    },
    {
@@ -630,7 +630,7 @@
   ]
  },
  "20": {
-  "intro": "Les quêtes du Cauchemar des Ravageurs, la dimension née des peurs de Bonta et de Brâkmar.",
+  "intro": "Les quêtes du Cauchemar des Ravageurs, la dimension qui s'ancre dans les âmes des Bontariens et des Brâkmariens.",
   "quetes": [
    {
     "nom": "Le poids de son regard",

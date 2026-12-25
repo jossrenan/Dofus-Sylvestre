@@ -576,7 +576,7 @@
     {
      "q": "Pourquoi l'Ébène est-il si compliqué ?",
      "sp": 1,
-     "r": "Parce que l'âme de son dragon, Grougalorasalar, le dragon noir tué devant Bonta il y a plus de cinq siècles, vit encore dans l'œuf. Il ne cède son Dofus qu'à une condition : retrouver son fils, Crocoburio. Tout part d'une épée plantée dans un rocher, Crocobur, qui garde l'âme du fils. Le dragon noir est prêt à sacrifier quelqu'un pour le ramener : à toi de trouver un autre moyen.",
+     "r": "Parce que son créateur, le dragon noir Grougalorasalar, qu'on croit souvent mort devant Bonta il y a plus de cinq siècles, s'est réincarné et a retrouvé son œuf. Il ne cède son Dofus qu'à une condition : retrouver son fils, Crocoburio. Tout part d'une épée plantée dans un rocher, Crocobur, qui garde l'âme du fils. Le dragon noir est prêt à sacrifier quelqu'un pour le ramener : à toi de trouver un autre moyen.",
      "liens": [
       [
        "q",
@@ -883,7 +883,7 @@
     },
     {
      "q": "Qui sont les Nordes ?",
-     "r": "Lachandi, Atroskulda et Clothurde, trois sœurs qui tissent la tapisserie du destin. Clothurde, la plus petite, choisit les fils et préfère jouer ; Lachandi les place sur le métier ; Atroskulda, la plus vieille, les coupe. D'après elles, ton destin est de te jeter dans le Feu primordial, et ce serait la fin du Monde des Douze.",
+     "r": "Lachandi, Atroskulda et Clothurde, trois sœurs qui tissent la tapisserie du destin. Clothurde, la plus petite, choisit les fils et préfère jouer ; Lachandi les place sur le métier ; Atroskulda, la plus vieille, les coupe.",
      "liens": [
       [
        "q",
@@ -1586,7 +1586,7 @@
     {
      "q": "Pourquoi Terrakourial l'a-t-il enfermée ?",
      "sp": 1,
-     "r": "Il ne s'en souvient plus très bien, et trouve lui-même ce choix étrange : elle ne lui avait fait aucun tort, et elle mettait fin à sa solitude. Mais pour l'impressionner, elle a commis des massacres. La déesse Crâ et Rathrosk l'ont traquée, Terrakourial l'a défendue et a failli en mourir. De longues négociations ont suivi, jusqu'à ce qu'elle soit scellée dans l'ambre.",
+     "r": "Il ne s'en souvient plus très bien, et trouve lui-même ce choix étrange : elle ne lui avait fait aucun tort, et elle mettait fin à sa solitude. Mais elle a commis des massacres, pour l'impressionner ou par cruauté. La déesse Crâ et Rathrosk l'ont traquée, Terrakourial l'a défendue et a failli en mourir. De longues négociations ont suivi, jusqu'à ce qu'elle soit scellée dans l'ambre.",
      "liens": [
       [
        "q",
@@ -1684,7 +1684,7 @@
    "questions": [
     {
      "q": "Valonia, c'est quoi ?",
-     "r": "Un archipel qui fut autrefois une seule île, gouvernée par un roi juste, Arthodan, qui ne croyait pas aux dieux. Il tua un dragon avec sa lance Heimër, ce qui fit de lui l'ennemi des dieux. Rathrosk, sous le nom de Main Grise, vint exécuter la sentence : il réduisit le roi en poussière et maudit l'île, où les âmes des morts errent sans repos. L'île s'est brisée en trois : Albuera, Ereboria et Ephedrya.",
+     "r": "Un archipel qui fut autrefois une seule île, gouvernée par un roi juste, Arthodan, qui rejetait les dieux. Il tua un dragon avec sa lance Heimër, ce qui fit de lui l'ennemi des dieux. Rathrosk, sous le nom de Main Grise, vint exécuter la sentence : il réduisit le roi en poussière et maudit l'île, où les âmes des morts errent sans repos. L'île s'est brisée en trois : Albuera, Ereboria et Ephedrya.",
      "liens": [
       [
        "ch",
@@ -1695,7 +1695,7 @@
     },
     {
      "q": "Qui sont les Forgelances ?",
-     "r": "Sept émissaires venus sur l'archipel, qui ont forgé au sommet du mont d'Albuera les sept Lances du Serment. Ils ont juré de transmettre une prophétie et de s'affranchir des dieux. Mais la Lance Originelle s'épuise à mesure que les souvenirs des anciens Valoniens disparaissent : il faudra réunir les Lances.",
+     "r": "Sept émissaires venus sur l'archipel, qui ont forgé au sommet du mont d'Albuera les sept Lances du Serment. Ils ont juré de transmettre une prophétie et de s'affranchir des dieux. Mais la Lance Originelle est menacée, car les Forgelances d'aujourd'hui ont dénaturé les souvenirs qui la maintenaient : il faudra réunir les Lances.",
      "liens": [
       [
        "q",

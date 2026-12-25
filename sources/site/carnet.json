@@ -840,6 +840,17 @@
        "La famille démoniaque"
       ]
      ]
+    },
+    {
+     "q": "Comment un même Dofus peut-il avoir deux gardiens ?",
+     "r": "Un Dofus n'obéit pas aux règles des objets ordinaires. Demande à une vieille amie d'Ereziah ce qu'il en pense.",
+     "liens": [
+      [
+       "ch",
+       1,
+       "Les dragons et la naissance des Dofus"
+      ]
+     ]
     }
    ],
    "retenir": [
@@ -1235,6 +1246,17 @@
        "Le Maître Corbac, ancien Trépasseur"
       ]
      ]
+    },
+    {
+     "q": "Qui était Senga Egrab ?",
+     "r": "Va fouiller la bibliothèque du temple englouti des Eliotropes, mais ne compte pas retenir facilement ce que tu y liras.",
+     "liens": [
+      [
+       "ch",
+       16,
+       "L'Éliocalypse : les quatre Cavaliers"
+      ]
+     ]
     }
    ],
    "retenir": [
@@ -1503,6 +1525,17 @@
        "Le conseil du Dernier Espoir"
       ]
      ]
+    },
+    {
+     "q": "Qui t'a fait parvenir le coffret ?",
+     "r": "Celui qui te guide te le remet, mais regarde bien : un rouage trahit une main plus ancienne.",
+     "liens": [
+      [
+       "ch",
+       26,
+       "Qui est le héros ? Le Dieu mort"
+      ]
+     ]
     }
    ],
    "retenir": [
@@ -1750,6 +1783,17 @@
        "ch",
        30,
        "Silvosse et la naissance du Sylvestre"
+      ]
+     ]
+    },
+    {
+     "q": "Qu'est-ce que la Lance Originelle, au juste ?",
+     "r": "Interroge un Trépasseur : certains objets survivent parce qu'on se souvient d'eux.",
+     "liens": [
+      [
+       "ch",
+       29,
+       "Valonia : la lance, le roi et l'arbre"
       ]
      ]
     }

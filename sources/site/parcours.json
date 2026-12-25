@@ -467,6 +467,12 @@
     "niv": "200",
     "texte": "Le Dofus cauchemardesque pouvait-il causer la perte d'Helzbeth ? Avec les Huppermages de Rimanda, tu as harmonisé les pyramides prismatiques de Bonta. Ilaster Kro'Li, le démonologiste, t'a transcrit un sortilège du grimoire de Rewona. Tu l'as prononcé dans la gueule du cauchemar, neutralisé les Cavaliers avec Entropix et un allié inattendu, et pris le contrôle du Dofus. Tu as brisé la barrière de la Mère des Ravageurs, écouté la sentence de Draconiros, puis rendu Entropix au temps du rêve.",
     "id": 2423
+   },
+   {
+    "nom": "Les totems de Maïmane",
+    "niv": "200",
+    "texte": "Maïmane aurait jadis capturé les émotions des Douziens pour mettre fin à la guerre des cités. Tu as affronté des créatures féroces pour lui rapporter les totems de la joie, de la tristesse, de la peur, de la colère, du dégoût et de la surprise.",
+    "id": 2425
    }
   ]
  },
@@ -606,8 +612,51 @@
   ]
  },
  "21": {
-  "intro": "Les tours de la Fratrie des Oubliés : la protection des dieux contre les Trépamorts, les Submergés de la côte frigostienne, les Calcinés des Marches magmatiques, puis les cœurs livides des tours de Solar et de Bethel. Quelques quêtes secondaires de ces zones sont laissées de côté.",
+  "intro": "Le Dofus des Veilleurs, qui démasque la chef de la Fratrie des Oubliés, puis les tours de la Fratrie : la protection des dieux contre les Trépamorts, les Submergés de la côte frigostienne, les Calcinés des Marches magmatiques, puis les cœurs livides des tours de Solar et de Bethel. Quelques quêtes secondaires de ces zones sont laissées de côté.",
   "quetes": [
+   {
+    "groupe": "Le Dofus des Veilleurs",
+    "nom": "Le disparu de Sufokia",
+    "niv": "100",
+    "texte": "Tatine cherchait son ami Vardo, un archéologue des Voyageurs. Entre contrebandiers et la pirate Marie Ride, tu l'as retrouvé prisonnier derrière des portes de pierre, sous l'océan. Il t'a révélé que l'Explorancienne s'appelait en réalité Écho, et qu'elle dirigeait une guilde mystérieuse.",
+    "id": 1608
+   },
+   {
+    "nom": "Rendez-vous avec la mort",
+    "niv": "100",
+    "texte": "Un messager t'a attiré au temple de Sram, où t'attendait Gein le Silencieux, qui ne parle que par bouts de papier. Écho était le chef de la Fratrie des Oubliés, des immortels emplis de haine envers les dieux, et tu as accepté de réunir des preuves contre elle.",
+    "id": 1609
+   },
+   {
+    "nom": "Secret de fabrication",
+    "niv": "100",
+    "texte": "Tu as remonté la piste de l'agente Bloude et suivi un convoi d'orichor par la mine Istairameur jusqu'à une raffinerie clandestine, en Enutrosor. Tu as rapporté à Gein un échantillon raffiné.",
+    "id": 1610
+   },
+   {
+    "nom": "S'emparer des commandes",
+    "niv": "100",
+    "texte": "À Srambad, un imposteur déguisé en Gein avait déjà retiré son colis. De la prison aux Catacombres, tu as récupéré les rapports d'espionnage qui prouvaient qu'Écho surveillait ses propres gradés.",
+    "id": 1611
+   },
+   {
+    "nom": "C'est dans la boîte",
+    "niv": "100",
+    "texte": "Au Xélorium, tu as lu l'Historibus Compendium, dont un Hordémon avait dévoré une page : la légende de Méthée et de la boîte aux douze faces. Sur les pas d'Olivie Frange, tu as découvert Méthée enchaînée et rapporté les symboles du Dodécariam.",
+    "id": 1612
+   },
+   {
+    "nom": "Crise d'identité",
+    "niv": "100",
+    "texte": "Tu as dévoilé aux officiers des Voyageurs la véritable identité de l'Explorancienne, et aidé Gein à vaincre Écho. Puis Septange a suspendu le temps et effacé les mémoires. Toi seul t'en souviendras, grâce au Dofus des Veilleurs.",
+    "id": 1613
+   },
+   {
+    "nom": "La quête de l'oiseau du temps",
+    "niv": "200",
+    "texte": "Tu as montré ton Dofus des Veilleurs à Khelebragon, un dragon hanté par Méthée, et combattu l'Oiseau du Temps pour le libérer. Après Méthée, tu as rencontré le dieu Xélor, qui a rendu au dragon le Dofus Nébuleux.",
+    "id": 1614
+   },
    {
     "groupe": "Contre les Trépamorts",
     "nom": "La colère des dieux",
@@ -756,6 +805,31 @@
     "niv": "200",
     "texte": "Gob'Li'Terr voulait devenir chef de guerre à la place d'un Bwariok qui menaçait de massacrer les Gobelins, jugés trop faibles pour accueillir des Ravageurs. Tu as drogué Baa'r'Bar à la taverne et éloigné Sang'Tin'Hell de l'arène, puis survécu à l'épreuve des Possédés. Tu as vaincu Gruu'z le Trancheur et ses sbires pour imposer Gob'Li'Terr comme chef de guerre. Puis il t'a fallu fuir, et retrouver un Gobelin qui t'avait trahi.",
     "id": 2418
+   },
+   {
+    "groupe": "Autour de l'Atoll",
+    "nom": "SOS d'un Douzien en détresse",
+    "niv": "200",
+    "texte": "Tu as défendu le village des Kanigs, l'îlot de Waldo et Saharach contre les pillages des Ravageurs.",
+    "id": 2414
+   },
+   {
+    "nom": "De l'eau dans la chair",
+    "niv": "200",
+    "texte": "Tu as soigné Khar'Kâss', un bateau-démon qui sombrait, en lui greffant des morceaux d'une épave.",
+    "id": 2415
+   },
+   {
+    "nom": "La Main du diable",
+    "niv": "200",
+    "texte": "Tu as aidé Beldivère, un Iop chasseur de shushus victime d'un rituel ravageur raté, quitte à apprendre la démonologie sur le tas.",
+    "id": 2416
+   },
+   {
+    "nom": "Un vrai petit garçon",
+    "niv": "200",
+    "texte": "Tu as accompagné Getteppo à la recherche de son fils Nicchopio, une marionnette partie se faire posséder pour devenir un vrai garçon, et interrompu le rituel de possession.",
+    "id": 2417
    }
   ]
  },
@@ -1324,6 +1398,30 @@
     "id": 1909
    },
    {
+    "nom": "Le bonheur est dans le spray",
+    "niv": "200",
+    "texte": "Clothurde voulait « une part de bonheur ». Sur la piste d'un alchimiste heureux et d'une likrone, après les Compères et les Troumfs, tu as préparé un remède pour aider Rainikrone à voir la vie en rose.",
+    "id": 1911
+   },
+   {
+    "nom": "Une voix de crystal",
+    "niv": "200",
+    "texte": "Lachandi voulait réentendre la voix de Kallishindri, une cantatrice morte puis réincarnée. Tu as rencontré sa sœur Asselo, puis Nileza et le capitaine Meno, réuni sept partitions de concertos et rapporté à la Norde le Crystal de Kallishindri.",
+    "id": 1912
+   },
+   {
+    "nom": "Le mort dans l'âme",
+    "niv": "200",
+    "texte": "Atroskulda t'a confié Funestaro, devenu vampire parce qu'il refusait de mourir. Pain à l'ail, eau bénite et pieu n'ont pas guéri son ennui : tu l'as finalement présenté à la Shushess Anerice, au manoir des Katrepat.",
+    "id": 1913
+   },
+   {
+    "nom": "Le guerrier noir",
+    "niv": "200",
+    "texte": "Attaqué par les serviteurs d'Hyrkul, tu as enquêté sur lui auprès de Joris et dans les livres de Brâkmar. Tu as rapporté des crânes de centorors et parlé à l'esprit de Ménalt.",
+    "id": 1914
+   },
+   {
     "nom": "Il est temps de mourir",
     "niv": "200",
     "texte": "Pour renvoyer Hyrkul dans sa tombe, il fallait Agonie, une nécromancienne d'Externam. Tu as vaincu Sylargh et Hyrkul, détruit son automate, puis retrouvé son phylactère grâce à la terre de sa tombe et une étoffe de Fauchalak. Thanatena a finalement cédé. Dardondakal t'a confié le Dofus Ivoire : tu avais les six.",
@@ -1419,10 +1517,12 @@
   "L'Akeranzu",
   "Le Cauchemar des Ravageurs",
   "L'Atoll des Possédés",
+  "Autour de l'Atoll",
   "Le nom du démon",
   "Allisterine et le Dernier Espoir",
   "Le héros et sa douleur",
   "Le sceau de Terrakourial et la Reine cornue",
+  "Le Dofus des Veilleurs",
   "Contre les Trépamorts",
   "Les Submergés",
   "Les Calcinés",

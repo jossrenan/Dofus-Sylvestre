@@ -111,6 +111,54 @@
      ]
     },
     {
+     "q": "Qui est l'escroc dont tout le monde parle ?",
+     "r": "Un notaire, un duc, un antiquaire… peut-être un seul homme. Suis sa piste depuis l'étang qu'Archie aime tant.",
+     "liens": [
+      [
+       "q",
+       "q-42-9",
+       "Quête : Ça tombe à l'eau"
+      ],
+      [
+       "q",
+       "q-42-11",
+       "Quête : Tel est pris qui croyait prendre"
+      ]
+     ]
+    },
+    {
+     "q": "Que se passe-t-il au cimetière ?",
+     "r": "Des pilleurs saccagent les tombes, et des esprits s'agitent dans le champ du Repos. La fossoyeuse Becky et le prêtre Nistracolamus ont besoin de toi.",
+     "liens": [
+      [
+       "q",
+       "q-42-13",
+       "Quête : L'invasion des profanateurs de sépultures"
+      ],
+      [
+       "q",
+       "q-42-14",
+       "Quête : Le repos est dans le champ"
+      ]
+     ]
+    },
+    {
+     "q": "Rathrosk est-il un jeune dragon ?",
+     "r": "Non. Il vient de renaître de son Dofus, mais il est très âgé et connaît déjà Astrub. Ses souvenirs lui reviennent par bribes, au fil des quêtes.",
+     "liens": [
+      [
+       "q",
+       "q-42-3",
+       "Quête : Ça sent le gaz"
+      ],
+      [
+       "ch",
+       31,
+       "Rathrosk, le dragon paradoxal"
+      ]
+     ]
+    },
+    {
      "q": "Et ensuite, je vais où ?",
      "r": "Fallanster finit par te confier un message pour la Daimya de Pandala, l'île voisine. Il te parle aussi d'un lieu sacré de l'île, lié à la légende des six Dofus. C'est là que commence vraiment ta quête.",
      "liens": [
@@ -186,6 +234,33 @@
        "q",
        "q-8-4",
        "Quête : La magicienne des marécages"
+      ]
+     ]
+    },
+    {
+     "q": "Pourquoi deux dragons et deux Dofus à Pandala ?",
+     "r": "Imagiro et Orukam sont deux moitiés d'un même être, l'un blanc, l'autre noir. Leurs histoires te font chercher comment les Deux peuvent redevenir Un.",
+     "liens": [
+      [
+       "q",
+       "q-15-12",
+       "Quête : Deux souffles, une inspiration"
+      ],
+      [
+       "ch",
+       15,
+       "Pandala : les dragons d'encre et de papier"
+      ]
+     ]
+    },
+    {
+     "q": "Pourquoi Ronald parle-t-il de Grobe sans jamais y aller ?",
+     "r": "Le Dark Vlad l'a marqué, et il ne peut plus approcher l'île. C'est donc à toi d'y aller à sa place, et de noter ton chemin dans le labyrinthe de pierres.",
+     "liens": [
+      [
+       "ch",
+       15,
+       "Pandala : les dragons d'encre et de papier"
       ]
      ]
     },
@@ -601,6 +676,28 @@
        "ch",
        48,
        "Le Dofus Ivoire"
+      ]
+     ]
+    },
+    {
+     "q": "Comment sort-on du labyrinthe du Minotot ?",
+     "r": "Personne ne peut ouvrir les portes de sa propre salle : il te faut d'autres aventuriers. Si tu es perdu, Lorkos peut te guider vers la sortie, quoi qu'il en dise.",
+     "liens": [
+      [
+       "ch",
+       46,
+       "Le Dofus Pourpre : Ignemikhal et le labyrinthe du Minotot"
+      ]
+     ]
+    },
+    {
+     "q": "Peut-on entrer en Externam sans être mort ?",
+     "r": "Il te faut un masque mortuaire. Et ne tente pas de corrompre l'huissier de la Citadelle : il note tout dans ton dossier.",
+     "liens": [
+      [
+       "ch",
+       19,
+       "Le Néant et les Fléaux"
       ]
      ]
     },

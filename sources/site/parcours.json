@@ -288,6 +288,12 @@
     "id": 2179
    },
    {
+    "nom": "Où est mon samouraï ?",
+    "niv": "160",
+    "texte": "Danaba Retzu t'a demandé d'aider Nasumara le forgeron à retrouver le fantôme de son ami samouraï. Tu as appris comment la paranoïa du Shogun les avait perdus tous les deux.",
+    "id": 2165
+   },
+   {
     "nom": "Requiem pour un Yokai",
     "niv": "170",
     "texte": "Le Shogun avait volé le Dorigami, désormais gardé par un Yokai incontrôlable, le Péki Garou. Pour l'affronter, il fallait une arme : la flamme du Kitsounebi de Koumiho, puis une protection contre le feu noir de la Malédiction. Melazutam t'a mené à la tombe de Tonam Etamwa, le voleur d'âmes que tu avais déjà croisé. Tu as gravé son nom sur sa tombe pour apaiser son esprit, puis retrouvé son grimoire. Tu as assisté, dans le plan astral, à la confrontation entre Imagiro et le Shogun.",
@@ -300,10 +306,22 @@
     "id": 2200
    },
    {
+    "nom": "Deux souffles, une inspiration",
+    "niv": "200",
+    "texte": "Tu as cherché les souffles perdus d'Imagiro et d'Orukam dans les royaumes d'encre et de papier. Tu y as remonté la trace de leur mémoire et de Kian Zhi, malgré l'attaque de la Paume du chtigre.",
+    "id": 2201
+   },
+   {
     "nom": "En ce jardin qui nous unit",
     "niv": "200",
     "texte": "Au temple de Pandawa en Amakna, Pandiwan Kenobi t'a préparé au rituel. Après avoir affronté Keltra Ekazumi, tu as matérialisé la Main de la déesse. De retour sur Pandala, tu es entré dans le jardin secret avec Imagiro et Orukam. Tu t'es concentré sur le rocher et les deux Dofus, et tu as vaincu le reflet du dragon. Les Deux sont redevenus un : Imagirorukam.",
     "id": 2202
+   },
+   {
+    "nom": "L'épopée du moine pèlerin",
+    "niv": "200",
+    "texte": "Tu as suivi le jeune moine Zangzang, que les visions d'une Pandalousie oubliée empêchaient de dormir. Tu as découvert l'histoire du Kozaru Shun Gokong et rapporté à Daimya Hikomi un souvenir de son aïeule.",
+    "id": 2158
    },
    {
     "nom": "Par ce serment s'écrit le monde",
@@ -1132,6 +1150,42 @@
     "niv": "40",
     "texte": "Aisling a traduit le parchemin : Rathrosk avait protégé la cité pendant plusieurs guerres, aux côtés d'un guerrier légendaire, le chevalier de l'automne. Rathrosk, qui avait du mal à s'en souvenir, sentait que son ami dormait sous la terre du cimetière d'Astrub. Avec l'aide du prêtre Nistracolamus, tu as préparé une urne et tu l'as enterrée près de sa tombe. Le chevalier s'est réveillé un instant. Il a parlé à Rathrosk d'une nécromancienne qui défiait une reine, et d'une épée de jade qui attendait son héritier. Rathrosk a promis de se battre encore s'il le fallait, puis le chevalier s'est rendormi.",
     "id": 1991
+   },
+   {
+    "nom": "Ça tombe à l'eau",
+    "niv": "15",
+    "texte": "Tu es allé voir l'étang dont Archie vantait le calme, et tu y as trouvé des héritiers installés sur un terrain qu'un notaire leur aurait légué. En démêlant l'affaire, tu as découvert les traces d'un même escroc sous plusieurs identités.",
+    "id": 1975
+   },
+   {
+    "nom": "Six pieds sous terre",
+    "niv": "20",
+    "texte": "Tu as suivi la piste de ce faux notaire, duc et antiquaire. Des touristes partis sous terre avec leur guide ont eu besoin de toi, et Kerubim Crépin s'est révélé être une autre de ses victimes.",
+    "id": 1976
+   },
+   {
+    "nom": "Tel est pris qui croyait prendre",
+    "niv": "25",
+    "texte": "Avec Kerubim, tu as servi d'appât en prétendant vouloir acheter une statue du temple. L'escroc a mordu à l'hameçon : c'était Victor, comte déchu pour fausse monnaie.",
+    "id": 1977
+   },
+   {
+    "nom": "Crise sanitaire",
+    "niv": "20",
+    "texte": "Tu as enquêté pour Paule Amploa sur des céréales contaminées qui rendaient la ville malade. Après avoir soupçonné un mécontent, tu as remonté la moisissure jusqu'à une galerie abandonnée et à la rivière souterraine.",
+    "id": 1984
+   },
+   {
+    "nom": "L'invasion des profanateurs de sépultures",
+    "niv": "40",
+    "texte": "La fossoyeuse Becky t'a demandé qui saccageait les tombes et mettait en colère les gardiens du cimetière. Avec son chienchien Finney, tu as découvert des pilleurs dirigés par Selim Llenneb et tu les as vaincus.",
+    "id": 2007
+   },
+   {
+    "nom": "Le repos est dans le champ",
+    "niv": "40",
+    "texte": "Le prêtre Nistracolamus t'a appris à préparer de l'eau bénite. Tu as apaisé les esprits du champ du Repos, que l'arrivée des Trépamorts avait réveillés.",
+    "id": 2008
    }
   ]
  },

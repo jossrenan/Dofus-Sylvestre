@@ -14,7 +14,29 @@
       [
        "ch",
        2,
-       "Incarnam et le dragon qui la porte"
+       "Prysmaradoth, Incarnam et Externam"
+      ]
+     ]
+    },
+    {
+     "q": "Pourquoi dit-on qu'Incarnam repose sur un dragon ?",
+     "r": "C'est une légende : l'île serait posée sur le dos de Prysmaradoth, le dragon aux mille couleurs. Mériana s'en servira plus tard pour te fabriquer un talisman.",
+     "liens": [
+      [
+       "ch",
+       2,
+       "Prysmaradoth, Incarnam et Externam"
+      ]
+     ]
+    },
+    {
+     "q": "Réunir les Dofus, ça causerait la fin du monde ?",
+     "r": "Le vieux Lykhen te le dira d'abord, sur Incarnam. Écoute-le jusqu'au bout avant de le croire.",
+     "liens": [
+      [
+       "q",
+       "q-2-1",
+       "Quête : Espoirs et tragédies"
       ]
      ]
     },
@@ -273,6 +295,39 @@
        "ch",
        10,
        "Goultard, Médoroziam et le Dark Vlad"
+      ]
+     ]
+    },
+    {
+     "q": "Pourquoi Bonta déteste-t-elle autant le Dark Vlad ?",
+     "r": "En 290, il a tué le roi de Bonta et incendié la moitié de la ville. Certaines familles, comme les Hogias, ne l'ont jamais oublié.",
+     "liens": [
+      [
+       "q",
+       "q-44-4",
+       "Quête : Naissance d'une vocation"
+      ],
+      [
+       "ch",
+       10,
+       "Goultard, Médoroziam et le Dark Vlad"
+      ]
+     ]
+    },
+    {
+     "q": "Qui est la sorcière noire de la lettre du Dark Vlad ?",
+     "sp": 1,
+     "r": "C'est Mériana elle-même, déguisée : elle voulait que le Dark Vlad soit là où elle l'attendait. Elle te l'avoue au bout de la traque, sans plus d'explications.",
+     "liens": [
+      [
+       "q",
+       "q-44-7",
+       "Quête : Ultime réminiscence"
+      ],
+      [
+       "ch",
+       11,
+       "Les sorcières de Goultard"
       ]
      ]
     },
@@ -672,6 +727,22 @@
      ]
     },
     {
+     "q": "Pourquoi passer par le Maître Corbac pour appeler la Mort ?",
+     "r": "Il a été Trépasseur, un guide des âmes, et il garde le glas qui appelle la Faucheuse. Il ne le prête pas pour rien, et le glas ne sert qu'une fois.",
+     "liens": [
+      [
+       "q",
+       "q-17-0",
+       "Quête : L'avis de la Mort"
+      ],
+      [
+       "ch",
+       12,
+       "Le Maître Corbac, ancien Trépasseur"
+      ]
+     ]
+    },
+    {
      "q": "D'où sort le Dofus Vulbis ?",
      "r": "D'une autre anomalie : un village incendié, d'où tu ressors avec un œuf couleur de rubis et des dragoeufs à tes trousses. Tu enquêtes ensuite sur son origine au temple d'Osamodas, le dieu des invocateurs et des dragons.",
      "liens": [
@@ -772,6 +843,33 @@
        "ch",
        5,
        "La famille démoniaque"
+      ]
+     ]
+    },
+    {
+     "q": "Qui sont les frères et sœurs de Rushu ?",
+     "r": "Le jeu en nomme plusieurs : Helzbeth, la Reine cornue, Médoroziam et Nihile. Rushu s'est débarrassé de sa famille, et aucun ne l'a oublié.",
+     "liens": [
+      [
+       "ch",
+       5,
+       "La famille démoniaque"
+      ]
+     ]
+    },
+    {
+     "q": "Peut-on visiter le monde des morts sans mourir ?",
+     "r": "Oui, avec l'élixir des Trépasseurs, sur l'île de Grobe. Prévois de quoi payer le passeur, et ne marchande pas.",
+     "liens": [
+      [
+       "q",
+       "q-28-0",
+       "Quête : Jusqu'à leur dernier soupir"
+      ],
+      [
+       "ch",
+       28,
+       "L'Akeranzu et les passages entre les mondes"
       ]
      ]
     },

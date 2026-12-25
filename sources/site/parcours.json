@@ -1,4 +1,28 @@
 {
+ "2": {
+  "intro": "Incarnam, l'île céleste où tout héros commence : trois quêtes, du Temple céleste jusqu'au portail d'Astrub.",
+  "quetes": [
+   {
+    "nom": "Réponses à tout",
+    "niv": "2",
+    "texte": "Avant de quitter le Temple céleste, tu as suivi Ganymède devant les statues des six Dofus primordiaux et la carte du Monde des Douze. Tu as salué ton dieu au passage.",
+    "groupe": "Incarnam",
+    "id": 1631
+   },
+   {
+    "nom": "Espoirs et tragédies",
+    "niv": "5",
+    "texte": "Fécaline la Sage t'a fait lire la légende de Rykke Errel, puis t'a envoyé écouter des aventuriers qui avaient rêvé des Dofus. Le vieux Lykhen t'a parlé d'apocalypse avant d'avouer que c'était une fable ; le fantôme d'Oskar Khas t'a raconté son dernier coup, raté, contre le Dofus Émeraude.",
+    "id": 1634
+   },
+   {
+    "nom": "Destination Astrub",
+    "niv": "10",
+    "texte": "Tu as fait tes adieux à Incarnam. Maître Anemo t'a ouvert le portail, et tu es arrivé au Temple des Douze, à Astrub.",
+    "id": 2004
+   }
+  ]
+ },
  "8": {
   "intro": "Les premières quêtes de la quête des Dofus, dans l'ordre du jeu, de la vision de Pandala jusqu'à Mériana. Chaque Dofus a ensuite sa branche, avec son chapitre : l'Ocre (VIII), l'Émeraude (IX), le Turquoise (XII), le Pourpre (XIII), l'Ébène (XV) et l'Ivoire (XVII).",
   "quetes": [
@@ -87,6 +111,24 @@
     "niv": "150",
     "texte": "Karnhell, la karne d'Hell Mina, s'était enfuie dans le dédale. Tu as suivi sa piste de baies, puis tu l'as amadouée avec vingt baies maléfiques jusqu'à l'apprivoiser. Tu l'as ramenée à sa maîtresse, qui garde le tumulus et fait rôtir quiconque défie l'autorité de Vlad. Après l'avoir vaincue, tu l'as suivie à l'intérieur du tumulus.",
     "id": 2451
+   }
+  ]
+ },
+ "12": {
+  "intro": "Deux quêtes avec Natacha Manka dans la bibliothèque du Maître Corbac, au nord de Cania.",
+  "quetes": [
+   {
+    "nom": "Oiseau de mauvais augure",
+    "niv": "110",
+    "texte": "Tu as soigné Natacha Manka et l'as aidée dans son rituel de divination. Pour comprendre le mauvais augure qu'elle avait vu, il lui fallait les livres du Maître Corbac.",
+    "groupe": "La bibliothèque du Maître Corbac",
+    "id": 1774
+   },
+   {
+    "nom": "Voler dans les plumes",
+    "niv": "110",
+    "texte": "Tu as escorté Natacha dans la bibliothèque, qu'elle a trouvée changée en musée. Tu as affronté le Maître Corbac pour obtenir son Guide, qui vous a ouvert la porte des Troollistes.",
+    "id": 1775
    }
   ]
  },
@@ -770,6 +812,18 @@
    }
   ]
  },
+ "28": {
+  "intro": "La descente du fleuve des morts de Pandala, sur la jonque de Karon.",
+  "quetes": [
+   {
+    "nom": "Jusqu'à leur dernier soupir",
+    "niv": "170",
+    "texte": "Tu as suivi la piste d'un rōnin jusqu'à Grobe, bu l'élixir des Trépasseurs et payé ta traversée à Karon, sans marchander. Sur la jonque, tu as repoussé les Lémures et traversé le rêve des morts. Tu as retrouvé le Guide errant, qui gardait la sphère de Koumiho.",
+    "groupe": "L'Akeranzu",
+    "id": 2198
+   }
+  ]
+ },
  "29": {
   "intro": "L'archipel de Valonia : la colonie d'Albuera, le complot du barrage, Ereboria et les Marteaux-Aigris, la sorcière d'Ephedrya, puis les Lances du Serment.",
   "quetes": [
@@ -1308,6 +1362,7 @@
  },
  "_note": "Parcours détaillé du héros, quête par quête (aventure principale). Écrit avec nos mots d'après les objectifs, résumés et répliques publiés par DofusDB (matière première : sources/parcours_quetes.py, en local). Clé = numéro du chapitre sous lequel le parcours s'affiche.",
  "ordre": [
+  "Incarnam",
   "Astrub et le Dofus Argenté",
   "Le début de l'aventure",
   "Le Dofus Ocre",
@@ -1315,6 +1370,7 @@
   "La forêt Maléfique",
   "Le Dofus Turquoise",
   "Le Dofus Pourpre",
+  "La bibliothèque du Maître Corbac",
   "Le Dofus Ébène",
   "Ombre, Kalisthe et le sang des dragons",
   "Le Dofus Ivoire",
@@ -1329,6 +1385,7 @@
   "Misère",
   "Corruption",
   "Pandala : le Domakuro et le Dorigami",
+  "L'Akeranzu",
   "Le Cauchemar des Ravageurs",
   "L'Atoll des Possédés",
   "Le nom du démon",

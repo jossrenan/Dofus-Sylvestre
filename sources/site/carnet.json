@@ -316,6 +316,17 @@
        "Le réceptacle et les six Dofus primordiaux"
       ]
      ]
+    },
+    {
+     "q": "Comment les démons ont-ils pu remonter le fleuve des morts ?",
+     "r": "Il leur fallait une lumière pour se guider. Regarde du côté de la malédiction de Grobe.",
+     "liens": [
+      [
+       "ch",
+       28,
+       "L'Akeranzu et les passages entre les mondes"
+      ]
+     ]
     }
    ],
    "retenir": [
@@ -791,6 +802,17 @@
        "Quête : Le mort dans l'âme"
       ]
      ]
+    },
+    {
+     "q": "Goultard et le Dark Vlad, est-ce la même personne ?",
+     "r": "Oui, même si tout le monde ne le sait pas.",
+     "liens": [
+      [
+       "ch",
+       10,
+       "Goultard, Médoroziam et le Dark Vlad"
+      ]
+     ]
     }
    ],
    "retenir": [
@@ -906,6 +928,22 @@
     {
      "q": "Et maintenant ?",
      "r": "Le monde n'a pas fini d'avoir besoin de toi. Des anomalies apparaissent un peu partout, et une prophétie annonce l'arrivée de quatre Cavaliers : c'est l'Éliocalypse, l'étape suivante."
+    },
+    {
+     "q": "Peut-on éteindre le Feu Noir ?",
+     "r": "Le dieu Osamodas lui-même ne le souhaite pas. Demande-lui pourquoi quand tu auras fait tes preuves en Osavora.",
+     "liens": [
+      [
+       "ch",
+       3,
+       "Feu blanc et feu noir"
+      ],
+      [
+       "q",
+       "q-3-0",
+       "Quête : Destructeur de mondes"
+      ]
+     ]
     }
    ],
    "retenir": [

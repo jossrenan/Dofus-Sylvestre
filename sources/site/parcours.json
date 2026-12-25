@@ -24,6 +24,18 @@
    }
   ]
  },
+ "3": {
+  "intro": "Le Feu Noir d'Osamodas, en Osavora : dernière quête d'une suite qui passe par « Ça barde là-haut », « Le vol des bourdons », « La proie des vérités » et « Trois cœurs, un roi ».",
+  "quetes": [
+   {
+    "groupe": "Le Feu Noir d'Osamodas",
+    "nom": "Destructeur de mondes",
+    "niv": "200",
+    "texte": "Tu as affronté le titan Gargandyas pour débusquer le parasite qui troublait Osavora, et découvert qu'il s'agissait du Feu Noir de l'âme d'Osamodas.",
+    "id": 2519
+   }
+  ]
+ },
  "8": {
   "intro": "Les premières quêtes de la quête des Dofus, dans l'ordre du jeu, de la vision de Pandala jusqu'à Mériana. Chaque Dofus a ensuite sa branche, avec son chapitre : l'Ocre (VIII), l'Émeraude (IX), le Turquoise (XII), le Pourpre (XIII), l'Ébène (XV) et l'Ivoire (XVII).",
   "quetes": [
@@ -950,6 +962,12 @@
     "texte": "Tu as suivi la piste d'un rōnin jusqu'à Grobe, bu l'élixir des Trépasseurs et payé ta traversée à Karon, sans marchander. Sur la jonque, tu as repoussé les Lémures et traversé le rêve des morts. Tu as retrouvé le Guide errant, qui gardait la sphère de Koumiho.",
     "groupe": "L'Akeranzu",
     "id": 2198
+   },
+   {
+    "nom": "Une bien étrange prophétie",
+    "niv": "200",
+    "texte": "Tu as rencontré le Yokai Kwamabie. Il t'a annoncé l'ouverture du passage entre les mondes et la grande parade qui emporte les âmes.",
+    "id": 2160
    }
   ]
  },
@@ -1591,6 +1609,7 @@
   "Servitude",
   "Misère",
   "Corruption",
+  "Le Feu Noir d'Osamodas",
   "Pandala : le Domakuro et le Dorigami",
   "Les sorcières de Grobe",
   "L'Akeranzu",

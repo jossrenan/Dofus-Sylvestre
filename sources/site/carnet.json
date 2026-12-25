@@ -1056,6 +1056,17 @@
        "Quête : Le nouveau gardien"
       ]
      ]
+    },
+    {
+     "q": "Pourquoi ne croise-t-on presque personne sur l'île ?",
+     "r": "Ses habitants ont disparu dans un drame très ancien, dont tu découvres le récit auprès de Tiama. Des Bellaphones commencent tout juste à renaître dans le lac.",
+     "liens": [
+      [
+       "ch",
+       49,
+       "La Source : le Lac originel et les Bellaphones"
+      ]
+     ]
     }
    ],
    "retenir": [
@@ -1728,6 +1739,17 @@
        "q",
        "q-30-7",
        "Quête : Flovoraison"
+      ]
+     ]
+    },
+    {
+     "q": "Pourquoi la reine Nyée reste-t-elle dans les bois ?",
+     "r": "Elle doit sa taille à un sortilège, qui faiblirait si elle s'éloignait. Tu peux remonter jusqu'à celui qui l'a lancé.",
+     "liens": [
+      [
+       "ch",
+       30,
+       "Silvosse et la naissance du Sylvestre"
       ]
      ]
     }

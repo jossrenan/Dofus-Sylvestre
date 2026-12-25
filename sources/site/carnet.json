@@ -57,6 +57,22 @@
      ]
     },
     {
+     "q": "Qui est le Mage Ax ?",
+     "r": "L'alchimiste d'Astrub, maître des voyages astraux et auteur de l'Almanax. Tu peux visiter son sanctuaire très tôt dans ton aventure.",
+     "liens": [
+      [
+       "q",
+       "q-22-0",
+       "Quête : L'Almanax du Mage Ax"
+      ],
+      [
+       "ch",
+       22,
+       "Le Mage Ax et l'Arbre des vagabonds"
+      ]
+     ]
+    },
+    {
      "q": "C'est quoi, un Dofus ?",
      "r": "Dans la langue des dragons, « Dofus » veut dire « œuf de dragon ». Un dragon pond quand il aime, et offre son œuf à l'être aimé. Six de ces œufs, nés de très grands dragons, sont appelés les Dofus primordiaux : on dit que leur pulsation répand l'harmonie sur le monde.",
      "liens": [
@@ -272,6 +288,22 @@
      ]
     },
     {
+     "q": "À quoi sert le talisman de Prysmaradoth ?",
+     "r": "Il fait de toi l'un des reflets de Prysmaradoth, un dragon très ancien. Le Dark Vlad a gagné en puissance, et sans ce talisman tu ne pourrais pas l'affronter.",
+     "liens": [
+      [
+       "q",
+       "q-44-6",
+       "Quête : Draconanthropie"
+      ],
+      [
+       "ch",
+       44,
+       "Le Dofus Émeraude : Aerafal, le Dark Vlad et Goultard"
+      ]
+     ]
+    },
+    {
      "q": "Le Dark Vlad, c'est qui finalement ?",
      "sp": 1,
      "r": "Pour l'affronter, Mériana te fait réunir le talisman de Prysmaradoth, qui te donne le courage, l'endurance et la férocité d'un dragon. Partout, on te parle d'un grand Iop aux cheveux de feu qui réveille les morts sur son passage. Au bout de la traque, sur Incarnam, tu découvres sa vraie nature : le Dark Vlad est le double maléfique de Goultard, le légendaire guerrier iop. Une fois vaincu, Goultard est libéré de son double.",
@@ -343,13 +375,45 @@
       ],
       [
        "q",
-       "q-45-6",
+       "q-45-9",
        "Quête : Une âme en colère"
       ],
       [
        "ch",
        45,
        "Le Dofus Turquoise"
+      ]
+     ]
+    },
+    {
+     "q": "Pourquoi Aguabrial ne me donne-t-il pas simplement son œuf ?",
+     "r": "Il se méfie des mortels, obsédés par les Dofus, et croit autant au sacrifice qu'au destin. Tu dois d'abord délivrer l'âme de Furye.",
+     "liens": [
+      [
+       "q",
+       "q-45-1",
+       "Quête : Extinction des feux"
+      ],
+      [
+       "ch",
+       45,
+       "Le Dofus Turquoise : Aguabrial, Furye et Bolgrot"
+      ]
+     ]
+    },
+    {
+     "q": "Que faut-il pour déterrer un totem ?",
+     "r": "Une pelle enchantée, la marque de la sorcière qui l'a enterré et la bénédiction d'un dieu. Mériana t'indique à qui t'adresser.",
+     "liens": [
+      [
+       "q",
+       "q-45-2",
+       "Quête : On dirait le Sud"
+      ],
+      [
+       "q",
+       "q-45-3",
+       "Quête : La méchante sorcière de l'Est"
       ]
      ]
     },
@@ -403,6 +467,22 @@
      ]
     },
     {
+     "q": "Faut-il faire confiance à Grougalorasalar ?",
+     "r": "Mériana te prévient qu'il n'est pas enclin à la générosité. Ramène-lui ce qu'il désire, et reste sur tes gardes jusqu'au bout.",
+     "liens": [
+      [
+       "q",
+       "q-47-6",
+       "Quête : Le dragon noir"
+      ],
+      [
+       "q",
+       "q-47-9",
+       "Quête : Un nouvel héritier"
+      ]
+     ]
+    },
+    {
      "q": "C'est quoi, cette menace de l'Éther ?",
      "r": "Quand tu as quatre Dofus, Mériana te prévient : l'Éther, une dimension lointaine, abrite une pyramide où le premier Huppermage a enfermé une particule de Vide, qui voudrait tout ramener au Néant. Des ombres l'attaquent. Avec tes Dofus, tu captures l'âme d'Ombre, mais tu croises Kalisthe, une archère aveugle qui te maudit. Pour guérir, il te faut le sang des quatre dragons élémentaires.",
      "liens": [
@@ -420,6 +500,43 @@
        "ch",
        13,
        "Quatre sur six : l'Éther et l'Ombre"
+      ]
+     ]
+    },
+    {
+     "q": "Pourquoi ne pas simplement tuer Ombre ?",
+     "r": "Il n'est pas un être vivant : tu ne peux pas le tuer. Tu vas plutôt enfermer son âme dans une pierre scellée sur la pyramide.",
+     "liens": [
+      [
+       "q",
+       "q-13-1",
+       "Quête : La dernière pierre"
+      ],
+      [
+       "q",
+       "q-13-3",
+       "Quête : Une ombre au tableau"
+      ],
+      [
+       "ch",
+       13,
+       "Quatre sur six : l'Éther et l'Ombre"
+      ]
+     ]
+    },
+    {
+     "q": "Pourquoi les dragons me donneraient-ils leur sang ?",
+     "r": "Tu gardes leurs œufs, mais chacun demandera son prix : de l'eau qui n'existe pas, de la foudre en cage... Rosal t'expliquera le reste.",
+     "liens": [
+      [
+       "q",
+       "q-13-4",
+       "Quête : Un remède draconien"
+      ],
+      [
+       "q",
+       "q-13-5",
+       "Quête : Le dragon des eaux"
       ]
      ]
     },
@@ -542,6 +659,22 @@
     {
      "q": "Rathrosk, encore lui ?",
      "r": "Oui. L'écureuil gris d'Astrub revient au moment du choix, et il a d'autres facettes que tu découvriras peu à peu. Après le Feu primordial, il te demande un service : retrouver Aure, une phénix qu'il n'a pas revue depuis très longtemps. Leur histoire est liée à un autre Dofus, l'Argenté Scintillant.",
+     "liens": [
+      [
+       "q",
+       "q-32-0",
+       "Quête : Le silence est d'Aure"
+      ],
+      [
+       "ch",
+       32,
+       "Aure, la phénix et le fils de la Mort"
+      ]
+     ]
+    },
+    {
+     "q": "Pourquoi Aure et Rathrosk se sont-ils séparés ?",
+     "r": "Elle guide les âmes des morts ; lui est devenu le bourreau des dieux. Elle n'a pas pu rester à ses côtés.",
      "liens": [
       [
        "q",
@@ -707,6 +840,27 @@
        "ch",
        18,
        "Les quatre Cavaliers, fiche comparée"
+      ]
+     ]
+    },
+    {
+     "q": "Faut-il abattre l'Arbre de mort ?",
+     "r": "Kernuros ne le croit pas foncièrement mauvais : il n'est que ce que Corruption a fait de lui. Cherche plutôt de quoi sceller son influence.",
+     "liens": [
+      [
+       "q",
+       "q-18-9",
+       "Quête : Les racines du mal"
+      ],
+      [
+       "q",
+       "q-18-11",
+       "Quête : Mort et renouveau"
+      ],
+      [
+       "ch",
+       22,
+       "Le Mage Ax et l'Arbre des vagabonds"
       ]
      ]
     },

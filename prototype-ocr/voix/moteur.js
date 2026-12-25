@@ -59,10 +59,16 @@
 
   // Découpage en sons : sa grosse donnée (18 Mo) est demandée ici, par fetch, pour qu'une coupure donne une erreur
   // (le chargeur d'origine restait bloqué sans rien dire, et la lecture avec lui).
+  // Le module garde de la mémoire à chaque appel et plantait au bout d'une centaine de phrases (plus aucune voix
+  // jusqu'au rechargement) : recréé toutes les 40 phrases (~35 ms, données gardées) et après une erreur (une reprise).
+  let donneesPhon = null, appels = 0;
   async function phonemiseur(signal) {
-    const r = await fetch(PHON + ".data", { signal });
-    if (!r.ok) throw new Error("téléchargement refusé (HTTP " + r.status + ")");
-    const donnees = await r.arrayBuffer();
+    if (!donneesPhon) {
+      const r = await fetch(PHON + ".data", { signal });
+      if (!r.ok) throw new Error("téléchargement refusé (HTTP " + r.status + ")");
+      donneesPhon = await r.arrayBuffer();
+    }
+    const donnees = donneesPhon;
     const m = await createPiperPhonemize({ print: d => { m.out = d; }, printErr: () => {}, getPreloadedPackage: () => donnees,
       locateFile: u => u.endsWith(".wasm") ? PHON + ".wasm" : u.endsWith(".data") ? PHON + ".data" : u });
     return m;
@@ -83,12 +89,16 @@
     return loading.catch(e => { loading = null; throw e; });
   }
 
-  async function ids(text) {
-    if (!phon) phon = await phonemiseur();
+  async function ids(text, reprise = false) {
+    if (phon && appels >= 40) phon = null;
+    if (!phon) { phon = await phonemiseur(); appels = 0; }
+    appels++;
     phon.out = null;
-    phon.callMain(["-l", config.espeak.voice, "--input", JSON.stringify([{ text: (window.prononcer || (x => x))(text) }]), "--espeak_data", "/espeak-ng-data"]);
+    try { phon.callMain(["-l", config.espeak.voice, "--input", JSON.stringify([{ text: (window.prononcer || (x => x))(text) }]), "--espeak_data", "/espeak-ng-data"]); }
+    catch (e) { phon = null; if (reprise) throw e; return ids(text, true); }
     if (!phon.out) throw new Error("découpage en sons impossible");
-    const j = JSON.parse(phon.out), ph = j.phonemes && [].concat(...j.phonemes), map = config.phoneme_id_map;
+    const j = JSON.parse(phon.out), ph = j.phonemes && (window.retoucherSons || (x => x))([].concat(...j.phonemes)), map = config.phoneme_id_map;
+    if (!ph || !map) return j.phoneme_ids || [];
     const id = c => map[c] || [], out = [...id("^"), ...id("_")];
     for (const c of ph) { const x = map[c]; if (x) out.push(...x, ...id("_")); }
     return out.concat(id("$"));

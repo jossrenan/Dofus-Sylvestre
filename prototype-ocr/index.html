@@ -1884,11 +1884,15 @@ async function webSession(key) {
 // Module du découpage en sons, créé pendant la préparation des voix (avant « Voix prêtes ») : sa grosse donnée (18 Mo)
 // est demandée ici, par fetch, pour qu'une coupure donne une erreur (le chargeur d'origine restait bloqué sans rien dire).
 let piperPromesse = null;
+let webPhonDonnees = null, webPhonAppels = 0;
 function piperModule(signal) {
   if (!piperPromesse) piperPromesse = (async () => {
-    const r = await fetch(WEB_PHON + ".data", { signal });
-    if (!r.ok) throw new Error("téléchargement refusé (HTTP " + r.status + ")");
-    const donnees = await r.arrayBuffer();
+    if (!webPhonDonnees) {
+      const r = await fetch(WEB_PHON + ".data", { signal });
+      if (!r.ok) throw new Error("téléchargement refusé (HTTP " + r.status + ")");
+      webPhonDonnees = await r.arrayBuffer();
+    }
+    const donnees = webPhonDonnees;
     const m = await createPiperPhonemize({
       print: d => { m.out = d; }, printErr: () => {}, getPreloadedPackage: () => donnees,
       locateFile: u => u.endsWith(".wasm") ? WEB_PHON + ".wasm" : u.endsWith(".data") ? WEB_PHON + ".data" : u,
@@ -1897,14 +1901,20 @@ function piperModule(signal) {
   })().catch(e => { piperPromesse = null; throw e; });
   return piperPromesse;
 }
-// Texte -> numéros de sons. Le module est créé une fois et réutilisé (~15 ms par phrase).
+// Texte -> numéros de sons. Le module est réutilisé (~15 ms par phrase), mais il garde de la mémoire à chaque appel
+// et plantait au bout d'une centaine de phrases (« null function », « Aborted ») : plus aucune voix jusqu'au
+// rechargement de la page (trouvé le 25/12). Il est donc recréé toutes les 40 phrases (~35 ms, données gardées),
+// et après une erreur, avec une seule reprise de la phrase.
 // Numéros recalculés avec la table du modèle (elle varie d'un modèle à l'autre) : ^, chaque son suivi de _, $.
-async function webPhonemize(text, config) {
-  if (!webPhon) webPhon = await piperModule();
+async function webPhonemize(text, config, reprise = false) {
+  if (webPhon && webPhonAppels >= 40) { webPhon = null; piperPromesse = null; }
+  if (!webPhon) { webPhon = await piperModule(); webPhonAppels = 0; }
+  webPhonAppels++;
   webPhon.out = null;
-  webPhon.callMain(["-l", config.espeak.voice, "--input", JSON.stringify([{ text: (window.prononcer || (x => x))(text) }]), "--espeak_data", "/espeak-ng-data"]);
+  try { webPhon.callMain(["-l", config.espeak.voice, "--input", JSON.stringify([{ text: (window.prononcer || (x => x))(text) }]), "--espeak_data", "/espeak-ng-data"]); }
+  catch (e) { webPhon = null; piperPromesse = null; if (reprise) throw e; return webPhonemize(text, config, true); }
   if (!webPhon.out) throw new Error("découpage en sons impossible");
-  const j = JSON.parse(webPhon.out), ph = j.phonemes && [].concat(...j.phonemes), map = config.phoneme_id_map;
+  const j = JSON.parse(webPhon.out), ph = j.phonemes && (window.retoucherSons || (x => x))([].concat(...j.phonemes)), map = config.phoneme_id_map;
   if (!ph || !map) return j.phoneme_ids;
   const id = c => map[c] || [], ids = [...id("^"), ...id("_")];
   for (const c of ph) { const x = map[c]; if (x) ids.push(...x, ...id("_")); }

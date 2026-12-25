@@ -265,6 +265,38 @@
      ]
     },
     {
+     "q": "Le Dofus Cawotte, c'est un vrai Dofus ?",
+     "r": "Non : un légume que le Wa Wabbit a enchanté pour attirer les aventuriers. Il a tout de même du pouvoir, ne le prends pas à la légère.",
+     "liens": [
+      [
+       "ch",
+       8,
+       "Le réceptacle et les six Dofus primordiaux"
+      ]
+     ]
+    },
+    {
+     "q": "Pourquoi les sorcières jumelles de Grobe vivent-elles séparées ?",
+     "r": "Un pacte, conclu pour sauver l'une d'elles, leur interdit de se revoir. Leur histoire se lit à Pandala, et Sobomori a besoin de toi.",
+     "liens": [
+      [
+       "q",
+       "q-11-0",
+       "Quête : Le saule du promeneur"
+      ],
+      [
+       "q",
+       "q-11-2",
+       "Quête : Si loin, si proches"
+      ],
+      [
+       "ch",
+       11,
+       "Les sorcières de Goultard"
+      ]
+     ]
+    },
+    {
      "q": "Les six Dofus primordiaux, ce sont lesquels ?",
      "r": "Six œufs nés de six grands dragons. Quatre viennent des dragons des éléments : l'Émeraude d'Aerafal (l'air), le Turquoise d'Aguabrial (l'eau), le Pourpre d'Ignemikhal (le feu) et l'Ocre de Terrakourial (la terre). Les deux autres viennent de dragons opposés : l'Ivoire de Dardondakal, un dragon blanc, et l'Ébène de Grougalorasalar, un dragon noir.",
      "liens": [
@@ -702,6 +734,44 @@
      ]
     },
     {
+     "q": "Pourquoi Otomaï offre-t-il un Dofus ?",
+     "r": "Il a besoin d'aventuriers pour sauvegarder les âmes des créatures, et le Dofus est la plus belle récompense qu'il puisse faire miroiter.",
+     "liens": [
+      [
+       "ch",
+       9,
+       "Le Dofus Ocre : Otomaï, Hell Mina et le mal sous le tumulus"
+      ]
+     ]
+    },
+    {
+     "q": "Un Dofus donne-t-il toujours un dragon ?",
+     "r": "Pas selon Otomaï : sur une couvée, un seul œuf en donnerait un. Il ignore encore ce qui distingue les autres.",
+     "liens": [
+      [
+       "ch",
+       9,
+       "Le Dofus Ocre : Otomaï, Hell Mina et le mal sous le tumulus"
+      ]
+     ]
+    },
+    {
+     "q": "Qui peut m'aider à la lisière de la Forêt Maléfique ?",
+     "r": "Lanseuft de Troille y veille, avec un marteau enchanté contre la malédiction. Mais il te faudra d'abord un chemin.",
+     "liens": [
+      [
+       "ch",
+       9,
+       "Le Dofus Ocre : Otomaï, Hell Mina et le mal sous le tumulus"
+      ],
+      [
+       "ch",
+       8,
+       "Le réceptacle et les six Dofus primordiaux"
+      ]
+     ]
+    },
+    {
      "q": "Que veulent les Nordes en échange ?",
      "r": "Chacune a son prix : une part de bonheur, une voix disparue, un vampire qui s'ennuie. Rien qui se règle à coups d'épée.",
      "liens": [
@@ -819,6 +889,17 @@
        "ch",
        32,
        "Aure, la phénix et le fils de la Mort"
+      ]
+     ]
+    },
+    {
+     "q": "Mon choix face aux Nordes est-il réversible ?",
+     "r": "Non : elles te demandent de confirmer, et c'est définitif. Prends le temps d'écouter chaque dragon.",
+     "liens": [
+      [
+       "ch",
+       14,
+       "Six sur six : les Nordes et le Feu primordial"
       ]
      ]
     },
@@ -1290,6 +1371,33 @@
        "ch",
        25,
        "Le conseil du Dernier Espoir"
+      ]
+     ]
+    },
+    {
+     "q": "La Mort peut-elle rejoindre les Cavaliers ?",
+     "r": "Servitude le lui propose, et elle y réfléchit sérieusement. C'est à toi de semer le doute.",
+     "liens": [
+      [
+       "ch",
+       7,
+       "Thanatena et Externam"
+      ],
+      [
+       "ch",
+       17,
+       "L'Éliocalypse : le Pandamonium et le Dofus du cauchemar"
+      ]
+     ]
+    },
+    {
+     "q": "Peut-on tromper la Faucheuse ?",
+     "r": "Maître Corbac te le déconseille : elle n'aime pas être trompée. Un Shogun y est pourtant parvenu, un temps.",
+     "liens": [
+      [
+       "ch",
+       7,
+       "Thanatena et Externam"
       ]
      ]
     },

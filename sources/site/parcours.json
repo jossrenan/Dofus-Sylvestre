@@ -115,6 +115,30 @@
    }
   ]
  },
+ "11": {
+  "intro": "Les quêtes des sorcières jumelles de Grobe, Hakamori et Sobomori.",
+  "quetes": [
+   {
+    "groupe": "Les sorcières de Grobe",
+    "nom": "Le saule du promeneur",
+    "niv": "110",
+    "texte": "Tu as aidé Inataba, dont la femme était frappée d'un mal inconnu. La sorcière Sobomori t'a préparé un philtre qui change en arbre, puis tu as lié les branches de deux arbres.",
+    "id": 2161
+   },
+   {
+    "nom": "Dites-le avec des fleurs",
+    "niv": "110",
+    "texte": "Tu as cherché dans la forêt de Plantala le maître de l'apprentie Fleurawa, et tu as appris à parler avec les fleurs.",
+    "id": 2164
+   },
+   {
+    "nom": "Si loin, si proches",
+    "niv": "170",
+    "texte": "Pour Sobomori, tu as tenté d'empêcher la transformation de sa chachatte Mona. Tu as lu l'histoire des deux sorcières jumelles et assisté à leurs retrouvailles.",
+    "id": 2162
+   }
+  ]
+ },
  "12": {
   "intro": "Deux quêtes avec Natacha Manka dans la bibliothèque du Maître Corbac, au nord de Cania.",
   "quetes": [
@@ -1568,6 +1592,7 @@
   "Misère",
   "Corruption",
   "Pandala : le Domakuro et le Dorigami",
+  "Les sorcières de Grobe",
   "L'Akeranzu",
   "Le Cauchemar des Ravageurs",
   "L'Atoll des Possédés",

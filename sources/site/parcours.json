@@ -193,7 +193,7 @@
    {
     "nom": "L'ombre et la proie",
     "niv": "140",
-    "texte": "Avant cela, une affaire de Bonta : l'Huppermage Jed Reivrepel cherchait son apprentie, disparue après le vol de l'Œil de Grougalorasalar, et Joris t'a confié l'enquête. Après la tante Zilda, la piste t'a mené sur l'île de Moon. Tu as interrogé ses visiteurs et ses habitants jusqu'à une clairière obscure, où tu as vaincu un Gloutovore obscur et une Ombre funeste. Tu as retrouvé l'apprentie, Nabrisa, et tu l'as escortée au palais de Bonta, où tu as assisté l'Huppermage pendant son exorcisme.",
+    "texte": "Avant cela, une affaire de Bonta : l'Huppermage Jed Reivrepel cherchait une jeune apprentie, disparue après le vol de l'Œil de Grougalorasalar, et Joris t'a confié l'enquête. Après la tante Zilda, la piste t'a mené sur l'île de Moon. Tu as interrogé ses visiteurs et ses habitants jusqu'à une clairière obscure, où tu as vaincu un Gloutovore obscur et une Ombre funeste. Tu as retrouvé l'apprentie, Nabrisa, et tu l'as escortée au palais de Bonta, où tu as assisté l'Huppermage pendant son exorcisme.",
     "groupe": "Ombre, Kalisthe et le sang des dragons",
     "id": 1665
    },
@@ -1310,7 +1310,7 @@
     "groupe": "Le Dofus Turquoise",
     "nom": "Plongeon et dragon",
     "niv": "100 à 140",
-    "texte": "D'après Mériana, Aguabrial, le dragon des eaux, cherchait un nouveau gardien pour le Dofus Turquoise. Pour obtenir une entrevue, il fallait deux clefs : la Clef Dentée du Dragon Cochon et la Clef Griffue du Chêne Mou. Au village des Brigandins, Mama Ayuto, qui protège ses « enfants » et fait confiance au jugement de Mériana, t'a conduit avec Girle Pylote vers une île mystérieuse. Au bout de son sanctuaire, Aguabrial t'a reçu froidement : les mortels sont obsédés par les Dofus, pourquoi te confierait-il le sien ? Son ami l'alchimiste Ereziah Melkewel t'a alors raconté l'histoire de l'œuf. Une sorcière s'en était emparée, Furye, l'ancienne gardienne, tombée sous l'influence de Bolgrot, un dragon au cœur noir né des manigances du démon Djaul. Bolgrot était le fils d'Aguabrial, renié par lui, et il avait voulu prendre le Dofus de son père. Pour l'en empêcher, Mériana avait accepté de sacrifier sa propre fille : Furye.",
+    "texte": "D'après Mériana, Aguabrial, le dragon des eaux, cherchait un nouveau gardien pour le Dofus Turquoise. Pour obtenir une entrevue, il fallait deux clefs : la Clef Dentée du Dragon Cochon et la Clef Griffue du Chêne Mou. Au village des Brigandins, Mama Ayuto, qui protège ses « enfants » et fait confiance au jugement de Mériana, t'a conduit avec Girle Pylote vers une île mystérieuse. Au bout de son sanctuaire, Aguabrial t'a reçu froidement : les mortels sont obsédés par les Dofus, pourquoi te confierait-il le sien ? Son ami l'alchimiste Ereziah Melkewel t'a alors raconté l'histoire de l'œuf. Une sorcière s'en était emparée, Furye, l'ancienne Gardienne de l'Ouest d'Amakna, tombée sous l'influence de Bolgrot, un dragon au cœur noir né des manigances du démon Djaul. Bolgrot était le fils d'Aguabrial, renié par lui, et il avait voulu prendre le Dofus de son père. Pour l'en empêcher, Mériana avait accepté de sacrifier sa propre fille : Furye.",
     "id": 1653
    },
    {
@@ -1382,7 +1382,7 @@
    {
     "nom": "Taures et détours",
     "niv": "120",
-    "texte": "Armé de cette magie, tu as pris l'escalier du labyrinthe du Minotoror. Lorkos, un archéologue qui en connaît les vingt-cinq salles, t'a guidé jusqu'au Refuge des Cent Détours, où Apisaphé soigne les aventuriers blessés avec un lait doré. Dans la salle du Minotoror, tu as vaincu le maître des lieux, puis lancé le sortilège de vérité sur le trône de l'antichambre. Il a révélé le vrai maître du labyrinthe et gardien du Dofus Pourpre, l'œuf d'Ignemikhal : le Minotot, un magicien taure qui regardait les combats, caché par sa magie.",
+    "texte": "Armé de cette magie, tu as pris l'escalier du labyrinthe du Minotoror. Lorkos, un archéologue qui en connaît les vingt-cinq salles, t'a envoyé au Refuge des Cent Détours, où Apisaphé soigne les aventuriers blessés avec un lait doré. Dans la salle du Minotoror, tu as vaincu le maître des lieux, puis lancé le sortilège de vérité sur le trône de l'antichambre. Il a révélé le vrai maître du labyrinthe et gardien du Dofus Pourpre, l'œuf d'Ignemikhal : le Minotot, un magicien taure qui regardait les combats, caché par sa magie.",
     "id": 1522
    },
    {
@@ -1400,7 +1400,7 @@
    {
     "nom": "Le pouvoir derrière le trône",
     "niv": "130",
-    "texte": "Furieuse que le Minotot t'ait trompé une fois de plus, Apisaphé t'a confié une clef. Elle ouvrait un passage derrière le trône de pierre, vers la vraie salle du Dofus Pourpre, mais seul un Taure pouvait s'en servir. Tu as retrouvé Gavroch, un jeune Taure parti explorer le monde, dans la serre du Royalmouth. Il voulait d'abord voir comment tu t'y prenais : vous avez vaincu le Royalmouth, puis Soun Rinos, un Roublard lui aussi sur la piste du Dofus. Gavroch a ouvert l'escalier, et tu es devenu le nouveau gardien du Dofus Pourpre.",
+    "texte": "Furieuse que le Minotot t'ait trompé une fois de plus, Apisaphé t'a confié une clef. Elle ouvrait un passage derrière le trône de pierre, vers la vraie salle du Dofus Pourpre, mais seul un Taure pouvait s'en servir. Tu as retrouvé Gavroch, un jeune Taure parti explorer le monde, dans la serre du Royalmouth. Il voulait d'abord voir comment tu t'y prenais : tu as vaincu le Royalmouth sous ses yeux. Gavroch a ouvert l'escalier, vous avez vaincu Soun Rinos, un Roublard lui aussi sur la piste du Dofus, et tu es devenu le nouveau gardien du Dofus Pourpre.",
     "id": 1529
    },
    {
@@ -1466,13 +1466,13 @@
    {
     "nom": "L'œuf de Crocabulia",
     "niv": "200",
-    "texte": "Selon Crocahualpa, le réceptacle idéal pour l'âme de Crocoburio était le dernier œuf de Crocabulia, la mère des crocodailles. Gardé au temple d'Osamodas, il avait été volé. La piste t'a mené chez les Roublards, puis à Srambad, la cité des voleurs. Tu y as réglé le conflit entre Blak et Sissipie, passé un marché avec les Smisse et récupéré un objet chez la Reine des Voleurs. Les Smisse ont dû tenir parole : tu as rapporté l'œuf à Mériana.",
+    "texte": "Selon Crocahualpa, le réceptacle idéal pour l'âme de Crocoburio était le dernier œuf de Crocabulia, la mère des crocodailles. Confié au temple d'Osamodas puis déposé à la banque d'Amakna, il y avait été volé. La piste t'a mené chez les Roublards, puis à Srambad, la cité des voleurs. Tu y as réglé le conflit entre Blak et Sissipie, passé un marché avec les Smisse et récupéré un objet chez la Reine des Voleurs. Les Smisse ont dû tenir parole : tu as rapporté l'œuf à Mériana.",
     "id": 2043
    },
    {
     "nom": "Un nouvel héritier",
     "niv": "200",
-    "texte": "Restait à libérer l'âme de Crocoburio, que l'épée retenait. Tu as apaisé la soif de Crocobur contre des Calcinés, puis, avec maître Yakasi des Aigles Célestes, fait passer l'âme dans l'œuf. Tu l'as protégé jusqu'à l'éclosion. Le petit Crocoburio à tes côtés, tu as rendu l'épée à Volkaragnar et escorté le fils jusqu'à son père. Grougalorasalar a d'abord voulu te tuer, puis imposé une course vers le Dofus entre toi et Crocoburio. Battu à son propre jeu, il a fait de toi le gardien du Dofus Ébène, « pour l'instant, tout du moins ». Crocobur, elle, a goûté à l'âme de Solar.",
+    "texte": "Restait à libérer l'âme de Crocoburio, que l'épée retenait. Tu as apaisé la soif de Crocobur contre des Calcinés, puis avec l'âme de Solar. Ensuite, avec maître Yakasi des Aigles Célestes, tu as fait passer l'âme dans l'œuf. Tu l'as protégé jusqu'à l'éclosion. Le petit Crocoburio à tes côtés, tu as rendu l'épée à Volkaragnar et escorté le fils jusqu'à son père. Grougalorasalar a d'abord voulu te tuer, puis imposé une course vers le Dofus entre toi et Crocoburio. Battu à son propre jeu, il a fait de toi le gardien du Dofus Ébène, « pour l'instant, tout du moins ».",
     "id": 2044
    }
   ]

@@ -17,6 +17,12 @@
     "id": 1634
    },
    {
+    "nom": "Des vestiges de légende",
+    "niv": "5",
+    "texte": "Tu as parcouru Incarnam à la recherche des vestiges laissés par les dieux, et déchiffré sur les stèles les légendes que se racontent leurs disciples.",
+    "id": 1640
+   },
+   {
     "nom": "Destination Astrub",
     "niv": "10",
     "texte": "Tu as fait tes adieux à Incarnam. Maître Anemo t'a ouvert le portail, et tu es arrivé au Temple des Douze, à Astrub.",
@@ -33,6 +39,18 @@
     "niv": "200",
     "texte": "Tu as affronté le titan Gargandyas pour débusquer le parasite qui troublait Osavora, et découvert qu'il s'agissait du Feu Noir de l'âme d'Osamodas.",
     "id": 2519
+   }
+  ]
+ },
+ "5": {
+  "intro": "La démone de la Forêt Maléfique et la secte qui la sert.",
+  "quetes": [
+   {
+    "groupe": "La secte de Ouilbur",
+    "nom": "La campagne hallucinée",
+    "niv": "150",
+    "texte": "Tu as enquêté sur le cauchemar d'éleveurs amaknéens qui voyaient un monstre dévorer leurs bouftous. Dans un arbre de la Forêt Maléfique, tu as découvert la secte de Ouilbur et affronté la démone qu'elle servait.",
+    "id": 2453
    }
   ]
  },
@@ -1620,6 +1638,7 @@
   "Allisterine et le Dernier Espoir",
   "Le héros et sa douleur",
   "Le sceau de Terrakourial et la Reine cornue",
+  "La secte de Ouilbur",
   "Le Dofus des Veilleurs",
   "Contre les Trépamorts",
   "Les Submergés",

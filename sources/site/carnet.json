@@ -168,6 +168,22 @@
        "Quête : Le réceptacle des Dofus"
       ]
      ]
+    },
+    {
+     "q": "Qui sont ces esprits qui traînent sur Incarnam ?",
+     "r": "Des âmes qui ne sont pas pressées de revivre. La milice les pousse à sauter le pas.",
+     "liens": [
+      [
+       "ch",
+       2,
+       "Prysmaradoth, Incarnam et Externam"
+      ],
+      [
+       "q",
+       "q-2-2",
+       "Quête : Des vestiges de légende"
+      ]
+     ]
     }
    ],
    "retenir": [
@@ -813,6 +829,17 @@
        "Goultard, Médoroziam et le Dark Vlad"
       ]
      ]
+    },
+    {
+     "q": "Les démons ont-ils le droit de venir sur le Monde des Douze ?",
+     "r": "Un pacte avec les dieux leur interdit de l'envahir. Ça n'empêche pas certains de tenter leur chance, et Rushu n'aime pas qu'on le fasse sans sa permission.",
+     "liens": [
+      [
+       "ch",
+       5,
+       "La famille démoniaque"
+      ]
+     ]
     }
    ],
    "retenir": [
@@ -1184,6 +1211,17 @@
        "ch",
        17,
        "L'Éliocalypse : le Pandamonium et le Dofus du cauchemar"
+      ]
+     ]
+    },
+    {
+     "q": "Pourquoi le Maître Corbac me réclame-t-il deux kamas ?",
+     "r": "Ce n'est pas pour s'enrichir : c'est l'obole qu'on paie pour passer dans l'au-delà. Donne-les, et écoute bien ce qu'il te dit.",
+     "liens": [
+      [
+       "ch",
+       12,
+       "Le Maître Corbac, ancien Trépasseur"
       ]
      ]
     }

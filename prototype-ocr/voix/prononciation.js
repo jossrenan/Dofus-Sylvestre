@@ -272,7 +272,8 @@
 
   // Bords d'une phrase : le modèle met 210 à 320 ms de silence au début et à la fin de chaque phrase (mesuré) ;
   // entre deux phrases, ~0,5 s de blanc. On garde debutMs avant la parole et finMs après (fondu de 10 ms : pas de
-  // clic) ; pauseFin donne la fin selon la ponctuation, comme une pause parlée. Parole : énergie > 3 % du maximum.
+  // clic) ; pauseFin donne la fin selon la ponctuation : ~550 ms de blanc entre deux phrases avec les 20 ms de début
+  // (choisi à l'oreille le 25/12 parmi 120, 180, 270 et 550 ms). Parole : énergie > 3 % du maximum.
   window.rognerBords = (pcm, sr, debutMs, finMs) => {
     const win = Math.round(sr * 0.01), n = Math.floor(pcm.length / win);
     if (n < 3) return pcm;
@@ -283,15 +284,18 @@
     while (b > a && e[b] <= seuil) b--;
     if (a >= b) return pcm;
     const from = debutMs == null ? 0 : Math.max(0, a * win - Math.round(sr * debutMs / 1000));
-    const to = finMs == null ? pcm.length : Math.min(pcm.length, (b + 1) * win + Math.round(sr * finMs / 1000));
-    const out = pcm.slice(from, to), f = Math.min(Math.round(sr * 0.01), out.length >> 2);
-    if (finMs != null) for (let i = 0; i < f; i++) out[out.length - 1 - i] *= i / f;
+    // Fin : le modèle ne laisse que ~0,3 s de silence ; au-delà, on complète par du silence.
+    const to = finMs == null ? pcm.length : (b + 1) * win + Math.round(sr * finMs / 1000);
+    const out = new Float32Array(to - from); out.set(pcm.subarray(from, Math.min(to, pcm.length)));
+    const f = Math.min(Math.round(sr * 0.01), out.length >> 2), bout = Math.min(to, pcm.length) - from;
+    if (finMs != null && to <= pcm.length) for (let i = 0; i < f; i++) out[out.length - 1 - i] *= i / f;
+    else if (finMs != null) for (let i = 0; i < f && bout - 1 - i >= 0; i++) out[bout - 1 - i] *= i / f;
     if (debutMs != null) for (let i = 0; i < f; i++) out[i] *= i / f;
     return out;
   };
   window.pauseFin = t => {
     const f = String(t).replace(/[\s»"”')\]*]+$/u, "");
-    return /(?:…|\.\.\.)$/.test(f) ? 450 : /[?!]$/.test(f) ? 300 : /\.$/.test(f) ? 250 : /[,;:—]$/.test(f) ? 150 : 200;
+    return /(?:…|\.\.\.)$/.test(f) ? 650 : /[?!]$/.test(f) ? 560 : /\.$/.test(f) ? 530 : /[,;:—]$/.test(f) ? 300 : 450;
   };
 
   // Volume : le modèle ne sort pas toutes les voix au même niveau (javert ~8 dB sous fr-21, mesuré). Chaque phrase

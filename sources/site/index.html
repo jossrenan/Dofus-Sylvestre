@@ -920,6 +920,9 @@ const Lecteur=(()=>{
     return list.flatMap(x=>decouper(x.t).map(t=>({el:x.el,t})));
   }
   const fabrique=k=>{if(!segs[k])return null;if(!cache.has(k)){const pr=VoixSite.dire(segs[k].t,VOIX);pr.catch(()=>{});cache.set(k,pr)}return cache.get(k)};
+  // Trois morceaux préparés d'avance, l'un après l'autre (jamais en même temps : un seul calcul à la fois). Avec un seul,
+  // la lecture d'un chapitre faisait ~380 blancs (simulation sur les 44 chapitres) ; avec trois, ~20.
+  const avance=k=>{let p=Promise.resolve();for(let d=1;d<=3;d++)p=p.then(()=>fabrique(k+d)).catch(()=>{});return p};
   function maj(){const b=bar();if(!b)return;b.querySelector(".lt-pos").textContent=segs.length?`${Math.min(i+1,segs.length)} / ${segs.length}`:"";
     b.querySelector(".lt-bar i").style.width=segs.length?(i/segs.length*100)+"%":"0";
     b.querySelector(".lt-pp").textContent=jouer?"Pause":"Reprendre"}   // seul le libellé change (avant : aussi aria-pressed, ambigu)
@@ -933,9 +936,11 @@ const Lecteur=(()=>{
     surligner();maj();
     let blob;try{blob=await fabrique(i)}catch(e){try{cache.delete(i);blob=await fabrique(i)}catch(e2){i++;if(moi===demande&&jouer)lire();return}}
     if(moi!==demande||!jouer)return;
-    fabrique(i+1);
+    avance(i);
     const u=URL.createObjectURL(blob);audio=new Audio(u);audio.playbackRate=+bar().querySelector(".lt-vit").value;
-    audio.onended=()=>{URL.revokeObjectURL(u);audio=null;if(moi!==demande)return;i++;lire()};
+    // Changement de paragraphe ou de titre : un temps de plus (les phrases ne gardent plus que ~0,25 s de blanc à la fin).
+    audio.onended=()=>{URL.revokeObjectURL(u);audio=null;if(moi!==demande)return;const neuf=segs[i+1]&&segs[i+1].el!==segs[i].el;i++;
+      if(neuf)setTimeout(()=>{if(moi===demande&&jouer)lire()},350);else lire()};
     audio.play().catch(()=>{jouer=false;maj()});
   }
   let tSuite=0,suiteAuto=false;

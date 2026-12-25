@@ -85,6 +85,8 @@
       const modele = await unSeul(() => bytes(BASE + ".onnx", onProgress, signal), signal);
       session = await ort.InferenceSession.create(modele, { executionProviders: ["wasm"] });
       if (!phon) phon = await phonemiseur(signal);
+      // Chauffe : une phrase calculée sans être jouée (la toute première d'un modèle est ~2 fois plus lente).
+      try { await phrase("Bonjour.", 0); } catch (e) {}
     })();
     return loading.catch(e => { loading = null; throw e; });
   }
@@ -104,17 +106,30 @@
     return out.concat(id("$"));
   }
 
-  // Une phrase -> fichier WAV (Blob). voix : nom de la voix dans le modèle (ex. « fr-32 »).
-  async function dire(text, voix) {
-    await prepare();
+  // Un morceau -> fichier WAV (Blob). voix : nom de la voix dans le modèle (ex. « fr-32 »).
+  // Le lore réunit jusqu'à 160 caractères par morceau : plusieurs phrases. Lues d'un bloc, le point se collait au mot
+  // suivant (« finˈi.ʒə- », 0,1 s de blanc) ; chaque phrase est donc lue à part, comme à l'entraînement, puis les sons
+  // sont mis bout à bout. Bords : 20 ms avant la parole, une fin selon la ponctuation (window.pauseFin).
+  async function phrase(text, sid) {
     const x = await ids(text);
     const feeds = {
       input: new ort.Tensor("int64", BigInt64Array.from(x.map(BigInt)), [1, x.length]),
       input_lengths: new ort.Tensor("int64", BigInt64Array.from([BigInt(x.length)])),
       scales: new ort.Tensor("float32", Float32Array.from([config.inference.noise_scale, config.inference.length_scale, config.inference.noise_w])),
-      sid: new ort.Tensor("int64", BigInt64Array.from([BigInt(config.speaker_id_map[voix] ?? 0)])),
+      sid: new ort.Tensor("int64", BigInt64Array.from([BigInt(sid)])),
     };
-    const sr = config.audio.sample_rate, pcm = (window.egaliser || (x => x))((window.resserrer || (x => x))((await session.run(feeds)).output.data, sr));
+    const sr = config.audio.sample_rate, brut = (window.resserrer || (x => x))((await session.run(feeds)).output.data, sr);
+    return window.rognerBords ? window.rognerBords(brut, sr, 20, window.pauseFin(text)) : brut;
+  }
+  async function dire(text, voix) {
+    await prepare();
+    const sid = config.speaker_id_map[voix] ?? 0, sr = config.audio.sample_rate;
+    const morceaux = (String(text).match(/(?:[^.!?…]|\.(?=[\p{L}\d]))+[.!?…»"”)]*\s*/gu) || [text]).map(t => t.trim()).filter(t => /[\p{L}\d]/u.test(t));
+    const parts = [];
+    for (const t of morceaux.length ? morceaux : [text]) parts.push(await phrase(t, sid));
+    const tout = new Float32Array(parts.reduce((n, p) => n + p.length, 0));
+    let o = 0; for (const p of parts) { tout.set(p, o); o += p.length; }
+    const pcm = (window.egaliser || (x => x))(tout);
     const b = new ArrayBuffer(44 + pcm.length * 2), v = new DataView(b), w = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
     w(0, "RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
     v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);

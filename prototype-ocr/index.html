@@ -1947,8 +1947,11 @@ async function synthWeb(text, voice, item = null) {
   if (c.num_speakers > 1) feeds.sid = new ort.Tensor("int64", BigInt64Array.from([BigInt(c.speaker_id_map[spk] ?? 0)]));
   const out = await session.run(feeds);
   let pcm = (window.resserrer || (x => x))(out.output.data, c.audio.sample_rate);
-  if (item && (item.coupeDebut || item.coupeFin))
-    pcm = rognerBords(pcm, c.audio.sample_rate, item.coupeDebut && BORDS[item.coupeDebut][1], item.coupeFin && BORDS[item.coupeFin][0]);
+  // Bords : aux coupures d'une phrase (quickStart), ceux de BORDS ; sinon 20 ms avant la parole et une fin selon la
+  // ponctuation (window.pauseFin : 250 ms après un point…), au lieu des 210 à 320 ms de silence du modèle de chaque côté.
+  const debut = item && item.coupeDebut ? BORDS[item.coupeDebut][1] : 20;
+  const fin = item && item.coupeFin ? BORDS[item.coupeFin][0] : (window.pauseFin ? window.pauseFin(text) : null);
+  pcm = rognerBords(pcm, c.audio.sample_rate, debut, fin);
   return pcmToWav((window.egaliser || (x => x))(pcm), Math.round(c.audio.sample_rate * r));
 }
 // Active les voix dans le navigateur : bibliothèques, puis le modèle (barre de progression), puis le découpage en sons.

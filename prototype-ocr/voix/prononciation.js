@@ -219,6 +219,11 @@
     // que le t s'entende : « zénite », « Julite »). Gardé devant i + voyelle (« Pythie », où « ti » deviendrait [si]).
     .replace(/(?<=\p{L})([Tt])[Hh](?![iIyY][aeiouyéèêAEIOUYÉ])(\p{L}?)/gu, (m, t, suite) => t + (suite || "e"))
     .replace(/(?<!\p{L})([Tt])[Hh](?=[aeiouyéèêâôœAEIOUYÉÈ])/gu, "$1")
+    // Titre entre guillemets après « quête », « livre », « succès », « chapitre », « titre » : les guillemets ne
+    // donnent aucun son, le titre se collait au mot (« quête « Une ombre » » -> « kɛt yn ɔ̃bʁ ») et « quête » est le mot
+    // courant le plus raté des bancs (29 fois sur 75 : « qu'est »). Une virgule avant et après le titre le détache.
+    .replace(/(?<!\p{L})((?:[Qq]u[êe]tes?|[Ll]ivres?|[Ss]uccès|[Cc]hapitres?|[Tt]itres?)) ([«"“]\s?[^«»"“”]{2,80}?\s?[»"”])(?!\s*[,.;:!?…»])/gu, "$1, $2,")
+    .replace(/(?<!\p{L})((?:[Qq]u[êe]tes?|[Ll]ivres?|[Ss]uccès|[Cc]hapitres?|[Tt]itres?)) (?=[«"“]\s?[^«»"“”]{2,80}?\s?[»"”])/gu, "$1, ")
     // Textes du jeu sans accents (« capturee », « poussee », « detachees ») : lus en anglais (« kaptʃəɹiː »).
     .replace(/(?<!\p{L})(\p{Ll}{2,})ee(s?)(?!\p{L})/gu, "$1ée$2")
     // Hoquet « hic » (écrit « hips ») : collé aux mots voisins, il se fond dans la phrase (Whisper ne l'entend qu'une
@@ -263,6 +268,30 @@
       .replace(new RegExp("([dvʒzbɡmnʃ])t(?= [ˈˌ]?" + V + ")", "g"), "$1")
       .replace(new RegExp("tt(?= [ˈˌ]?" + V + ")", "g"), "t")
       .replace(/(s[ˈˌ]?iː?)([,;:])/g, "$1 $2")];
+  };
+
+  // Bords d'une phrase : le modèle met 210 à 320 ms de silence au début et à la fin de chaque phrase (mesuré) ;
+  // entre deux phrases, ~0,5 s de blanc. On garde debutMs avant la parole et finMs après (fondu de 10 ms : pas de
+  // clic) ; pauseFin donne la fin selon la ponctuation, comme une pause parlée. Parole : énergie > 3 % du maximum.
+  window.rognerBords = (pcm, sr, debutMs, finMs) => {
+    const win = Math.round(sr * 0.01), n = Math.floor(pcm.length / win);
+    if (n < 3) return pcm;
+    const e = new Float32Array(n); let mx = 0;
+    for (let i = 0; i < n; i++) { let q = 0; for (let j = i * win; j < (i + 1) * win; j++) q += pcm[j] * pcm[j]; e[i] = Math.sqrt(q / win); if (e[i] > mx) mx = e[i]; }
+    let a = 0, b = n - 1; const seuil = mx * 0.03;
+    while (a < n && e[a] <= seuil) a++;
+    while (b > a && e[b] <= seuil) b--;
+    if (a >= b) return pcm;
+    const from = debutMs == null ? 0 : Math.max(0, a * win - Math.round(sr * debutMs / 1000));
+    const to = finMs == null ? pcm.length : Math.min(pcm.length, (b + 1) * win + Math.round(sr * finMs / 1000));
+    const out = pcm.slice(from, to), f = Math.min(Math.round(sr * 0.01), out.length >> 2);
+    if (finMs != null) for (let i = 0; i < f; i++) out[out.length - 1 - i] *= i / f;
+    if (debutMs != null) for (let i = 0; i < f; i++) out[i] *= i / f;
+    return out;
+  };
+  window.pauseFin = t => {
+    const f = String(t).replace(/[\s»"”')\]*]+$/u, "");
+    return /(?:…|\.\.\.)$/.test(f) ? 450 : /[?!]$/.test(f) ? 300 : /\.$/.test(f) ? 250 : /[,;:—]$/.test(f) ? 150 : 200;
   };
 
   // Volume : le modèle ne sort pas toutes les voix au même niveau (javert ~8 dB sous fr-21, mesuré). Chaque phrase

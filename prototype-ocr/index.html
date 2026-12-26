@@ -1274,8 +1274,17 @@ function stripMarks(s) {
   return s.replace(/^[*"“”‘’'+#°×\s]+/, "").replace(/[*"“”‘’'+#°×\s]+$/, "").trim();
 }
 
+// L'OCR rend parfois les astérisques par " “ ” ‘ ’ (fenêtre petite). Une paire de ces signes qui encadre un texte commençant
+// par une minuscule, en début de bulle ou après une fin de phrase, et finissant en fin de bulle ou devant une majuscule, est
+// une didascalie : ses signes redeviennent des astérisques. Pas « ' », ni une paire au milieu d'une phrase (citations).
+// Mesuré (32 621 messages du jeu, astérisques remplacés par « " ») : didascalies lues 3 194 -> 194 bulles.
+function asterisquesOCR(p) {
+  return p.replace(/(^|[.!?…»]\s+)[*"“”‘’]((?:\p{Ll}|[ \t]?\p{Ll})[^*"“”‘’]*?)[*"“”‘’](?=\s*$|\s+[\p{Lu}«*"“‘]|\s*\n)/gu, "$1*$2*");
+}
+
 // Renvoie des morceaux { text, narr } : narr = true pour une didascalie (contexte, pas une réplique).
 function toSentences(text) {
+  text = asterisquesOCR(text);
   const out = [];
   // L'OCR met parfois une ligne vide au milieu d'une phrase (« …réalité : rêve » / « le monde tel… »).
   // Un paragraphe qui commence par une minuscule, après un paragraphe sans ponctuation finale,
@@ -1304,25 +1313,52 @@ function toSentences(text) {
   };
   for (const p of paras) {
     const lines = p.split("\n");
-    if (isNarrationPara(p, multi)) push(p, true);
+    // De vrais astérisques appariés disent exactement où la didascalie commence et finit : « *hoche la tête* Il a respecté… »
+    // perdait « Il a respecté » (première ligne prise en entier) et une didascalie sur plusieurs lignes n'était tue que sur la
+    // première (« …au-dessus du sol* » lu par la voix du PNJ). Les indices ne servent plus que sans astérisques.
+    // Mesuré sur les 32 621 messages du jeu (bulle de ~48 caractères) : 1 578 bulles lisaient une didascalie, 704 perdaient
+    // une partie de la réplique ; après : 2 et 274 (ces derniers : mots étirés comptés à tort, « Haaa » -> « Ha »).
+    if (/\*[^*]+\*/.test(flatten(p))) push(p, false);
+    else if (isNarrationPara(p, multi)) push(p, true);
     else if (lines.length > 1 && isNarrationLine(lines[0])) { push(lines[0], true); push(lines.slice(1).join("\n"), false); }
     else push(p, false);
   }
   return out;
 }
 
+// Sigles et initiales à points (« S.L.I.P. », « F.P.A. », « G.O. », « U. S. Amakna », « P. H. Lavecroft ») : chaque point
+// coupait la phrase (« Le S. » / « L. » / « I. » / « P. » / « a tout pouvoir… »), avec ~0,5 s de blanc et une fin de phrase
+// sur chaque lettre. Les points d'une suite de lettres seules ne coupent plus ; le dernier non plus quand la phrase continue
+// (minuscule, virgule, « ! »…) ou, après des initiales espacées, devant un nom. « …du S.L.I.P. Comme vous… » coupe toujours.
+const POINT_SIGLE = "\u2024";   // point provisoire, remis avant la voix
 function splitSentences(flat) {
+  flat = flat.replace(/(?<![\p{L}\d])\p{Lu}\.(?:[ \t]?\p{Lu}\.)+/gu, (m, at, all) => {
+    const apres = all.slice(at + m.length);
+    const suite = /^[ \t]*[\p{Ll}\d,;:)(!?…]/u.test(apres) || (/ /.test(m) && /^ \p{Lu}\p{Ll}/u.test(apres));
+    return m.slice(0, -1).replace(/\./g, POINT_SIGLE) + (suite ? POINT_SIGLE : ".");
+  });
   const parts = flat.match(/[^.!?…]+[.!?…]+["»)]*|[^.!?…]+$/g) || [flat];
   const out = [];
   for (let p of parts.map(s => s.trim()).filter(Boolean)) {
-    // Les voix naturelles d'Edge coupent au-delà d'environ 14 s : on découpe les phrases longues.
-    while (p.length > 220) {
-      const cut = Math.max(p.lastIndexOf(",", 220), p.lastIndexOf(" ", 220));
-      out.push(p.slice(0, cut + 1).trim()); p = p.slice(cut + 1).trim();
-    }
+    while (p.length > 220) { const cut = coupeLongue(p, 220); out.push(p.slice(0, cut).trim()); p = p.slice(cut).trim(); }
     if (p) out.push(p);
   }
-  return out;
+  return out.map(s => s.split(POINT_SIGLE).join("."));
+}
+
+// Phrase de plus de 220 caractères : elle était coupée au dernier espace avant 220 (le Math.max entre la dernière virgule et le
+// dernier espace prenait presque toujours l'espace : 330 coupes sur 335 dans les messages du jeu), au milieu d'un groupe
+// (« l'un des plus vieux secrets de ma | confrérie. »). Ordre de préférence : la dernière virgule (ou ; : —) après 60
+// caractères, sinon juste avant un mot de liaison (LIAISON, comme quickStart ; pas entre deux : « sans | que »), sinon le
+// dernier espace.
+function coupeLongue(p, max) {
+  const fen = p.slice(0, max + 1), apres60 = i => i >= 60;
+  const v = [...fen.matchAll(/[,;:—](?=\s)/g)].map(x => x.index + 1).filter(apres60);
+  if (v.length) return v[v.length - 1];
+  const l = [...fen.matchAll(new RegExp(`(?<!(?:^|\\s)(?:${LIAISON}))\\s(?=(?:${LIAISON})[\\s'’])`, "gu"))].map(x => x.index).filter(apres60);
+  if (l.length) return l[l.length - 1];
+  const e = fen.lastIndexOf(" ");
+  return e > 0 ? e : max;
 }
 
 // Renvoie true si le dialogue est nouveau (et donc mis en file), false s'il a déjà été lu.
@@ -1690,7 +1726,7 @@ function npcVoice(speaker, kind) {
   const pool = e.sexe ? voicePool(kind, e.sexe) : [...voicePool(kind, "F"), ...voicePool(kind, "M")];
   if (e[key] && (!pool.length || pool.includes(e[key]) || e.choisie)) return e[key];
   if (!pool.length) return "";
-  const used = new Set(Object.entries(npcs).filter(([n]) => n !== speaker).map(([, o]) => o[key]));
+  const autres = Object.entries(npcs).filter(([n, o]) => n !== speaker && o[key]).map(([, o]) => o);
   // Chaque critère resserre la liste seulement s'il reste au moins une voix.
   const narrow = (list, test) => { const l = list.filter(test); return l.length ? l : list; };
   const info = v => voiceInfo[v] || {};
@@ -1701,8 +1737,16 @@ function npcVoice(speaker, kind) {
     const reg = wantedRegister(e);
     if (reg) list = narrow(list, v => info(v).registre === reg);
   }
-  // 2) distinction : une voix que n'a pas déjà un autre PNJ
-  list = narrow(list, v => !used.has(v));
+  // 2) distinction : pas la même voix de base (variantes ~grave/~aigu comprises) qu'un PNJ vu dans les 2 dernières
+  // minutes (même conversation), puis les voix les moins prises. Avant : une fois toutes les voix prises (13 voix de
+  // femme), le filtre « les plus claires » donnait fr-29~grave à toutes les femmes suivantes (simulation du 26/12 :
+  // 46 % des PNJ sur cette voix, même voix exacte pour deux femmes dans 51 % des conversations à deux).
+  const base = v => String(v).replace(/~(?:grave|aigu)$/, ""), now = Date.now();
+  const recents = new Set(autres.filter(o => now - (o.vu || 0) < 120000).map(o => base(o[key])));
+  list = narrow(list, v => !recents.has(base(v)));
+  const nb = {}; for (const o of autres) nb[o[key]] = (nb[o[key]] || 0) + 1;
+  const moins = Math.min(...list.map(v => nb[v] || 0));
+  list = list.filter(v => (nb[v] || 0) === moins);
   // 3) qualité : notées 4 ou 5 à l'écoute, ou bien notées par le modèle (≥ 2,5), d'abord
   if (kind === "local") {
     list = narrow(list, v => info(v).qualite ? info(v).qualite >= 4 : (info(v).qualite_auto || 0) >= 2.5);
@@ -1760,7 +1804,7 @@ function togglePause() {
 // téléchargé une fois puis gardé par le navigateur. Découpage en sons : piper-phonemize (espeak-ng) ; calcul : onnxruntime-web.
 // Modèle de groupe entraîné par le projet (entrainement-voix/, 60 époques) ; fiches : sexe estimé (notes_auto.py),
 // hauteur mesurée sur le modèle, clarté Whisper (tts-server/clarte_navigateur.py, 21/12/2026).
-const WEB_VOICES = {"groupe-javert": {"sexe": "M", "sexe_sur": true, "registre": "grave", "age": "âgé", "clarte": 0.836, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; voix Javert, dons de voix Kyutai, CC0)"}, "groupe-charles": {"sexe": "M", "sexe_sur": true, "registre": "grave", "age": "adulte", "clarte": 0.77, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; voix VCTK, université d'Édimbourg)"}, "groupe-fr-35": {"sexe": "M", "sexe_sur": true, "registre": "grave", "age": "adulte", "clarte": 0.826, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-10": {"sexe": "M", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.831, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-11": {"sexe": "M", "sexe_sur": false, "registre": "aigu", "age": "adulte", "clarte": 0.875, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-20": {"sexe": "M", "sexe_sur": true, "registre": "aigu", "age": "adulte", "clarte": 0.802, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-29": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.875, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-23": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "jeune", "clarte": 0.802, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-26": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.879, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-32": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.912, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-21": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.783, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}};
+const WEB_VOICES = {"groupe-javert": {"sexe": "M", "sexe_sur": true, "registre": "grave", "age": "âgé", "clarte": 0.836, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; voix Javert, dons de voix Kyutai, CC0)"}, "groupe-charles": {"sexe": "M", "sexe_sur": true, "registre": "grave", "age": "adulte", "clarte": 0.77, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; voix VCTK, université d'Édimbourg)"}, "groupe-fr-35": {"sexe": "M", "sexe_sur": true, "registre": "grave", "age": "adulte", "clarte": 0.826, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-10": {"sexe": "M", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.831, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-11": {"sexe": "M", "sexe_sur": false, "registre": "aigu", "age": "adulte", "clarte": 0.875, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-20": {"sexe": "M", "sexe_sur": true, "registre": "aigu", "age": "adulte", "clarte": 0.802, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-29": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.875, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-23": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "jeune", "clarte": 0.802, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-26": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.879, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-32": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.912, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}, "groupe-fr-21": {"sexe": "F", "sexe_sur": true, "registre": "moyen", "age": "adulte", "clarte": 0.85, "langue": "français", "moteur": "piper", "licence": "CC BY 4.0 (modèle du projet ; lecteur CML-TTS)"}};
 // Clarté des variantes grave et aiguë, mesurée à ×0,88 et ×1,12 (la page utilise ×0,9 et ×1,1, moins marqué).
 // Une voix ou une variante sous CLARTE_MIN (0,80) n'est pas proposée.
 const WEB_CLARTE_SHIFT = {"groupe-javert": {"grave": 0.791, "aigu": 0.757}, "groupe-charles": {"grave": 0.82, "aigu": 0.838}, "groupe-fr-35": {"grave": 0.783, "aigu": 0.848}, "groupe-fr-10": {"grave": 0.867, "aigu": 0.854}, "groupe-fr-11": {"grave": 0.875, "aigu": 0.848}, "groupe-fr-20": {"grave": 0.85, "aigu": 0.809}, "groupe-fr-29": {"grave": 0.901, "aigu": 0.839}, "groupe-fr-23": {"grave": 0.82, "aigu": 0.833}, "groupe-fr-26": {"grave": 0.879, "aigu": 0.833}, "groupe-fr-32": {"grave": 0.86, "aigu": 0.85}, "groupe-fr-21": {"grave": 0.844, "aigu": 0.89}};
@@ -1811,12 +1855,20 @@ const webSessions = new Map();
 // d'échantillonnage × r) : même débit, hauteur × r. Plusieurs PNJ d'un même sexe ne partagent
 // ainsi plus la même voix, sans rien télécharger de plus.
 const WEB_SHIFT = { grave: 0.9, aigu: 1.1 };
+// Hauteur médiane (Hz) de chaque voix du modèle, mesurée le 26/12 (autocorrélation, 10 phrases du banc, chaîne de la page).
+const WEB_F0 = { "groupe-javert": 81, "groupe-charles": 75, "groupe-fr-35": 100, "groupe-fr-10": 114, "groupe-fr-11": 179, "groupe-fr-20": 134,
+                 "groupe-fr-29": 186, "groupe-fr-23": 217, "groupe-fr-26": 221, "groupe-fr-32": 191, "groupe-fr-21": 191 };
 const REG_UP = { grave: "moyen", moyen: "aigu", aigu: "aigu" }, REG_DOWN = { aigu: "moyen", moyen: "grave", grave: "grave" };
 function webBase(v) { const m = /^(.*)~(grave|aigu)$/.exec(v); return m ? [m[1], WEB_SHIFT[m[2]]] : [v, 1]; }
 for (const [base, f] of Object.entries({ ...WEB_VOICES })) {
   for (const [k, r] of Object.entries(WEB_SHIFT)) {
     const clarte = (WEB_CLARTE_SHIFT[base] || {})[k];
     if (clarte == null) continue;                    // variante non mesurée : pas proposée
+    // Variante qui sortirait de la hauteur de son sexe : la fréquence d'échantillonnage déplace aussi les formants
+    // (F3 de fr-29~grave : ~2 700 Hz, celui des voix d'homme ; F0 167 Hz, sous fr-11 dont le sexe est déjà incertain).
+    // Femmes : pas sous 180 Hz ; hommes : pas au-dessus de 140 Hz (F0 médianes mesurées le 26/12 sur 10 phrases).
+    const h = (WEB_F0[base] || 0) * r;
+    if (h && (f.sexe === "F" ? h < 180 : f.sexe === "M" && h > 140)) continue;
     WEB_VOICES[`${base}~${k}`] = { ...f, clarte, variante: k, registre: (r < 1 ? REG_DOWN : REG_UP)[f.registre || "moyen"] };
   }
 }

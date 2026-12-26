@@ -131,7 +131,10 @@ Arrêter : Ctrl+C dans la fenêtre Git Bash, puis vérifier qu'il ne reste rien 
 `Get-CimInstance Win32_Process -Filter "Name='python.exe'" | ? CommandLine -like '*generer_v2*' |
 % { Stop-Process -Id $_.ProcessId -Force }`.
 
-### Entraînement (~1 h 30 par époque sur la RTX 3050 : ~2 jours pour 30 époques, ~3 jours pour 50)
+### Entraînement (ancienne voie : remplacée par l'étape « sons de la page » plus bas)
+
+`assembler.py` arrête désormais toujours la réunion v2 (`SOURCE=v2`, même avec `SONS_PAGE=1`) : la v2 s'entraîne avec
+`entrainer_v2_sons_page.sh`. Ce qui suit reste vrai pour les reprises et l'export.
 
     ETAPE=entrainement EPOCHS=50 bash entrainement-voix/entrainer_groupe_v2.sh
 
@@ -160,3 +163,72 @@ Arrêter : Ctrl+C dans la fenêtre Git Bash, puis vérifier qu'il ne reste rien 
   En cas de remplacement, la fiche des voix de la page (`groupe-charles`, licence « VCTK », clarté, âge) est à mettre
   à jour pour les voix des places 1 et 11 : numéros et noms dans le modèle inchangés ; licence (CML-TTS, CC BY 4.0),
   clarté et âge à corriger.
+
+## Modèle v2 : étape « sons de la page » (préparée le 26/12/2026, rien n'est lancé)
+
+L'entraînement v2 apprend les **numéros de sons que la page envoie** au modèle (piper-phonemize en WebAssembly de
+`prototype-ocr/lib/piper`, `retoucherSons`, table `phoneme_id_map`), pas ceux que piper1-gpl referait avec l'espeak de
+Python (ʲ, sons anglais : voir `docs/etude-voix-2026-12-25.md`, pistes 2 et 8). Deux fichiers, à la place de l'étape
+« réunion + entraînement » de `entrainer_groupe_v2.sh` (la génération, elle, ne change pas) :
+
+- `nettoyer_v2.py` (lancé par le lanceur, `PROPRE=0` pour s'en passer) : copies nettoyées dans
+  `donnees/groupe-v2-propre/<voix>/` (pauses de plus de 0,45 s ramenées à 0,38 s, souffle de tête de fr-07 effacé,
+  silence ajouté devant les attaques sans blanc, volume par voix vers -19 dB, prises écrêtées écartées) et tri des
+  prises par les sons de la page (rejets rattrapés, prises aux sons faux écartées : `decisions.tsv`). Mesuré le 26/12 :
+  javert 1 490 → 1 553 prises, fr-07 1 649 → 1 733, fr-35 1 438 → 1 510. Exemples avant/après :
+  `tts-server/cache/exemples/v2-nettoyage/` (à écouter avant le premier entraînement, surtout les prises rattrapées).
+- `sons_page_v2.js` : pour chaque voix de `donnees/v2/` (lecture seule ; `--source propre` : `donnees/groupe-v2-propre/`),
+  chaque prise gardée, le texte **tel quel**
+  (déjà passé par `prononcer()` : ne jamais le repasser), découpé en phrases comme la page, puis `^ _ son _ … $` par
+  phrase. Écrit `donnees/sons-page-v2/<voix>.tsv` (sons et numéros), `<voix>.ecartees.tsv` (motif de chaque ligne
+  écartée), `resume.json` (comptes par motif, nombre de chaque son). Une voix déjà faite n'est pas recalculée si ni
+  son `metadata.csv`, ni `prononciation.js`, ni l'outil wasm n'ont changé. ~35 s par voix.
+  Écarte : son anglais (ʌ ɪ θ ð ɹ ɒ iː ʲ, et h : « Hmm » est lu `hˈœm`), autre son absent du français, caractère que la
+  page retire avant de lire (`*`), texte différent du corpus lu, et, pour une voix lue avec une version plus ancienne
+  du corpus (empreinte `corpus_v2.sha1` : `corpus_v2_avant-25-12.txt` pour javert, fr-07, fr-35, fr-11, ou une copie de
+  `corpus_v2_versions/`, que `generer_v2.py` garde pour chaque version), les lignes changées depuis : 78 des 119
+  changements du 25/12 retirent un z de liaison (« morts‿et ») que l'outil met dans l'ancien texte et que Pocket n'a
+  sans doute pas dit ; les 36 du 26/12 corrigent des sons (« moâ » [mwa], « Hmm » [œm], noms en « u » dit « ou »…).
+  `--anciennes memes-sons` garde celles dont l'ancien et le nouveau texte donnent les mêmes sons (+20 à 24 par voix).
+
+      node entrainement-voix/sons_page_v2.js javert fr-07 fr-35        # contrôle, sans rien réunir
+
+- `entrainer_v2_sons_page.sh` : exige `SONS_PAGE=1`. Voix finies **dans l'ordre de `VOIX`** (numéros du modèle :
+  une voix finie après une voix non finie arrête tout) ; refuse s'il manque des voix (`PARTIEL=1` pour un essai : les
+  places sans données dérivent, et la page s'en sert) ; contrôle que la table des sons du site est celle de piper1-gpl ;
+  nettoyage (`nettoyer_v2.py`), réunion `donnees/groupe-v2-sons-page/metadata.csv`
+  (`groupe-v2-propre/<voix>/wav/<f>.wav|<voix>|<texte>|<numéros>`, fr-07 et fr-06
+  nommées charles et estelle) ; entraînement `--data.dataset_type phoneme_ids`, cache neuf
+  (`runs/groupe-v2-sons-page/cache`), `--data.validation_split 0.02`, `--model.learning_rate 1e-4`,
+  `--seed_everything 1234` (même découpe à chaque reprise), départ `--model.warmstart_ckpt` du point v1, une sauvegarde
+  `epoque-epoch=N.ckpt` toutes les 5 époques en plus de `pause.ckpt`, `last.ckpt` et des 5 meilleurs val_mel / val_mos
+  (~22 fichiers de 924 Mo, ~20 Go) ; export sous un **nouveau nom** `modeles/v2-sons-page/fr_FR-sylvestre_groupe-v2-medium.onnx`.
+
+      SONS_PAGE=1 A_BLANC=1 bash entrainement-voix/entrainer_v2_sons_page.sh   # vérifications seulement
+      SONS_PAGE=1 bash entrainement-voix/entrainer_v2_sons_page.sh             # quand toutes les voix sont finies
+
+  Durée : ~2 h 30 par époque pour ~20 000 phrases (v1 : 55 min pour 7 079), d'où `EPOCHS=30` par défaut (~3 jours,
+  départ du modèle v1 déjà entraîné) ; 50 époques prendraient 5 à 6 jours. À fixer avant le premier lancement (la pente
+  du taux d'apprentissage en dépend), puis choisir la meilleure sauvegarde au banc (`tts-server/cache/banc-page/`,
+  120 phrases × 11 voix, deux graines : un écart de moins de 1,5 à 2 points n'est pas mesurable).
+
+  `A_BLANC=1` fait tout sauf apprendre : sons de la page, réunion, contrôle du fichier, lecture des options par
+  piper1-gpl (`donnees/groupe-v2-sons-page/options.yaml`), chargement du jeu de données sur 4 lignes par voix dans un
+  cache jetable (numéros relus = fichier). Vérifié le 26/12 : 12/12 identiques, voix `javert 0, charles 1, fr-35 2`.
+
+Mesures du 26/12 (javert, fr-07, fr-35 ; fr-11 encore en cours) : 4 285 prises gardées sur 4 578 (81 à 82 min par voix
+au lieu de 89 à 90) ; écartées : 277 lignes changées le 25/12, 14 « Hmm », 2 astérisques. Les numéros de 1 683 phrases
+sont identiques à ceux que la page calcule pour le même texte (20 tirées au hasard : 20/20) ; 1 619 sont aussi
+identiques à ce que la page enverrait pour la réplique d'origine (`corpus_v2_ref.txt`), les 64 autres sont les lignes
+« à tic » et des noms que le dictionnaire a changés depuis. Aucune ligne de plusieurs phrases. Chaque son ≥ 80 fois,
+sauf ŋ (6 : « Singse », « stringse », « Guivingue »). Par rapport aux étiquettes v1 : plus aucun h, ð, ɐ, ɒ, ɜ, ɪ, ɹ,
+ʊ, ʌ, ʲ, θ (3 007 sons en v1) ; « ! » et « ? » 4 à 6 fois plus fréquents.
+
+À ne pas faire : réutiliser `runs/groupe-v2/cache`. (`entrainer_groupe_v2.sh` ne peut plus entraîner la v2 : la garde
+d'`assembler.py` l'arrête toujours ; avant le 26/12, `SONS_PAGE=1` la faisait passer, sur les sons de l'espeak de Python.)
+
+Passe de complément, après la génération (à préparer alors) : réenregistrer dans un dossier à part (`LIGNES=…`,
+`SORTIE=…` de `generer_v2.py`) les lignes changées depuis la lecture des voix déjà faites (javert, fr-07, fr-35,
+fr-11 : 119 + 36 lignes, une partie seulement dans leurs 90 min) et un lot riche en « cl », « gl », « fl » (Ecaflip,
+flûte, clocher, ongle : le modèle v1 les rate, 30 à 76 % de mots ratés au banc du 26/12, alors que les données v1 n'en
+avaient presque pas). `sons_page_v2.js` ne lit pas encore un tel dossier.

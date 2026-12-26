@@ -46934,6 +46934,2885 @@
      "strict": true
     }
    ]
+  },
+  {
+   "ligne": 2079,
+   "cibles": [
+    {
+     "mot": "flaire",
+     "mot_ref": "flaire",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2080,
+   "cibles": [
+    {
+     "mot": "Glourséleste",
+     "mot_ref": "Glourséleste",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "flacons",
+     "mot_ref": "flacons",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2081,
+   "cibles": [
+    {
+     "mot": "dégonfles",
+     "mot_ref": "dégonfles",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2082,
+   "cibles": [
+    {
+     "mot": "m'éclipse",
+     "mot_ref": "m'éclipse",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2083,
+   "cibles": [
+    {
+     "mot": "aveugle",
+     "mot_ref": "aveugle",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2084,
+   "cibles": [
+    {
+     "mot": "réglages",
+     "mot_ref": "réglages",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2085,
+   "cibles": [
+    {
+     "mot": "concluants",
+     "mot_ref": "concluants",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2086,
+   "cibles": [
+    {
+     "mot": "reflet",
+     "mot_ref": "reflet",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "influer",
+     "mot_ref": "influer",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2087,
+   "cibles": [
+    {
+     "mot": "décliné",
+     "mot_ref": "décliné",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2088,
+   "cibles": [
+    {
+     "mot": "clairement",
+     "mot_ref": "clairement",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2089,
+   "cibles": [
+    {
+     "mot": "réflexion",
+     "mot_ref": "réflexion",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2090,
+   "cibles": [
+    {
+     "mot": "sifflant",
+     "mot_ref": "sifflant",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2091,
+   "cibles": [
+    {
+     "mot": "fluides",
+     "mot_ref": "fluides",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2092,
+   "cibles": [
+    {
+     "mot": "souffle",
+     "mot_ref": "souffle",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2093,
+   "cibles": [
+    {
+     "mot": "Ecaflips",
+     "mot_ref": "Ecaflips",
+     "cibles": [
+      "fl"
+     ],
+     "strict": false
+    }
+   ]
+  },
+  {
+   "ligne": 2094,
+   "cibles": [
+    {
+     "mot": "flous",
+     "mot_ref": "flous",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2095,
+   "cibles": [
+    {
+     "mot": "engloutis",
+     "mot_ref": "engloutis",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2096,
+   "cibles": [
+    {
+     "mot": "muscles",
+     "mot_ref": "muscles",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2097,
+   "cibles": [
+    {
+     "mot": "éclairer",
+     "mot_ref": "éclairer",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2098,
+   "cibles": [
+    {
+     "mot": "souffle",
+     "mot_ref": "souffle",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2099,
+   "cibles": [
+    {
+     "mot": "quatre",
+     "mot_ref": "quatre",
+     "cibles": [
+      "tʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "Fléaux",
+     "mot_ref": "Fléaux",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "clés",
+     "mot_ref": "clés",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2100,
+   "cibles": [
+    {
+     "mot": "entre",
+     "mot_ref": "entre",
+     "cibles": [
+      "tʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "clef",
+     "mot_ref": "clef",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "règlement",
+     "mot_ref": "règlement",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2101,
+   "cibles": [
+    {
+     "mot": "conflit",
+     "mot_ref": "conflit",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "floûes",
+     "mot_ref": "floues",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2102,
+   "cibles": [
+    {
+     "mot": "réfléchis",
+     "mot_ref": "réfléchis",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2103,
+   "cibles": [
+    {
+     "mot": "réfléchirai",
+     "mot_ref": "réfléchirai",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2104,
+   "cibles": [
+    {
+     "mot": "Flibustier",
+     "mot_ref": "Flibustier",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2105,
+   "cibles": [
+    {
+     "mot": "épingle",
+     "mot_ref": "épingle",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2106,
+   "cibles": [
+    {
+     "mot": "Seigle",
+     "mot_ref": "Seigle",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2107,
+   "cibles": [
+    {
+     "mot": "articles",
+     "mot_ref": "articles",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2108,
+   "cibles": [
+    {
+     "mot": "souffles",
+     "mot_ref": "souffles",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2109,
+   "cibles": [
+    {
+     "mot": "train",
+     "mot_ref": "train",
+     "cibles": [
+      "tʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "conclure",
+     "mot_ref": "conclure",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "client",
+     "mot_ref": "client",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2110,
+   "cibles": [
+    {
+     "mot": "l'enclume",
+     "mot_ref": "l'enclume",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2111,
+   "cibles": [
+    {
+     "mot": "conclu",
+     "mot_ref": "conclu",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2112,
+   "cibles": [
+    {
+     "mot": "gonfle",
+     "mot_ref": "gonfle",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2113,
+   "cibles": [
+    {
+     "mot": "pris",
+     "mot_ref": "pris",
+     "cibles": [
+      "pʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "flanc",
+     "mot_ref": "flanc",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2114,
+   "cibles": [
+    {
+     "mot": "règles",
+     "mot_ref": "règles",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2115,
+   "cibles": [
+    {
+     "mot": "flacon",
+     "mot_ref": "flacon",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2116,
+   "cibles": [
+    {
+     "mot": "fléchir",
+     "mot_ref": "fléchir",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2117,
+   "cibles": [
+    {
+     "mot": "florétoile",
+     "mot_ref": "florétoile",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2118,
+   "cibles": [
+    {
+     "mot": "t'aveugle",
+     "mot_ref": "t'aveugle",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2119,
+   "cibles": [
+    {
+     "mot": "réclament",
+     "mot_ref": "réclament",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2120,
+   "cibles": [
+    {
+     "mot": "clameurs",
+     "mot_ref": "clameurs",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2121,
+   "cibles": [
+    {
+     "mot": "éclatante",
+     "mot_ref": "éclatante",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2122,
+   "cibles": [
+    {
+     "mot": "règle",
+     "mot_ref": "règle",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2123,
+   "cibles": [
+    {
+     "mot": "réclamé",
+     "mot_ref": "réclamé",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "fleurs",
+     "mot_ref": "fleurs",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2124,
+   "cibles": [
+    {
+     "mot": "flammes",
+     "mot_ref": "flammes",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2125,
+   "cibles": [
+    {
+     "mot": "reflets",
+     "mot_ref": "reflets",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2126,
+   "cibles": [
+    {
+     "mot": "clairière",
+     "mot_ref": "clairière",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "reflète",
+     "mot_ref": "reflète",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2127,
+   "cibles": [
+    {
+     "mot": "miracle",
+     "mot_ref": "miracle",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2128,
+   "cibles": [
+    {
+     "mot": "L'arbre",
+     "mot_ref": "L'arbre",
+     "cibles": [
+      "bʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "plus",
+     "mot_ref": "plus",
+     "cibles": [
+      "pl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "jungle",
+     "mot_ref": "jungle",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2129,
+   "cibles": [
+    {
+     "mot": "montre",
+     "mot_ref": "montre",
+     "cibles": [
+      "tʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "plus",
+     "mot_ref": "plus",
+     "cibles": [
+      "pl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "siècle",
+     "mot_ref": "siècle",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2130,
+   "cibles": [
+    {
+     "mot": "miracles",
+     "mot_ref": "miracles",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2131,
+   "cibles": [
+    {
+     "mot": "Plus",
+     "mot_ref": "Plus",
+     "cibles": [
+      "pl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "ongles",
+     "mot_ref": "ongles",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2132,
+   "cibles": [
+    {
+     "mot": "renifler",
+     "mot_ref": "renifler",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2133,
+   "cibles": [
+    {
+     "mot": "Réfléchissez",
+     "mot_ref": "Réfléchissez",
+     "cibles": [
+      "fl"
+     ],
+     "strict": false
+    }
+   ]
+  },
+  {
+   "ligne": 2134,
+   "cibles": [
+    {
+     "mot": "clairvoyance",
+     "mot_ref": "clairvoyance",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2135,
+   "cibles": [
+    {
+     "mot": "Glourson",
+     "mot_ref": "Glourson",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2136,
+   "cibles": [
+    {
+     "mot": "souffle",
+     "mot_ref": "souffle",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2137,
+   "cibles": [
+    {
+     "mot": "Contre",
+     "mot_ref": "Contre",
+     "cibles": [
+      "tʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "réclame",
+     "mot_ref": "réclame",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "glandes",
+     "mot_ref": "glandes",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2138,
+   "cibles": [
+    {
+     "mot": "souffler",
+     "mot_ref": "souffler",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2139,
+   "cibles": [
+    {
+     "mot": "réfléchisse",
+     "mot_ref": "réfléchisse",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "place",
+     "mot_ref": "place",
+     "cibles": [
+      "pl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2140,
+   "cibles": [
+    {
+     "mot": "Grâce",
+     "mot_ref": "Grâce",
+     "cibles": [
+      "ɡʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "binocles",
+     "mot_ref": "binocles",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2141,
+   "cibles": [
+    {
+     "mot": "règles",
+     "mot_ref": "règles",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "cycliques",
+     "mot_ref": "cycliques",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2142,
+   "cibles": [
+    {
+     "mot": "Souffle",
+     "mot_ref": "Souffle",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2143,
+   "cibles": [
+    {
+     "mot": "concluant",
+     "mot_ref": "concluant",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2144,
+   "cibles": [
+    {
+     "mot": "clochettes",
+     "mot_ref": "clochettes",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2145,
+   "cibles": [
+    {
+     "mot": "siècles",
+     "mot_ref": "siècles",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2146,
+   "cibles": [
+    {
+     "mot": "négliger",
+     "mot_ref": "négliger",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2147,
+   "cibles": [
+    {
+     "mot": "jungle",
+     "mot_ref": "jungle",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2148,
+   "cibles": [
+    {
+     "mot": "raclée",
+     "mot_ref": "raclée",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "Ecaflips",
+     "mot_ref": "Ecaflips",
+     "cibles": [
+      "fl"
+     ],
+     "strict": false
+    }
+   ]
+  },
+  {
+   "ligne": 2149,
+   "cibles": [
+    {
+     "mot": "soufflant",
+     "mot_ref": "soufflant",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "très",
+     "mot_ref": "très",
+     "cibles": [
+      "tʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "gonfler",
+     "mot_ref": "gonfler",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "muscles",
+     "mot_ref": "muscles",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2150,
+   "cibles": [
+    {
+     "mot": "glacée",
+     "mot_ref": "glacée",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2151,
+   "cibles": [
+    {
+     "mot": "boucles",
+     "mot_ref": "boucles",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "j'insuffle",
+     "mot_ref": "j'insuffle",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2152,
+   "cibles": [
+    {
+     "mot": "réclamation",
+     "mot_ref": "réclamation",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2153,
+   "cibles": [
+    {
+     "mot": "gloursons",
+     "mot_ref": "gloursons",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2154,
+   "cibles": [
+    {
+     "mot": "enflamme",
+     "mot_ref": "enflamme",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "éclaire",
+     "mot_ref": "éclaire",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "esprit",
+     "mot_ref": "esprit",
+     "cibles": [
+      "pʁ"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2155,
+   "cibles": [
+    {
+     "mot": "obstacles",
+     "mot_ref": "obstacles",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2156,
+   "cibles": [
+    {
+     "mot": "souffles",
+     "mot_ref": "souffles",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2157,
+   "cibles": [
+    {
+     "mot": "Clarisse",
+     "mot_ref": "Clarisse",
+     "cibles": [
+      "kl"
+     ],
+     "strict": false
+    }
+   ]
+  },
+  {
+   "ligne": 2158,
+   "cibles": [
+    {
+     "mot": "prends",
+     "mot_ref": "prends",
+     "cibles": [
+      "pʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "encyclopédie",
+     "mot_ref": "encyclopédie",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2159,
+   "cibles": [
+    {
+     "mot": "Glutin",
+     "mot_ref": "Glutin",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "entre",
+     "mot_ref": "entre",
+     "cibles": [
+      "tʁ"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2160,
+   "cibles": [
+    {
+     "mot": "gloutovore",
+     "mot_ref": "gloutovore",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2161,
+   "cibles": [
+    {
+     "mot": "trop",
+     "mot_ref": "trop",
+     "cibles": [
+      "tʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "aveuglés",
+     "mot_ref": "aveuglés",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2162,
+   "cibles": [
+    {
+     "mot": "spectacle",
+     "mot_ref": "spectacle",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2163,
+   "cibles": [
+    {
+     "mot": "plusse",
+     "mot_ref": "plus",
+     "cibles": [
+      "pl"
+     ],
+     "strict": false
+    },
+    {
+     "mot": "flemme",
+     "mot_ref": "flemme",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2164,
+   "cibles": [
+    {
+     "mot": "fleuri",
+     "mot_ref": "fleuri",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2165,
+   "cibles": [
+    {
+     "mot": "réflexes",
+     "mot_ref": "réflexes",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2166,
+   "cibles": [
+    {
+     "mot": "esclave",
+     "mot_ref": "esclave",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "clan",
+     "mot_ref": "clan",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2167,
+   "cibles": [
+    {
+     "mot": "fléchettes",
+     "mot_ref": "fléchettes",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2168,
+   "cibles": [
+    {
+     "mot": "cycle",
+     "mot_ref": "cycle",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2169,
+   "cibles": [
+    {
+     "mot": "Ecaflip",
+     "mot_ref": "Ecaflip",
+     "cibles": [
+      "fl"
+     ],
+     "strict": false
+    }
+   ]
+  },
+  {
+   "ligne": 2170,
+   "cibles": [
+    {
+     "mot": "règle",
+     "mot_ref": "règle",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2171,
+   "cibles": [
+    {
+     "mot": "clair",
+     "mot_ref": "clair",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2172,
+   "cibles": [
+    {
+     "mot": "crois",
+     "mot_ref": "crois",
+     "cibles": [
+      "kʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "aveugle",
+     "mot_ref": "aveugle",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2173,
+   "cibles": [
+    {
+     "mot": "flagornerie",
+     "mot_ref": "flagornerie",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2174,
+   "cibles": [
+    {
+     "mot": "boucle",
+     "mot_ref": "boucle",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2175,
+   "cibles": [
+    {
+     "mot": "sanglier",
+     "mot_ref": "sanglier",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2176,
+   "cibles": [
+    {
+     "mot": "clandestin",
+     "mot_ref": "clandestin",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2177,
+   "cibles": [
+    {
+     "mot": "glissé",
+     "mot_ref": "glissé",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2178,
+   "cibles": [
+    {
+     "mot": "claques",
+     "mot_ref": "claques",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2179,
+   "cibles": [
+    {
+     "mot": "clément",
+     "mot_ref": "clément",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2180,
+   "cibles": [
+    {
+     "mot": "souffle",
+     "mot_ref": "souffle",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "Dragon",
+     "mot_ref": "Dragon",
+     "cibles": [
+      "dʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "Primordial",
+     "mot_ref": "Primordial",
+     "cibles": [
+      "pʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "siècle",
+     "mot_ref": "siècles",
+     "cibles": [
+      "kl"
+     ],
+     "strict": false
+    }
+   ]
+  },
+  {
+   "ligne": 2181,
+   "cibles": [
+    {
+     "mot": "m'éclipser",
+     "mot_ref": "m'éclipser",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2182,
+   "cibles": [
+    {
+     "mot": "claires",
+     "mot_ref": "claires",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2183,
+   "cibles": [
+    {
+     "mot": "plus",
+     "mot_ref": "plus",
+     "cibles": [
+      "pl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "mufle",
+     "mot_ref": "mufle",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2184,
+   "cibles": [
+    {
+     "mot": "claquer",
+     "mot_ref": "claquer",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "règlement",
+     "mot_ref": "règlement",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2185,
+   "cibles": [
+    {
+     "mot": "enclumes",
+     "mot_ref": "enclumes",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "boucliers",
+     "mot_ref": "boucliers",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2186,
+   "cibles": [
+    {
+     "mot": "réfléchit",
+     "mot_ref": "réfléchit",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2187,
+   "cibles": [
+    {
+     "mot": "flot",
+     "mot_ref": "flot",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2188,
+   "cibles": [
+    {
+     "mot": "Igloute",
+     "mot_ref": "Igloute",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": false
+    }
+   ]
+  },
+  {
+   "ligne": 2189,
+   "cibles": [
+    {
+     "mot": "trop",
+     "mot_ref": "trop",
+     "cibles": [
+      "tʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "clientèle",
+     "mot_ref": "clientèle",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2190,
+   "cibles": [
+    {
+     "mot": "connaître",
+     "mot_ref": "connaître",
+     "cibles": [
+      "tʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "règles",
+     "mot_ref": "règles",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2191,
+   "cibles": [
+    {
+     "mot": "réglé",
+     "mot_ref": "réglé",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2192,
+   "cibles": [
+    {
+     "mot": "flèche",
+     "mot_ref": "flèche",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "aveugle",
+     "mot_ref": "aveugle",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2193,
+   "cibles": [
+    {
+     "mot": "m'incline",
+     "mot_ref": "m'incline",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2194,
+   "cibles": [
+    {
+     "mot": "Berklé",
+     "mot_ref": "Berklé",
+     "cibles": [
+      "kl"
+     ],
+     "strict": false
+    }
+   ]
+  },
+  {
+   "ligne": 2195,
+   "cibles": [
+    {
+     "mot": "panoplie",
+     "mot_ref": "panoplie",
+     "cibles": [
+      "pl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "grand",
+     "mot_ref": "grand",
+     "cibles": [
+      "ɡʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "classique",
+     "mot_ref": "classique",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2196,
+   "cibles": [
+    {
+     "mot": "t'étrangle",
+     "mot_ref": "t'étrangle",
+     "cibles": [
+      "tʁ",
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2197,
+   "cibles": [
+    {
+     "mot": "déclenche",
+     "mot_ref": "déclenche",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2198,
+   "cibles": [
+    {
+     "mot": "d'effleurer",
+     "mot_ref": "d'effleurer",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2199,
+   "cibles": [
+    {
+     "mot": "miracles",
+     "mot_ref": "miracles",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2200,
+   "cibles": [
+    {
+     "mot": "d'épingles",
+     "mot_ref": "d'épingles",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2201,
+   "cibles": [
+    {
+     "mot": "trèfle",
+     "mot_ref": "trèfle",
+     "cibles": [
+      "tʁ",
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2202,
+   "cibles": [
+    {
+     "mot": "miracle",
+     "mot_ref": "miracle",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2203,
+   "cibles": [
+    {
+     "mot": "espiègle",
+     "mot_ref": "espiègle",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2204,
+   "cibles": [
+    {
+     "mot": "créatures",
+     "mot_ref": "créatures",
+     "cibles": [
+      "kʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "gluantes",
+     "mot_ref": "gluantes",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "exclusivement",
+     "mot_ref": "exclusivement",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "profondeurs",
+     "mot_ref": "profondeurs",
+     "cibles": [
+      "pʁ"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2205,
+   "cibles": [
+    {
+     "mot": "siècle",
+     "mot_ref": "siècle",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "clin",
+     "mot_ref": "clin",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2206,
+   "cibles": [
+    {
+     "mot": "réfléchissant",
+     "mot_ref": "réfléchissant",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2207,
+   "cibles": [
+    {
+     "mot": "influencer",
+     "mot_ref": "influencer",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2208,
+   "cibles": [
+    {
+     "mot": "règles",
+     "mot_ref": "règles",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "très",
+     "mot_ref": "très",
+     "cibles": [
+      "tʁ"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2209,
+   "cibles": [
+    {
+     "mot": "flasque",
+     "mot_ref": "flasque",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2210,
+   "cibles": [
+    {
+     "mot": "réflexe",
+     "mot_ref": "réflexe",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "brâkmarien",
+     "mot_ref": "brâkmarien",
+     "cibles": [
+      "bʁ"
+     ],
+     "strict": false
+    }
+   ]
+  },
+  {
+   "ligne": 2211,
+   "cibles": [
+    {
+     "mot": "règle",
+     "mot_ref": "règle",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2212,
+   "cibles": [
+    {
+     "mot": "flou",
+     "mot_ref": "flou",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2213,
+   "cibles": [
+    {
+     "mot": "flots",
+     "mot_ref": "flots",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2214,
+   "cibles": [
+    {
+     "mot": "jungle",
+     "mot_ref": "jungle",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2215,
+   "cibles": [
+    {
+     "mot": "obstacle",
+     "mot_ref": "obstacle",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "souffle",
+     "mot_ref": "souffle",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2216,
+   "cibles": [
+    {
+     "mot": "flocon",
+     "mot_ref": "flocon",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "Frigost",
+     "mot_ref": "Frigost",
+     "cibles": [
+      "fʁ"
+     ],
+     "strict": false
+    }
+   ]
+  },
+  {
+   "ligne": 2217,
+   "cibles": [
+    {
+     "mot": "sifflements",
+     "mot_ref": "sifflements",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2218,
+   "cibles": [
+    {
+     "mot": "réclame",
+     "mot_ref": "réclame",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "Gloutoburg",
+     "mot_ref": "Gloutoburg",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": false
+    },
+    {
+     "mot": "fabrication",
+     "mot_ref": "fabrication",
+     "cibles": [
+      "bʁ"
+     ],
+     "strict": false
+    }
+   ]
+  },
+  {
+   "ligne": 2219,
+   "cibles": [
+    {
+     "mot": "fleurir",
+     "mot_ref": "fleurir",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "tombes",
+     "mot_ref": "tombes",
+     "cibles": [
+      "ɔ̃b"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2220,
+   "cibles": [
+    {
+     "mot": "cloche",
+     "mot_ref": "cloche",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2221,
+   "cibles": [
+    {
+     "mot": "déclaré",
+     "mot_ref": "déclaré",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2222,
+   "cibles": [
+    {
+     "mot": "accrocher",
+     "mot_ref": "accrocher",
+     "cibles": [
+      "kʁ"
+     ],
+     "strict": false
+    },
+    {
+     "mot": "globes",
+     "mot_ref": "globes",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2223,
+   "cibles": [
+    {
+     "mot": "floribonde",
+     "mot_ref": "floribonde",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "Jungle",
+     "mot_ref": "Jungle",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2224,
+   "cibles": [
+    {
+     "mot": "éclaircir",
+     "mot_ref": "éclaircir",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2225,
+   "cibles": [
+    {
+     "mot": "plus",
+     "mot_ref": "plus",
+     "cibles": [
+      "pl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "flatulence",
+     "mot_ref": "flatulences",
+     "cibles": [
+      "fl"
+     ],
+     "strict": false
+    }
+   ]
+  },
+  {
+   "ligne": 2226,
+   "cibles": [
+    {
+     "mot": "Prof",
+     "mot_ref": "Prof",
+     "cibles": [
+      "pʁ"
+     ],
+     "strict": false
+    },
+    {
+     "mot": "flotter",
+     "mot_ref": "flotter",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2227,
+   "cibles": [
+    {
+     "mot": "seigle",
+     "mot_ref": "seigle",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2228,
+   "cibles": [
+    {
+     "mot": "fleuve",
+     "mot_ref": "fleuve",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "Rattrosque",
+     "mot_ref": "Rattrosque",
+     "cibles": [
+      "tʁ"
+     ],
+     "strict": false
+    }
+   ]
+  },
+  {
+   "ligne": 2229,
+   "cibles": [
+    {
+     "mot": "cycle",
+     "mot_ref": "cycle",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2230,
+   "cibles": [
+    {
+     "mot": "flaire",
+     "mot_ref": "flaire",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "tromperie",
+     "mot_ref": "tromperie",
+     "cibles": [
+      "tʁ",
+      "ɔ̃p"
+     ],
+     "strict": false
+    }
+   ]
+  },
+  {
+   "ligne": 2231,
+   "cibles": [
+    {
+     "mot": "complètement",
+     "mot_ref": "complètement",
+     "cibles": [
+      "ɔ̃p",
+      "pl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "cinglé",
+     "mot_ref": "cinglé",
+     "cibles": [
+      "ɡl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2232,
+   "cibles": [
+    {
+     "mot": "souffle",
+     "mot_ref": "souffle",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2233,
+   "cibles": [
+    {
+     "mot": "conclus",
+     "mot_ref": "conclus",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "l'ombre",
+     "mot_ref": "l'ombre",
+     "cibles": [
+      "ɔ̃b",
+      "bʁ"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "astrale",
+     "mot_ref": "astrale",
+     "cibles": [
+      "tʁ"
+     ],
+     "strict": false
+    }
+   ]
+  },
+  {
+   "ligne": 2234,
+   "cibles": [
+    {
+     "mot": "clouer",
+     "mot_ref": "clouer",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2235,
+   "cibles": [
+    {
+     "mot": "flux",
+     "mot_ref": "flux",
+     "cibles": [
+      "fl"
+     ],
+     "strict": true
+    }
+   ]
+  },
+  {
+   "ligne": 2236,
+   "cibles": [
+    {
+     "mot": "éclaireurs",
+     "mot_ref": "éclaireurs",
+     "cibles": [
+      "kl"
+     ],
+     "strict": true
+    },
+    {
+     "mot": "place",
+     "mot_ref": "place",
+     "cibles": [
+      "pl"
+     ],
+     "strict": true
+    }
+   ]
   }
- ]
+ ],
+ "en_tete": [
+  2079,
+  2080,
+  2081,
+  2082,
+  2083,
+  2084,
+  2085,
+  2086,
+  2087,
+  2088,
+  2089,
+  2090,
+  2091,
+  2092,
+  2093,
+  2094,
+  2095,
+  2096,
+  2097,
+  2098,
+  2099,
+  2100,
+  2101,
+  2102,
+  2103,
+  2104,
+  2105,
+  2106,
+  2107,
+  2108,
+  2109,
+  2110,
+  2111,
+  2112,
+  2113,
+  2114,
+  2115,
+  2116,
+  2117,
+  2118,
+  2119,
+  2120,
+  2121,
+  2122,
+  2123,
+  2124,
+  2125,
+  2126,
+  2127,
+  2128,
+  2129,
+  2130,
+  2131,
+  2132,
+  2133,
+  2134,
+  2135,
+  2136,
+  2137,
+  2138,
+  2139,
+  2140,
+  2141,
+  2142,
+  2143,
+  2144,
+  2145,
+  2146,
+  2147,
+  2148,
+  2149,
+  2150,
+  2151,
+  2152,
+  2153,
+  2154,
+  2155,
+  2156,
+  2157,
+  2158,
+  2159,
+  2160,
+  2161,
+  2162,
+  2163,
+  2164,
+  2165,
+  2166,
+  2167,
+  2168,
+  2169,
+  2170,
+  2171,
+  2172,
+  2173,
+  2174,
+  2175,
+  2176,
+  2177,
+  2178,
+  2179,
+  2180,
+  2181,
+  2182,
+  2183,
+  2184,
+  2185,
+  2186,
+  2187,
+  2188,
+  2189,
+  2190,
+  2191,
+  2192,
+  2193,
+  2194,
+  2195,
+  2196,
+  2197,
+  2198,
+  2199,
+  2200,
+  2201,
+  2202,
+  2203,
+  2204,
+  2205,
+  2206,
+  2207,
+  2208,
+  2209,
+  2210,
+  2211,
+  2212,
+  2213,
+  2214,
+  2215,
+  2216,
+  2217,
+  2218,
+  2219,
+  2220,
+  2221,
+  2222,
+  2223,
+  2224,
+  2225,
+  2226,
+  2227,
+  2228,
+  2229,
+  2230,
+  2231,
+  2232,
+  2233,
+  2234,
+  2235,
+  2236
+ ],
+ "lot_consonne_l_26_12": {
+  "pourquoi": "banc de la page (v1) : mots ratés au son, cl 34 %, gl 55 %, fl 49 %, Ecaflip 76 %, contre 8 % ailleurs (docs/bilan-voix-2026-12-26.md) ; ajouté en fin de fichier, enregistré en premier (en_tete, generer_v2.py)",
+  "lignes": [
+   2079,
+   2236
+  ],
+  "phrases": 158,
+  "retirees_a_la_relecture": [
+   12,
+   35,
+   48,
+   52,
+   68,
+   100,
+   103,
+   113,
+   119,
+   144
+  ],
+  "choix": "répliques du jeu passées par les filtres de corpus_v2.py, hors corpus et hors bancs d'écoute, gain sur kl, ɡl, fl (occurrences, mots porteurs nouveaux, fin de mot) et Ecaflip, par seconde",
+  "avant_90min": {
+   "kl": {
+    "occurrences": 164,
+    "mots_porteurs": 96
+   },
+   "ɡl": {
+    "occurrences": 94,
+    "mots_porteurs": 59
+   },
+   "fl": {
+    "occurrences": 101,
+    "mots_porteurs": 61
+   },
+   "bl": {
+    "occurrences": 396,
+    "mots_porteurs": 224
+   },
+   "pl": {
+    "occurrences": 416,
+    "mots_porteurs": 194
+   }
+  },
+  "apres_90min": {
+   "kl": {
+    "occurrences": 234,
+    "mots_porteurs": 138
+   },
+   "ɡl": {
+    "occurrences": 137,
+    "mots_porteurs": 79
+   },
+   "fl": {
+    "occurrences": 171,
+    "mots_porteurs": 104
+   },
+   "bl": {
+    "occurrences": 396,
+    "mots_porteurs": 224
+   },
+   "pl": {
+    "occurrences": 426,
+    "mots_porteurs": 194
+   }
+  },
+  "ecaflip_90min": [
+   11,
+   14
+  ],
+  "porteurs_stricts": [
+   173,
+   183
+  ]
+ },
+ "remises_sur_la_page_26_12": {
+  "pourquoi": "texte lu différent en sons de ce que la page envoie (noms décidés après le corpus, pas de z de liaison après un pluriel, « Hess » lu avec un h anglais) ; corpus_v2_ref.txt inchangé",
+  "lignes": [
+   18,
+   33,
+   34,
+   42,
+   43,
+   46,
+   51,
+   86,
+   110,
+   116,
+   124,
+   149,
+   168,
+   171,
+   193,
+   216,
+   227,
+   229,
+   240,
+   253,
+   265,
+   280,
+   286,
+   513,
+   581,
+   680,
+   948,
+   1271,
+   1450,
+   1473,
+   1548,
+   1564,
+   1619,
+   1655,
+   1694,
+   1729,
+   1739,
+   1759,
+   1763,
+   1867
+  ],
+  "texte_lu_garde": {
+   "1012": "« Kalichinndri » : la voix maître risque un « chin » nasal que Whisper ne verrait pas ; l'ancien texte (« Kallishindri », [kaliʃɛ̃dʁi]) se lit pareil chez la voix maître et chez l'outil de sons",
+   "1769": "« Sidoas » est le pluriel de « Sidoa » (s muet, comme « les Tofou ») : l'entrée « Sidoasse » est retirée du dictionnaire de la page, et l'ancien texte est exactement ce que la page envoie",
+   "1901": "« Eïdnasse » : le tréma pousse à dire trois syllabes, que Whisper ne verrait pas ; l'ancien texte (« Eidnas ») est sûr"
+  },
+  "page_corrigee_26_12": "prononciation.js : entrée « Sidoas » retirée, « Hess » -> « Hèss », « Erf » -> « Erfe » (espeak lit « Erf » [ɛʁ], comme « nerf »)"
+ }
 }

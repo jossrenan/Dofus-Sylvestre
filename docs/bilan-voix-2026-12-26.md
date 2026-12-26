@@ -86,10 +86,25 @@ charles 29,1 / 17,8 ; ensemble 20,6 / 9,1 %.
 - Débit de Charles (12 % plus rapide que la médiane) : à revoir avec la v2, où sa place est tenue par fr-07.
 - Noms gardés tels quels faute d'usage connu : Dees (« Dise »), Koumiho, Ture Inge, Dixiens, Albuera.
 
+## Corpus après la publication (26/12 matin)
+
+- 40 lignes remises sur la page (noms décidés après le corpus, pluriels sans liaison en z, « Hess » au h anglais) ;
+  trois gardent leur texte d'avant (1769, 1012, 1901). Contrôle de tout le corpus avec l'outil de sons de la page :
+  2 234 lignes sur 2 236 donnent ses sons (les deux autres sont 1012 et 1901, gardées exprès).
+- Lot « consonne + l » : 158 répliques du jeu ajoutées en fin de corpus (lignes 2079 à 2236), enregistrées en premier
+  par les voix suivantes. Dans les 90 min : kl 164 → 234, ɡl 94 → 137, fl 101 → 171 occurrences, Ecaflip 11 → 14.
+  Détail : `entrainement-voix/LISEZ-MOI.md`.
+- Page (`prononciation.js`, à publier) : « Sidoas » redevient [sidoa] (pluriel de « Sidoa » : l'entrée « Sidoasse »
+  faisait dire le s), « Hess » -> « Hèss » (h anglais), « Erf » -> « Erfe » (espeak lit « Erf » [ɛʁ], comme « nerf »).
+- À voir (relecture du 26/12, page) : liaisons en z que la règle des pluriels ne couvre pas (« puis‿affronte »,
+  « sept jours‿et », « tranchants‿et », « liés‿à ») ; « Oukine » (jeu) lu [ukin] et « Wukin » (lore) [wukin] pour la
+  même dimension ; ligne 75 du corpus (« échoûent ») entendue « écous » ou « coups » par Whisper sur les 5 voix : à
+  écouter, la voix maître dit peut-être [eku].
+
 ## Après la génération (~29/12)
 
-1. Passe de complément (`LIGNES=…`, `SORTIE=…`) : lignes changées depuis la lecture des quatre premières voix, et un
-   lot riche en « cl », « gl », « fl » (Ecaflip, flûte, clocher, ongle) pour toutes les voix. `sons_page_v2.js` devra
+1. Passe de complément (`LIGNES=…`, `SORTIE=…`) : lignes changées depuis la lecture des cinq premières voix (javert,
+   fr-07, fr-35, fr-11 : 119 + 36 + 40 ; fr-10 : 40) et le lot 2079-2236 pour ces cinq voix. `sons_page_v2.js` devra
    lire ce dossier.
 2. Écouter une trentaine de prises rattrapées avant d'adopter le tri (`decisions.tsv`).
 3. `SONS_PAGE=1 A_BLANC=1`, puis l'entraînement ; banc à deux graines sur les sauvegardes des époques 5 à 30.

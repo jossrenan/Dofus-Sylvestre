@@ -188,7 +188,8 @@ Python (ʲ, sons anglais : voir `docs/etude-voix-2026-12-25.md`, pistes 2 et 8).
   du corpus (empreinte `corpus_v2.sha1` : `corpus_v2_avant-25-12.txt` pour javert, fr-07, fr-35, fr-11, ou une copie de
   `corpus_v2_versions/`, que `generer_v2.py` garde pour chaque version), les lignes changées depuis : 78 des 119
   changements du 25/12 retirent un z de liaison (« morts‿et ») que l'outil met dans l'ancien texte et que Pocket n'a
-  sans doute pas dit ; les 36 du 26/12 corrigent des sons (« moâ » [mwa], « Hmm » [œm], noms en « u » dit « ou »…).
+  sans doute pas dit ; les 36 du 26/12 corrigent des sons (« moâ » [mwa], « Hmm » [œm], noms en « u » dit « ou »…),
+  puis 40 autres le même jour (noms et pluriels de la page publiée, voir « Corpus du 26/12 »).
   `--anciennes memes-sons` garde celles dont l'ancien et le nouveau texte donnent les mêmes sons (+20 à 24 par voix).
 
       node entrainement-voix/sons_page_v2.js javert fr-07 fr-35        # contrôle, sans rien réunir
@@ -227,8 +228,33 @@ sauf ŋ (6 : « Singse », « stringse », « Guivingue »). Par rapport aux ét
 À ne pas faire : réutiliser `runs/groupe-v2/cache`. (`entrainer_groupe_v2.sh` ne peut plus entraîner la v2 : la garde
 d'`assembler.py` l'arrête toujours ; avant le 26/12, `SONS_PAGE=1` la faisait passer, sur les sons de l'espeak de Python.)
 
+Corpus du 26/12 (après la publication du bilan, `docs/bilan-voix-2026-12-26.md`) :
+- 40 lignes remises sur la page : leur texte lu ne donnait plus les sons que la page envoie (noms décidés après le
+  corpus : Allistérine, Choukroute, Aillemeur, Iguenémikal, Domakouro… ; pas de z de liaison après un pluriel :
+  « des note et » ; « Gipie Hèss », dont le h était anglais). Texte lu seulement (`corpus_v2_ref.txt` inchangé) ; les
+  mots qui ne changent qu'à l'écrit gardent leur orthographe (« révélation », « Arthodan »). Trois lignes gardent leur
+  texte d'avant : 1769 (« Sidoas », pluriel de « Sidoa », s muet : entrée « Sidoasse » retirée de la page), 1012
+  (« Kalichinndri ») et 1901 (« Eïdnasse ») : graphies que la voix maître risque de mal dire sans que Whisper le voie.
+  Listes : `remises_sur_la_page_26_12` de `corpus_v2_couverture.json`. Contrôle de tout le corpus avec l'outil de sons
+  de la page (`prononciation.js` du 26/12) : 2 234 lignes sur 2 236 donnent ses sons, plus aucun son anglais.
+- Lot « consonne + l » : 158 répliques du jeu ajoutées **en fin de fichier** (lignes 2079 à 2236 : aucun numéro ne
+  bouge, les voix commencées gardent leurs fichiers) et enregistrées **en premier** par les voix suivantes
+  (`en_tete` de `corpus_v2_couverture.json`, lu par `generer_v2.py`). Choisies avec les filtres de `corpus_v2.py`
+  (bancs d'écoute exclus, doublons, charabia, sons anglais), hors corpus, pour les groupes que le modèle v1 rate
+  (banc du 26/12, au son : « cl » 34 %, « gl » 55 %, « fl » 49 %, Ecaflip 76 %, contre 8 % ailleurs). Dans les 90 min :
+  kl 164 → 234 occurrences, ɡl 94 → 137, fl 101 → 171, Ecaflip 11 → 14 lignes ; ~5,2 min par voix, prises sur la fin
+  de ses 90 min. Mots porteurs courants en contrôle strict (173 sur 183 ; noms et Ecaflip sans, comme ailleurs).
+  Relecture : 10 lignes retirées (un doublon ; noms que Whisper écrit autrement, « Méryde » -> « mérite », « bouataklône »
+  -> « boîte à clone » ; lignes trop courtes pour sa marge de 10 %).
+- `generer_v2.py` (copie locale) : `LIMITE` compte dans l'ordre d'enregistrement (lot d'abord) ; `DEBUT` au-delà de 1
+  garde l'ordre des numéros, sans le lot d'abord.
+- `corpus_v2.py` remis à jour pour la page publiée (aides `asterisquesOCR`, `coupeLongue`, `POINT_SIGLE`, `LIAISON`) :
+  il plantait depuis le 26/12. Ne pas le relancer pendant la génération (il réécrit le corpus entier et décalerait les
+  numéros).
+- Voix lues avant : javert, fr-07, fr-35, fr-11 (version du 24/12), fr-10 (version d97ec8d) ; fr-29 et les suivantes
+  lisent la version d48c063 (installée le 26/12 à 10:03, fr-10 encore en cours).
+
 Passe de complément, après la génération (à préparer alors) : réenregistrer dans un dossier à part (`LIGNES=…`,
-`SORTIE=…` de `generer_v2.py`) les lignes changées depuis la lecture des voix déjà faites (javert, fr-07, fr-35,
-fr-11 : 119 + 36 lignes, une partie seulement dans leurs 90 min) et un lot riche en « cl », « gl », « fl » (Ecaflip,
-flûte, clocher, ongle : le modèle v1 les rate, 30 à 76 % de mots ratés au banc du 26/12, alors que les données v1 n'en
-avaient presque pas). `sons_page_v2.js` ne lit pas encore un tel dossier.
+`SORTIE=…` de `generer_v2.py` : dans un dossier neuf, la voix lit la version actuelle) les lignes changées depuis la
+lecture des voix déjà faites (javert, fr-07, fr-35, fr-11 : 119 + 36 + 40 lignes, fr-10 : 40, une partie seulement
+dans leurs 90 min) et le lot 2079-2236 pour ces cinq voix. `sons_page_v2.js` ne lit pas encore un tel dossier.

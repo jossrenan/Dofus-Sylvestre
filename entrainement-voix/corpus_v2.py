@@ -76,12 +76,16 @@ const [ROOT, inp, out] = process.argv.slice(2);
 const h = fs.readFileSync(ROOT + "/prototype-ocr/index.html", "utf8");
 const grab = n => { const i = h.indexOf(n); if (i < 0) throw new Error("absent de la page : " + n); let d = 0, j = h.indexOf("{", i); for (let k = j; k < h.length; k++) { if (h[k] == "{") d++; if (h[k] == "}" && --d == 0) return h.slice(i, k + 1); } };
 const cst = n => { const i = h.indexOf(n); if (i < 0) throw new Error("absent de la page : " + n); return h.slice(i, h.indexOf(";\n", i) + 1); };
+// constante d'une ligne suivie d'un commentaire (« const LIAISON = "…";   // … ») : toute la ligne
+const ligne = n => { const i = h.indexOf(n); if (i < 0) throw new Error("absent de la page : " + n); return h.slice(i, h.indexOf("\n", i)); };
 const mi = h.match(/withNarr \? text : text\.replace\((\/(?:\\.|[^\/\n])+\/[a-z]*), ""\)/);
 if (!mi) throw new Error("speakDialogue : retrait des didascalies introuvable");
 const code = ["const UNITS", "const TENS", "const MARK_START"].map(cst).join("\n") + "\n" +
+  ["const POINT_SIGLE", "const LIAISON"].map(ligne).join("\n") + "\n" +
   ["function frNumber", "function frOrdinal", "function romain", "function forSpeech", "function splitSentences",
-   "function narrationCues", "function isNarrationPara", "function isNarrationLine", "function stripMarks",
-   "function toSentences"].map(grab).join("\n") + "\nthis.INLINE = " + mi[1] + ";";
+   "function coupeLongue", "function narrationCues", "function isNarrationPara", "function isNarrationLine",
+   "function stripMarks", "function asterisquesOCR", "function toSentences"].map(grab).join("\n") +
+  "\nthis.INLINE = " + mi[1] + ";";
 const ctx = { window: {} }; vm.createContext(ctx);
 vm.runInContext(code + "\nthis.forSpeech = forSpeech; this.toSentences = toSentences;", ctx);
 const pj = fs.readFileSync(ROOT + "/prototype-ocr/voix/prononciation.js", "utf8");

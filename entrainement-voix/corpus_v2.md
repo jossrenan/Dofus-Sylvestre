@@ -12,6 +12,11 @@ Deux minutes environ (les sons espeak sont gardés dans `donnees/corpus_v2_phone
 `voix/prononciation.js` sans les modifier : à relancer si le dictionnaire ou la page changent avant la génération.
 Dernier passage : après la 7e passe de prononciation (commit 02687d5) et le dernier index.html (21:32).
 
+Depuis que la génération a commencé (24/12), **ne plus le relancer** : il réécrirait tout le corpus et décalerait les
+numéros de ligne des enregistrements. Les changements se font ligne à ligne (25/12 : 114 lignes ; 26/12 : 36 puis 40
+lignes remises sur la page) ou par ajout en fin de fichier (26/12 : lot « consonne + l », lignes 2079 à 2236,
+enregistrées en premier) : voir `LISEZ-MOI.md`, « Corpus du 26/12 ».
+
 Entrées :
 - `tts-server/cache/reprise/corpus_tout.json` (répliques du jeu), `sources/site/content.json` (lore), `corpus.txt` (v1) ;
 - `repliques_v2.txt` : 100 répliques écrites pour les interjections faibles (20 chacune : Râh, hic, Ouâ, Heum, Pfeuh),

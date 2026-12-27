@@ -1,0 +1,15 @@
+{
+ "note": "Sexe des personnages, seulement quand le lore du projet le dit explicitement (Personnages_Dofus_Sylvestre_mindmap.md). Les autres se règlent dans la page.",
+ "sexes": {
+  "Thanatena": {"sexe": "F", "source": "« reine d'Externam »"},
+  "Reine cornue": {"sexe": "F", "source": "« Reine cornue »"},
+  "Helzbeth": {"sexe": "F", "source": "« Mère des Ravageurs »"},
+  "Mériana": {"sexe": "F", "source": "« la sorcière »"},
+  "Rathrosk": {"sexe": "M", "source": "« Rathrosk, son fils »"},
+  "Rushu": {"sexe": "M", "source": "« seigneur des démons »"},
+  "Sigrid": {"sexe": "M", "source": "« le chevalier de l'Automne »"},
+  "Kernuros": {"sexe": "M", "source": "« petit dieu du Renouveau »"},
+  "Kabahal": {"sexe": "M", "source": "« chaman possédé »"},
+  "Entropix": {"sexe": "M", "source": "« né d'un paradoxe »"}
+ }
+}

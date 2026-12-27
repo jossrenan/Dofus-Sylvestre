@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-HM0pIcFir7EzP5AAKrrEP4tC76PvU1SnDBpgE2jxUUU=' 'sha256-+hbmTPcgPvD4nTDE92jwQbi9iAhB1719rhILp4CCo5M=' 'sha256-+xXpXU4R3AQlRULLLsT6/Pk+hWARNkPDxHZhE1ZHG0Q=' 'sha256-mmzO0VGkMgBILMpWDR1AWRBrJ4ftJ0qmUjulwoHuszU=' 'sha256-1xb9Y8vpaopFEpL6jPhTgtg/Ir/hrneul62Z+R6wT50='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.dofusdb.fr; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; media-src blob:; worker-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-HM0pIcFir7EzP5AAKrrEP4tC76PvU1SnDBpgE2jxUUU=' 'sha256-H9EVkXSLUztrdpEGnvnjuo96uU0ASr2K2iBNQDNjfI4=' 'sha256-+xXpXU4R3AQlRULLLsT6/Pk+hWARNkPDxHZhE1ZHG0Q=' 'sha256-mmzO0VGkMgBILMpWDR1AWRBrJ4ftJ0qmUjulwoHuszU=' 'sha256-1xb9Y8vpaopFEpL6jPhTgtg/Ir/hrneul62Z+R6wT50='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.dofusdb.fr; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; media-src blob:; worker-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -226,7 +226,8 @@ details.fold>summary:focus-visible .more{outline:2px solid var(--gold);outline-o
 .read .art .pt:hover img{transform:scale(1.06)}
 .read .art span{font:700 14px var(--serif);font-variant:small-caps;letter-spacing:.02em;color:#f7dc8f;text-align:center;line-height:1.2;padding-top:6px;border-top:1px solid #e9b94940;width:85%}
 .read h2,.read .tw{clear:both}.read .art.row{float:none;max-width:none;margin:8px 0 24px}.read .art.row .pt{width:132px}.read .art.row img{width:108px;height:108px}.read .pn{clear:both}.read .credit{clear:both;font-size:13px;color:#9fb0c0;margin-top:28px}
-@media(max-width:640px){.read .art{float:none;margin:8px auto 18px;max-width:none}}
+@media(max-width:640px){.read .art{float:none;margin:8px auto 18px;max-width:none}
+ .read .art.row{gap:8px}.read .art.row .pt{width:calc((100% - 16px) / 3);max-width:120px;padding:10px 4px 8px;gap:6px}.read .art.row img{width:76px;height:76px}.read .art.row span{font-size:12.5px;width:92%}}
 .map svg{width:100%;height:auto;max-height:78vh;display:block;background:#1b3a44}
 .map .z text{font-family:var(--sans)}.map .z:hover .pill,.map .z.on .pill{fill:#2a2414;fill-opacity:1;stroke-opacity:1}
 .map .z.on circle{fill:#fff;stroke:#e9b949;stroke-width:3}
@@ -815,13 +816,16 @@ function frameSprite(im){try{
   im.style.objectViewBox=`inset(${p(T)} ${p(W-L-side)} ${p(H-T-side)} ${p(L)})`}catch(e){}}
 function addArt(n,read){const list=ART[n];if(!list)return;
   const fold=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(),groups=new Map();
-  list.forEach(a=>{const k=a[2];if(!groups.has(k))groups.set(k,[]);groups.get(k).push(a)});
-  groups.forEach((arr,sec)=>{const fig=document.createElement("figure");fig.className=arr.length>2?"art row":"art";
+  // Regroupés par point d'insertion (et non par section) : des portraits qui tombent au même endroit forment une seule
+  // rangée, au lieu de petits blocs flottants empilés les uns sous les autres (place perdue à gauche).
+  const point=sec=>{const h=sec&&[...read.querySelectorAll("h2")].find(x=>fold(x.textContent).startsWith(fold(sec)));
+    return h||read.querySelector("p.lead")||read.querySelector(".places")||read.querySelector(".mtoc")||read.querySelector("header.banner")};
+  list.forEach(a=>{const k=point(a[2]);if(!k)return;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(a)});
+  groups.forEach((arr,at)=>{const fig=document.createElement("figure");fig.className=arr.length>2?"art row":"art";
     fig.innerHTML=arr.map(([g,cap])=>`<div class="pt"><img src="https://api.dofusdb.fr/img/monsters/${g}.png" crossorigin="anonymous" alt="${esc(cap)}, tel qu'il apparaît en jeu" loading="lazy"><span>${esc(cap)}</span></div>`).join("");
     fig.querySelectorAll("img").forEach(im=>{im.addEventListener("error",()=>{im.parentNode.remove();if(!fig.querySelector(".pt"))fig.remove()});
       im.addEventListener("load",()=>frameSprite(im),{once:true})});
-    const h=sec&&[...read.querySelectorAll("h2")].find(x=>fold(x.textContent).startsWith(fold(sec)));
-    const at=h||read.querySelector("p.lead");if(at)at.after(fig);else (read.querySelector(".places")||read.querySelector(".mtoc")||read.querySelector("header.banner"))?.after(fig)});
+    at.after(fig)});
   read.querySelector(".pn")?.insertAdjacentHTML("beforebegin",`<p class="credit">Illustrations : images du jeu © Ankama, affichées depuis DofusDB.</p>`)}
 // Parcours détaillé : l'aventure du héros quête par quête, replié par défaut (spoilers).
 function parcoursHtml(n){

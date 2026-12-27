@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-HM0pIcFir7EzP5AAKrrEP4tC76PvU1SnDBpgE2jxUUU=' 'sha256-l+MeHRHFWfjyNuLA9mx40aO2bvmjG/+nB20xO2bh/zQ=' 'sha256-+xXpXU4R3AQlRULLLsT6/Pk+hWARNkPDxHZhE1ZHG0Q=' 'sha256-mmzO0VGkMgBILMpWDR1AWRBrJ4ftJ0qmUjulwoHuszU=' 'sha256-1xb9Y8vpaopFEpL6jPhTgtg/Ir/hrneul62Z+R6wT50='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.dofusdb.fr; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; media-src blob:; worker-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-HM0pIcFir7EzP5AAKrrEP4tC76PvU1SnDBpgE2jxUUU=' 'sha256-+hbmTPcgPvD4nTDE92jwQbi9iAhB1719rhILp4CCo5M=' 'sha256-+xXpXU4R3AQlRULLLsT6/Pk+hWARNkPDxHZhE1ZHG0Q=' 'sha256-mmzO0VGkMgBILMpWDR1AWRBrJ4ftJ0qmUjulwoHuszU=' 'sha256-1xb9Y8vpaopFEpL6jPhTgtg/Ir/hrneul62Z+R6wT50='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.dofusdb.fr; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; media-src blob:; worker-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -300,6 +300,10 @@ details.fold>summary:focus-visible .more{outline:2px solid var(--gold);outline-o
 .banner h1{font-size:clamp(30px,4.6vw,48px);margin:.15em 0 .25em}
 .banner .kick{margin:0;color:#e6dfcf;font-size:15.5px}
 .banner .meta{margin:0;color:var(--mute);font-size:15px}.banner .meta b{color:var(--gold);font-weight:600}
+.hnav{display:flex;align-items:center;justify-content:center;gap:10px}
+.hpn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid #c9a24a40;color:#c9a24ab0;text-decoration:none}
+.hpn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hpn:hover,.hpn:focus-visible{color:var(--gold);border-color:var(--gold);background:#c9a24a1f}.hpn.vide{border-color:transparent}
 .pagehead{max-width:880px;margin:0 auto 18px;text-align:center}.pagehead p{color:var(--mute)}
 
 /* Lecture d'un chapitre */
@@ -1080,6 +1084,8 @@ function showChapter(n){
   const retour=depuisQ&&Date.now()-depuisQ.t<3000?depuisQ:null;depuisQ=null;   // arrivée depuis la liste des quêtes
   const places=D.markers.filter(m=>m.refs.split(/,\s*/).includes(c.roman));
   try{localStorage.setItem("sylv-last",String(n))}catch(e){}
+  // Flèches discrètes de part et d'autre de la ligne « Chapitre … sur 49 », en plus des cartes du bas de page.
+  const fleche=(x,cls,lab,d)=>x?`<a class="hpn ${cls}" href="#ch-${x.n}" aria-label="${lab} : ${x.roman}. ${esc(x.title)}" title="${lab} : ${x.roman}. ${esc(x.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></a>`:`<span class="hpn vide" aria-hidden="true"></span>`;
   const card=(x,cls,lab)=>x?`<a class="${cls}" href="#ch-${x.n}"><small>${lab}</small><b>${x.roman}.</b> ${esc(x.title)}</a>`:`<span class="empty"></span>`;
   let body=c.html.replace(/^<p>/,'<p class="lead">');
   const dg=DIAG[n];
@@ -1088,7 +1094,7 @@ function showChapter(n){
   const read=document.getElementById("read");
   read.innerHTML=(retour?`<p class="retour-q"><a href="#quetes" data-retour="${esc(retour.id)}">← Retour aux quêtes</a></p>`:"")+`<header class="banner"><i class="egg big" data-dofus="${pdof(c.part)}" style="--c:${pcol(c.part)}" aria-hidden="true"></i><div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>`+
     `<p class="kick">${esc(c.part.label)} · ${esc(c.part.title)}</p><h1 class="title"><span class="visually-hidden">Chapitre ${c.roman} : </span>${esc(c.title)}</h1>`+
-    `<p class="meta">Chapitre <b>${c.roman}</b> · ${mins} min de lecture · ${k+1} sur ${flat.length}</p>`+
+    `<div class="hnav">${fleche(prev,"pv","Chapitre précédent","M15 5l-7 7 7 7")}<p class="meta">Chapitre <b>${c.roman}</b> · ${mins} min de lecture · ${k+1} sur ${flat.length}</p><a class="hpn liste" href="#sommaire" aria-label="Liste des chapitres" title="Liste des chapitres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></a>${fleche(next,"nx","Chapitre suivant","M9 5l7 7-7 7")}</div>`+
     (NOLIRE.has(n)?"":`<button type="button" class="ecoute" data-lire="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Écouter le chapitre</button>`)+`</header>`+
     (SPOIL[n]?`<p class="spoilbar"><b>Spoiler</b> Ce chapitre dévoile ${esc(SPOIL[n])}. Si tu n'en es pas encore là, le <a href="#carnet">carnet de route</a> te donne l'essentiel sans rien gâcher.</p>`:"")+
     `<details class="mtoc"><summary>Dans ce chapitre</summary><div id="mtoc"></div></details>`+

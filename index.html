@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-V1VnM1NX2/ONVoeErgkqD/1Jc+dO+TLoTkyc8yVsAnk=' 'sha256-KwKCt/kqJYNnxI6OBbrk2mC5rtAXUvlbzkjLRyghH8Y=' 'sha256-9lWm1whb/xzKrEpXUK1YS0rh83cw97MTQTnPknZ62v8=' 'sha256-fX6s01/077hAwuKSQPabgMtzOsYhwTieITM03nX4Ps8=' 'sha256-y6JLQxrjMI4EHsWwjXUX93AFaPI9hJDY6GupT4T+XWA=' 'sha256-/ZxR1ysrnrXj3cIcJ8rbBmFqmMHNzk2mTBnr1sALpmI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.dofusdb.fr; font-src 'self'; connect-src 'self' data: https://api.dofusdb.fr https://abacus.jasoncameron.dev http://127.0.0.1:8765 https://retours-voix-pnj.josselin-renan.workers.dev; media-src blob:; worker-src 'self' blob:; base-uri 'self'; object-src 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-V1VnM1NX2/ONVoeErgkqD/1Jc+dO+TLoTkyc8yVsAnk=' 'sha256-KwKCt/kqJYNnxI6OBbrk2mC5rtAXUvlbzkjLRyghH8Y=' 'sha256-9lWm1whb/xzKrEpXUK1YS0rh83cw97MTQTnPknZ62v8=' 'sha256-Ga1NV17JrJFufY5pgD8Tj9PT9+85iVayVHCaF6hzy0k=' 'sha256-y6JLQxrjMI4EHsWwjXUX93AFaPI9hJDY6GupT4T+XWA=' 'sha256-/ZxR1ysrnrXj3cIcJ8rbBmFqmMHNzk2mTBnr1sALpmI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.dofusdb.fr; font-src 'self'; connect-src 'self' data: https://api.dofusdb.fr https://abacus.jasoncameron.dev http://127.0.0.1:8765 https://retours-voix-pnj.josselin-renan.workers.dev; media-src blob:; worker-src 'self' blob:; base-uri 'self'; object-src 'none'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -132,6 +132,14 @@ kbd{font:14px/1 ui-monospace,monospace;border:1px solid var(--line);border-botto
 #atelier > summary h2,#atelier > summary h3{margin:0}
 #atelier > summary::after{content:"Ouvrir";margin-left:auto;font-size:15px;color:var(--teal);font-weight:600}
 #atelier[open] > summary::after{content:"Fermer"}
+/* Tableau des voix des personnages : une ligne par PNJ, défilement au-delà d'une dizaine. */
+.npc-wrap{max-height:470px;overflow:auto}
+#npcTable{border-collapse:collapse;width:100%;font-size:16px}
+#npcTable th{font-family:Marcellus,serif;font-weight:400;text-align:left;border-bottom:2px solid var(--line);padding:.4rem .6rem}
+#npcTable td{border-bottom:1px solid var(--line);padding:.35rem .6rem;vertical-align:middle}
+#npcTable td:nth-child(2){white-space:nowrap}
+#npcTable button{padding:0 14px;white-space:nowrap}
+#npcTable select{max-width:260px}
 #atCard{background:#121821;border:1px solid var(--line);border-color:#4fd6c866;border-radius:12px;padding:12px 16px}
 #atName{font:700 22px var(--serif);font-variant:small-caps;color:var(--gold)}
 #atButtons{gap:8px}.grp{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -330,6 +338,17 @@ button.lien:hover{color:#fff}
 
 <div class="annexes"><div class="wrap">
 
+<section class="bloc" id="voixPnj" aria-labelledby="h-voixPnj" hidden><div class="card">
+  <h2 id="h-voixPnj">Voix des personnages</h2>
+  <p>Choisis une voix, teste-la sur une réplique, puis établis-la.<span class="siEnvoi" hidden> Ton choix m'est envoyé : le nom du PNJ et la voix, rien d'autre.</span></p>
+  <div class="npc-wrap" role="region" aria-labelledby="h-voixPnj" tabindex="0">
+    <table id="npcTable">
+      <thead><tr><th scope="col">Nom</th><th scope="col">Pos</th><th scope="col">Voix</th><th scope="col"><span class="visually-hidden">Essai</span></th><th scope="col"><span class="visually-hidden">Établir</span></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p id="npcVoixInfo" class="stats" role="status"></p>
+</div></section>
 
 <section class="bloc" aria-labelledby="h-questions"><details class="card adv" id="questions">
   <summary><h2 id="h-questions">Questions et sécurité</h2></summary>
@@ -1556,6 +1575,9 @@ function speakDialogue(text, force, speaker = null) {
     if (nouv.length && chronoEnCours) { nouv[0].chrono = chronoEnCours; chronoEnCours = null; }
     // dlg : numéro du dialogue, pour retrouver la réplique en cours de lecture (« Signaler »)
     if (nouv.length) dernieresRepliques.push({ bulle, pnj: speaker, lu: nouv.map(it => it.text).join(" "), dlg: nouv[0].dlg }) > 3 && dernieresRepliques.shift();
+    // Gardée dans ce navigateur pour « Tester » dans le tableau des voix.
+    const dite = nouv.filter(it => !it.narr).map(it => it.text).join(" ").slice(0, 300);
+    if (speaker && npcs[speaker] && dite) { npcs[speaker].replique = dite; saveNpcs(); renderNpcs(); }
     queue.push(...nouv);
     speakNext();
   }
@@ -1768,8 +1790,145 @@ function npcVoice(speaker, kind) {
   return e[key];
 }
 
-// Le registre des PNJ reste interne : plus de tableau à remplir.
-function renderNpcs() {}
+// ---------- Tableau « Voix des personnages » ----------
+// Une ligne par PNJ rencontré : nom, position, voix au choix, essai sur une de ses répliques, « Établir » (la voix est
+// gardée pour lui, et le choix envoyé au relais pour être compté). Les lignes sont mises à jour sur place, jamais
+// reconstruites : une bulle qui arrive ne referme pas la liste qu'on est en train de parcourir.
+const npcRows = new Map();
+let essaiAudio = null, essaiNum = 0, posFile = Promise.resolve();
+const posDemandees = new Set();
+const nomVoix = v => v.replace(/^groupe-/, "").replace(/~grave$/, " (plus grave)").replace(/~aigu$/, " (plus aiguë)");
+const infoVoix = t => { $("npcVoixInfo").textContent = t; };
+
+function arreterEssai() {
+  essaiNum++;
+  if (essaiAudio) { essaiAudio.pause(); essaiAudio = null; }
+}
+
+// Position : la fiche du PNJ sur DofusDB n'en donne pas ; elle vient des quêtes qui envoient vers lui (aller voir,
+// montrer, ramener, retourner voir). Sans quête, la case reste vide.
+async function chercherPos(nom) {
+  const e = npcs[nom];
+  if (!e || e.pos !== undefined) return;
+  const lire = async (chemin, q) => (await (await fetch(`https://api.dofusdb.fr/${chemin}?${q}`, { signal: AbortSignal.timeout(5000) })).json()).data || [];
+  const pnj = await webNpcOf(nom);
+  let pos = "";
+  if (pnj) {
+    const q = new URLSearchParams({ "name.fr": pnj.nom, "$limit": "20" });
+    q.append("$select[]", "id");
+    const ids = (await lire("npcs", q)).map(n => n.id);
+    if (ids.length) {
+      const q2 = new URLSearchParams({ "$limit": "50" });
+      q2.append("$select[]", "mapId");
+      for (const i of ids) q2.append("parameters.parameter0[$in][]", i);
+      for (const t of [1, 2, 3, 9]) q2.append("typeId[$in][]", t);
+      const nb = {};
+      for (const o of await lire("quest-objectives", q2)) if (o.map) { const k = `${o.map.posX}, ${o.map.posY}`; nb[k] = (nb[k] || 0) + 1; }
+      pos = Object.keys(nb).sort((a, b) => nb[b] - nb[a])[0] || "";
+    }
+  }
+  if (npcs[nom]) { npcs[nom].pos = pos; saveNpcs(); renderNpcs(); }
+}
+
+// Texte de l'essai : la dernière réplique entendue de ce PNJ, sinon une des siennes prise sur DofusDB.
+async function repliqueEssai(nom) {
+  if (npcs[nom]?.replique) return npcs[nom].replique;
+  try {
+    const pnj = await webNpcOf(nom);
+    const textes = (pnj ? await npcMessages(pnj.nom) : []).map(m => (m.message?.fr || "").replace(/<[^>]+>/g, "").trim());
+    const t = textes.find(x => x.length >= 20 && x.length <= 200 && !/[*#{}%]/.test(x));
+    if (t) return forSpeech(t);
+  } catch (e) {}
+  return `Bonjour, je suis ${nom}.`;
+}
+
+async function essayerVoix(nom, choix) {
+  arreterEssai();
+  const num = essaiNum;
+  if ($("engine").value === "web" && !webReady && !webLoading && !webPresent) { infoVoix("Télécharge d'abord les voix du site."); return; }
+  infoVoix("Préparation de l'essai…");
+  try {
+    const voix = choix || npcVoice(nom, "local") || $("pocketVoice").value;
+    const blob = await synthAny(await repliqueEssai(nom), voix);
+    if (num !== essaiNum) return;
+    const url = URL.createObjectURL(blob), a = new Audio(url);
+    a.playbackRate = parseFloat($("rate").value);
+    a.onended = a.onpause = () => URL.revokeObjectURL(url);
+    essaiAudio = a;
+    infoVoix("");
+    await a.play();
+  } catch (e) { if (num === essaiNum) infoVoix("Essai impossible : les voix ne sont pas prêtes."); }
+}
+
+async function etablirVoix(nom, ligne) {
+  const e = npcs[nom], v = ligne.sel.value;
+  if (!e) return;
+  const avant = e.voix || "";
+  e.voix = v; e.choisie = !!v; ligne.touche = false;
+  if (!v) { e.envoyee = ""; saveNpcs(); infoVoix(`${nom} : voix de nouveau automatique.`); renderNpcs(); return; }
+  saveNpcs();
+  if (!ENVOI || e.envoyee === v) { infoVoix(`Voix établie pour ${nom}.`); renderNpcs(); return; }
+  ligne.envoi = true; renderNpcs(); infoVoix("Envoi…");
+  const err = await envoyerRelais("/voix", { pnj: nom.slice(0, 80), voix: v, avant: avant === v ? "" : avant,
+    modele: WEB_MODELS.groupe.split("/").pop(), piege: "" });
+  ligne.envoi = false;
+  if (!err) { e.envoyee = v; saveNpcs(); }
+  infoVoix(err ? `Voix établie pour ${nom} sur cet ordinateur, mais pas envoyée : ${err}` : `Voix établie pour ${nom} et envoyée, merci.`);
+  renderNpcs();
+}
+
+function ligneNpc(nom) {
+  const tr = document.createElement("tr"), [tdNom, tdPos, tdVoix, tdEssai, tdOk] = [0, 1, 2, 3, 4].map(() => tr.insertCell());
+  const sel = document.createElement("select"), essai = document.createElement("button"), ok = document.createElement("button");
+  const ligne = { tr, pos: tdPos, sel, ok, liste: "", touche: false, envoi: false };
+  tdNom.textContent = nom;
+  sel.setAttribute("aria-label", `Voix de ${nom}`);
+  essai.type = ok.type = "button";
+  essai.textContent = "▶ Test"; essai.setAttribute("aria-label", `Tester la voix de ${nom}`);
+  sel.addEventListener("change", () => { ligne.touche = true; renderNpcs(); });
+  essai.addEventListener("click", () => essayerVoix(nom, sel.value));
+  ok.addEventListener("click", () => etablirVoix(nom, ligne));
+  tdVoix.append(sel); tdEssai.append(essai); tdOk.append(ok);
+  return ligne;
+}
+
+function renderNpcs() {
+  const noms = Object.keys(npcs);
+  $("voixPnj").hidden = !usePocket() || !noms.length;
+  if ($("voixPnj").hidden) return;
+  const corps = $("npcTable").tBodies[0];
+  for (const [nom, l] of npcRows) if (!npcs[nom]) { l.tr.remove(); npcRows.delete(nom); }
+  const voix = pocketVoices.filter(v => usableVoice(v) && v !== $("pocketNarr").value);
+  // les nouveaux venus en haut ; les lignes déjà là ne bougent pas
+  for (const nom of noms.sort((a, b) => (npcs[a].vu || 0) - (npcs[b].vu || 0))) {
+    const e = npcs[nom];
+    let l = npcRows.get(nom);
+    if (!l) { l = ligneNpc(nom); npcRows.set(nom, l); corps.prepend(l.tr); }
+    const etablie = e.choisie ? e.voix : "";
+    const liste = [...voix, ...(etablie && !voix.includes(etablie) ? [etablie] : [])];
+    if (l.liste !== liste.join()) {
+      const garde = l.sel.value;
+      l.liste = liste.join();
+      l.sel.replaceChildren(new Option("automatique", ""));
+      for (const [sexe, titre] of [["F", "Femmes"], ["M", "Hommes"]]) {
+        const og = document.createElement("optgroup"); og.label = titre;
+        for (const v of liste) if ((voiceInfo[v] || {}).sexe === sexe) og.append(new Option(nomVoix(v), v));
+        l.sel.append(og);
+      }
+      l.sel.value = garde;
+    }
+    l.sel.options[0].textContent = !e.choisie && e.voix ? `automatique (${nomVoix(e.voix)})` : "automatique";
+    if (!l.touche) l.sel.value = etablie;
+    const faite = l.sel.value === etablie && (!etablie || !ENVOI || e.envoyee === etablie);
+    l.ok.disabled = l.envoi || faite;
+    l.ok.textContent = l.envoi ? "Envoi…" : faite && etablie ? "Établie ✓" : "Établir";
+    l.pos.textContent = e.pos ? `[${e.pos}]` : "—";
+    if (e.pos === undefined && !posDemandees.has(nom)) {      // une à la fois, et une seule fois par visite
+      posDemandees.add(nom);
+      posFile = posFile.then(() => chercherPos(nom)).catch(() => {});
+    }
+  }
+}
 // Activé par défaut : ces voix sont parmi les plus claires (83 à 96 % des mots compris) ;
 // sans elles, il ne reste que 5 voix assez claires.
 $("accents").checked = localStorage.getItem("voixAccent") !== "non";
@@ -2363,6 +2522,7 @@ function refreshVoices() {
   const changed = JSON.stringify(list) !== JSON.stringify(pocketVoices);
   pocketVoices = list; voiceInfo = info;
   if (changed && list) { fillPocketVoices(); renderNpcs(); if ($("atelier").open) atRefresh(); }
+  else if (changed) renderNpcs();   // plus de voix à proposer : le tableau des personnages se cache
 }
 
 function engineStatus() {
@@ -2509,6 +2669,7 @@ function speakNext() {
   const item = queue.shift();
   currentItem = item;
   speaking = true;
+  arreterEssai();   // une bulle passe avant l'essai d'une voix
   if (pocketFor(item)) {
     playPocket(item);
     // la suite n'est préparée qu'une fois cette phrase calculée : calculées en même temps, elles se

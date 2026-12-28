@@ -58,14 +58,14 @@ b{color:#fff6e3}
 <ul>
 <li><b>L'image du jeu.</b> La fenêtre que tu partages est lue sur ton ordinateur, par la page : elle n'est envoyée nulle part, sauf si tu la joins toi-même à un signalement.</li>
 <li><b>Les voix.</b> Téléchargées seulement après ton clic, vérifiées (empreinte SHA-256), puis gardées dans le navigateur ; le bouton « Supprimer les voix téléchargées » les efface. Les pages et leurs bibliothèques y sont aussi gardées, pour se charger plus vite.</li>
-<li><b>Tes réglages</b> (voix choisies, vitesse, zone de lecture…) : gardés dans le navigateur, jamais envoyés.</li>
+<li><b>Tes réglages</b> (voix choisies, vitesse, zone de lecture…) et la dernière réplique de chaque personnage : gardés dans le navigateur. Seule la voix que tu établis pour un personnage m'est envoyée.</li>
 </ul>
 <h3>Ce qui part, et vers qui</h3>
 <ul>
-<li><b>DofusDB</b> (base de données publique du jeu) : le nom du PNJ reconnu, pour retrouver le texte exact de sa réplique, et rien d'autre. Les pages affichent aussi des images hébergées par DofusDB (monstres, carte, icônes).</li>
+<li><b>DofusDB</b> (base de données publique du jeu) : le nom du PNJ reconnu, pour retrouver le texte exact de sa réplique et sa position, et rien d'autre. Les pages affichent aussi des images hébergées par DofusDB (monstres, carte, icônes).</li>
 <li><b>Le compteur des téléchargements</b> (abacus.jasoncameron.dev) : la page lui ajoute 1 quand un téléchargement des voix se termine, et lui demande le total affiché en bas de la page des voix. Il ne reçoit ni image, ni texte, ni identifiant.</li>
 <li><b>L'hébergeur, GitHub</b> (GitHub Pages), qui sert les pages : il enregistre l'adresse IP des visiteurs pour la sécurité de son service (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" hreflang="en">ce qu'en dit GitHub</a>, en anglais).</li>
-<li><b>Tes signalements et messages</b>, seulement quand tu les envoies : « Signaler » et « Envoyer le signalement » m'envoient ta remarque (réplique ou PNJ, position, mot, commentaire), et l'image du jeu seulement si tu coches la case ; « Écrire un message » m'envoie ton message, et ton navigateur et l'état de la page seulement si la case est cochée. Tout arrive dans un dépôt privé que je suis seul à lire, par un petit relais (Cloudflare) qui ne garde pas ton adresse IP. Pour faire effacer ce que tu m'as envoyé, demande-le-moi.</li>
+<li><b>Tes signalements et messages</b>, seulement quand tu les envoies : « Signaler » et « Envoyer le signalement » m'envoient ta remarque (réplique ou PNJ, position, mot, commentaire), et l'image du jeu seulement si tu coches la case ; « Écrire un message » m'envoie ton message, et ton navigateur et l'état de la page seulement si la case est cochée. « Établir », dans le tableau des voix, m'envoie le nom du personnage et la voix choisie, pour compter les choix. Tout arrive dans un dépôt privé que je suis seul à lire, par un petit relais (Cloudflare) qui ne garde pas ton adresse IP. Pour faire effacer ce que tu m'as envoyé, demande-le-moi.</li>
 </ul>
 <p>Comme tout site visité, chacun de ces services voit ton adresse IP (Cloudflare aussi, pour le relais). Pour vérifier ce qui est envoyé : touche F12, onglet « Réseau ».</p>
 

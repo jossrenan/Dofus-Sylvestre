@@ -1,4 +1,4 @@
-<img src="logo-dofublage.png" alt="" width="96">
+<img src="logo-dofublage.png" alt="" width="140">
 
 # Dofublage
 

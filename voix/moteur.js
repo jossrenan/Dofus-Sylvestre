@@ -3,10 +3,10 @@
 // des voix : un modèle téléchargé sur l'une des deux pages sert à l'autre, jamais téléchargé deux fois.
 // Empreintes : les mêmes que WEB_FILES dans prototype-ocr/index.html (à changer ensemble à chaque nouveau modèle).
 (function () {
-  const BASE = new URL("fr_FR-sylvestre_groupe-medium", document.currentScript.src).href;
+  const BASE = new URL("fr_FR-sylvestre_groupe-v2-medium", document.currentScript.src).href;
   const FILES = {
-    [BASE + ".onnx"]: ["4fd31b9ee331ac25055e725acac567baaadbc10ee3db9e886ab9952dc7e1a898", 77084774],
-    [BASE + ".onnx.json"]: ["05909d32fb026a8e3f0b5597f3a8cb81abdc4bc2ac8d08cb2cd8def7c47af65d", 6700],
+    [BASE + ".onnx"]: ["41df924a19930648c111cf3ae6343b4a13ca0527def2a00b70f4b7d58fd44cde", 77084774],
+    [BASE + ".onnx.json"]: ["31ec236225e5245e015bc1769695c91a651bb6c324ecea5277897f5daee0db55", 5999],
   };
   const CACHE = "piper-voix-v2";
   const ORT = new URL("../lib/ort/", document.currentScript.src).href;              // hébergées avec le site

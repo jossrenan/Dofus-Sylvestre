@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-V1VnM1NX2/ONVoeErgkqD/1Jc+dO+TLoTkyc8yVsAnk=' 'sha256-KwKCt/kqJYNnxI6OBbrk2mC5rtAXUvlbzkjLRyghH8Y=' 'sha256-9lWm1whb/xzKrEpXUK1YS0rh83cw97MTQTnPknZ62v8=' 'sha256-zJ+N92KNtXipm4aJmjcuNwXyWcmgLXQrCxSG7ObOzss=' 'sha256-y6JLQxrjMI4EHsWwjXUX93AFaPI9hJDY6GupT4T+XWA=' 'sha256-/ZxR1ysrnrXj3cIcJ8rbBmFqmMHNzk2mTBnr1sALpmI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.dofusdb.fr; font-src 'self'; connect-src 'self' data: https://api.dofusdb.fr https://abacus.jasoncameron.dev http://127.0.0.1:8765 https://retours-voix-pnj.josselin-renan.workers.dev; media-src blob:; worker-src 'self' blob:; base-uri 'self'; object-src 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-V1VnM1NX2/ONVoeErgkqD/1Jc+dO+TLoTkyc8yVsAnk=' 'sha256-KwKCt/kqJYNnxI6OBbrk2mC5rtAXUvlbzkjLRyghH8Y=' 'sha256-9lWm1whb/xzKrEpXUK1YS0rh83cw97MTQTnPknZ62v8=' 'sha256-kHHvAcLiUyUQK8GG4VmGNL2s0eOi0LqLyfZrrcPrY2s=' 'sha256-y6JLQxrjMI4EHsWwjXUX93AFaPI9hJDY6GupT4T+XWA=' 'sha256-/ZxR1ysrnrXj3cIcJ8rbBmFqmMHNzk2mTBnr1sALpmI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.dofusdb.fr; font-src 'self'; connect-src 'self' data: https://api.dofusdb.fr https://abacus.jasoncameron.dev http://127.0.0.1:8765 https://retours-voix-pnj.josselin-renan.workers.dev; media-src blob:; worker-src 'self' blob:; base-uri 'self'; object-src 'none'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -74,13 +74,12 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 .live h2{font-size:24px;margin-bottom:.3em}
 .live .acts{margin-top:10px}
 .notice{background:var(--gold);color:#1b1206;border-radius:10px;padding:10px 14px;margin-top:14px}
-.dl-slot{border:1px dashed #dcb75f99;border-radius:12px;padding:10px 12px;margin:8px 0 4px}
-.dl-slot .dl-titre{margin:0 0 8px}
+.dl-slot{border:1px dashed #dcb75f99;border-radius:12px;padding:10px 12px;margin:12px 0 4px}
+.dl-slot .dl-titre{margin:0}
+.dl-slot .row:not(:has(> button:not([hidden]))){display:none}
 .dl-slot progress{width:100%}
 .dl-slot .essai{margin:8px 0 0;font-size:.92em}
 .dl-slot .essai button.lien{min-height:24px}
-.choix-voix{border:1px solid #dcb75f99;border-radius:12px;padding:10px 12px;margin-top:10px}
-.choix-voix p{margin:0 0 8px}
 .pc-only{background:#2a1f0e;border:1px solid var(--gold);border-radius:10px;padding:10px 14px;margin:0 0 14px}
 main{display:block}
 .choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:8px}
@@ -255,22 +254,18 @@ button.lien:hover{color:#fff}
   <div class="live" id="enjeu">
     <div class="live-tete">
       <h1 id="titre">Voix des PNJ</h1>
-      <button id="demo" type="button" class="btn petit" title="Deux répliques lues comme en jeu, sans Dofus ni téléchargement"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>Écouter un exemple</button>
+      <button id="demo" type="button" class="btn petit" title="Trois répliques avec les vraies voix du site, sans Dofus ni téléchargement"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>Écouter un exemple</button>
     </div>
     <p class="accroche">Les dialogues, sans avoir à lire.</p>
     <p id="demoEtat" class="visually-hidden" role="status"></p>
-    <div id="dlSlot" class="dl-slot" hidden><p class="dl-titre"><b>Étape 1 :</b> télécharge les voix, une seule fois (environ 85 Mo). Le navigateur les garde ensuite.</p>
-      <p id="essai" class="essai" hidden>Des fichiers de voix, pas un programme. Effaçables en un clic. <button id="essaiPc" type="button" class="lien" title="Surveiller la fenêtre Dofus avec les voix de ton ordinateur, moins naturelles">Essayer d'abord sans télécharger</button></p></div>
     <div class="acts row">
       <button id="watch" type="button" class="solid">Surveiller la fenêtre Dofus</button>
       <button id="missed" type="button" hidden title="Enregistre l'image du jeu sur ton ordinateur, pour améliorer le repérage des bulles">Bulle non lue</button>
       <button id="missedSend" type="button" hidden>Envoyer le signalement</button>
     </div>
-    <div id="noVoix" class="choix-voix" hidden>
-      <p>Il faut d'abord les voix (environ 85 Mo, une seule fois).</p>
-      <div class="row"><button id="noVoixDl" type="button" class="solid">Télécharger les voix et surveiller</button>
-        <button id="noVoixPc" type="button">Surveiller avec les voix de l'ordinateur (démo)</button></div>
-    </div>
+    <!-- Ce que « Surveiller » télécharge la première fois, dit avant le clic ; la barre et « Annuler » viennent ici. -->
+    <div id="dlSlot" class="dl-slot" hidden><p class="dl-titre"><b>Au premier lancement, la page télécharge les voix</b> (environ 85 Mo, une seule fois). Ce sont des fichiers de voix pour le navigateur, pas un programme. Tu peux les supprimer en un clic.</p>
+      <p id="essai" class="essai" hidden><button id="essaiPc" type="button" class="lien" title="Surveiller la fenêtre Dofus avec les voix de ton ordinateur, moins naturelles">Essayer sans télécharger, avec les voix de ton ordinateur (bien moins naturelles)</button></p></div>
     <!-- Pause, Passer, Vider avant les lignes qui apparaissent avec une bulle (nom, barre) : ils ne bougent plus quand elle arrive. -->
     <div class="row" id="ctrlRow" hidden>
       <button id="pause" type="button">Pause</button>
@@ -362,7 +357,7 @@ button.lien:hover{color:#fff}
   <h3 id="h-faq" class="visually-hidden">Questions fréquentes</h3>
   <div class="faq">
   <details><summary>Comment ça marche ?</summary>
-    <p>Télécharge les voix (une fois), lance Dofus en laissant sa fenêtre visible, clique sur « Surveiller la fenêtre Dofus », choisis la fenêtre du jeu puis « Partager ». Parle à un PNJ : la bulle est lue avec sa voix. « Fenêtre flottante » permet d'utiliser Pause, Passer et Vider au-dessus du jeu.</p></details>
+    <p>Lance Dofus en laissant sa fenêtre visible, clique sur « Surveiller la fenêtre Dofus », choisis la fenêtre du jeu puis « Partager ». La première fois, la page télécharge aussi les voix. Parle à un PNJ : la bulle est lue avec sa voix. « Fenêtre flottante » permet d'utiliser Pause, Passer et Vider au-dessus du jeu.</p></details>
   <details><summary>C'est gratuit ? Faut-il un compte ?</summary>
     <p>Gratuit et sans compte. C'est un projet de fan, non officiel.</p></details>
   <details><summary>La page touche-t-elle au jeu ?</summary>
@@ -380,7 +375,7 @@ button.lien:hover{color:#fff}
   <details><summary>Comment retirer les voix téléchargées ?</summary>
     <p>Bouton « Supprimer les voix téléchargées », dans « Réglages » : tout est effacé du navigateur.</p></details>
   <details><summary>Et sans télécharger les voix ?</summary>
-    <p>« Écouter un exemple » et « Essayer d'abord sans télécharger » utilisent les voix de ton ordinateur, juste pour se faire une idée. Pour jouer, télécharge les voix du site : elles sont bien plus naturelles, et une fois téléchargées, la page n'utilise plus qu'elles.</p></details>
+    <p>« Écouter un exemple » fait entendre les vraies voix du site, enregistrées d'avance. « Essayer sans télécharger », sous « Surveiller la fenêtre Dofus », lit le jeu avec les voix de ton ordinateur : ça montre comment la page marche, mais elles sont bien moins naturelles. Une fois les voix du site téléchargées, la page n'utilise plus qu'elles.</p></details>
   <details id="faqJeu" class="sansEnvoi"><summary>Un souci ? Une bulle n'est pas lue ? Un mot sonne mal ?</summary>
     <p>Écris-moi en jeu : <b>/w Jojotora</b> (Draconiros), avec le nom du PNJ et la phrase. Bulle non lue : dis-moi aussi où tu étais.</p></details>
   <details id="faqSignal" class="siEnvoi" hidden><summary>Un souci ? Une bulle n'est pas lue ? Un mot sonne mal ?</summary>
@@ -398,7 +393,7 @@ button.lien:hover{color:#fff}
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><div><b>Aucun programme n'est installé.</b> Seuls des fichiers de voix sont téléchargés : ce sont des tableaux de nombres, pas des programmes. Ils sont utilisés dans cet onglet, dans une zone protégée du navigateur : la page ne peut ni lire tes fichiers ni voir tes autres fenêtres.</div></li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><div><b>Chaque fichier est vérifié.</b> Après le téléchargement, la page calcule son empreinte (une sorte de code-barres unique du fichier, appelée SHA-256) et la compare à celle publiée ci-dessous. Si elle diffère, le fichier est rejeté. Les fichiers et leurs empreintes sont publics, dans le dépôt GitHub du projet.</div></li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div><b>Tes images restent chez toi.</b> La fenêtre Dofus est lue sur ton ordinateur. Seul le nom du PNJ est envoyé à DofusDB (base de données publique du jeu) pour retrouver le texte exact de la réplique<span class="siEnvoi" hidden> ; l'image ne part que si tu la joins toi-même à un signalement</span>. Pour le vérifier, si tu es curieux : les outils du navigateur (touche F12, onglet « Réseau ») listent tout ce qui est envoyé.</div></li>
-    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg><div><b>Tu gardes la main.</b> Rien n'est téléchargé avant ton clic. Le bouton « Supprimer les voix téléchargées » efface tout du navigateur.</div></li>
+    <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg><div><b>Tu gardes la main.</b> Les voix ne sont téléchargées qu'à ton premier clic sur « Surveiller la fenêtre Dofus », et tu peux annuler. Le bouton « Supprimer les voix téléchargées » efface tout du navigateur.</div></li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19h16M7 15V9M12 15V5M17 15v-3"/></svg><div><b>Un seul compteur.</b> Quand un téléchargement des voix se termine, la page ajoute 1 à un compteur public (abacus.jasoncameron.dev), et le total s'affiche en bas de la page. Ce service voit alors ton adresse IP, comme tout site visité ; il ne reçoit rien d'autre (ni image, ni texte, ni identifiant).</div></li>
     <li id="garSignal" class="siEnvoi" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l11-10"/></svg><div><b>Tes signalements et messages restent privés.</b> « Signaler » et « Envoyer le signalement » m'envoient ta remarque (réplique ou PNJ, position, mot, commentaire), et l'image du jeu seulement si tu coches la case. « Écrire un message » m'envoie ton message, et ton navigateur et l'état de la page seulement si la case est cochée. Tout arrive dans un dépôt privé que je suis seul à lire, par un petit relais (Cloudflare) qui ne garde pas ton adresse IP ; Cloudflare la voit, comme tout site visité.</div></li>
     <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><div><b>Le code de la page est public.</b> Tout ce qui tourne dans ton navigateur est lisible sur <a href="https://github.com/jossrenan/Dofus-Sylvestre" target="_blank" rel="noopener">GitHub</a>.</div></li>
@@ -421,7 +416,7 @@ button.lien:hover{color:#fff}
 <section class="sub" aria-labelledby="h-choix" id="voixSite">
   <h3 id="h-choix">Les voix du site</h3>
   <p>14 voix françaises entraînées pour ce site, téléchargées une seule fois (environ 85 Mo) et gardées par le navigateur. Une fois téléchargées, ce sont les seules voix utilisées.</p>
-  <p id="dlMoved" class="stats" hidden>Le bouton « Télécharger les voix » est <a href="#enjeu">en haut de la page</a>.</p>
+  <p id="dlMoved" class="stats" hidden>Elles se téléchargent au premier clic sur « Surveiller la fenêtre Dofus ». <button id="webAvance" type="button" class="lien">Les télécharger maintenant</button></p>
   <div id="dlRow" class="row"><button id="webOn" type="button" class="solid">Télécharger les voix</button>
     <button id="webCancel" type="button" hidden>Annuler le téléchargement</button>
     <button id="webDelete" type="button" hidden>Supprimer les voix téléchargées</button></div>
@@ -802,7 +797,7 @@ const sec = ms => (ms / 1000).toFixed(2).replace(".", ",") + " s";
 function demoAffiche(t) { $("demoNow").textContent = t || ""; }
 function annonceExemple(t) { $("demoEtat").textContent = t; }
 // Exemple en cours (le bouton devient « Arrêter l'exemple »), un de ses sons a démarré, minuteur des 3 s, message d'échec affiché.
-let exempleActif = false, exempleSon = false, exempleMinuteur = 0, demoErreur = false;
+let exempleActif = false, exempleSon = false, demoErreur = false;
 function chronoVoix(item) {
   if (item && item.demo) { exempleSon = true; demoAffiche(item.demo); }
   const c = item && item.chrono; if (!c) return;
@@ -1856,7 +1851,7 @@ async function repliqueEssai(nom) {
 async function essayerVoix(nom, choix) {
   arreterEssai();
   const num = essaiNum;
-  if ($("engine").value === "web" && !webReady && !webLoading && !webPresent) { infoVoix("Télécharge d'abord les voix du site."); return; }
+  if ($("engine").value === "web" && !webReady && !webLoading && !webPresent) { infoVoix("Télécharge d'abord les voix du site, dans « Réglages »."); return; }
   infoVoix("Préparation de l'essai…");
   try {
     const voix = choix || npcVoice(nom, "local") || $("pocketVoice").value;
@@ -2017,9 +2012,9 @@ async function sha256Hex(buf) {
 const WEB_PHON = new URL("lib/piper/piper_phonemize", location.href).href;   // bibliothèques hébergées avec la page (lib/)
 const WEB_ORT = new URL("lib/ort/", location.href).href;
 let webReady = false, webLoading = null, webPhon = null;
-// « Voix du site demandées » : posé par « Télécharger les voix » (ou « … et surveiller »), ou quand les voix sont déjà
+// « Voix du site demandées » : posé par « Surveiller » ou « Télécharger les voix », ou quand les voix sont déjà
 // gardées dans le navigateur. Tant qu'il est posé et qu'elles ne sont pas prêtes, les bulles attendent dans la file :
-// jamais les voix de l'ordinateur, réservées à la démo choisie et à « Écouter un exemple ».
+// jamais les voix de l'ordinateur, réservées à la démo choisie (« Essayer sans télécharger »).
 let voixDemandees = false;
 let webPresent = false;   // le modèle (.onnx) est gardé dans ce navigateur (vu au chargement, après un téléchargement, ou par un autre onglet)
 let webEtat = "";         // pendant enableWeb() : "telechargement" ou "preparation" (modèle déjà gardé, rien ne passe par le réseau)
@@ -2196,23 +2191,24 @@ function messageEchec() {
     ? "Téléchargement des voix annulé. Clique sur « Télécharger les voix » pour reprendre : les bulles en attente seront lues ensuite."
     : `Les voix n'ont pas pu être téléchargées (${webEchec}). Clique sur « Télécharger les voix » pour réessayer : les bulles en attente seront lues ensuite.`;
 }
-// Même échec sous l'étape 1 ; rien pendant la surveillance, où la ligne d'état le dit déjà (sinon deux fois à l'écran et à l'oreille).
+// Même échec dans l'encadré ; rien pendant la surveillance, où la ligne d'état le dit déjà (sinon deux fois à l'écran et à l'oreille).
 function texteEchec() {
   if (!webEchec || webLoading || webReady || (stream && voixEnAttente())) return "";
-  return webEchec === "annulé" ? "Téléchargement annulé : il recommencera depuis le début." : `Les voix n'ont pas pu être téléchargées : ${webEchec}. Réessaie.`;
+  const suite = ETAPE1 ? "Clique sur « Surveiller la fenêtre Dofus » pour recommencer." : "Clique sur « Télécharger les voix » pour recommencer.";
+  return webEchec === "annulé" ? "Téléchargement annulé. " + suite : `Les voix n'ont pas pu être téléchargées : ${webEchec}. ${suite}`;
 }
 // Ligne d'état pendant la surveillance : après un échec du téléchargement, c'est l'échec qui reste affiché.
 function etatSurveillance(quoi) {
   if (voixEnAttente() && !webLoading && webEchec) return messageEchec();
   return `Surveillance active${modeVoix()} : ${quoi}`;
 }
-// Ligne du haut (encadré de l'étape 1) : l'étape 1 tant que les voix manquent ; ensuite une seule ligne, et
+// Ligne de l'encadré : ce que « Surveiller » téléchargera, tant que les voix manquent ; ensuite une seule ligne, et
 // « Ouvre Dofus… » seulement quand la surveillance ne tourne pas.
-const TITRE_ETAPE1 = $("dlSlot").querySelector(".dl-titre").innerHTML;
+const TITRE_ANNONCE = $("dlSlot").querySelector(".dl-titre").innerHTML;
 function titreEtape() {
   majEssai();
   const t = $("dlSlot").querySelector(".dl-titre");
-  if (!webReady && !webPresent) { if (t.innerHTML !== TITRE_ETAPE1) t.innerHTML = TITRE_ETAPE1; return; }
+  if (!webReady && !webPresent) { if (t.innerHTML !== TITRE_ANNONCE) t.innerHTML = TITRE_ANNONCE; return; }
   const v = (webReady && webNonGarde ? "Voix prêtes pour cette visite (le navigateur n'a pas pu les garder)."
     : "Voix prêtes. Elles restent dans le navigateur pour les prochaines fois.") + (stream ? "" : " Ouvre Dofus, puis « Surveiller la fenêtre Dofus ».");
   if (t.textContent !== v) t.textContent = v;
@@ -2224,7 +2220,7 @@ function afficherVoixPretes() {
   $("webOn").textContent = "Voix téléchargées"; $("webOn").disabled = true; $("webOn").classList.remove("solid");
   titreEtape();
 }
-// Voix absentes (supprimées) : retour à l'étape 1.
+// Voix absentes (supprimées) : retour à l'annonce sous « Surveiller ».
 function afficherVoixAbsentes() {
   $("webOn").textContent = "Télécharger les voix"; $("webOn").disabled = false; $("webOn").classList.add("solid");
   placerTelechargement(ETAPE1);
@@ -2329,7 +2325,7 @@ async function enableWeb() {
     webStored(); refreshVoices(); engineStatus(); updateQueueInfo(); titreEtape();
     if (stream && webEchec) setStatus(messageEchec());   // sans attendre le prochain regard
     // Focus sur « Annuler » (caché) ou perdu : après un échec, « Télécharger les voix » ; sinon l'étape suivante.
-    if (perdu) (!webReady ? $("webOn") : stream ? $("pause") : !$("watch").hidden ? $("watch") : $("demo")).focus();
+    if (perdu) (!webReady && !$("webOn").hidden ? $("webOn") : webReady && stream ? $("pause") : !$("watch").hidden ? $("watch") : $("demo")).focus();
   }
 }
 // Le bouton « Supprimer » n'apparaît que si le modèle lui-même est gardé (pas seulement son fichier de réglages, 6 Ko).
@@ -2355,7 +2351,7 @@ async function deleteWeb() {
   webProgress("Voix supprimées de ce navigateur.", null);
   if (!surveillait) setStatus("");
   await webStored(); refreshVoices(); engineStatus(); updateQueueInfo();
-  $("webOn").focus();   // « Supprimer » vient de disparaître : le focus va sur le bouton qui le remplace
+  ($("dlMoved").hidden ? $("webOn") : $("webAvance")).focus();   // « Supprimer » vient de disparaître : le focus va sur le bouton qui le remplace
 }
 // Réplique et fiche du PNJ, demandées à DofusDB depuis la page (sans serveur local).
 const ACCENTS = { a: "aàâä", c: "cç", e: "eéèêë", i: "iîï", o: "oôö", u: "uùûü", y: "yÿ" };
@@ -2547,7 +2543,7 @@ function engineStatus() {
   const eng = $("engine").value;
   $("engineInfo").textContent = eng === "web"
     ? (webReady || webLoading || webPresent ? ""   // déjà dit par la ligne du téléchargement (« Voix prêtes : 14 voix… », « Préparation des voix… »)
-       : !$("dlMoved").hidden ? ""   // déjà dit par le renvoi « Le bouton « Télécharger les voix » est en haut de la page. »
+       : !$("dlMoved").hidden ? ""   // déjà dit par la ligne « Elles se téléchargent au premier clic… »
        : "Voix du site pas encore téléchargées : bouton « Télécharger les voix ».")
     : eng === "browser" ? "Démonstration seulement : les voix de ton ordinateur sont moins naturelles et identiques pour tous les personnages. Dès que les voix du site sont téléchargées, seules elles servent."
     : eng === "pocket" ? (serverUp ? `Serveur de voix connecté (${serverVoices.length} voix).`
@@ -2560,9 +2556,9 @@ function usePocket() {
 }
 
 // Didascalies : voix narrateur du navigateur par défaut, ou une voix Pocket choisie dans la liste.
-// item.ordi : réplique de l'exemple confiée aux voix de l'ordinateur (voix du site pas là).
+// item.exemple : réplique enregistrée d'avance, jouée sans aucun moteur de voix.
 function pocketFor(item) {
-  return !item.ordi && usePocket() && (!item.narr || $("pocketNarr").value !== "browser" || $("engine").value === "web");
+  return item.exemple || usePocket() && (!item.narr || $("pocketNarr").value !== "browser" || $("engine").value === "web");
 }
 
 function fillPocketVoices() {
@@ -2624,7 +2620,8 @@ function playPocket(item) {
     pendingItem = null;
     if (item.cancelled) { currentItem = null; speaking = false; speakNext(); return; }   // passée pendant la génération
     const url = URL.createObjectURL(blob);
-    const a = new Audio(url);
+    const a = item.exemple ? sonExemple : new Audio();
+    a.src = url;
     a.playbackRate = parseFloat($("rate").value);
     currentAudio = a;
     const done = () => { URL.revokeObjectURL(url); currentAudio = null; currentItem = null; speaking = false; speakNext(); };
@@ -2633,8 +2630,9 @@ function playPocket(item) {
     if (paused) return;                            // « Reprendre » la lancera
     return a.play();
   }).catch(() => {
+    if (item.exemple && currentItem !== item) return;   // exemple arrêté avant son premier son : la suite est déjà lancée
     pendingItem = null;
-    if (item.cancelled) { currentItem = null; speaking = false; speakNext(); return; }
+    if (item.cancelled || item.exemple) { currentAudio = null; currentItem = null; speaking = false; speakNext(); return; }
     if ($("engine").value === "web") {          // erreur ponctuelle : un nouvel essai, puis la phrase est passée (jamais Edge)
       if (!item.retried) { item.retried = true; item.audio = null; playPocket(item); return; }
       $("engineInfo").textContent = "Une phrase n'a pas pu être lue : elle a été passée.";
@@ -2673,7 +2671,7 @@ function speakNext() {
   }
   // Voix du site demandées mais pas prêtes : les phrases attendent ici, sans « Lecture en cours » (enableWeb() les lance
   // une fois prêtes). Jamais de téléchargement d'ici : seules des voix déjà gardées sont préparées.
-  if (pocketFor(queue[0]) && voixEnAttente()) {
+  if (!queue[0].exemple && pocketFor(queue[0]) && voixEnAttente()) {
     if (!webLoading && !webEchec && webPresent) enableWeb().catch(() => {});
     return;
   }
@@ -2695,7 +2693,7 @@ function speakNext() {
 function speakBrowser(item) {
   speaking = true;
   const u = new SpeechSynthesisUtterance(item.text);
-  const v = (item.voiceNav && frenchVoices().find(x => x.name === item.voiceNav)) || currentVoice(item.narr, item.speaker);
+  const v = currentVoice(item.narr, item.speaker);
   if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "fr-FR"; }
   u.rate = parseFloat($("rate").value);
   u.onboundary = e => { item.said = e.charIndex / (item.text.length || 1); };   // avancement dans la phrase
@@ -2708,8 +2706,8 @@ function speakBrowser(item) {
 
 $("engine").value = localStorage.getItem("moteur") || (HOSTED ? "web" : "pocket");
 if (HOSTED) {
-  // En ligne, pas de choix de la source : les voix du site, dès qu'elles sont téléchargées ; avant, « Surveiller »
-  // propose de les télécharger ou de faire une démo avec les voix de l'ordinateur.
+  // En ligne, pas de choix de la source : les voix du site, que le premier « Surveiller » télécharge (annoncé sous le
+  // bouton). Les voix de l'ordinateur : seulement par « Essayer sans télécharger ».
   $("engine").value = "web"; try { localStorage.setItem("moteur", "web"); } catch (e) {}
   $("engine").querySelector('option[value="pocket"]').remove();   // pas de serveur local sur le site en ligne : l'option disparaît
   $("engineLbl").hidden = $("engineHelp").hidden = true;
@@ -2736,13 +2734,18 @@ $("engine").addEventListener("change", () => {
   if ($("engine").value === "web" && !webReady && localStorage.getItem("voixNavigateur") === "oui") enableWeb().catch(() => {});
   checkPocket();
 });
-// Un clic sur « Télécharger les voix » (ou « … et surveiller ») : voix du site demandées, et un nouvel essai permis après un échec.
+// Un clic sur « Surveiller » (première fois) ou « Télécharger les voix » : voix du site demandées, et un nouvel essai permis après un échec.
 function demanderVoix() { voixDemandees = true; webEchec = ""; refreshVoices(); }
 $("webOn").addEventListener("click", async () => {
   focusDl = auClavier($("webOn"));
   demanderVoix(); $("webOn").disabled = true;
   try { await enableWeb(); $("engine").value = "web"; localStorage.setItem("moteur", "web"); refreshVoices(); engineStatus(); }
   catch (e) {} finally { $("webOn").disabled = webReady; }
+});
+$("webAvance").addEventListener("click", () => {   // Réglages : télécharger sans surveiller ; l'avancement est en haut
+  $("enjeu").scrollIntoView({ block: "start" });
+  $("webOn").click();
+  $("webCancel").focus({ preventScroll: true });
 });
 $("webCancel").addEventListener("click", () => webAbort && webAbort.abort());
 $("webDelete").addEventListener("click", deleteWeb);
@@ -2760,9 +2763,9 @@ if (!PEUT_PARTAGER || TACTILE) {
 }
 // Fenêtre flottante : seulement là où le navigateur la permet (Chrome, Edge, Brave, Opera sur ordinateur).
 $("overlayOn").hidden = !("documentPictureInPicture" in window);
-// Tant que les voix manquent, le téléchargement (étape 1) est mis dans « En jeu », au-dessus de « Surveiller » (en ligne, sur
-// un ordinateur qui peut partager) ; une fois les voix prêtes, il retourne dans Réglages.
-const ETAPE1 = HOSTED && PEUT_PARTAGER && !TACTILE;
+// Tant que les voix manquent, l'encadré sous « Surveiller » annonce leur téléchargement et le montre (en ligne, là où
+// l'on peut partager une fenêtre) ; une fois les voix prêtes, ses boutons retournent dans Réglages.
+const ETAPE1 = HOSTED && PEUT_PARTAGER;
 function placerTelechargement(enHaut) {
   const elts = [$("dlRow"), $("webBar"), $("webInfo"), $("webWarn")];
   if (enHaut) { $("dlSlot").append(...elts); $("dlRow").after($("essai")); $("dlSlot").hidden = false; }
@@ -2771,16 +2774,21 @@ function placerTelechargement(enHaut) {
   majEssai();
   engineStatus();   // sa phrase dépend du renvoi (une seule des deux)
 }
-// « Essayer d'abord sans télécharger » : seulement tant que rien n'est lancé (ni surveillance, ni téléchargement) et
-// que les voix manquent.
-function majEssai() { $("essai").hidden = !!stream || webLoading || webReady || webPresent || !$("dlSlot").contains($("dlRow")); }
+// « Essayer sans télécharger » : seulement tant que rien n'est lancé (ni surveillance, ni téléchargement) et que les voix
+// manquent. « Télécharger les voix », dans l'encadré : seulement pendant une surveillance sans elles (essai, ou
+// téléchargement annulé ou coupé) ; sinon « Surveiller » s'en charge, un seul bouton doré.
+function majEssai() {
+  const encadre = $("dlSlot").contains($("dlRow"));
+  $("essai").hidden = !!stream || !!webLoading || webReady || webPresent || !encadre;
+  $("webOn").hidden = encadre && (!stream || !!webLoading);
+}
 // Pendant la surveillance, l'encadré passe sous la ligne d'état : quand il se vide (voix prêtes), Pause, Passer et Vider
 // ne remontent plus sous la souris. Un échec n'y est pas répété pendant la surveillance : la ligne d'état le dit.
 function placerEncadre() {
   majEssai();
   const s = $("dlSlot"), acts = $("enjeu").querySelector(".acts"), f = s.contains(document.activeElement) && document.activeElement;
   if (stream) { if (s.previousElementSibling !== $("status")) $("status").after(s); }
-  else if (s.nextElementSibling !== acts) acts.before(s);
+  else if (acts.nextElementSibling !== s) acts.after(s);
   if (f && document.activeElement !== f) f.focus({ preventScroll: true });   // déplacé, il perdait le focus
   if (webEchec && !webLoading && !webReady) $("webInfo").textContent = texteEchec();
 }
@@ -2791,7 +2799,7 @@ if (DRAPEAU_VOIX) {
   webPresent = voixDemandees = true; afficherVoixPretes();
   // texte posé directement : setStatus() préviendrait la fenêtre flottante, pas encore définie à ce stade du script
   if ($("engine").value === "web") $("status").textContent = "Préparation des voix…";
-}
+} else if (ETAPE1) placerTelechargement(true);   // l'annonce est là avant tout clic possible sur « Surveiller »
 const voixVerifiees = (async () => {   // promesse attendue aussi par l'arrivée sur …/#message (fenêtre « Écrire un message »)
   let present = false, ancien = false;
   try {
@@ -2809,7 +2817,7 @@ const voixVerifiees = (async () => {   // promesse attendue aussi par l'arrivée
   refreshVoices(); engineStatus();
   const aTelecharger = ETAPE1 && !present;
   if (aTelecharger) placerTelechargement(true);
-  // Étape 1 déjà affichée dans le bloc de téléchargement : la ligne d'état reste vide (cachée) jusqu'à du nouveau.
+  // Annonce déjà affichée sous « Surveiller » : la ligne d'état reste vide (cachée) jusqu'à du nouveau.
   if (HOSTED && !present && !stream && !webLoading)
     setStatus(aTelecharger || !$("pcOnly").hidden ? "" : "Sur ordinateur : télécharge les voix, ouvre Dofus, puis clique sur « Surveiller la fenêtre Dofus ».");
   if (ancien && !present && !webLoading) webProgress("De nouvelles voix, plus claires, remplacent celles que tu avais.", null);
@@ -2828,7 +2836,6 @@ addEventListener("storage", async e => {
   if (webReady || webLoading) return;
   if (e.newValue === "oui" && garde) {
     webEchec = ""; refreshVoices(); engineStatus();
-    if (!$("noVoix").hidden) boiteVoix(false);
     afficherVoixPretes(); webProgress("", null);
     if (queue.length) speakNext();   // phrases en attente : lues avec les voix gardées
   } else if (e.newValue === null && !garde) {
@@ -2857,24 +2864,38 @@ $("rate").addEventListener("input", () => {
   if (atAudio) atAudio.playbackRate = v;
 });
 $("rate").addEventListener("change", () => localStorage.setItem("vitesse", $("rate").value));
-// « Écouter un exemple » : deux répliques inventées pour la démo, une voix de femme puis une voix d'homme. Voix du site
-// si elles sont là (prêtes ou gardées), sinon voix de l'ordinateur. Pendant l'exemple, le bouton l'arrête (Échap aussi).
+// « Écouter un exemple » : de petites scènes inventées, enregistrées d'avance avec les voix du site (exemples/*.mp3,
+// ~25 Ko par réplique), calculées par cette page : on entend ce qu'on aura en jeu, sans rien télécharger d'autre, même sur
+// téléphone. Un clic de plus joue la scène suivante. Pendant l'exemple, le bouton l'arrête (Échap aussi).
+const SCENES = [
+  [["1a", "La capitaine", "Te voilà enfin, aventurier ! Nous partons demain matin, avec ou sans toi."],
+   ["1b", "Le farceur", "Avec lui ? Il a encore perdu sa bourse !"],
+   ["1c", "Le vieux sage", "Du calme, les enfants. La route est longue jusqu'à Astrub."]],
+  [["2a", "L'aubergiste", "Installe-toi, voyageur ! La soupe est prête, et il reste une chambre."],
+   ["2b", "La marchande", "Approche, approche ! Des prix pareils, tu n'en verras pas deux fois."],
+   ["2c", "Le garde", "Méfie-toi. Hier, elle m'a vendu une épée en bois."]],
+  [["3a", "L'apprentie", "Oh ! Tu l'as trouvé ? Montre-moi vite !"],
+   ["3b", "Le chasseur", "Pas si fort ! Il y a quelque chose dans les buissons."],
+   ["3c", "La conteuse", "On raconte qu'un jour, les dragons veillaient sur le Monde des Douze."]]];
+let sceneSuivante = 0;
+const sonExemple = new Audio();   // un seul lecteur, débloqué au clic : Safari (iPhone) refuse un son lancé après coup
+const chargerExemple = f => fetch("exemples/" + f + ".mp3").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.blob(); });
 function boutonExemple(actif) {
   const b = $("demo");
   b.lastChild.textContent = actif ? "Arrêter l'exemple" : "Écouter un exemple";
   b.querySelector("path").setAttribute("d", actif ? "M7 7h10v10H7z" : "M8 5.5v13l11-6.5z");   // carré « stop », ou triangle « lecture »
 }
-function echecExemple() { const t = "L'exemple n'a pas pu être lu par ce navigateur (aucune voix utilisable). Pour jouer, télécharge les voix du site."; demoErreur = true; demoAffiche(t); annonceExemple(t); }
+function echecExemple() { const t = "L'exemple n'a pas pu être lu. Vérifie ta connexion, puis réessaie."; demoErreur = true; demoAffiche(t); annonceExemple(t); }
 // Fin de l'exemple : plus aucune de ses répliques, ni en cours ni en attente. Sans un seul son : on le dit.
 function finExemple() {
   if (!exempleActif || (currentItem && currentItem.exemple) || queue.some(it => it.exemple)) return;
-  exempleActif = false; clearTimeout(exempleMinuteur); boutonExemple(false); annonceExemple("");
+  exempleActif = false; boutonExemple(false); annonceExemple("");
   if (!exempleSon) echecExemple();
 }
-// Arrêt de l'exemple (bouton, Échap, 3 s sans son) : seules ses répliques partent ; les bulles du jeu arrivées pendant
+// Arrêt de l'exemple (bouton, Échap) : seules ses répliques partent ; les bulles du jeu arrivées pendant
 // l'exemple, ou qui attendaient les voix, restent dans la file.
 function arreterExemple() {
-  exempleActif = false; clearTimeout(exempleMinuteur); boutonExemple(false); annonceExemple(""); demoAffiche("");
+  exempleActif = false; boutonExemple(false); annonceExemple(""); demoAffiche("");
   for (let i = queue.length - 1; i >= 0; i--) if (queue[i].exemple) queue.splice(i, 1);
   if (currentItem && currentItem.exemple) stopCurrent();
   speakNext();
@@ -2882,31 +2903,20 @@ function arreterExemple() {
 $("demo").addEventListener("click", () => {
   if (exempleActif) return arreterExemple();
   demoErreur = false; demoAffiche("");
-  const site = $("engine").value === "web" ? webReady || webPresent : usePocket();
-  const kind = site ? "local" : "browser";
-  const pick = sexe => { const pool = voicePool(kind, sexe); return pool[Math.floor(Math.random() * pool.length)] || ""; };
-  const lignes = [["F", "Te voilà enfin, aventurier. Approche : j'ai une mission pour toi."],
-                  ["M", "Une mission ? Méfie-toi, les marécages ne pardonnent pas aux imprudents."]];
+  sonExemple.onended = sonExemple.onerror = sonExemple.onplaying = null;
+  sonExemple.src = URL.createObjectURL(pcmToWav(new Float32Array(441), 22050));   // 20 ms de silence, dans le clic
+  sonExemple.play().catch(() => {});
+  const scene = SCENES[sceneSuivante]; sceneSuivante = (sceneSuivante + 1) % SCENES.length;
   // En tête de file : les bulles en attente sont lues ensuite. La phrase en cours est coupée et la pause levée (en pause,
-  // l'exemple ne jouait rien et finissait en échec au bout de 3 s).
-  queue.unshift(...asDialogue(lignes.map(([sexe, text], i) => {
-    const v = pick(sexe), vu = text.replace(" :", "\u00a0:").replace(" ?", "\u00a0?");   // espaces insécables à l'affichage seulement
-    const demo = `Réplique ${i + 1} sur 2, voix ${sexe === "F" ? "de femme" : "d'homme"} : « ${vu} »`;
-    return kind === "local" ? { text, narr: false, voice: v, speaker: "Exemple", demo, exemple: true }
-      : { text, narr: false, voiceNav: v, speaker: "Exemple", demo, exemple: true, ordi: true };
+  // l'exemple ne jouait rien).
+  queue.unshift(...asDialogue(scene.map(([fichier, qui, text]) => {
+    const audio = chargerExemple(fichier); audio.catch(() => {});   // l'erreur est traitée au moment de la lecture
+    return { text, narr: false, speaker: "Exemple", exemple: true, audio,
+      demo: `${qui} : « ${text.replace(/ ([!?:])/g, "\u00a0$1")} »` };   // espaces insécables à l'affichage seulement
   })));
   exempleActif = true; exempleSon = false; boutonExemple(true); annonceExemple("Exemple en cours.");
   if (speaking) stopCurrent();
   if (paused) { paused = false; speech.resume(); }
-  // Voix de l'ordinateur sans réponse (navigateur sans synthèse vocale) : au bout de 3 s, on le dit au lieu d'attendre.
-  clearTimeout(exempleMinuteur);
-  if (kind === "browser") exempleMinuteur = setTimeout(() => {
-    if (!exempleActif || exempleSon) return;
-    const muette = currentItem && currentItem.exemple && !currentAudio && !pendingItem;   // la synthèse peut ne jamais répondre
-    arreterExemple();
-    if (muette && currentItem && currentItem.exemple) { speaking = false; currentItem = null; speakNext(); }
-    echecExemple();
-  }, 3000);
   speakNext();
 });
 $("narrVoice").addEventListener("change", () => localStorage.setItem("voixNarrateur", $("narrVoice").value));
@@ -2914,7 +2924,7 @@ $("narr").value = localStorage.getItem("didascalies") || "skip";
 $("narr").addEventListener("change", () => localStorage.setItem("didascalies", $("narr").value));
 // Vider la file arrête aussi l'exemple (arrêt voulu : pas de message d'échec).
 function clearQueue() {
-  if (exempleActif) { exempleActif = false; clearTimeout(exempleMinuteur); boutonExemple(false); annonceExemple(""); }
+  if (exempleActif) { exempleActif = false; boutonExemple(false); annonceExemple(""); }
   queue.length = 0; stopCurrent(); updateQueueInfo(); demoAffiche("");
 }
 $("skip").addEventListener("click", stopCurrent);                 // passe à la phrase suivante
@@ -3405,7 +3415,7 @@ function mine(i, k) {
 function atRender() {
   const v = atList[atIndex];
   if (!v) {
-    $("atName").textContent = pocketVoices ? "Aucune voix dans cette liste." : (HOSTED ? "Télécharge d'abord les voix du site (bouton « Télécharger les voix »)." : "Lance le serveur local pour écouter les voix.");
+    $("atName").textContent = pocketVoices ? "Aucune voix dans cette liste." : (HOSTED ? "Télécharge d'abord les voix du site, dans « Réglages »." : "Lance le serveur local pour écouter les voix.");
     $("atFacts").textContent = "";
     for (const b of document.querySelectorAll("#atButtons button")) b.disabled = true;
     return;
@@ -3496,8 +3506,6 @@ document.addEventListener("keydown", e => {
 
 // Le mode des voix (démo, téléchargement) est dit ensuite par la ligne d'état de la surveillance, tant qu'il dure.
 function surveiller() {
-  // Le focus va sur « Surveiller » avant que la boîte (qui l'avait) se cache : il ne retombe pas en haut de la page.
-  if (!$("noVoix").hidden) { $("watch").hidden = false; $("watch").focus(); $("noVoix").hidden = true; }
   if (!PEUT_PARTAGER) return setStatus("Ce navigateur ne peut pas partager une fenêtre : ouvre cette page sur ton ordinateur, avec Chrome, Edge, Brave, Opera ou Firefox.");
   startWatch().catch(err => setStatus(
     err.name === "NotAllowedError" ? (webLoading && !webReady && !enPreparation()
@@ -3507,55 +3515,33 @@ function surveiller() {
     : `Partage non démarré. Dans la boîte de partage, choisis l'onglet « Fenêtre », puis la fenêtre de Dofus.`
   ));
 }
-// Boîte « Il faut d'abord les voix » : une seule action dorée, donc l'encadré de l'étape 1 (son bouton doré) et
-// « Surveiller » sont cachés tant qu'elle est ouverte. Échap la ferme et rend le focus à « Surveiller ».
-let slotAvantBoite = false;
-function boiteVoix(ouvrir) {
-  if (ouvrir) {
-    slotAvantBoite = !$("dlSlot").hidden;
-    $("dlSlot").hidden = $("watch").hidden = true; $("noVoix").hidden = false; $("noVoixDl").focus();
-  } else {
-    $("dlSlot").hidden = !slotAvantBoite; $("watch").hidden = false; $("watch").focus(); $("noVoix").hidden = true;
-  }
-}
 $("watch").addEventListener("click", () => {
   if (stream) return stopWatch();
   if (demoErreur) { demoErreur = false; demoAffiche(""); annonceExemple(""); }   // le message d'échec de l'exemple ne doit pas rester sous « Surveiller »
-  // Voix du site ni prêtes ni gardées : on demande, plutôt que de lire avec les voix de l'ordinateur sans l'avoir choisi.
-  if (HOSTED && $("engine").value === "web" && !webReady && !webLoading && !webPresent && PEUT_PARTAGER) return boiteVoix(true);
+  // Voix du site ni prêtes ni gardées : ce clic les télécharge aussi, comme annoncé sous le bouton. Le partage est lancé
+  // tout de suite (il doit suivre le clic) ; les bulles attendent les voix (jamais celles de l'ordinateur).
+  const web = $("engine").value === "web" && !webReady && !webLoading;
+  const manque = web && HOSTED && !webPresent && PEUT_PARTAGER;
+  if (manque) demanderVoix();
   surveiller();
   // Voix gardées mais pas encore chargées dans cet onglet : préparées pendant le partage (sans réseau).
-  if ($("engine").value === "web" && webPresent && !webReady && !webLoading) enableWeb().catch(() => {});
-});
-// Le partage est lancé tout de suite (il doit suivre le clic) ; les voix se téléchargent pendant ce temps,
-// et les bulles attendent qu'elles soient prêtes (jamais les voix de l'ordinateur).
-$("noVoixDl").addEventListener("click", () => {
-  demanderVoix();
-  placerTelechargement(true);   // la barre et le pourcentage du téléchargement sont dans l'encadré de l'étape 1
-  surveiller();
-  enableWeb().then(() => { $("engine").value = "web"; localStorage.setItem("moteur", "web"); }, () => {})
-    .finally(() => { refreshVoices(); engineStatus(); });
+  if (manque || (web && webPresent)) enableWeb().catch(() => {});
 });
 // Démo choisie : les voix de l'ordinateur lisent les bulles, tant que les voix du site ne sont pas demandées.
 function surveillerDemo() {
-  voixDemandees = false; refreshVoices();
+  voixDemandees = false; webEchec = ""; refreshVoices();
   surveiller();
   speakNext();   // phrases qui attendaient les voix (téléchargement annulé ou coupé) : lues avec la démo choisie
 }
-$("noVoixPc").addEventListener("click", () => {
-  $("dlSlot").hidden = !slotAvantBoite;   // « Télécharger les voix » reste proposé pendant la démo
-  surveillerDemo();
-});
 $("essaiPc").addEventListener("click", () => {
   if (demoErreur) { demoErreur = false; demoAffiche(""); annonceExemple(""); }
   $("watch").focus({ preventScroll: true });   // le lien se cache pendant la surveillance
   surveillerDemo();
 });
-// Échap : ferme la boîte des voix, ou arrête l'exemple (pas pendant le choix d'un raccourci ni dans une fenêtre de dialogue).
+// Échap : arrête l'exemple (pas pendant le choix d'un raccourci ni dans une fenêtre de dialogue).
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape" || e.defaultPrevented || document.querySelector("dialog[open]")) return;
-  if (!$("noVoix").hidden) { e.preventDefault(); boiteVoix(false); }
-  else if (exempleActif) { e.preventDefault(); arreterExemple(); }
+  if (exempleActif) { e.preventDefault(); arreterExemple(); }
 });
 </script>
 <script>

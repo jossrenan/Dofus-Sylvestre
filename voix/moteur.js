@@ -115,7 +115,7 @@
     const feeds = {
       input: new ort.Tensor("int64", BigInt64Array.from(x.map(BigInt)), [1, x.length]),
       input_lengths: new ort.Tensor("int64", BigInt64Array.from([BigInt(x.length)])),
-      scales: new ort.Tensor("float32", Float32Array.from([config.inference.noise_scale, config.inference.length_scale, config.inference.noise_w])),
+      scales: new ort.Tensor("float32", Float32Array.from([window.HASARD_VOIX ?? config.inference.noise_scale, config.inference.length_scale, config.inference.noise_w])),
       sid: new ort.Tensor("int64", BigInt64Array.from([BigInt(sid)])),
     };
     const sr = config.audio.sample_rate, brut = (window.resserrer || (x => x))((await session.run(feeds)).output.data, sr);

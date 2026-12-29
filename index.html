@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-V1VnM1NX2/ONVoeErgkqD/1Jc+dO+TLoTkyc8yVsAnk=' 'sha256-KwKCt/kqJYNnxI6OBbrk2mC5rtAXUvlbzkjLRyghH8Y=' 'sha256-9lWm1whb/xzKrEpXUK1YS0rh83cw97MTQTnPknZ62v8=' 'sha256-zMf1u4voQemAIqJwiAWHSi6CpN4+r/Zl2c2exBU4f+g=' 'sha256-y6JLQxrjMI4EHsWwjXUX93AFaPI9hJDY6GupT4T+XWA=' 'sha256-/ZxR1ysrnrXj3cIcJ8rbBmFqmMHNzk2mTBnr1sALpmI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.dofusdb.fr; font-src 'self'; connect-src 'self' data: https://api.dofusdb.fr https://abacus.jasoncameron.dev http://127.0.0.1:8765 https://retours-voix-pnj.josselin-renan.workers.dev; media-src blob:; worker-src 'self' blob:; base-uri 'self'; object-src 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-V1VnM1NX2/ONVoeErgkqD/1Jc+dO+TLoTkyc8yVsAnk=' 'sha256-KwKCt/kqJYNnxI6OBbrk2mC5rtAXUvlbzkjLRyghH8Y=' 'sha256-9lWm1whb/xzKrEpXUK1YS0rh83cw97MTQTnPknZ62v8=' 'sha256-zJ+N92KNtXipm4aJmjcuNwXyWcmgLXQrCxSG7ObOzss=' 'sha256-y6JLQxrjMI4EHsWwjXUX93AFaPI9hJDY6GupT4T+XWA=' 'sha256-/ZxR1ysrnrXj3cIcJ8rbBmFqmMHNzk2mTBnr1sALpmI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.dofusdb.fr; font-src 'self'; connect-src 'self' data: https://api.dofusdb.fr https://abacus.jasoncameron.dev http://127.0.0.1:8765 https://retours-voix-pnj.josselin-renan.workers.dev; media-src blob:; worker-src 'self' blob:; base-uri 'self'; object-src 'none'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1496,16 +1496,20 @@ function forSpeech(t) {
 // La voix locale met ~0,7 s + ~1,3 s par 100 caractères avant de parler : une longue première
 // phrase est coupée à sa première pause (virgule, deux-points…) pour qu'on l'entende plus tôt ;
 // la suite est préparée pendant la lecture du début.
-// La voix ne démarre qu'une fois la première phrase calculée (temps à peu près proportionnel à sa
-// longueur : ~0,75 s pour 20 caractères, ~1,5 s pour 45). La première phrase est donc coupée court :
-// à une virgule entre 20 et 55 caractères (plus court, la suite n'est pas toujours prête à temps), sinon juste avant un petit mot de liaison (et, mais, qui…).
+// La voix ne démarre qu'une fois la première phrase calculée (mesuré le 29/12 : ~0,6 s pour 36 caractères, ~1 s pour 72).
+// Une coupure s'entend : le mot d'avant est dit comme une fin de phrase, puis il y a un blanc (« ce | que tu cherches »).
+// Donc : à une virgule entre 20 et 75 caractères ; sans virgule, seulement au-delà de 80 caractères, devant un mot de
+// liaison, de préférence un qui ouvre une proposition (COUPE), jamais après un mot qui appelle la suite (COLLE).
 // Le reste, s'il est long, est recoupé à une virgule pour être prêt avant la fin du premier morceau.
 const LIAISON = "et|mais|ou|car|donc|puis|qui|que|qu'|dont|où|quand|lorsque|parce|pour|avec|sans|dans|sur|sous|depuis|avant|après|alors|comme|si|à|au|aux|vers|chez|contre";   // pas « de » : « les valeurs | de Bonta » couperait un nom
+const COUPE = "et|mais|car|donc|qui|que|qu'|dont|où|quand|lorsque|parce|pour|sans|depuis|avant|après|comme|si|ce (?:que|qui|dont)|ce qu'";
+const COLLE = "à|ce|ceux|celui|celles?|cela|c'est|est|sont|ai|as|a|ont|le|la|les|un|une|des?|du|par|pour|avec|sans|dans|sur|et|ou|mais|plus|moins|aussi|bien|peu|pas|même|tout|tels?|telles?|très|que|qui|alors|afin|juste|parce|tant|dès|quelqu'un|jusqu";
 function quickStart(item) {
   const t = item.text;
   if (t.length <= 45) return [item];
-  const m = /^(.{20,55}?[,;:—])\s+(\S.*)$/su.exec(t) ||
-            new RegExp(`^(.{18,45}?)\\s+(?=(?:${LIAISON})[\\s'’])(\\S.*)$`, "su").exec(t);
+  const m = /^(.{20,75}?[,;:—])\s+(\S.*)$/su.exec(t) ||
+            t.length > 80 && [COUPE, LIAISON].reduce((r, mots) => r ||
+              new RegExp(`^(.{25,70}?)(?<!(?:^|[\\s'’-])(?:${COLLE}))\\s+(?=(?:${mots})[\\s'’])(\\S.{14,})$`, "sui").exec(t), null);
   if (!m) return [item];
   const k = /[,;:—]$/.test(m[1]) ? "v" : "l";         // coupure à une virgule, ou sans ponctuation (mot de liaison)
   const out = [{ ...item, text: m[1], coupeFin: k }];
@@ -2152,7 +2156,7 @@ async function synthWeb(text, voice, item = null) {
   const feeds = {
     input: new ort.Tensor("int64", BigInt64Array.from(ids.map(BigInt)), [1, ids.length]),
     input_lengths: new ort.Tensor("int64", BigInt64Array.from([BigInt(ids.length)])),
-    scales: new ort.Tensor("float32", Float32Array.from([c.inference.noise_scale, c.inference.length_scale * r, c.inference.noise_w])),
+    scales: new ort.Tensor("float32", Float32Array.from([window.HASARD_VOIX ?? c.inference.noise_scale, c.inference.length_scale * r, c.inference.noise_w])),
   };
   if (c.num_speakers > 1) feeds.sid = new ort.Tensor("int64", BigInt64Array.from([BigInt(c.speaker_id_map[spk] ?? 0)]));
   const out = await session.run(feeds);

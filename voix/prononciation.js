@@ -501,6 +501,18 @@
   // - Souffle après « ici, », « aussi, », « ainsi, », « merci, » : avant une virgule (ou ; :), le modèle prolongeait
   //   parfois le s à travers le i final (« iciz », ~15 % des lectures). Un blanc entre le i et la virgule le supprime
   //   (0 sur 128 essais, 4 voix), sans changer la montée de la voix ni la pause. Pas en fin de phrase (aucun souffle).
+  // Part de hasard dans le son (noise_scale) : remplace celle de la fiche du modèle (0,667), qui est contrôlée par
+  // empreinte et gardée par le navigateur. 0,2 : mots ratés 4,6 % -> 3,2 % (120 phrases, 14 voix, 29/12).
+  window.HASARD_VOIX = 0.2;
+
+  // - t final après « an », « on », « in » (« plante », « affronte », « présente ») : le modèle l'avale, surtout devant une
+  //   voyelle. Doublé : 40 % de mots ratés -> 7 % (12 phrases neuves, 14 voix, 29/12). Pas sur le t de liaison (« ont
+  //   avalé », « sont appelés », « vraiment utile »), que le doublement abîme (« on t'a vallé ») : LIAISON_T liste ces
+  //   mots par le son. « monte » et « m'ont » se disent pareil : doublé seulement devant un petit mot (« monte à »).
+  // - « te » après un mot fini par d ou t (« le Méryde te demande », « le monde te regarde ») : les deux sons se fondaient,
+  //   « te » disparaissait. Un e léger entre les deux : 32 % de « te » perdus -> 6 %, puis 43 % -> 18 % sur 6 phrases neuves.
+  const LIAISON_T = /(?<!^(?:a|kɔ̃)f)(ʁɔ̃|jɛ̃|[mvdʒ]ɑ̃|əzɑ̃|ənɑ̃)t$|^([smtdlnvfp]?ɔ̃|səɡɔ̃|[tkʁps]?ɑ̃|ɡʁɑ̃|.*pʁɑ̃|.*[tp]ɑ̃tɑ̃|s?ətɑ̃|setɑ̃|[tsmld]?atɑ̃|ɑ̃tɑ̃|depɑ̃|vɛ̃|sɛ̃|kɔ̃sɑ̃)t$/;
+  const PETIT_MOT = /^[ˈˌ]?(a|o|ɛ|e|ɑ̃|œ̃n?|yn)$/;
   window.retoucherSons = ph => {
     const V = "[aeiouyɛɔøœəɑɐ]";
     return [...ph.join("")
@@ -510,7 +522,12 @@
       .replace(/(s[ˈˌ]?iː?)([,;:])/g, "$1 $2")
       // « rien » : en tête de phrase, après une consonne ou « n'ont », l'outil faisait deux syllabes, « ri-in » [ʁiɛ̃]
       // (222 fois sur 636 « rien » des textes du jeu et du lore) ; en français [ʁjɛ̃], une syllabe.
-      .replace(/(^|[ -])ʁi(?=[ˈˌ]?ɛ̃)/g, "$1ʁj")];
+      .replace(/(^|[ -])ʁi(?=[ˈˌ]?ɛ̃)/g, "$1ʁj")
+      .replace(/([dt])(?= tə-)/g, "$1ə")
+      .replace(/([^ -]*̃)t(?=([ -]*)([^ -]*))(?![a-zɑɔəɛœøʁʃʒɡɲŋɥˈˌ])/g, (m, mot, blanc, suite) => {
+        const nu = mot.replace(/[ˈˌ]/g, "") + "t", voyelle = blanc && /^[ˈˌ]?[aeiouyɛɔøœəɑɐ]/.test(suite);
+        return voyelle && LIAISON_T.test(nu) && !(nu === "mɔ̃t" && PETIT_MOT.test(suite)) ? m : mot + "tt";
+      })];
   };
 
   // Bords d'une phrase : le modèle met 210 à 320 ms de silence au début et à la fin de chaque phrase (mesuré) ;

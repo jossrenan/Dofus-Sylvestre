@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-V1VnM1NX2/ONVoeErgkqD/1Jc+dO+TLoTkyc8yVsAnk=' 'sha256-KwKCt/kqJYNnxI6OBbrk2mC5rtAXUvlbzkjLRyghH8Y=' 'sha256-9lWm1whb/xzKrEpXUK1YS0rh83cw97MTQTnPknZ62v8=' 'sha256-CBzvgVDuZicHBErylfQZZPxZxFK6r3wtjQ0OUwWbReE=' 'sha256-y6JLQxrjMI4EHsWwjXUX93AFaPI9hJDY6GupT4T+XWA=' 'sha256-/ZxR1ysrnrXj3cIcJ8rbBmFqmMHNzk2mTBnr1sALpmI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.dofusdb.fr; font-src 'self'; connect-src 'self' data: https://api.dofusdb.fr https://abacus.jasoncameron.dev http://127.0.0.1:8765 https://retours-voix-pnj.josselin-renan.workers.dev; media-src blob:; worker-src 'self' blob:; base-uri 'self'; object-src 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-V1VnM1NX2/ONVoeErgkqD/1Jc+dO+TLoTkyc8yVsAnk=' 'sha256-KwKCt/kqJYNnxI6OBbrk2mC5rtAXUvlbzkjLRyghH8Y=' 'sha256-9lWm1whb/xzKrEpXUK1YS0rh83cw97MTQTnPknZ62v8=' 'sha256-zMf1u4voQemAIqJwiAWHSi6CpN4+r/Zl2c2exBU4f+g=' 'sha256-y6JLQxrjMI4EHsWwjXUX93AFaPI9hJDY6GupT4T+XWA=' 'sha256-/ZxR1ysrnrXj3cIcJ8rbBmFqmMHNzk2mTBnr1sALpmI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.dofusdb.fr; font-src 'self'; connect-src 'self' data: https://api.dofusdb.fr https://abacus.jasoncameron.dev http://127.0.0.1:8765 https://retours-voix-pnj.josselin-renan.workers.dev; media-src blob:; worker-src 'self' blob:; base-uri 'self'; object-src 'none'; form-action 'self'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -373,7 +373,7 @@ button.lien:hover{color:#fff}
   <details><summary>Le texte lu est-il exactement celui du jeu ?</summary>
     <p>Le plus souvent, oui : la page repère la bulle, puis retrouve la réplique exacte dans les données du jeu (DofusDB), avec le nom de ton personnage. Quand DofusDB ne répond pas ou ne connaît pas la réplique, la page lit le texte qu'elle a déchiffré dans l'image, qui peut contenir de petites erreurs.</p></details>
   <details><summary>Pourquoi deux PNJ ont-ils parfois la même voix ?</summary>
-    <p>Il y a bien plus de PNJ que de voix. Le site a 14 voix, chacune en plusieurs hauteurs : les PNJ d'un même sexe se partagent ces voix, mais un PNJ garde toujours la même d'une rencontre à l'autre.</p></details>
+    <p>Il y a bien plus de PNJ que de voix. Le site a 14 voix, la plupart en plusieurs hauteurs : les PNJ d'un même sexe se partagent ces voix, mais un PNJ garde toujours la même d'une rencontre à l'autre.</p></details>
   <details><summary>Comment retirer les voix téléchargées ?</summary>
     <p>Bouton « Supprimer les voix téléchargées », dans « Réglages » : tout est effacé du navigateur.</p></details>
   <details><summary>Et sans télécharger les voix ?</summary>
@@ -383,7 +383,7 @@ button.lien:hover{color:#fff}
   <details id="faqSignal" class="siEnvoi" hidden><summary>Un souci ? Une bulle n'est pas lue ? Un mot sonne mal ?</summary>
     <p>Signale-le depuis cette page. Bulle non lue : clique sur « Bulle non lue », puis sur « Envoyer le signalement » (l'image du jeu part seulement si tu coches la case). Mot mal prononcé : clique sur « Signaler » et choisis la réplique. Autre souci : clique sur <button type="button" id="faqMsg" class="lien">Écrire un message</button>. Tout arrive dans un dépôt privé que je suis seul à lire.</p></details>
   <details><summary>D'où viennent les voix ?</summary>
-    <p>Elles ont été entraînées pour ce site, à partir d'enregistrements de voix sous licence libre (lecteurs français de livres audio, dons de voix, voix de recherche). Aucune voix réelle n'a été copiée sans accord. Détails et crédits dans « Sécurité » (jeux de données CML-TTS, Kyutai et VCTK).</p></details>
+    <p>Elles ont été entraînées pour ce site, à partir d'enregistrements de voix sous licence libre (lecteurs français de livres audio, dons de voix). Aucune voix réelle n'a été copiée sans accord. Détails et crédits dans « Sécurité » (jeu de données CML-TTS et dons de voix Kyutai).</p></details>
 </div>
 
 <section class="sub" aria-labelledby="h-confiance" id="securite">
@@ -2295,7 +2295,7 @@ async function enableWeb() {
     if (!webNonGarde) { webPresent = true; try { localStorage.setItem("voixNavigateur", "oui"); } catch (e) {} }
     webProgress(webNonGarde
       ? "Voix prêtes pour cette visite. Le navigateur n'a pas pu les garder (navigation privée ou disque plein) : il faudra les télécharger de nouveau la prochaine fois."
-      : "Voix prêtes : 14 voix, chacune en plusieurs hauteurs. Elles restent enregistrées pour les prochaines fois.", null);
+      : "Voix prêtes : 14 voix, la plupart en plusieurs hauteurs. Elles restent enregistrées pour les prochaines fois.", null);
     if (auClavier($("webCancel"))) focusDl = true;   // déplacé dans Réglages, il va perdre le focus
     afficherVoixPretes();
     // La ligne du haut le dit déjà (téléchargement fait dans cette visite) : pas une seconde fois dans la ligne d'état.

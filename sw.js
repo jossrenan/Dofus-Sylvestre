@@ -6,7 +6,7 @@
 // (posée par build_netlify.py) : une publication ne le vide plus, il ne change que si une bibliothèque change.
 // Les modèles de voix (.onnx) ne passent pas ici : la page les garde déjà dans son propre cache (piper-voix-v2).
 // Les appels à DofusDB et les images du jeu ne sont pas gardés (la fiche pnj.tsv suffit hors ligne).
-const VERSION = "20261229010735";
+const VERSION = "20261229011746";
 const PAGES = "sylvestre-pages-" + VERSION;
 const LIBS = "sylvestre-libs-5dcc0b0e340a";
 const LIB = new URL("lib/", self.location.href).pathname;

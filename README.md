@@ -16,8 +16,9 @@ Projet de fan, non officiel, sans lien avec Ankama.
 Sur ordinateur, rien à installer :
 
 1. Ouvre Dofus, puis le [site](https://jossrenan.github.io/Dofus-Sylvestre/).
-2. Clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu.
-3. Parle à un PNJ.
+2. Clique sur « Télécharger les voix » : 14 voix, environ 85 Mo, une seule fois.
+3. Clique sur « Surveiller la fenêtre Dofus » et choisis la fenêtre du jeu.
+4. Parle à un PNJ.
 
 Garde l'onglet ouvert et la fenêtre du jeu visible (non réduite).
 
@@ -53,7 +54,7 @@ Sur le [Discord](https://discord.gg/qsNAqHttsU), ou depuis la page des voix : «
 ## Crédits
 
 - Dofus, ses personnages, ses images et ses textes appartiennent à Ankama. Données du jeu : DofusDB.
-- Voix : SIWIS, CML-TTS, VCTK, Kyutai. Détail et licences dans la [fiche du modèle](voix/MODEL_CARD.md).
+- Voix : CML-TTS, Kyutai ; première version du modèle : SIWIS, VCTK. Détail et licences dans la [fiche du modèle](voix/MODEL_CARD.md).
 - Bibliothèques et polices : [liste et licences](lib/LISEZ-MOI.md).
 - Fait par Jojotora, joueur sur Draconiros, avec l'aide d'une IA (Claude) pour le code, les textes et l'entraînement
   des voix.
